@@ -138,6 +138,9 @@ raised side would cut a path. A reachability check over all eight maps,
 linked by their warps, confirms that every warp, item and legendary that
 can be reached in Red can still be reached.
 
+The converter and the reachability check are in
+[tools/kanto_caves](../tools/kanto_caves/README.md).
+
 ### Differences from Red
 
 - Seafoam's boulder puzzle and strong currents are gone. Crystal cave
