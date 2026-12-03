@@ -89,14 +89,14 @@ KantoWaterWildMons:
 	def_water_wildmons ROUTE_24
 	db 4 percent ; encounter rate
 	db 10, GOLDEEN
-	db 5, GOLDEEN
+	db 12, SQUIRTLE
 	db 10, SEAKING
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_25
 	db 4 percent ; encounter rate
 	db 10, GOLDEEN
-	db 5, GOLDEEN
+	db 13, SQUIRTLE
 	db 10, SEAKING
 	end_water_wildmons
 

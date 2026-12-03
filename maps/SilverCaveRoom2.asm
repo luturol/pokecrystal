@@ -2,11 +2,33 @@
 	const SILVERCAVEROOM2_POKE_BALL1
 	const SILVERCAVEROOM2_POKE_BALL2
 	const SILVERCAVEROOM2_POKE_BALL3
+	const SILVERCAVEROOM2_MOLTRES
 
 SilverCaveRoom2_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+
+SilverCaveRoom2Moltres:
+	faceplayer
+	opentext
+	writetext SilverCaveRoom2MoltresText
+	cry MOLTRES
+	pause 15
+	closetext
+	loadwildmon MOLTRES, 50
+	startbattle
+	reloadmapafterbattle
+	special CheckCaughtCelebi
+	iffalse .NotCaught
+	setevent EVENT_FOUGHT_MOLTRES
+	disappear SILVERCAVEROOM2_MOLTRES
+.NotCaught:
+	end
+
+SilverCaveRoom2MoltresText:
+	text "Gyaoo!"
+	done
 
 SilverCaveRoom2Calcium:
 	itemball CALCIUM
@@ -38,3 +60,4 @@ SilverCaveRoom2_MapEvents:
 	object_event 24, 10, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SilverCaveRoom2Calcium, EVENT_SILVER_CAVE_ROOM_2_CALCIUM
 	object_event 22, 24, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SilverCaveRoom2UltraBall, EVENT_SILVER_CAVE_ROOM_2_ULTRA_BALL
 	object_event  4, 20, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SilverCaveRoom2PPUp, EVENT_SILVER_CAVE_ROOM_2_PP_UP
+	object_event 22,  5, SPRITE_MOLTRES, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SilverCaveRoom2Moltres, EVENT_FOUGHT_MOLTRES

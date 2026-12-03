@@ -6,6 +6,7 @@
 	const POWERPLANT_GYM_GUIDE3
 	const POWERPLANT_MANAGER
 	const POWERPLANT_FOREST
+	const POWERPLANT_ZAPDOS
 
 PowerPlant_MapScripts:
 	def_scene_scripts
@@ -13,6 +14,41 @@ PowerPlant_MapScripts:
 	scene_script PowerPlantNoop2Scene, SCENE_POWERPLANT_GUARD_GETS_PHONE_CALL
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, PowerPlantZapdosCallback
+
+PowerPlantZapdosCallback:
+	checkevent EVENT_FOUGHT_ZAPDOS
+	iftrue .NoAppear
+	checkevent EVENT_RETURNED_MACHINE_PART
+	iftrue .Appear
+.NoAppear:
+	disappear POWERPLANT_ZAPDOS
+	endcallback
+
+.Appear:
+	appear POWERPLANT_ZAPDOS
+	endcallback
+
+PowerPlantZapdos:
+	faceplayer
+	opentext
+	writetext PowerPlantZapdosText
+	cry ZAPDOS
+	pause 15
+	closetext
+	loadwildmon ZAPDOS, 50
+	startbattle
+	reloadmapafterbattle
+	special CheckCaughtCelebi
+	iffalse .NotCaught
+	setevent EVENT_FOUGHT_ZAPDOS
+	disappear POWERPLANT_ZAPDOS
+.NotCaught:
+	end
+
+PowerPlantZapdosText:
+	text "Gyaoo!"
+	done
 
 PowerPlantNoop1Scene:
 	end
@@ -408,3 +444,4 @@ PowerPlant_MapEvents:
 	object_event  7,  2, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PowerPlantGymGuide4Script, -1
 	object_event 14, 10, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PowerPlantManager, -1
 	object_event  5,  5, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Forest, -1
+	object_event 18,  2, SPRITE_BIRD, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, PowerPlantZapdos, EVENT_FOUGHT_ZAPDOS

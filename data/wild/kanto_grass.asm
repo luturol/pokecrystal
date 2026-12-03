@@ -203,7 +203,7 @@ KantoGrassWildMons:
 	; morn
 	db 3, CATERPIE
 	db 3, LEDYBA
-	db 5, PIDGEY
+	db 10, BULBASAUR
 	db 7, BUTTERFREE
 	db 7, LEDIAN
 	db 4, PIKACHU
@@ -211,7 +211,7 @@ KantoGrassWildMons:
 	; day
 	db 3, CATERPIE
 	db 3, PIDGEY
-	db 5, PIDGEY
+	db 10, BULBASAUR
 	db 7, BUTTERFREE
 	db 7, PIDGEOTTO
 	db 4, PIKACHU
@@ -231,7 +231,7 @@ KantoGrassWildMons:
 	; morn
 	db 5, SPEAROW
 	db 5, RATTATA
-	db 8, EKANS
+	db 12, CHARMANDER
 	db 10, RATICATE
 	db 10, ARBOK
 	db 10, SANDSHREW
@@ -239,7 +239,7 @@ KantoGrassWildMons:
 	; day
 	db 5, SPEAROW
 	db 5, RATTATA
-	db 8, EKANS
+	db 12, CHARMANDER
 	db 10, RATICATE
 	db 10, ARBOK
 	db 10, SANDSHREW
@@ -259,7 +259,7 @@ KantoGrassWildMons:
 	; morn
 	db 5, SPEAROW
 	db 5, RATTATA
-	db 8, EKANS
+	db 13, CHARMANDER
 	db 10, RATICATE
 	db 10, ARBOK
 	db 10, SANDSHREW
@@ -267,7 +267,7 @@ KantoGrassWildMons:
 	; day
 	db 5, SPEAROW
 	db 5, RATTATA
-	db 8, EKANS
+	db 13, CHARMANDER
 	db 10, RATICATE
 	db 10, ARBOK
 	db 10, SANDSHREW
@@ -707,7 +707,7 @@ KantoGrassWildMons:
 	; morn
 	db 8, CATERPIE
 	db 10, CATERPIE
-	db 12, METAPOD
+	db 12, SQUIRTLE
 	db 12, ABRA
 	db 10, BELLSPROUT
 	db 14, BUTTERFREE
@@ -715,7 +715,7 @@ KantoGrassWildMons:
 	; day
 	db 8, CATERPIE
 	db 12, SUNKERN
-	db 10, CATERPIE
+	db 12, SQUIRTLE
 	db 12, ABRA
 	db 10, BELLSPROUT
 	db 14, BUTTERFREE
@@ -723,7 +723,7 @@ KantoGrassWildMons:
 	; nite
 	db 10, VENONAT
 	db 10, ODDISH
-	db 12, ODDISH
+	db 12, SQUIRTLE
 	db 12, ABRA
 	db 10, BELLSPROUT
 	db 14, GLOOM
@@ -735,7 +735,7 @@ KantoGrassWildMons:
 	; morn
 	db 10, CATERPIE
 	db 10, PIDGEY
-	db 12, PIDGEOTTO
+	db 13, SQUIRTLE
 	db 12, METAPOD
 	db 10, BELLSPROUT
 	db 14, BUTTERFREE
@@ -743,7 +743,7 @@ KantoGrassWildMons:
 	; day
 	db 10, CATERPIE
 	db 10, PIDGEY
-	db 12, PIDGEOTTO
+	db 13, SQUIRTLE
 	db 12, METAPOD
 	db 10, BELLSPROUT
 	db 14, BUTTERFREE
@@ -751,7 +751,7 @@ KantoGrassWildMons:
 	; nite
 	db 10, ODDISH
 	db 10, HOOTHOOT
-	db 10, VENONAT
+	db 13, SQUIRTLE
 	db 12, NOCTOWL
 	db 10, BELLSPROUT
 	db 14, NOCTOWL

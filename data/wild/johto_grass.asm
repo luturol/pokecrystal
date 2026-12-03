@@ -427,7 +427,7 @@ JohtoGrassWildMons:
 	; morn
 	db 6, GEODUDE
 	db 6, SANDSHREW
-	db 5, ZUBAT
+	db 6, CYNDAQUIL
 	db 4, RATTATA
 	db 7, ZUBAT
 	db 6, ONIX
@@ -435,7 +435,7 @@ JohtoGrassWildMons:
 	; day
 	db 6, GEODUDE
 	db 6, SANDSHREW
-	db 5, ZUBAT
+	db 6, CYNDAQUIL
 	db 4, RATTATA
 	db 7, ZUBAT
 	db 6, ONIX
@@ -443,7 +443,7 @@ JohtoGrassWildMons:
 	; nite
 	db 6, GEODUDE
 	db 6, RATTATA
-	db 5, WOOPER
+	db 6, CYNDAQUIL
 	db 4, RATTATA
 	db 7, ZUBAT
 	db 6, ONIX
@@ -455,7 +455,7 @@ JohtoGrassWildMons:
 	; morn
 	db 8, GEODUDE
 	db 6, ZUBAT
-	db 8, ZUBAT
+	db 7, CYNDAQUIL
 	db 8, ONIX
 	db 6, RATTATA
 	db 8, RATTATA
@@ -463,7 +463,7 @@ JohtoGrassWildMons:
 	; day
 	db 8, GEODUDE
 	db 6, ZUBAT
-	db 8, ZUBAT
+	db 7, CYNDAQUIL
 	db 8, ONIX
 	db 6, RATTATA
 	db 8, RATTATA
@@ -471,7 +471,7 @@ JohtoGrassWildMons:
 	; nite
 	db 8, GEODUDE
 	db 6, ZUBAT
-	db 8, WOOPER
+	db 7, CYNDAQUIL
 	db 8, ONIX
 	db 6, RATTATA
 	db 8, RATTATA
@@ -567,7 +567,7 @@ JohtoGrassWildMons:
 	; morn
 	db 5, CATERPIE
 	db 5, WEEDLE
-	db 7, METAPOD
+	db 6, CHIKORITA
 	db 7, KAKUNA
 	db 7, PIDGEY
 	db 6, PARAS
@@ -575,7 +575,7 @@ JohtoGrassWildMons:
 	; day
 	db 5, CATERPIE
 	db 5, WEEDLE
-	db 7, METAPOD
+	db 6, CHIKORITA
 	db 7, KAKUNA
 	db 7, PIDGEY
 	db 6, PARAS
@@ -583,7 +583,7 @@ JohtoGrassWildMons:
 	; nite
 	db 5, ODDISH
 	db 5, VENONAT
-	db 7, ODDISH
+	db 6, CHIKORITA
 	db 7, PSYDUCK
 	db 7, HOOTHOOT
 	db 6, PARAS
@@ -1322,16 +1322,16 @@ JohtoGrassWildMons:
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
 	db 4, EKANS
-	db 5, RATTATA
-	db 7, BELLSPROUT
+	db 6, MAREEP
+	db 6, TOTODILE
 	db 6, HOPPIP
 	db 7, PIDGEY
 	db 7, HOPPIP
 	db 7, HOPPIP
 	; day
 	db 4, EKANS
-	db 5, RATTATA
-	db 7, BELLSPROUT
+	db 6, MAREEP
+	db 6, TOTODILE
 	db 6, HOPPIP
 	db 7, PIDGEY
 	db 7, HOPPIP
@@ -1339,7 +1339,7 @@ JohtoGrassWildMons:
 	; nite
 	db 4, WOOPER
 	db 5, RATTATA
-	db 7, BELLSPROUT
+	db 6, TOTODILE
 	db 6, ZUBAT
 	db 7, HOOTHOOT
 	db 7, GASTLY
@@ -1452,7 +1452,7 @@ JohtoGrassWildMons:
 	db 4, SPINARAK
 	db 4, HOOTHOOT
 	db 5, BELLSPROUT
-	db 5, HOOTHOOT
+	db 5, VULPIX
 	db 5, HOOTHOOT
 	db 5, GASTLY
 	db 5, GASTLY
@@ -1478,7 +1478,7 @@ JohtoGrassWildMons:
 	db 15, PIDGEY
 	; nite
 	db 13, SPINARAK
-	db 14, STANTLER
+	db 14, VULPIX
 	db 15, HOOTHOOT
 	db 16, STANTLER
 	db 15, NOCTOWL
@@ -1547,23 +1547,23 @@ JohtoGrassWildMons:
 	; morn
 	db 13, EKANS
 	db 14, SPEAROW
-	db 15, RATTATA
-	db 16, RATICATE
+	db 15, MANKEY
+	db 16, FLAAFFY
 	db 15, ARBOK
 	db 16, FEAROW
 	db 16, FEAROW
 	; day
 	db 13, EKANS
 	db 14, SPEAROW
-	db 15, RATTATA
-	db 16, RATICATE
+	db 15, MANKEY
+	db 16, FLAAFFY
 	db 15, ARBOK
 	db 16, FEAROW
 	db 16, FEAROW
 	; nite
 	db 13, RATTATA
 	db 14, ZUBAT
-	db 15, RATICATE
+	db 15, MANKEY
 	db 16, GOLBAT
 	db 15, MARILL
 	db 16, GOLBAT
@@ -1574,23 +1574,23 @@ JohtoGrassWildMons:
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
 	db 15, SENTRET
-	db 16, PIDGEOTTO
+	db 16, GIRAFARIG
 	db 16, FARFETCH_D
 	db 15, FURRET
-	db 17, RATICATE
+	db 17, FLAAFFY
 	db 17, FURRET
 	db 17, FURRET
 	; day
 	db 15, SENTRET
-	db 16, PIDGEOTTO
+	db 16, GIRAFARIG
 	db 16, FARFETCH_D
 	db 15, FURRET
-	db 17, RATICATE
+	db 17, FLAAFFY
 	db 17, FURRET
 	db 17, FURRET
 	; nite
 	db 15, VENONAT
-	db 16, NOCTOWL
+	db 16, GIRAFARIG
 	db 16, RATICATE
 	db 17, VENONAT
 	db 17, RATICATE

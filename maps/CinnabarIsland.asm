@@ -1,5 +1,6 @@
 	object_const_def
 	const CINNABARISLAND_BLUE
+	const CINNABARISLAND_SCIENTIST
 
 CinnabarIsland_MapScripts:
 	def_scene_scripts
@@ -22,6 +23,100 @@ CinnabarIslandBlue:
 	disappear CINNABARISLAND_BLUE
 	clearevent EVENT_VIRIDIAN_GYM_BLUE
 	end
+
+CinnabarIslandFossilScientist:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_KABUTO_FROM_CINNABAR
+	iftrue .Done
+	writetext CinnabarIslandScientistIntroText
+	waitbutton
+	readvar VAR_PARTYCOUNT
+	ifequal PARTY_LENGTH, .PartyFull
+	checkevent EVENT_GOT_OMANYTE_FROM_CINNABAR
+	iftrue .GiveKabuto
+	writetext CinnabarIslandScientistOmanyteText
+	promptbutton
+	waitsfx
+	getmonname STRING_BUFFER_3, OMANYTE
+	writetext CinnabarIslandReceivedFossilMonText
+	playsound SFX_CAUGHT_MON
+	waitsfx
+	givepoke OMANYTE, 20
+	setevent EVENT_GOT_OMANYTE_FROM_CINNABAR
+	writetext CinnabarIslandScientistComeBackText
+	waitbutton
+	closetext
+	end
+
+.GiveKabuto:
+	writetext CinnabarIslandScientistKabutoText
+	promptbutton
+	waitsfx
+	getmonname STRING_BUFFER_3, KABUTO
+	writetext CinnabarIslandReceivedFossilMonText
+	playsound SFX_CAUGHT_MON
+	waitsfx
+	givepoke KABUTO, 20
+	setevent EVENT_GOT_KABUTO_FROM_CINNABAR
+	closetext
+	end
+
+.PartyFull:
+	writetext CinnabarIslandScientistPartyFullText
+	waitbutton
+	closetext
+	end
+
+.Done:
+	writetext CinnabarIslandScientistDoneText
+	waitbutton
+	closetext
+	end
+
+CinnabarIslandScientistIntroText:
+	text "My lab burned down"
+	line "with the volcano,"
+
+	para "but I saved some"
+	line "FOSSILS and brought"
+	cont "them back to life!"
+	done
+
+CinnabarIslandScientistOmanyteText:
+	text "This OMANYTE needs"
+	line "a trainer. Take it!"
+	done
+
+CinnabarIslandScientistKabutoText:
+	text "You came back! I"
+	line "revived a KABUTO."
+	cont "It's yours!"
+	done
+
+CinnabarIslandReceivedFossilMonText:
+	text "<PLAYER> received"
+	line "@"
+	text_ram wStringBuffer3
+	text "!"
+	done
+
+CinnabarIslandScientistComeBackText:
+	text "I'm reviving one"
+	line "more FOSSIL. Come"
+	cont "back later!"
+	done
+
+CinnabarIslandScientistPartyFullText:
+	text "Your party is full."
+	line "Make some room!"
+	done
+
+CinnabarIslandScientistDoneText:
+	text "Take good care of"
+	line "those ancient"
+	cont "#MON!"
+	done
 
 CinnabarIslandGymSign:
 	jumptext CinnabarIslandGymSignText
@@ -141,3 +236,4 @@ CinnabarIsland_MapEvents:
 
 	def_object_events
 	object_event  9,  6, SPRITE_BLUE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarIslandBlue, EVENT_BLUE_IN_CINNABAR
+	object_event  7, 10, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CinnabarIslandFossilScientist, -1

@@ -539,11 +539,10 @@ PokeBallEffect:
 	ld a, [wBattleType]
 	cp BATTLETYPE_CONTEST
 	jp z, .catch_bug_contest_mon
-	cp BATTLETYPE_CELEBI
-	jr nz, .not_celebi
+	; Flag every wild catch (not only Celebi), so scripted encounters
+	; can check it with CheckCaughtCelebi.
 	ld hl, wBattleResult
 	set BATTLERESULT_CAUGHT_CELEBI, [hl]
-.not_celebi
 
 	ld a, [wPartyCount]
 	cp PARTY_LENGTH
