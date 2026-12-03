@@ -714,3 +714,15 @@ ENDM
 	map_attributes Route30BerryHouse, ROUTE_30_BERRY_HOUSE, $00
 	map_attributes MrPokemonsHouse, MR_POKEMONS_HOUSE, $00
 	map_attributes Route31VioletGate, ROUTE_31_VIOLET_GATE, $00
+
+
+SECTION "Map Attributes 2", ROMX
+
+	map_attributes SeafoamIslands1F, SEAFOAM_ISLANDS_1F, $2d
+	map_attributes SeafoamIslandsB1F, SEAFOAM_ISLANDS_B1F, $2d
+	map_attributes SeafoamIslandsB2F, SEAFOAM_ISLANDS_B2F, $2d
+	map_attributes SeafoamIslandsB3F, SEAFOAM_ISLANDS_B3F, $2d
+	map_attributes SeafoamIslandsB4F, SEAFOAM_ISLANDS_B4F, $2d
+	map_attributes CeruleanCave1F, CERULEAN_CAVE_1F, $2d
+	map_attributes CeruleanCave2F, CERULEAN_CAVE_2F, $2d
+	map_attributes CeruleanCaveB1F, CERULEAN_CAVE_B1F, $2d

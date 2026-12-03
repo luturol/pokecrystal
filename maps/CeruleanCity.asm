@@ -11,9 +11,17 @@ CeruleanCity_MapScripts:
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, CeruleanCityFlypointCallback
+	callback MAPCALLBACK_TILES, CeruleanCityCaveEntranceCallback
 
 CeruleanCityFlypointCallback:
 	setflag ENGINE_FLYPOINT_CERULEAN
+	endcallback
+
+CeruleanCityCaveEntranceCallback:
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iffalse .Done
+	changeblock 8, 2, $06 ; Cerulean Cave entrance
+.Done:
 	endcallback
 
 CeruleanCityCooltrainerMScript:
@@ -283,6 +291,7 @@ CeruleanCity_MapEvents:
 	warp_event 19, 21, CERULEAN_POKECENTER_1F, 1
 	warp_event 30, 23, CERULEAN_GYM, 1
 	warp_event 25, 29, CERULEAN_MART, 2
+	warp_event  8,  3, CERULEAN_CAVE_1F, 1
 
 	def_coord_events
 

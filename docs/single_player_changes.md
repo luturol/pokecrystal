@@ -11,6 +11,7 @@ keeping the original Generation II feel.
 |---|---|---|
 | 1 | Missing species in the wild, legendary and gift events, GS Ball | Done |
 | 1.3 | Single-player evolutions and the Goldenrod evolution shop | Done |
+| 1.4 | Seafoam Islands and Cerulean Cave from Red, with Articuno and Mewtwo | Done |
 
 
 ## Phase 1 — Obtainable species
@@ -102,6 +103,62 @@ her own price list).
 
 Files: `constants/mart_constants.asm` (`MART_GOLDENROD_3F_EVOLUTION`),
 `data/items/marts.asm`, `maps/GoldenrodDeptStore3F.asm`.
+
+
+## Phase 1.4 — Seafoam Islands and Cerulean Cave
+
+The two Kanto dungeons that Generation II dropped are back, with the floor
+layouts of Pokémon Red (from the pret/pokered disassembly) drawn with
+Crystal's cave graphics.
+
+| Dungeon | Floors | Entrance | Legendary |
+|---|---|---|---|
+| Seafoam Islands | 1F, B1F, B2F, B3F, B4F | Route 20, cave in the left rock mound of the island (needs Surf) | Articuno, level 50, B4F |
+| Cerulean Cave | 1F, 2F, B1F | Cerulean City, north-west cliff, reached by surfing through the gap in the trees north of the garden; the entrance only opens after beating the Elite Four | Mewtwo, level 70, B1F |
+
+Like Zapdos and Moltres, Articuno and Mewtwo only disappear once caught.
+Cerulean Cave keeps Red's eight item balls, and both dungeons use Red's
+wild Pokémon (Red's 10 slots mapped onto Crystal's 7, same for morning,
+day and night).
+
+### How the maps were converted
+
+Red and Crystal both use 32x32 blocks (2x2 steps), so every map keeps
+Red's size, warps and item positions. Each step of Red's map was turned
+into a step type (wall, floor, water, stairs, ladder up/down, exit), and
+each type was drawn with one fixed quarter of an existing Crystal cave
+metatile: boulder walls, plain floor, water, stairs, ladders and the dark
+cave opening. The resulting blocks were added to the cave tileset as new
+metatiles ($40-$56); the existing 64 are unchanged.
+
+Red's caves have two floor heights that you cannot step between directly.
+Crystal has no such rule, so where the two heights touch, one side became
+a wall: the raised side by default, the low side wherever a wall on the
+raised side would cut a path. A reachability check over all eight maps,
+linked by their warps, confirms that every warp, item and legendary that
+can be reached in Red can still be reached.
+
+### Differences from Red
+
+- Seafoam's boulder puzzle and strong currents are gone. Crystal cave
+  tiles cannot have currents, and the boulders were only needed to stop
+  them. The boulder holes are plain floor.
+- The current on B3F that drags a surfing player down to B4F is kept, as a
+  one-way coord event. Red's matching B4F-to-B3F warps are not, because
+  they sit in water and Crystal warps cannot.
+- Seafoam's two exits both lead to the single Route 20 entrance.
+- Crystal has no overworld sprites for Articuno or Mewtwo, so they use the
+  generic bird (blue) and monster (pink) sprites.
+- The "boulders" and "danger" signs on B4F were not carried over.
+
+### Engine and layout changes
+
+- `layout.link`: "Extra Songs 1" (credits, Clair and mobile adapter themes)
+  no longer has a fixed bank, to make room for the cave tileset in bank $07.
+- `data/maps/attributes.asm`: the eight new maps' attributes are in a new
+  section, "Map Attributes 2", because the "Maps" bank is full.
+- New maps are appended at the end of the CINNABAR and CERULEAN map groups,
+  so no existing map numbers change.
 
 
 ## Known limitations

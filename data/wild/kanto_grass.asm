@@ -842,4 +842,228 @@ KantoGrassWildMons:
 	db 42, GOLBAT
 	end_grass_wildmons
 
+	def_grass_wildmons SEAFOAM_ISLANDS_1F
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	; morn
+	db 30, SEEL
+	db 30, SLOWPOKE
+	db 30, SHELLDER
+	db 30, HORSEA
+	db 29, GOLBAT
+	db 28, SHELLDER
+	db 38, GOLDUCK
+	; day
+	db 30, SEEL
+	db 30, SLOWPOKE
+	db 30, SHELLDER
+	db 30, HORSEA
+	db 29, GOLBAT
+	db 28, SHELLDER
+	db 38, GOLDUCK
+	; nite
+	db 30, SEEL
+	db 30, SLOWPOKE
+	db 30, SHELLDER
+	db 30, HORSEA
+	db 29, GOLBAT
+	db 28, SHELLDER
+	db 38, GOLDUCK
+	end_grass_wildmons
+
+	def_grass_wildmons SEAFOAM_ISLANDS_B1F
+	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	; morn
+	db 30, STARYU
+	db 30, HORSEA
+	db 32, SHELLDER
+	db 32, HORSEA
+	db 30, SLOWPOKE
+	db 38, DEWGONG
+	db 37, SEADRA
+	; day
+	db 30, STARYU
+	db 30, HORSEA
+	db 32, SHELLDER
+	db 32, HORSEA
+	db 30, SLOWPOKE
+	db 38, DEWGONG
+	db 37, SEADRA
+	; nite
+	db 30, STARYU
+	db 30, HORSEA
+	db 32, SHELLDER
+	db 32, HORSEA
+	db 30, SLOWPOKE
+	db 38, DEWGONG
+	db 37, SEADRA
+	end_grass_wildmons
+
+	def_grass_wildmons SEAFOAM_ISLANDS_B2F
+	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	; morn
+	db 30, SEEL
+	db 30, SLOWPOKE
+	db 32, SEEL
+	db 32, SLOWPOKE
+	db 30, HORSEA
+	db 30, GOLBAT
+	db 37, SLOWBRO
+	; day
+	db 30, SEEL
+	db 30, SLOWPOKE
+	db 32, SEEL
+	db 32, SLOWPOKE
+	db 30, HORSEA
+	db 30, GOLBAT
+	db 37, SLOWBRO
+	; nite
+	db 30, SEEL
+	db 30, SLOWPOKE
+	db 32, SEEL
+	db 32, SLOWPOKE
+	db 30, HORSEA
+	db 30, GOLBAT
+	db 37, SLOWBRO
+	end_grass_wildmons
+
+	def_grass_wildmons SEAFOAM_ISLANDS_B3F
+	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	; morn
+	db 31, SLOWPOKE
+	db 31, SEEL
+	db 33, SLOWPOKE
+	db 33, SEEL
+	db 31, HORSEA
+	db 39, SEADRA
+	db 31, PSYDUCK
+	; day
+	db 31, SLOWPOKE
+	db 31, SEEL
+	db 33, SLOWPOKE
+	db 33, SEEL
+	db 31, HORSEA
+	db 39, SEADRA
+	db 31, PSYDUCK
+	; nite
+	db 31, SLOWPOKE
+	db 31, SEEL
+	db 33, SLOWPOKE
+	db 33, SEEL
+	db 31, HORSEA
+	db 39, SEADRA
+	db 31, PSYDUCK
+	end_grass_wildmons
+
+	def_grass_wildmons SEAFOAM_ISLANDS_B4F
+	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	; morn
+	db 31, HORSEA
+	db 31, SHELLDER
+	db 33, HORSEA
+	db 33, SHELLDER
+	db 31, SLOWPOKE
+	db 39, SLOWBRO
+	db 31, KRABBY
+	; day
+	db 31, HORSEA
+	db 31, SHELLDER
+	db 33, HORSEA
+	db 33, SHELLDER
+	db 31, SLOWPOKE
+	db 39, SLOWBRO
+	db 31, KRABBY
+	; nite
+	db 31, HORSEA
+	db 31, SHELLDER
+	db 33, HORSEA
+	db 33, SHELLDER
+	db 31, SLOWPOKE
+	db 39, SLOWBRO
+	db 31, KRABBY
+	end_grass_wildmons
+
+	def_grass_wildmons CERULEAN_CAVE_1F
+	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	; morn
+	db 46, GOLBAT
+	db 46, HYPNO
+	db 46, MAGNETON
+	db 49, DODRIO
+	db 52, SANDSLASH
+	db 52, PARASECT
+	db 53, RAICHU
+	; day
+	db 46, GOLBAT
+	db 46, HYPNO
+	db 46, MAGNETON
+	db 49, DODRIO
+	db 52, SANDSLASH
+	db 52, PARASECT
+	db 53, RAICHU
+	; nite
+	db 46, GOLBAT
+	db 46, HYPNO
+	db 46, MAGNETON
+	db 49, DODRIO
+	db 52, SANDSLASH
+	db 52, PARASECT
+	db 53, RAICHU
+	end_grass_wildmons
+
+	def_grass_wildmons CERULEAN_CAVE_2F
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	; morn
+	db 51, DODRIO
+	db 51, VENOMOTH
+	db 51, KADABRA
+	db 52, RHYDON
+	db 56, CHANSEY
+	db 55, DITTO
+	db 60, DITTO
+	; day
+	db 51, DODRIO
+	db 51, VENOMOTH
+	db 51, KADABRA
+	db 52, RHYDON
+	db 56, CHANSEY
+	db 55, DITTO
+	db 60, DITTO
+	; nite
+	db 51, DODRIO
+	db 51, VENOMOTH
+	db 51, KADABRA
+	db 52, RHYDON
+	db 56, CHANSEY
+	db 55, DITTO
+	db 60, DITTO
+	end_grass_wildmons
+
+	def_grass_wildmons CERULEAN_CAVE_B1F
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	db 55, RHYDON
+	db 55, MAROWAK
+	db 55, ELECTRODE
+	db 64, CHANSEY
+	db 57, ARBOK
+	db 65, DITTO
+	db 63, DITTO
+	; day
+	db 55, RHYDON
+	db 55, MAROWAK
+	db 55, ELECTRODE
+	db 64, CHANSEY
+	db 57, ARBOK
+	db 65, DITTO
+	db 63, DITTO
+	; nite
+	db 55, RHYDON
+	db 55, MAROWAK
+	db 55, ELECTRODE
+	db 64, CHANSEY
+	db 57, ARBOK
+	db 65, DITTO
+	db 63, DITTO
+	end_grass_wildmons
+
 	db -1 ; end
