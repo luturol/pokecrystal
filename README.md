@@ -1,8 +1,109 @@
-# Pokémon Crystal [![Build Status][ci-badge]][ci]
+<img src="docs/images/crystal_banner.webp" alt="Pokémon Crystal Version" width="100%">
 
-This is a disassembly of Pokémon Crystal.
+# Pokémon Crystal: Complete Dex Edition
 
-It builds the following ROMs:
+**Catch all 251 Pokémon in a single save of Pokémon Crystal: no trades, no
+link cable, no second game, and still the Generation II you remember.**
+
+<table>
+  <tr>
+    <td><img src="docs/images/fork/articuno_seafoam.png" alt="Articuno in Seafoam Islands B4F"></td>
+    <td><img src="docs/images/fork/mewtwo_cerulean_cave.png" alt="Mewtwo in Cerulean Cave B1F"></td>
+    <td><img src="docs/images/fork/zapdos.png" alt="Battle against Zapdos"></td>
+    <td><img src="docs/images/fork/celebi.png" alt="Battle against Celebi"></td>
+  </tr>
+  <tr>
+    <td align="center">Articuno, Seafoam Islands</td>
+    <td align="center">Mewtwo, Cerulean Cave</td>
+    <td align="center">Zapdos, Power Plant</td>
+    <td align="center">Celebi, via the GS Ball</td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/fork/seafoam_entrance.png" alt="Seafoam Islands entrance on Route 20"></td>
+    <td><img src="docs/images/fork/cerulean_cave_entrance.png" alt="Cerulean Cave entrance in Cerulean City"></td>
+    <td><img src="docs/images/fork/evolution_shop.png" alt="Evolution shop in the Goldenrod Dept. Store"></td>
+    <td><img src="docs/images/fork/item_evolution.png" alt="Onix evolving with a Metal Coat"></td>
+  </tr>
+  <tr>
+    <td align="center">Seafoam entrance, Route 20</td>
+    <td align="center">Cerulean Cave entrance</td>
+    <td align="center">Goldenrod evolution shop</td>
+    <td align="center">Metal Coat used from the Bag</td>
+  </tr>
+</table>
+
+
+## About this fork
+
+This fork changes Pokémon Crystal so that **all 251 Pokémon can be obtained in
+a single save**, without trading, link cables or another game version, while
+keeping the look and feel of Generation II.
+
+Because of these changes, `make` no longer produces the original ROMs listed
+in [Based on pret/pokecrystal](#based-on-pretpokecrystal): their SHA-1
+checksums will not match.
+
+Full details, design notes and known limitations are in
+[docs/single_player_changes.md](docs/single_player_changes.md).
+
+### Phase 1: missing species
+
+- **Gold/Silver exclusives in the wild:** Mareep (Route 32), Flaaffy
+  (Routes 42, 43), Mankey (Route 42), Vulpix (Routes 36, 37 at night) and
+  Girafarig (Route 43).
+- **All six starters in the wild:** Bulbasaur (Route 2), Charmander
+  (Routes 3, 4), Squirtle (Routes 24, 25, grass and Surf), Chikorita
+  (Ilex Forest), Cyndaquil (Union Cave) and Totodile (Route 32).
+- **Zapdos** in the Power Plant, after returning the Machine Part, and
+  **Moltres** in Silver Cave. Both stay until they are caught.
+- **Omanyte and Kabuto** from a scientist on Cinnabar Island.
+- **Celebi:** the GS Ball is handed out in the Goldenrod Pokémon Center after
+  beating the Elite Four, which unlocks the original Kurt and Ilex Forest
+  event. Its trigger was moved one step inside the Pokémon Center, because
+  coord events do not fire on the tile where the player enters.
+
+### Phase 1.3: evolutions and the evolution shop
+
+- **Trade evolutions by level:** Kadabra (36), Machoke (40), Graveler (40) and
+  Haunter (40).
+- **Trade items used from the Bag:** King's Rock (Politoed, Slowking), Metal
+  Coat (Steelix, Scizor), Dragon Scale (Kingdra) and Up-Grade (Porygon2).
+- Trade evolutions and held-item effects still work as before.
+- **Evolution shop** on the 3rd floor of the Goldenrod Dept. Store: the six
+  evolution stones and the four trade items, with unlimited stock.
+
+### Phase 1.4: Seafoam Islands and Cerulean Cave
+
+- Both dungeons are rebuilt from Pokémon Red's layouts, drawn with Crystal's
+  cave graphics.
+- **Seafoam Islands** (5 floors): entrance on Route 20, **Articuno** on B4F.
+- **Cerulean Cave** (3 floors): entrance on the Cerulean City cliff, reached
+  by Surf, which opens after beating the Elite Four; **Mewtwo** on B1F.
+- The maps were generated with [tools/kanto_caves](tools/kanto_caves/README.md),
+  which needs a [pret/pokered](https://github.com/pret/pokered) checkout.
+
+### Not done yet
+
+- **Mew** has no event yet.
+- Zapdos, Articuno and Mewtwo use generic overworld sprites (bird and
+  monster), since Crystal has no sprites for them.
+
+### Building and testing
+
+- Builds with RGBDS 1.0.4 (see [INSTALL.md](INSTALL.md)) using `make`.
+- Every change was tested in the PyBoy emulator with scripted playthroughs:
+  warps, encounters, legendary battles and captures, evolutions, shops and
+  saving. The test scripts are not part of this repository.
+
+
+## Based on pret/pokecrystal
+
+[![Build Status][ci-badge]][ci]
+
+This fork is built on [pret/pokecrystal](https://github.com/pret/pokecrystal),
+a disassembly of Pokémon Crystal.
+
+Unmodified, the disassembly builds the following ROMs:
 
 - Pokemon - Crystal Version (UE) (V1.0) [C][!].gbc `sha1: f4cd194bdee0d04ca4eac29e09b8e4e9d818c133`
 - Pokemon - Crystal Version (UE) (V1.1) [C][!].gbc `sha1: f2f52230b536214ef7c9924f483392993e226cfb`
