@@ -408,7 +408,7 @@ DefaultMart:
 	db -1 ; end
 
 MartGoldenrod3FEvolution:
-	db 10 ; # items
+	db 12 ; # items
 	db FIRE_STONE
 	db WATER_STONE
 	db THUNDERSTONE
@@ -419,4 +419,6 @@ MartGoldenrod3FEvolution:
 	db METAL_COAT
 	db DRAGON_SCALE
 	db UP_GRADE
+	db SOOTHE_BELL
+	db FRIEND_BALL
 	db -1 ; end

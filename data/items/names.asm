@@ -135,7 +135,7 @@ ItemNames::
 	li "BASEMENT KEY"
 	li "PASS"
 	li "TERU-SAMA"
-	li "TERU-SAMA"
+	li "SOOTHE BELL"
 	li "TERU-SAMA"
 	li "CHARCOAL"
 	li "BERRY JUICE"

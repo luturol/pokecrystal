@@ -136,7 +136,7 @@ ItemDescriptions:
 	dw BasementKeyDesc
 	dw PassDesc
 	dw TeruSama9Desc
-	dw TeruSama10Desc
+	dw SootheBellDesc
 	dw TeruSama11Desc
 	dw CharcoalDesc
 	dw BerryJuiceDesc
@@ -784,8 +784,9 @@ PassDesc:
 TeruSama9Desc:
 	db   "?@"
 
-TeruSama10Desc:
-	db   "?@"
+SootheBellDesc:
+	db   "A held bell that"
+	next "speeds up bonding.@"
 
 TeruSama11Desc:
 	db   "?@"

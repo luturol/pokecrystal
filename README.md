@@ -82,6 +82,16 @@ Full details, design notes and known limitations are in
 - The maps were generated with [tools/kanto_caves](tools/kanto_caves/README.md),
   which needs a [pret/pokered](https://github.com/pret/pokered) checkout.
 
+### Phase 1.5: friendship
+
+- **Friendship on the stats screen:** the third page shows the value, as
+  `FRIEND/ 187/255`, and `CAN EVOLVE` when a friendship evolution is ready.
+- **Soothe Bell:** a new held item that makes friendship grow 1.5 times as
+  fast, sold in the Goldenrod evolution shop.
+- **Haircut Brothers:** both work every day of the week, still one haircut
+  per day.
+- **Friend Ball:** also sold in the Goldenrod evolution shop.
+
 ### Not done yet
 
 - **Mew** has no event yet.

@@ -76,14 +76,35 @@ ChangeHappiness:
 	cp $64 ; why not $80?
 	pop de
 
-	ld a, [de]
 	jr nc, .negative
-	add [hl]
+
+; A Soothe Bell raises happiness gains by half, rounded up (+1 becomes +2)
+	ld b, [hl]
+	push de
+	push bc
+	ld hl, wPartyMon1Item
+	ld bc, PARTYMON_STRUCT_LENGTH
+	ld a, [wCurPartyMon]
+	call AddNTimes
+	ld a, [hl]
+	pop bc
+	pop de
+	cp SOOTHE_BELL
+	jr nz, .add_gain
+	ld a, b
+	inc a
+	srl a
+	add b
+	ld b, a
+.add_gain
+	ld a, [de]
+	add b
 	jr nc, .done
 	ld a, -1
 	jr .done
 
 .negative
+	ld a, [de]
 	add [hl]
 	jr c, .done
 	xor a
@@ -106,13 +127,16 @@ INCLUDE "data/events/happiness_changes.asm"
 
 StepHappiness::
 ; Raise the party's happiness by 1 point every other step cycle.
+; A Pokémon holding a Soothe Bell gets 1 more point every fourth cycle (x1.5).
 
 	ld hl, wHappinessStepCount
 	ld a, [hl]
 	inc a
-	and 1
+	and 3
 	ld [hl], a
-	ret nz
+	cp 3
+	ret z
+	ld b, a ; 0 or 2: every Pokémon, 1: only Soothe Bell holders
 
 	ld de, wPartyCount
 	ld a, [de]
@@ -126,6 +150,21 @@ StepHappiness::
 	ld a, [de]
 	cp EGG
 	jr z, .next
+	ld a, b
+	cp 1
+	jr nz, .raise
+	push hl
+	ld a, l
+	sub MON_HAPPINESS - MON_ITEM
+	ld l, a
+	jr nc, .got_item
+	dec h
+.got_item
+	ld a, [hl]
+	pop hl
+	cp SOOTHE_BELL
+	jr nz, .next
+.raise
 	inc [hl]
 	jr nz, .next
 	ld [hl], $ff

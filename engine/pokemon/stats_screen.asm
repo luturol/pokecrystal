@@ -771,6 +771,7 @@ LoadGreenPage:
 
 LoadBluePage:
 	call .PlaceOTInfo
+	call .PlaceFriendship
 	hlcoord 10, 8
 	ld de, SCREEN_WIDTH
 	ld b, 10
@@ -817,6 +818,56 @@ LoadBluePage:
 .done
 	ret
 
+.PlaceFriendship:
+; Friendship value, and a notice when it is high enough to evolve
+	ld de, FriendString
+	hlcoord 0, 15
+	call PlaceString
+	hlcoord 2, 16
+	lb bc, 1, 3
+	ld de, wTempMonHappiness
+	call PrintNum
+	ld de, FriendMaxString
+	hlcoord 5, 16
+	call PlaceString
+	ld a, [wTempMonHappiness]
+	cp HAPPINESS_TO_EVOLVE
+	ret c
+	call .HasHappinessEvolution
+	ret nc
+	ld de, CanEvolveString
+	hlcoord 0, 17
+	jp PlaceString
+
+.HasHappinessEvolution:
+; Return carry if wTempMonSpecies evolves by happiness
+	ld a, [wTempMonSpecies]
+	dec a
+	ld c, a
+	ld b, 0
+	ld hl, EvosAttacksPointers
+	add hl, bc
+	add hl, bc
+	ld a, BANK(EvosAttacksPointers)
+	call GetFarWord
+.evo_loop
+	ld a, BANK("Evolutions and Attacks")
+	call GetFarByte
+	and a
+	ret z ; no carry
+	cp EVOLVE_HAPPINESS
+	jr z, .found
+	inc hl
+	inc hl
+	inc hl
+	cp EVOLVE_STAT
+	jr nz, .evo_loop
+	inc hl
+	jr .evo_loop
+.found
+	scf
+	ret
+
 .OTNamePointers:
 	dw wPartyMonOTs
 	dw wOTPartyMonOTs
@@ -828,6 +879,15 @@ IDNoString:
 
 OTString:
 	db "OT/@"
+
+FriendString:
+	db "FRIEND/@"
+
+FriendMaxString:
+	db "/255@"
+
+CanEvolveString:
+	db "CAN EVOLVE@"
 
 StatsScreen_PlaceFrontpic:
 	ld hl, wTempMonDVs

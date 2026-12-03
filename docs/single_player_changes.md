@@ -12,6 +12,7 @@ keeping the original Generation II feel.
 | 1 | Missing species in the wild, legendary and gift events, GS Ball | Done |
 | 1.3 | Single-player evolutions and the Goldenrod evolution shop | Done |
 | 1.4 | Seafoam Islands and Cerulean Cave from Red, with Articuno and Mewtwo | Done |
+| 1.5 | Friendship: visible value, evolution notice, Soothe Bell, daily haircuts, Friend Ball | Done |
 
 
 ## Phase 1 — Obtainable species
@@ -162,6 +163,50 @@ The converter and the reachability check are in
   section, "Map Attributes 2", because the "Maps" bank is full.
 - New maps are appended at the end of the CINNABAR and CERULEAN map groups,
   so no existing map numbers change.
+
+
+## Phase 1.5 — Friendship
+
+### Friendship on the stats screen
+
+The third (blue) page of the stats screen shows the friendship value under
+the OT, as `FRIEND/ 187/255`. When it reaches 220, the value needed to evolve,
+and the species evolves by friendship (Pichu, Cleffa, Igglybuff, Togepi,
+Golbat, Chansey, Eevee), the page also shows `CAN EVOLVE`. Eevee still needs
+day (Espeon) or night (Umbreon) for its next level-up.
+
+The check reads the species' evolution data, so it follows any future change
+to `data/pokemon/evos_attacks.asm`.
+
+### Soothe Bell
+
+A new held item, in the unused item slot $88 (`SOOTHE_BELL`), sold for 3,000
+in the Goldenrod evolution shop.
+
+- Every friendship **gain** of the holder is raised by half, rounded up:
+  +1 becomes +2, +2 becomes +3, +3 becomes +5, +5 becomes +8. This covers
+  level-ups, vitamins, haircuts and every other gain handled by
+  `ChangeHappiness`. Losses (fainting, bitter medicine) are unchanged.
+- Walking: every Pokémon still gains 1 point every other step cycle, and the
+  holder gets 1 extra point every fourth cycle, so it gains 1.5 times as
+  fast. The cycle counter `wHappinessStepCount` now counts to 4 instead of 2.
+
+Slot $88 was chosen because it is not in the Time Capsule catch-rate table
+(`data/items/catch_rate_items.asm`), unlike most other unused slots.
+
+### Haircut Brothers
+
+Both brothers in the Goldenrod Underground are there every day (in the
+original, the older one only worked Tuesday, Thursday and Saturday, the
+younger one Wednesday, Friday and Sunday, and nobody on Monday). The limit
+of one haircut per day, shared by both, is unchanged, and so are the prices
+(500 and 300).
+
+### Friend Ball
+
+The Goldenrod evolution shop also sells the Friend Ball. Its base price went
+from 150 to 300 (selling now pays 150). Kurt still makes them from Green
+Apricorns.
 
 
 ## Known limitations
