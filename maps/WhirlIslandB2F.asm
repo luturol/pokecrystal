@@ -17,6 +17,28 @@ WhirlIslandB2FMaxRevive:
 WhirlIslandB2FMaxElixer:
 	itemball MAX_ELIXER
 
+WhirlIslandB2FCarving:
+	opentext
+	writetext WhirlIslandB2FCarvingText
+	waitbutton
+	closetext
+	setevent EVENT_READ_WHIRL_ISLAND_CARVING
+	end
+
+WhirlIslandB2FCarvingText:
+	text "There's an old"
+	line "carving here."
+
+	para "The guardian of"
+	line "the seas sleeps"
+	cont "beyond this door."
+
+	para "It wakes only for"
+	line "one who carries a"
+	cont "feather of silver"
+	cont "from its wing."
+	done
+
 WhirlIslandB2F_MapEvents:
 	db 0, 0 ; filler
 
@@ -29,6 +51,7 @@ WhirlIslandB2F_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event  8, 25, BGEVENT_UP, WhirlIslandB2FCarving
 
 	def_object_events
 	object_event 10, 11, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, WhirlIslandB2FFullRestore, EVENT_WHIRL_ISLAND_B2F_FULL_RESTORE

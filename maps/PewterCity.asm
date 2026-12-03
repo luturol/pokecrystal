@@ -34,6 +34,14 @@ PewterCityGrampsScript:
 	end
 
 .GotSilverWing:
+	checkevent EVENT_GOT_SILVER_WING_IN_CIANWOOD
+	iffalse .GotSilverWingHere
+	writetext PewterCityGrampsText_WingFromCianwood
+	waitbutton
+	closetext
+	end
+
+.GotSilverWingHere:
 	writetext PewterCityGrampsText_GotSilverWing
 	waitbutton
 	closetext
@@ -103,6 +111,21 @@ PewterCityGrampsText:
 	para "Here. I want you"
 	line "to have this item"
 	cont "I found in JOHTO."
+	done
+
+PewterCityGrampsText_WingFromCianwood:
+	text "Oh! That's a"
+	line "SILVER WING."
+
+	para "A sailor from"
+	line "CIANWOOD gave me"
+	cont "one just like it,"
+	cont "long ago."
+
+	para "I meant to pass it"
+	line "on, but it seems"
+	cont "the sea already"
+	cont "chose you."
 	done
 
 PewterCityGrampsText_GotSilverWing:

@@ -29,13 +29,17 @@ TinTowerHoOh:
 	cry HO_OH
 	pause 15
 	closetext
-	setevent EVENT_FOUGHT_HO_OH
 	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM
-	loadwildmon HO_OH, 60
+	loadwildmon HO_OH, 40
 	startbattle
-	disappear TINTOWERROOF_HO_OH
 	reloadmapafterbattle
+	; Ho-Oh only leaves once caught
+	special CheckCaughtCelebi
+	iffalse .NotCaught
+	setevent EVENT_FOUGHT_HO_OH
+	disappear TINTOWERROOF_HO_OH
 	setevent EVENT_SET_WHEN_FOUGHT_HO_OH
+.NotCaught:
 	end
 
 HoOhText:

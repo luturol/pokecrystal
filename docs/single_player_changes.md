@@ -14,6 +14,7 @@ keeping the original Generation II feel.
 | 1.4 | Seafoam Islands and Cerulean Cave from Red, with Articuno and Mewtwo | Done |
 | 1.5 | Friendship: visible value, evolution notice, Soothe Bell, daily haircuts, Friend Ball | Done |
 | 1.6 | Mew event on Cinnabar Island; all 251 Pokémon obtainable | Done |
+| 1.7 | All five Johto legendaries before the Elite Four; Silver Wing side quest in Cianwood | Done |
 
 
 ## Phase 1 — Obtainable species
@@ -246,6 +247,110 @@ sprite for it.
   and the scientist was not in the CINNABAR group's list. The unused
   teacher and youngster sprites were replaced by the scientist and the fairy
   (Mew).
+
+
+## Phase 1.7 — Johto legendaries before the Elite Four
+
+All five Johto legendaries can be caught during the main campaign, and all of
+them stay optional: nothing in the story needs them.
+
+| Pokémon | Level | Encounter | Available |
+|---|---:|---|---|
+| Raikou | 40 | Roaming (unchanged) | After the Burned Tower |
+| Entei | 40 | Roaming (unchanged) | After the Burned Tower |
+| Suicune | 40 | Tin Tower 1F (unchanged story) | After the Radio Tower and the Clear Bell |
+| Ho-Oh | 40 (was 60) | Tin Tower roof | After catching Raikou, Entei and Suicune |
+| Lugia | 40 (was 60) | Whirl Islands chamber | After the Radio Tower and the Cianwood side quest |
+
+### Ho-Oh and the Rainbow Wing
+
+Crystal's sage on Tin Tower 1F gives the Rainbow Wing once you own Raikou,
+Entei and Suicune (`special BeastsCheck`: in the party or the PC, with your
+OT). In the original he also needed the Elite Four beaten; that check is gone,
+so the beasts alone unlock it. The rest is the original event: the same sage,
+the stairs opening with the earthquake, Tin Tower's floors and Ho-Oh on the
+roof. The wing is only given once (`EVENT_GOT_RAINBOW_WING`).
+
+### Lugia and the Silver Wing: the Cianwood side quest
+
+Cianwood already has the "Lugia speech house", whose three residents talk
+about a sea creature in the Whirl Islands and the Silver Wing. The quest grows
+out of it, so it needs no new map, sprite or item:
+
+1. **After the Radio Tower is freed**, the teacher in that house says her
+   grandfather, a sailor, was saved by a great Pokémon of the sea, which left
+   him a Silver Wing. He wanted it to go to someone who has seen the old
+   carving deep in the Whirl Islands.
+2. **Find the carving** on Whirl Islands B2F, on the wall right next to the
+   door of Lugia's chamber. It says the guardian of the seas only wakes for
+   someone carrying a feather of silver from its wing.
+3. **Go back to the teacher**: she gives the Silver Wing (once).
+4. **Lugia** now appears in its chamber, as in the original.
+
+Why this design: it reuses a house that already tells Lugia's legend, it
+sends the player to explore the same dungeon Lugia lives in (so it needs no
+item or HM beyond what Lugia needs: Surf and Whirlpool), and it is one short
+trip. Before the Radio Tower, the teacher keeps her original line.
+
+The old man in Pewter City, who gives the Silver Wing in the original, now
+recognizes a wing from Cianwood and does not give a second one.
+
+### Recovering from a failed encounter
+
+No legendary can be lost by knocking it out or fleeing:
+
+- **Ho-Oh and Lugia** only disappear once caught (same mechanism as Zapdos,
+  Moltres, Articuno, Mewtwo and Mew: `special CheckCaughtCelebi`, which is set
+  by any wild catch).
+- **Suicune**: the Tin Tower 1F battle and the scene with Eusine and the sages
+  play as in the original. If Suicune is knocked out instead of caught, it
+  stays on 1F (`EVENT_SUICUNE_ESCAPED_TIN_TOWER`) and can be battled again,
+  with the same battle type and music, until caught.
+- **Raikou and Entei**: in the original, knocking out a roaming beast removed
+  it for good. Now only a catch removes it; after a knockout it keeps roaming,
+  moves to another route and comes back with full HP
+  (`BattleEnd_HandleRoamMons` in `engine/battle/core.asm`). Their roaming,
+  levels and battle behavior are otherwise unchanged.
+
+### Files and event flags
+
+- `maps/TinTower1F.asm`: no Elite Four check for the Rainbow Wing; Suicune
+  rematch.
+- `maps/TinTowerRoof.asm`, `maps/WhirlIslandLugiaChamber.asm`: level 40, only
+  leave once caught.
+- `maps/CianwoodLugiaSpeechHouse.asm`, `maps/WhirlIslandB2F.asm`: the side
+  quest and the carving.
+- `maps/PewterCity.asm`: the old man's new line.
+- `engine/battle/core.asm`: roaming beasts only removed when caught.
+- New flags: `EVENT_SUICUNE_ESCAPED_TIN_TOWER`,
+  `EVENT_READ_WHIRL_ISLAND_CARVING`, `EVENT_GOT_SILVER_WING_IN_CIANWOOD`.
+  `EVENT_FOUGHT_HO_OH`, `EVENT_FOUGHT_LUGIA` and
+  `EVENT_SET_WHEN_FOUGHT_HO_OH` are now only set on a catch.
+
+### Save compatibility
+
+The new flags use unused event flag slots, so older saves load normally.
+Saves that already fought Ho-Oh or Lugia without catching them keep the old
+"fought" flag, so those legendaries do not come back there. A beast that was
+knocked out in an older save is already gone from the roaming data and does
+not come back either.
+
+### Validation (PyBoy)
+
+Rainbow Wing only with the three beasts and once, without the Elite Four;
+Ho-Oh level 40 stays after fleeing or a knockout and leaves once caught;
+the quest is closed before the Radio Tower, opens after it, the carving sets
+it and the teacher gives one Silver Wing; the Pewter old man gives no second
+wing; Lugia level 40 behaves like Ho-Oh; Suicune's scripted battle, the
+Eusine scene, the rematch after a knockout and a catch on the first try;
+a knocked-out roaming beast keeps roaming and comes back at full HP, and a
+caught one leaves; a save with all five legendaries, the wings and the new
+flags, before the Elite Four, survives saving and reloading. All earlier
+phases were rerun without regressions.
+
+Not tested end to end: a full playthrough of the Radio Tower, the Clear Bell
+and Eusine's earlier scenes (those scripts were not changed), and the Elite
+Four and Kanto after this phase.
 
 
 ## Known limitations

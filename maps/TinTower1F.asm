@@ -29,8 +29,7 @@ TinTower1FNoopScene:
 TinTower1FNPCsCallback:
 	checkevent EVENT_GOT_RAINBOW_WING
 	iftrue .GotRainbowWing
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iffalse .FaceBeasts
+	; The Rainbow Wing only needs Raikou, Entei and Suicune (not the Elite Four)
 	special BeastsCheck
 	iffalse .FaceBeasts
 	clearevent EVENT_TIN_TOWER_1F_WISE_TRIO_2
@@ -67,7 +66,14 @@ TinTower1FNPCsCallback:
 	endcallback
 
 .FoughtSuicune:
+	checkevent EVENT_SUICUNE_ESCAPED_TIN_TOWER
+	iftrue .SuicuneStays
 	disappear TINTOWER1F_SUICUNE
+	sjump .HideRaikouAndEntei
+
+.SuicuneStays:
+	appear TINTOWER1F_SUICUNE
+.HideRaikouAndEntei:
 	disappear TINTOWER1F_RAIKOU
 	disappear TINTOWER1F_ENTEI
 	clearevent EVENT_TIN_TOWER_1F_WISE_TRIO_1
@@ -121,6 +127,11 @@ TinTower1FSuicuneBattleScript:
 	startbattle
 	dontrestartmapmusic
 	disappear TINTOWER1F_SUICUNE
+	; If Suicune was not caught, it waits on this floor for a rematch
+	special CheckCaughtCelebi
+	iftrue .CaughtSuicune
+	setevent EVENT_SUICUNE_ESCAPED_TIN_TOWER
+.CaughtSuicune:
 	setevent EVENT_FOUGHT_SUICUNE
 	setevent EVENT_SAW_SUICUNE_ON_ROUTE_42
 	setmapscene ROUTE_42, SCENE_ROUTE42_NOOP
@@ -165,6 +176,21 @@ TinTower1FSuicuneBattleScript:
 	special FadeOutMusic
 	pause 20
 	playmapmusic
+	end
+
+TinTower1FSuicuneRematchScript:
+	faceplayer
+	cry SUICUNE
+	pause 20
+	loadwildmon SUICUNE, 40
+	loadvar VAR_BATTLETYPE, BATTLETYPE_SUICUNE
+	startbattle
+	reloadmapafterbattle
+	special CheckCaughtCelebi
+	iffalse .NotCaught
+	clearevent EVENT_SUICUNE_ESCAPED_TIN_TOWER
+	disappear TINTOWER1F_SUICUNE
+.NotCaught:
 	end
 
 TinTower1FSage1Script:
@@ -533,7 +559,7 @@ TinTower1F_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  9,  9, SPRITE_SUICUNE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TIN_TOWER_1F_SUICUNE
+	object_event  9,  9, SPRITE_SUICUNE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TinTower1FSuicuneRematchScript, EVENT_TIN_TOWER_1F_SUICUNE
 	object_event  7,  9, SPRITE_RAIKOU, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TIN_TOWER_1F_RAIKOU
 	object_event 12,  9, SPRITE_ENTEI, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TIN_TOWER_1F_ENTEI
 	object_event  8,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TinTower1FEusine, EVENT_TIN_TOWER_1F_EUSINE

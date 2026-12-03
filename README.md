@@ -118,6 +118,42 @@ While building this event, two bugs from phase 1 were found and fixed:
   hit this bug get Zapdos back.
 - **The Cinnabar fossil scientist was drawn with the wrong sprite.**
 
+### Phase 1.7: Johto legendaries before the Elite Four
+
+- **Raikou, Entei, Suicune, Ho-Oh and Lugia** can all be caught before the
+  Elite Four, all at level 40, and all stay optional.
+- **Ho-Oh:** the Rainbow Wing is given on Tin Tower 1F as soon as you own
+  Raikou, Entei and Suicune; the Elite Four is no longer needed.
+- **Lugia:** a new side quest in Cianwood gives the Silver Wing (see below).
+- **No legendary can be lost:** Suicune, Ho-Oh and Lugia stay until caught,
+  and Raikou and Entei keep roaming if knocked out.
+
+#### Getting Ho-Oh
+
+1. **Catch Raikou and Entei** (they roam Johto after the Burned Tower) and
+   **Suicune** (Tin Tower 1F, after the Radio Tower and the Clear Bell).
+2. **Go back to Tin Tower 1F.** A sage gives you the Rainbow Wing, and the
+   stairs to the upper floors open.
+3. **Climb to the roof** and battle **Ho-Oh** (level 40).
+
+#### Getting Lugia: the Silver Wing side quest
+
+1. **Free the Radio Tower** in Goldenrod.
+2. **Talk to the teacher in Cianwood's Lugia speech house.** Her grandfather,
+   a sailor, was saved by a great Pokémon of the sea, which left him a Silver
+   Wing. He wanted it to go to someone who has seen the old carving deep in
+   the Whirl Islands.
+3. **Find the carving in the Whirl Islands** (Surf and Whirlpool needed). It
+   is on B2F, on the wall right next to the door of Lugia's chamber, and says
+   the guardian of the seas only wakes for someone carrying a feather of
+   silver from its wing.
+4. **Go back to the teacher.** She gives you the Silver Wing.
+5. **Return to Lugia's chamber** in the Whirl Islands and battle **Lugia**
+   (level 40).
+
+The old man in Pewter City, who gives the Silver Wing in the original game,
+recognizes the one from Cianwood and does not give a second one.
+
 ### Not done yet
 
 - Zapdos, Articuno, Mewtwo and Mew use generic overworld sprites (bird,

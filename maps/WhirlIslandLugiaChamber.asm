@@ -29,12 +29,16 @@ Lugia:
 	cry LUGIA
 	pause 15
 	closetext
-	setevent EVENT_FOUGHT_LUGIA
 	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM
-	loadwildmon LUGIA, 60
+	loadwildmon LUGIA, 40
 	startbattle
-	disappear WHIRLISLANDLUGIACHAMBER_LUGIA
 	reloadmapafterbattle
+	; Lugia only leaves once caught
+	special CheckCaughtCelebi
+	iffalse .NotCaught
+	setevent EVENT_FOUGHT_LUGIA
+	disappear WHIRLISLANDLUGIACHAMBER_LUGIA
+.NotCaught:
 	end
 
 LugiaText:

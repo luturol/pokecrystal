@@ -8619,7 +8619,14 @@ BattleEnd_HandleRoamMons:
 
 .caught_or_defeated_roam_mon
 	call GetRoamMonHP
-	ld [hl], 0
+	ld [hl], 0 ; next encounter gets fresh HP and stats
+	ld a, [wBattleResult]
+	bit BATTLERESULT_CAUGHT_CELEBI, a ; set for any wild catch
+	jr nz, .caught_roam_mon
+; Defeated, not caught: keep it roaming so it can still be caught
+	jr .update_roam_mons
+
+.caught_roam_mon
 	call GetRoamMonMapGroup
 	ld [hl], GROUP_N_A
 	call GetRoamMonMapNumber

@@ -9,7 +9,38 @@ CianwoodLugiaSpeechHouse_MapScripts:
 	def_callbacks
 
 CianwoodLugiaSpeechHouseTeacherScript:
-	jumptextfaceplayer CianwoodLugiaSpeechHouseTeacherText
+	faceplayer
+	opentext
+	checkevent EVENT_CLEARED_RADIO_TOWER
+	iffalse .Legend
+	checkevent EVENT_GOT_SILVER_WING
+	iftrue .AfterWing
+	checkevent EVENT_READ_WHIRL_ISLAND_CARVING
+	iftrue .GiveWing
+	writetext CianwoodLugiaSpeechHouseTeacherQuestText
+	waitbutton
+	closetext
+	end
+
+.GiveWing:
+	writetext CianwoodLugiaSpeechHouseTeacherGiveWingText
+	promptbutton
+	verbosegiveitem SILVER_WING
+	iffalse .NoRoom
+	setevent EVENT_GOT_SILVER_WING
+	setevent EVENT_GOT_SILVER_WING_IN_CIANWOOD
+.AfterWing:
+	writetext CianwoodLugiaSpeechHouseTeacherAfterWingText
+	waitbutton
+.NoRoom:
+	closetext
+	end
+
+.Legend:
+	writetext CianwoodLugiaSpeechHouseTeacherText
+	waitbutton
+	closetext
+	end
 
 CianwoodLugiaSpeechHouseLassScript:
 	jumptextfaceplayer CianwoodLugiaSpeechHouseLassText
@@ -32,6 +63,53 @@ CianwoodLugiaSpeechHouseTeacherText:
 	line "mythical sea crea-"
 	cont "ture is hiding in"
 	cont "them."
+	done
+
+CianwoodLugiaSpeechHouseTeacherQuestText:
+	text "You saved the"
+	line "RADIO TOWER?"
+
+	para "Then maybe you are"
+	line "the one my grandpa"
+	cont "spoke of."
+
+	para "He was a sailor."
+	line "Long ago, a great"
+	cont "#MON of the sea"
+	cont "saved his ship."
+
+	para "It left him a"
+	line "SILVER WING."
+
+	para "He said it should"
+	line "go to someone who"
+	cont "has seen the old"
+	cont "carving deep in"
+	cont "the WHIRL ISLANDS."
+
+	para "Will you go and"
+	line "see it for me?"
+	done
+
+CianwoodLugiaSpeechHouseTeacherGiveWingText:
+	text "You saw the"
+	line "carving?"
+
+	para "Then grandpa's"
+	line "story was true!"
+
+	para "Please, take this"
+	line "SILVER WING."
+	done
+
+CianwoodLugiaSpeechHouseTeacherAfterWingText:
+	text "That wing carries"
+	line "the scent of the"
+	cont "sea's guardian."
+
+	para "Show it in the"
+	line "deepest chamber of"
+	cont "the WHIRL ISLANDS."
 	done
 
 CianwoodLugiaSpeechHouseLassText:
