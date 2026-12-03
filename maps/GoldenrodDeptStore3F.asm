@@ -2,6 +2,7 @@
 	const GOLDENRODDEPTSTORE3F_CLERK
 	const GOLDENRODDEPTSTORE3F_SUPER_NERD
 	const GOLDENRODDEPTSTORE3F_ROCKER
+	const GOLDENRODDEPTSTORE3F_EVOLUTION_CLERK
 
 GoldenrodDeptStore3F_MapScripts:
 	def_scene_scripts
@@ -12,6 +13,15 @@ GoldenrodDeptStore3FClerkScript:
 	faceplayer
 	opentext
 	pokemart MARTTYPE_STANDARD, MART_GOLDENROD_3F
+	closetext
+	end
+
+GoldenrodDeptStore3FEvolutionClerkScript:
+	faceplayer
+	opentext
+	writetext GoldenrodDeptStore3FEvolutionClerkText
+	waitbutton
+	pokemart MARTTYPE_STANDARD, MART_GOLDENROD_3F_EVOLUTION
 	closetext
 	end
 
@@ -26,6 +36,15 @@ GoldenrodDeptStore3FDirectory:
 
 GoldenrodDeptStore3FElevatorButton:
 	jumpstd ElevatorButtonScript
+
+GoldenrodDeptStore3FEvolutionClerkText:
+	text "This is the"
+	line "EVOLUTION corner."
+
+	para "Some #MON grow"
+	line "when exposed to"
+	cont "these items!"
+	done
 
 GoldenrodDeptStore3FSuperNerdText:
 	text "I, I, I'm really"
@@ -72,3 +91,4 @@ GoldenrodDeptStore3F_MapEvents:
 	object_event  6,  1, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore3FClerkScript, -1
 	object_event 12,  5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore3FSuperNerdScript, -1
 	object_event  2,  5, SPRITE_ROCKER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore3FRockerScript, -1
+	object_event  7,  1, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore3FEvolutionClerkScript, -1
