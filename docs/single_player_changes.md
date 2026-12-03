@@ -13,6 +13,7 @@ keeping the original Generation II feel.
 | 1.3 | Single-player evolutions and the Goldenrod evolution shop | Done |
 | 1.4 | Seafoam Islands and Cerulean Cave from Red, with Articuno and Mewtwo | Done |
 | 1.5 | Friendship: visible value, evolution notice, Soothe Bell, daily haircuts, Friend Ball | Done |
+| 1.6 | Mew event on Cinnabar Island; all 251 Pokémon obtainable | Done |
 
 
 ## Phase 1 — Obtainable species
@@ -207,6 +208,44 @@ of one haircut per day, shared by both, is unchanged, and so are the prices
 The Goldenrod evolution shop also sells the Friend Ball. Its base price went
 from 150 to 300 (selling now pays 150). Kurt still makes them from Green
 Apricorns.
+
+
+## Phase 1.6 — Mew
+
+Neither Generation I nor II has an in-game way to catch Mew: it was only
+given out at Nintendo events. In Red, the only lore about it in the game is
+the journal in Cinnabar's Pokémon Mansion ("Mew gave birth. We named the
+newborn Mewtwo."). This event builds on that journal.
+
+1. **Catch Mewtwo** in Cerulean Cave.
+2. **Talk to the fossil scientist on Cinnabar Island.** He tells the
+   mansion journal's story and says a pink Pokémon has been seen visiting
+   the ruins at night. He only tells it once; afterwards, his last line
+   reminds you about Mew. If you have not received your fossils yet, he
+   still gives them.
+3. **Go back to Cinnabar Island at night** (6 PM to 4 AM). Mew is next to
+   the Pokémon Center.
+4. **Battle Mew** (level 50). As with the other legendaries, it only leaves
+   once caught.
+
+Mew uses the generic fairy sprite (pink), since Crystal has no overworld
+sprite for it.
+
+### Fixes found while doing this
+
+- **Zapdos could never appear.** In Crystal, `disappear` also sets the
+  object's event flag. Zapdos's object used `EVENT_FOUGHT_ZAPDOS` as that
+  flag, so entering the Power Plant before returning the Machine Part (the
+  normal order) hid Zapdos for good. It now has its own visibility flag,
+  `EVENT_POWER_PLANT_ZAPDOS`, and records the capture in a new flag,
+  `EVENT_CAUGHT_ZAPDOS`, so saves from older builds where the old flag was
+  set by mistake get Zapdos back. Moltres, Articuno and Mewtwo were not
+  affected: they are only hidden after being caught.
+- **Wrong sprite for the Cinnabar fossil scientist.** Outdoor maps only load
+  the sprites listed for their map group in `data/maps/outdoor_sprites.asm`,
+  and the scientist was not in the CINNABAR group's list. The unused
+  teacher and youngster sprites were replaced by the scientist and the fairy
+  (Mew).
 
 
 ## Known limitations

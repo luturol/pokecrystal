@@ -17,7 +17,7 @@ PowerPlant_MapScripts:
 	callback MAPCALLBACK_OBJECTS, PowerPlantZapdosCallback
 
 PowerPlantZapdosCallback:
-	checkevent EVENT_FOUGHT_ZAPDOS
+	checkevent EVENT_CAUGHT_ZAPDOS
 	iftrue .NoAppear
 	checkevent EVENT_RETURNED_MACHINE_PART
 	iftrue .Appear
@@ -41,7 +41,7 @@ PowerPlantZapdos:
 	reloadmapafterbattle
 	special CheckCaughtCelebi
 	iffalse .NotCaught
-	setevent EVENT_FOUGHT_ZAPDOS
+	setevent EVENT_CAUGHT_ZAPDOS
 	disappear POWERPLANT_ZAPDOS
 .NotCaught:
 	end
@@ -444,4 +444,4 @@ PowerPlant_MapEvents:
 	object_event  7,  2, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PowerPlantGymGuide4Script, -1
 	object_event 14, 10, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PowerPlantManager, -1
 	object_event  5,  5, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Forest, -1
-	object_event 18,  2, SPRITE_BIRD, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, PowerPlantZapdos, EVENT_FOUGHT_ZAPDOS
+	object_event 18,  2, SPRITE_BIRD, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, PowerPlantZapdos, EVENT_POWER_PLANT_ZAPDOS

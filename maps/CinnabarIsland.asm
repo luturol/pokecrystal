@@ -1,16 +1,54 @@
 	object_const_def
 	const CINNABARISLAND_BLUE
 	const CINNABARISLAND_SCIENTIST
+	const CINNABARISLAND_MEW
 
 CinnabarIsland_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, CinnabarIslandFlypointCallback
+	callback MAPCALLBACK_OBJECTS, CinnabarIslandMewCallback
 
 CinnabarIslandFlypointCallback:
 	setflag ENGINE_FLYPOINT_CINNABAR
 	endcallback
+
+CinnabarIslandMewCallback:
+; Mew comes to the ruins at night, once the scientist has told you about it
+	checkevent EVENT_FOUGHT_MEW
+	iftrue .NoMew
+	checkevent EVENT_HEARD_MEW_RUMOR
+	iffalse .NoMew
+	checktime NITE
+	iffalse .NoMew
+	appear CINNABARISLAND_MEW
+	endcallback
+
+.NoMew:
+	disappear CINNABARISLAND_MEW
+	endcallback
+
+CinnabarIslandMew:
+	faceplayer
+	opentext
+	writetext CinnabarIslandMewText
+	cry MEW
+	pause 15
+	closetext
+	loadwildmon MEW, 50
+	startbattle
+	reloadmapafterbattle
+	special CheckCaughtCelebi
+	iffalse .NotCaught
+	setevent EVENT_FOUGHT_MEW
+	disappear CINNABARISLAND_MEW
+.NotCaught:
+	end
+
+CinnabarIslandMewText:
+	text "Mew!"
+	done
 
 CinnabarIslandBlue:
 	faceplayer
@@ -27,6 +65,11 @@ CinnabarIslandBlue:
 CinnabarIslandFossilScientist:
 	faceplayer
 	opentext
+	checkevent EVENT_HEARD_MEW_RUMOR
+	iftrue .CheckFossils
+	checkevent EVENT_FOUGHT_MEWTWO
+	iftrue .MewRumor
+.CheckFossils:
 	checkevent EVENT_GOT_KABUTO_FROM_CINNABAR
 	iftrue .Done
 	writetext CinnabarIslandScientistIntroText
@@ -69,7 +112,25 @@ CinnabarIslandFossilScientist:
 	end
 
 .Done:
+	checkevent EVENT_HEARD_MEW_RUMOR
+	iffalse .DoneText
+	checkevent EVENT_FOUGHT_MEW
+	iffalse .MewReminder
+.DoneText:
 	writetext CinnabarIslandScientistDoneText
+	waitbutton
+	closetext
+	end
+
+.MewRumor:
+	writetext CinnabarIslandScientistMewRumorText
+	waitbutton
+	closetext
+	setevent EVENT_HEARD_MEW_RUMOR
+	end
+
+.MewReminder:
+	writetext CinnabarIslandScientistMewReminderText
 	waitbutton
 	closetext
 	end
@@ -110,6 +171,37 @@ CinnabarIslandScientistComeBackText:
 CinnabarIslandScientistPartyFullText:
 	text "Your party is full."
 	line "Make some room!"
+	done
+
+CinnabarIslandScientistMewRumorText:
+	text "You caught MEWTWO?"
+
+	para "Then you should"
+	line "know its story."
+
+	para "Long ago, a lab"
+	line "in a mansion here"
+	cont "studied MEW."
+
+	para "Their journal says"
+	line "MEW gave birth to"
+	cont "MEWTWO."
+
+	para "Since the volcano"
+	line "erupted, people"
+	cont "say a pink #MON"
+	cont "visits the ruins"
+	cont "at night…"
+
+	para "Maybe it senses"
+	line "MEWTWO is with"
+	cont "you now."
+	done
+
+CinnabarIslandScientistMewReminderText:
+	text "They say MEW"
+	line "visits the ruins"
+	cont "at night…"
 	done
 
 CinnabarIslandScientistDoneText:
@@ -237,3 +329,4 @@ CinnabarIsland_MapEvents:
 	def_object_events
 	object_event  9,  6, SPRITE_BLUE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarIslandBlue, EVENT_BLUE_IN_CINNABAR
 	object_event  7, 10, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CinnabarIslandFossilScientist, -1
+	object_event 13, 12, SPRITE_FAIRY, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_PINK, OBJECTTYPE_SCRIPT, 0, CinnabarIslandMew, EVENT_CINNABAR_ISLAND_MEW

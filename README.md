@@ -92,11 +92,36 @@ Full details, design notes and known limitations are in
   per day.
 - **Friend Ball:** also sold in the Goldenrod evolution shop.
 
+### Phase 1.6: Mew
+
+Neither Generation I nor II has an in-game way to catch Mew: it was only
+given out at Nintendo events. The only story about it inside the games is the
+journal in Cinnabar's Pokémon Mansion in Red, which says that Mew gave birth
+to Mewtwo. This fork adds an event built on that journal:
+
+1. **Catch Mewtwo** in Cerulean Cave.
+2. **Talk to the fossil scientist on Cinnabar Island.** He tells the story of
+   the mansion's journal and says a pink Pokémon has been seen visiting the
+   ruins at night. He tells it only once; if you have not received your
+   fossils yet, he still gives them afterwards.
+3. **Go back to Cinnabar Island at night** (6 PM to 4 AM). Mew is next to the
+   Pokémon Center.
+4. **Battle Mew** (level 50). Like the other legendaries, it only leaves once
+   caught.
+
+With Mew, **all 251 Pokémon can be caught in a single save**.
+
+While building this event, two bugs from phase 1 were found and fixed:
+
+- **Zapdos never appeared** if you entered the Power Plant before returning
+  the Machine Part, which is the normal order. Saves from older builds that
+  hit this bug get Zapdos back.
+- **The Cinnabar fossil scientist was drawn with the wrong sprite.**
+
 ### Not done yet
 
-- **Mew** has no event yet.
-- Zapdos, Articuno and Mewtwo use generic overworld sprites (bird and
-  monster), since Crystal has no sprites for them.
+- Zapdos, Articuno, Mewtwo and Mew use generic overworld sprites (bird,
+  monster and fairy), since Crystal has no sprites for them.
 
 ### Building and testing
 

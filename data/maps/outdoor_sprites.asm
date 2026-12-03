@@ -120,9 +120,9 @@ CinnabarGroupSprites:
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO
 	db SPRITE_BIG_SNORLAX
-	db SPRITE_TEACHER
+	db SPRITE_SCIENTIST ; fossil scientist (Cinnabar Island)
 	db SPRITE_FISHER
-	db SPRITE_YOUNGSTER
+	db SPRITE_FAIRY ; Mew (Cinnabar Island)
 	db SPRITE_BLUE
 	db SPRITE_GRAMPS
 	db SPRITE_BUG_CATCHER
