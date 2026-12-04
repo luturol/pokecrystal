@@ -297,7 +297,7 @@ patched copies of the ROM that were never used for anything else.
 | P1-CAP-006 | 1.5.2 | Catch rate breaks above 341 max HP | Present | Implemented — validated (goes further than upstream) | 342 froze before; 682–999 now consistent | Compatible |
 | P1-CAP-007 | 1.5.2 | Catching a Transformed Pokémon gives a Ditto | Present | Implemented — validated | A transformed Mew is caught as Mew with its own moves | Compatible |
 | P1-CAP-008a | 1.5.2 | `HELD_CATCH_CHANCE` has no effect | Not applicable (no item uses it) | Not applicable | — | — |
-| P1-CAP-008b | 1.5.2 | Park Ball animation outside the Contest | Present, cosmetic | Deferred | — | — |
+| P1-CAP-008b | 1.5.2 | Park Ball animation outside the Contest | Present, cosmetic | Implemented in 1.5.6 — validation pending | Code review; the fork never gives Park Balls outside the Contest | Compatible |
 | P1-BAT-001 | 1.5.3 | Dragon Scale, not Dragon Fang, boosts Dragon moves | Present | Implemented — validated | Fang ≈ ×1.1, Scale ≈ ×1.0 (was reversed) | Compatible |
 | P1-BAT-002 | 1.5.3 | Belly Drum raises Attack with under 50% HP | Present | Implemented — validated | Below half: Attack unchanged (was +2 stages) | Compatible |
 | P1-BAT-003 | 1.5.3 | Light Ball / Thick Club stat wraps above 1024 | Present | Implemented — validated | Doubled stat capped at 999 | Compatible |
@@ -393,6 +393,140 @@ Powder, Perish Song and Spikes leaving 0 HP, Substitute and Defense drops,
 Pursuit and status, Beat Up and King's Rock, confusion damage boosted by items,
 Glacier Badge, AI items) were not part of this phase and remain as in the
 original game.
+
+
+## Phase 1.5.5 — P2: trainer AI
+
+The AI only chooses among the moves and items a trainer already has. These
+fixes make the existing rules work as written; no rule was added, no trainer
+team, item or level changed, and the AI gets no information the original AI
+did not have.
+
+| ID | Bug | Applicability | Status | Validation (before → after) | Save compatibility |
+|---|---|---|---|---|---|
+| P2-AI-001 | Smart AI does not encourage Sunny Day with Solar Beam, Flame Wheel or Moonlight | Present | Implemented — validated | Sunny Day + Solar Beam: always discouraged (score 23) → encouraged half the time (19/20), like Sunny Day + Flamethrower | Compatible |
+| P2-AI-002 | AI does not discourage Nightmare against any status | Present | Implemented — validated | Nightmare against a paralyzed player: not discouraged (20) → discouraged (30); asleep unchanged (20) | Compatible |
+| P2-AI-003 | AI does not discourage Future Sight while it is pending | Present | Implemented — validated | Future Sight with 3 turns left: 20 → 30 | Compatible |
+| P2-AI-004 | Trainer healing items: base reward read as an item; Full Heal/Full Restore do not cure confusion, Nightmare, or burn/paralysis stat drops | Present (4 bugs) | Implemented — validated | Item loop no longer reaches `wEnemyTrainerBaseReward`; after Full Heal confusion and Nightmare are cleared and Speed goes back from 2 to 10 | Compatible |
+| P2-AI-005 | `CheckTypeMatchup` ignores the attacking type the AI passes | Present | Implemented — validated | Fire against Grass while the current move is Normal: neutral (10) → super effective (20) | Compatible |
+| P2-AI-006 | Smart AI: Mean Look checks its own poison; Conversion2 discouraged after the first turn | Present (2 bugs) | Implemented — validated | Mean Look encouraged when the enemy is badly poisoned → when the player is; Conversion2 discouraged after the player used Ember against a Grass enemy → encouraged half the time | Compatible |
+| P2-AI-007 | Stat modification moves | Audited, no upstream defect | Not applicable | — | — |
+| P2-AI-008 | Cautious AI stops checking moves after one roll | Present | Implemented — validated | With two residual moves, the second one is now also checked (pattern 20/21 appears) | Compatible |
+| P2-AI-009 | Switching decisions | Present through P2-AI-005 | Implemented — validated | `engine/battle/ai/switch.asm` passes the move or Pokémon type in `a`, which `CheckTypeMatchup` now uses | Compatible |
+| P2-AI-010a | Wild Pokémon can always Teleport | Present | Implemented — validated | Level 5 against level 100: fled 40/40 → 31/40 (expected ~76%) | Compatible |
+| P2-AI-010b | `RIVAL2` has lower DVs than `RIVAL1` | Present | Deferred | Changing it makes the last rival battles harder, outside this phase's scope | — |
+
+### Notes
+
+- **P2-AI-004:** the confusion cure moved from `EnemyUsedFullRestore` into
+  `AI_HealStatus`, so Full Heal and Full Restore behave the same.
+  `AI_HealStatus` calls `CalcEnemyStats`, like the player's Full Heal.
+- **P2-AI-005:** `BattleCheckTypeMatchup` now loads the current move's type
+  before falling through, so its callers behave as before. `AI_Smart_Encore`
+  used `predef CheckTypeMatchup`, which overwrites `a`; it now calls the new
+  `AI_CheckEnemyMoveStructVsEnemyTypes`, which loads the type itself.
+- **Validation:** each routine (`AI_Basic`, `AI_Smart`, `AI_Cautious`,
+  `AI_HealStatus`, `AI_TryItem`, `CheckTypeMatchup`, `BattleCommand_Teleport`)
+  was called in the PyBoy emulator from a battle state with prepared RAM, on
+  the build before and after the change, 30–60 times where the AI rolls
+  random numbers.
+- **Link battles:** the AI does not run in link battles. Teleport and
+  `CheckTypeMatchup` are not used differently there.
+- **Save compatibility: fully backward compatible — validated.** No WRAM or
+  SRAM symbol moved (16,118 compared); nothing persistent is read or written
+  by these changes.
+
+
+## Phase 1.5.6 — P2: visual and audio
+
+No graphics or sound was added, and no graphics or audio tool was installed.
+Only code, text, palette and metatile data changed.
+
+| ID | Bug | Applicability | Status | Validation (before → after) | Save compatibility |
+|---|---|---|---|---|---|
+| P2-VIS-001 | Enemy sent in by Baton Pass behind a Substitute (or while minimized) is drawn garbled ([#1177](https://github.com/pret/pokecrystal/issues/1177)) | Present | Implemented — validated | Send-out with Substitute: front sprite animation → cry only; without Substitute unchanged | Compatible |
+| P2-VIS-002 | `gfx/sprites/bird.png` does not match `gfx/icons/bird.png` ([#1169](https://github.com/pret/pokecrystal/issues/1169)) | Present, cosmetic | Deferred | Needs new artwork, outside this phase | — |
+| P2-VIS-003 | Animation cleanup: Tackle misses part of its hit animation; Beat Up blocked by Protect does not raise the Substitute again | Present (2 bugs); `ClearObjs` was P0-009b | Implemented — validation pending | Code review against the upstream fixes | Compatible |
+| P2-VIS-004 | Sprite and battle display: HP bar slow for high HP and off by one for low HP; a hatching Unown shows the wrong letter; battle transitions ignore the enemy's level | Present (4 bugs) | Implemented — transitions validated, others validation pending | Lead level 5 against a wild level 50: normal transition (16) → "stronger" (24); Falkner's first Pokémon level read as 7 | Compatible |
+| P2-VIS-005 | Overworld: Ruins of Alph research center roof colors; Slowpoke Well stone corner tile; six NPCs with an inconsistent palette | Present | Implemented — roof validated by screenshot, others by data check | Roof gray → red at night; block $5B uses tile $47 like block $5C | Compatible |
+| P2-VIS-006 | Interface and text: five-digit experience printed wrong; "HOF Master!" title unreachable; Buena's sign-off overwrites a line; credits change the move menu scrolling | Present (4 bugs) | Implemented — validation pending | Code review | Compatible |
+| P2-VIS-007 | Remaining graphics entries: battle "…" ellipsis and two `port` tiles are drawn wrong in their PNG files | Present, cosmetic | Deferred | Needs PNG edits | — |
+| P2-AUD-001 | Kanto trainer battle music plays the lowest notes an octave too high ([#1129](https://github.com/pret/pokecrystal/issues/1129)) | Engine behavior, no audible defect | Not applicable | The issue only asks to document it; the song sounds as it always did in Crystal | — |
+| P2-AUD-002 | Team Rocket battle music not used for Executives and Scientists | Present | Implemented — validated | Executive M/F and Scientist: trainer music (42) → Rocket music (49); Grunt and Youngster unchanged | Compatible |
+| P2-AUD-003 | Sound effects: slot payout sounds cut each other off; no bump sound on tile $3E; Entei's Pokédex cry distorts Raikou's and Suicune's; `SFX_RUN` cut off when a wild Pokémon flees | Present (4 bugs) | Implemented — validation pending (sound not checked by ear); edge warps validated | Code review; the 1.5.7 regression run caught and fixed a mistake in the $3E fix | Compatible |
+
+### Notes
+
+- **P2-VIS-001:** the community fix in the issue skips the animation inside
+  `AnimateMon_CheckIfPokemon`, which also removes the cry and checks the
+  side whose turn it is. This fork checks the enemy's own Substitute and
+  Minimize in `ShowSetEnemyMonAndSendOutAnimation` and `BattleStartMessage`
+  (`CheckEnemyMonHiddenForAnim`) and plays the cry without the animation.
+- **P2-VIS-004 (transitions):** `SetTrainerBattleLevel` reads the first
+  Pokémon level of the trainer's party (255 in the Battle Tower and link
+  battles). It only sets `wCurPartyLevel` before the trainer party is loaded,
+  which overwrites it.
+- **P2-VIS-005 (NPCs):** only palette changes were applied (Fishers Andre and
+  Raymond, Hiker Kenny, Bird Keeper Vance, Pokémaniac Zach, the Fuchsia
+  nurse). Sprite swaps (Psychic Rodney, Cooltrainer Nick, Bug Catcher Wayne)
+  were not applied: upstream says they may be intentional, and a new sprite
+  counts against the sprite limits of its map group.
+- **P2-AUD-003 ($3E bump):** the first version of this fix also removed the
+  `ld a, [wWalkingDirection]` that the upstream diff keeps, so `.CheckWarp`
+  compared the facing direction with 1. That broke edge warps: the Seafoam
+  Islands exits to Route 20 and the walk to Celebi's shrine. The 1.5.7
+  regression run found it; the line is back and both work.
+- **P2-AUD-003 (Entei's cry):** upstream only has a workaround (play the cry
+  through `PlayMonCry`); its exact cause is unknown.
+- **Save compatibility: fully backward compatible — validated.** No WRAM or
+  SRAM symbol moved; nothing persistent changed.
+
+
+## Phase 1.5.7 — final regression audit
+
+### Regression run
+
+Every scripted test of the fork was run on the final build (phases 1 to 1.7,
+P0, P1, P2), 33 suites in the PyBoy emulator:
+
+| Area | Suites | Result |
+|---|---|---|
+| Species, events and legendaries | Seafoam/Cerulean warps (44), cave events and items (14), Zapdos/Moltres respawn, Mew (8), Ho-Oh (5), Lugia quest (8), Suicune (3), Celebi and Kurt's GS Ball, roaming beasts (2), old-save Zapdos fix | All pass |
+| Evolutions, shops, friendship | Item and stone evolutions (26), evolution shop (7), Haircut Brothers (8), Soothe Bell (4), friendship screen | All pass |
+| Saves | Old-ROM save upgrade, P0 and pre-P0 saves, corrupted and power-cut saves, Johto legendaries save/reload | All pass |
+| P0 | Script stack, sprite list, object masks, invalid object, surf across Route 34, `ClearObjs`, max HP < 4, level 1 experience | All pass |
+| P1 | Catch rates and balls, Transform catch, Belly Drum, Berserk Gene, switch-in PRZ/BRN, 100% effects, held items, Day-Care experience, King's Rock and Hyper Beam | All pass |
+| P2 | Trainer AI scores (`t_ai`), visual and audio (`t_vis`) | Same results as the 1.5.5 and 1.5.6 validation |
+
+### Regressions found
+
+| Found by | Cause | Fix |
+|---|---|---|
+| Seafoam Islands 1F exits to Route 20 failed (4 of 44 warps), and the Celebi event in Ilex Forest did not start | P2-AUD-003: a line dropped from `.CheckWarp` | Line restored; 44/44 warps and the Celebi battle pass again |
+
+Two other differences were checked and are not regressions: the Hyper Beam
+test counted a Hyper Beam after a missed one (a miss needs no recharge;
+the test now leaves misses out, 0 repeats on both builds),.
+
+### Consolidated status
+
+| Phase | Implemented — validated | Implemented — validation pending | Not applicable / no defect | Deferred | Blocked |
+|---|---:|---:|---:|---:|---:|
+| P0 (1.5.1) | 11 | 1 (P0-009d) | 0 | 1 (P0-009f) | 1 (P0-001) |
+| P1 (1.5.2–1.5.4) | 24 | 1 (P1-CAP-008b) | 2 (P1-CAP-008a, P1-PRO-008) | 1 (P1-BAT-010) | 0 |
+| P2 (1.5.5–1.5.6) | 12 | 4 (P2-VIS-003, P2-VIS-004 partly, P2-VIS-006, P2-AUD-003) | 2 (P2-AI-007, P2-AUD-001) | 3 (P2-AI-010b, P2-VIS-002, P2-VIS-007) | 0 |
+
+"Validation pending" means the change matches the upstream fix and passed
+the regression run, but its own effect was not measured in the emulator
+(sound by ear, animations frame by frame, the Hall of Fame after 200 entries,
+a five-digit experience gain).
+
+**Save compatibility of P2: fully backward compatible — validated.** No
+WRAM, SRAM or HRAM symbol moved (16,118 compared with the P1 build). Saves
+from before P0, from P0 and from P1 load, save and reload with identical data.
+
+**ROM impact:** P2 +125 bytes (ROMX free space 449,942 → 449,817 bytes, as
+reported by `rgblink`). No bank overflowed.
 
 
 ## Engine limits for new content

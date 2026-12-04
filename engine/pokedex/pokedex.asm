@@ -464,13 +464,10 @@ DexEntryScreen_MenuActionJumptable:
 	ret
 
 .Cry:
-; BUG: Playing Entei's Pokédex cry can distort Raikou's and Suicune's (see docs/bugs_and_glitches.md)
-	call Pokedex_GetSelectedMon
-	ld a, [wTempSpecies]
-	call GetCryIndex
-	ld e, c
-	ld d, b
-	call PlayCry
+; Fixed in this fork (P2-AUD-003, see docs/UPSTREAM_BUG_AUDIT.md): upstream workaround, play the cry
+; with its pitch and length settings
+	ld a, [wCurPartySpecies]
+	call PlayMonCry
 	ret
 
 .Print:

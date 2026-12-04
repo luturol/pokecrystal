@@ -175,9 +175,9 @@ AI_TryItem:
 	ld b, h
 	ld c, l
 	ld hl, AI_Items
-; BUG: AI might use its base reward value as an item (see docs/bugs_and_glitches.md)
-	ld de, wEnemyTrainerItem1
 .loop
+; Fixed in this fork (P2-AI-004, see docs/UPSTREAM_BUG_AUDIT.md): restart at item 1 for each candidate, never reading the base reward
+	ld de, wEnemyTrainerItem1
 	ld a, [hl]
 	and a
 	inc a
@@ -553,14 +553,9 @@ EnemyUsedMaxPotion:
 	jr FullRestoreContinue
 
 EnemyUsedFullRestore:
-; BUG: AI use of Full Heal does not cure confusion status (see docs/bugs_and_glitches.md)
-	call AI_HealStatus
+	call AI_HealStatus ; also cures confusion (P2-AI-004)
 	ld a, FULL_RESTORE
 	ld [wCurEnemyItem], a
-	ld hl, wEnemySubStatus3
-	res SUBSTATUS_CONFUSED, [hl]
-	xor a
-	ld [wEnemyConfuseCount], a
 	; fallthrough
 
 FullRestoreContinue:
@@ -728,8 +723,9 @@ EnemyUsedFullHealRed: ; unreferenced
 	jp PrintText_UsedItemOn_AND_AIUpdateHUD
 
 AI_HealStatus:
-; BUG: AI use of Full Heal or Full Restore does not cure Nightmare status (see docs/bugs_and_glitches.md)
-; BUG: AI use of Full Heal or Full Restore does not cure Attack or Speed drops from burn or paralysis (see docs/bugs_and_glitches.md)
+; Fixed in this fork (P2-AI-004, see docs/UPSTREAM_BUG_AUDIT.md): Full Heal and Full Restore also cure confusion and
+; Nightmare, and undo the Attack/Speed drops of burn and paralysis, as the
+; player's items do.
 	ld a, [wCurOTMon]
 	ld hl, wOTPartyMon1Status
 	ld bc, PARTYMON_STRUCT_LENGTH
@@ -737,8 +733,14 @@ AI_HealStatus:
 	xor a
 	ld [hl], a
 	ld [wEnemyMonStatus], a
+	ld [wEnemyConfuseCount], a
+	ld hl, wEnemySubStatus3
+	res SUBSTATUS_CONFUSED, [hl]
+	ld hl, wEnemySubStatus1
+	res SUBSTATUS_NIGHTMARE, [hl]
 	ld hl, wEnemySubStatus5
 	res SUBSTATUS_TOXIC, [hl]
+	farcall CalcEnemyStats
 	ret
 
 EnemyUsedXAccuracy:

@@ -485,13 +485,13 @@ SlotsAction_PayoutAnim:
 	jr c, .okay
 	inc de
 .okay
-; BUG: Slot machine payout sound effects cut each other off (see docs/bugs_and_glitches.md)
+; Fixed in this fork (P2-AUD-003, see docs/UPSTREAM_BUG_AUDIT.md): play the coin sound once every 8 frames
 	ld [hl], e
 	dec hl
 	ld [hl], d
 	ld a, [wSlotsDelay]
 	and $7
-	ret z
+	ret nz
 	ld de, SFX_GET_COIN_FROM_SLOTS
 	call PlaySFX
 	ret

@@ -1395,20 +1395,29 @@ BattleCommand_Stab:
 	ld [wTypeModifier], a
 	ret
 
+AI_CheckEnemyMoveStructVsEnemyTypes:
+; Used by AI_Smart_Encore (P2-AI-005): predef would clobber a.
+	ld a, [wEnemyMoveStruct + MOVE_TYPE]
+	ld hl, wEnemyMonType1
+	jr CheckTypeMatchup
+
 BattleCheckTypeMatchup:
 	ld hl, wEnemyMonType1
 	ldh a, [hBattleTurn]
 	and a
-	jr z, CheckTypeMatchup
+	jr z, .get_type
 	ld hl, wBattleMonType1
+.get_type
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar ; preserves hl, de, and bc
 	; fallthrough
 CheckTypeMatchup:
-; BUG: AI makes a false assumption about CheckTypeMatchup (see docs/bugs_and_glitches.md)
+; Fixed in this fork (P2-AI-005, see docs/UPSTREAM_BUG_AUDIT.md): the attacking type is taken from a, as the AI
+; switch logic expects, instead of always being the current move's type.
+; Input: a = attacking type, hl = defender types.
 	push hl
 	push de
 	push bc
-	ld a, BATTLE_VARS_MOVE_TYPE
-	call GetBattleVar
 	ld d, a
 	ld b, [hl]
 	inc hl
@@ -2087,12 +2096,14 @@ BattleCommand_FailureText:
 	inc hl
 	ld a, [hl]
 
-; BUG: Beat Up may fail to raise Substitute (see docs/bugs_and_glitches.md)
+; Fixed in this fork (P2-VIS-003, see docs/UPSTREAM_BUG_AUDIT.md): Beat Up blocked by Protect raises the Substitute again
 	cp EFFECT_MULTI_HIT
 	jr z, .multihit
 	cp EFFECT_DOUBLE_HIT
 	jr z, .multihit
 	cp EFFECT_POISON_MULTI_HIT
+	jr z, .multihit
+	cp EFFECT_BEAT_UP
 	jr z, .multihit
 	jp EndMoveEffect
 

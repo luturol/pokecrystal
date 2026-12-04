@@ -184,6 +184,25 @@ Link battles against an unmodified Pokémon Crystal can desync, because some
 battle calculations changed. Saves from earlier versions keep working.
 Details are in [docs/UPSTREAM_BUG_AUDIT.md](docs/UPSTREAM_BUG_AUDIT.md).
 
+### Phases 1.5.5 to 1.5.7: trainer AI, visual and audio fixes
+
+- **Trainer AI:** trainers now judge type matchups correctly when choosing
+  moves and switching, stop using Nightmare against Pokémon that are not
+  asleep or Future Sight while it is pending, use Sunny Day with Solar Beam,
+  and their Full Heal and Full Restore cure everything the player's do.
+  Teams, levels and items are unchanged.
+- **Wild Teleport:** a much weaker wild Pokémon no longer always escapes.
+- **Visual:** an opponent sent in by Baton Pass behind a Substitute is no
+  longer drawn garbled, HP bars animate correctly, battle transitions account
+  for the opponent's level, a hatching Unown shows its own letter, the Ruins
+  of Alph research center has a proper roof at night, and five-digit
+  experience gains are printed correctly.
+- **Audio:** Team Rocket Executives and Scientists use the Team Rocket battle
+  music, and several sound effects no longer cut each other off.
+
+Saves from earlier versions keep working. Details are in
+[docs/UPSTREAM_BUG_AUDIT.md](docs/UPSTREAM_BUG_AUDIT.md).
+
 ### Not done yet
 
 - Zapdos, Articuno, Mewtwo and Mew use generic overworld sprites (bird,

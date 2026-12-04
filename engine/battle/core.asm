@@ -147,9 +147,9 @@ WildFled_EnemyFled_LinkBattleCanceled:
 	call CheckMobileBattleError
 	jr c, .skip_sfx
 
-; BUG: SFX_RUN does not play correctly when a wild Pokémon flees from battle (see docs/bugs_and_glitches.md)
+; Fixed in this fork (P2-AUD-003, see docs/UPSTREAM_BUG_AUDIT.md): wait for the previous sound
 	ld de, SFX_RUN
-	call PlaySFX
+	call WaitPlaySFX
 
 .skip_sfx
 	call SetPlayerTurn
@@ -3586,6 +3586,8 @@ ShowSetEnemyMonAndSendOutAnimation:
 	farcall CheckFaintedFrzSlp
 	jr c, .skip_cry
 
+	call CheckEnemyMonHiddenForAnim ; P2-VIS-001
+	jr c, .cry_no_anim
 	farcall CheckBattleScene
 	jr c, .cry_no_anim
 
@@ -9134,6 +9136,8 @@ BattleStartMessage:
 	farcall CheckSleepingTreeMon
 	jr c, .skip_cry
 
+	call CheckEnemyMonHiddenForAnim ; P2-VIS-001
+	jr c, .cry_no_anim
 	farcall CheckBattleScene
 	jr c, .cry_no_anim
 
@@ -9180,4 +9184,19 @@ BattleStartMessage:
 	ld c, $2 ; start
 	farcall Mobile_PrintOpponentBattleMessage
 
+	ret
+
+CheckEnemyMonHiddenForAnim:
+; Fixed in this fork (P2-VIS-001, see docs/UPSTREAM_BUG_AUDIT.md): an enemy that
+; enters behind a Substitute (Baton Pass) or while minimized is drawn garbled
+; by its front sprite animation. Play only its cry in that case.
+; Returns carry if the animation must be skipped.
+	ld a, [wEnemySubStatus4]
+	bit SUBSTATUS_SUBSTITUTE, a
+	jr nz, .hidden
+	ld a, [wEnemyMinimized]
+	and a
+	ret z
+.hidden
+	scf
 	ret

@@ -19,6 +19,9 @@ keeping the original Generation II feel.
 | 1.5.2 | P1: capture and Poké Ball fixes | Done |
 | 1.5.3 | P1: battle engine and held item fixes | Done; Battle Tower Spikes deferred |
 | 1.5.4 | P1: evolution, friendship and progression fixes | Done |
+| 1.5.5 | P2: trainer AI fixes | Done; RIVAL2 DVs deferred |
+| 1.5.6 | P2: visual and audio fixes | Done; bird sprite and two PNG fixes deferred |
+| 1.5.7 | P2: final regression audit | Done |
 
 
 ## Phase 1 — Obtainable species

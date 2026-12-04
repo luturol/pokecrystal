@@ -1408,9 +1408,7 @@ AI_Smart_Encore:
 	jr z, .weakmove
 
 	push hl
-	ld a, [wEnemyMoveStruct + MOVE_TYPE]
-	ld hl, wEnemyMonType1
-	predef CheckTypeMatchup
+	farcall AI_CheckEnemyMoveStructVsEnemyTypes ; P2-AI-005
 
 	pop hl
 	ld a, [wTypeMatchup]
@@ -1665,10 +1663,10 @@ AI_Smart_Thief:
 	ret
 
 AI_Smart_Conversion2:
-; BUG: "Smart" AI discourages Conversion2 after the first turn (see docs/bugs_and_glitches.md)
+; Fixed in this fork (P2-AI-006, see docs/UPSTREAM_BUG_AUDIT.md): discourage only when the player has not moved yet
 	ld a, [wLastPlayerMove]
 	and a
-	jr nz, .discourage
+	jr z, .discourage
 
 	push hl
 	dec a
@@ -1745,8 +1743,8 @@ AI_Smart_MeanLook:
 	jp z, AIDiscourageMove
 
 ; 80% chance to greatly encourage this move if the enemy is badly poisoned.
-; BUG: "Smart" AI encourages Mean Look if its own Pokémon is badly poisoned (see docs/bugs_and_glitches.md)
-	ld a, [wEnemySubStatus5]
+; Fixed in this fork (P2-AI-006, see docs/UPSTREAM_BUG_AUDIT.md): check the player's toxic poisoning, not its own
+	ld a, [wPlayerSubStatus5]
 	bit SUBSTATUS_TOXIC, a
 	jr nz, .encourage
 
@@ -3086,10 +3084,10 @@ AI_Cautious:
 	pop hl
 	jr nc, .loop
 
-; BUG: "Cautious" AI may fail to discourage residual moves (see docs/bugs_and_glitches.md)
+; Fixed in this fork (P2-AI-008, see docs/UPSTREAM_BUG_AUDIT.md): keep checking the other moves
 	call Random
 	cp 90 percent + 1
-	ret nc
+	jr nc, .loop
 
 	inc [hl]
 	jr .loop

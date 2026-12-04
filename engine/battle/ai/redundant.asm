@@ -112,9 +112,9 @@ AI_Redundant:
 	ret
 
 .Nightmare:
-; BUG: AI does not discourage Nightmare if the player has any status condition (see docs/bugs_and_glitches.md)
+; Fixed in this fork (P2-AI-002, see docs/UPSTREAM_BUG_AUDIT.md): Nightmare is only useful against a sleeping target
 	ld a, [wBattleMonStatus]
-	and a
+	and SLP_MASK
 	jr z, .Redundant
 	ld a, [wPlayerSubStatus1]
 	bit SUBSTATUS_NIGHTMARE, a
@@ -177,9 +177,9 @@ AI_Redundant:
 	ret
 
 .FutureSight:
-; BUG: AI does not discourage Future Sight when it's already been used (see docs/bugs_and_glitches.md)
-	ld a, [wEnemyScreens]
-	bit SCREENS_UNUSED, a
+; Fixed in this fork (P2-AI-003, see docs/UPSTREAM_BUG_AUDIT.md): redundant while its own Future Sight is pending
+	ld a, [wEnemyFutureSightCount]
+	and a
 	ret
 
 .Heal:
