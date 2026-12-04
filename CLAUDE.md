@@ -51,6 +51,20 @@ script calls, 15 `object_event`s per map, 32 sprite graphics loaded at once,
 1–251.
 
 
+## Phase workflow
+
+1. Implement the phase.
+2. Run the regression suite: `python3 tools/qa/run.py` (see
+   [tools/qa/README.md](tools/qa/README.md)). Add suites for the new
+   behavior, checked on the build before and after the change.
+3. Update the docs, `CHANGELOG.md`, and `VERSION` when the phase ends a
+   release.
+4. Give the project owner the commit message and ask to commit the phase on
+   its own before the next phase starts, so phases never share a commit.
+5. For a release, `python3 tools/release/make_release.py` writes the IPS
+   patch and checksums to `release/`.
+
+
 ## Repository safety
 
 Do not commit, push, merge upstream, rebase, stash, reset, discard or clean

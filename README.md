@@ -33,6 +33,19 @@ link cable, no second game, and still the Generation II you remember.**
 </table>
 
 
+## Download and play
+
+**Current version: 1.8.0** (see [CHANGELOG.md](CHANGELOG.md)).
+
+Each [release](https://github.com/luturol/pokecrystal/releases) has an IPS
+patch. Apply it to your own **Pokémon Crystal (UE) v1.0** ROM, SHA-1
+`f4cd194bdee0d04ca4eac29e09b8e4e9d818c133`, with any IPS patcher (on a
+phone, a web patcher works), then open the patched ROM in your emulator.
+
+Battery saves (`.sav`) carry over from one version to the next: replace the
+ROM and keep the save file with the same name. Emulator save states do not
+carry over.
+
 ## About this fork
 
 This fork changes Pokémon Crystal so that **all 251 Pokémon can be obtained in
@@ -229,9 +242,16 @@ Saves from earlier versions keep working. Details are in
 ### Building and testing
 
 - Builds with RGBDS 1.0.4 (see [INSTALL.md](INSTALL.md)) using `make`.
-- Every change was tested in the PyBoy emulator with scripted playthroughs:
-  warps, encounters, legendary battles and captures, evolutions, shops and
-  saving. The test scripts are not part of this repository.
+- [tools/qa](tools/qa/README.md): the emulator regression suite. One
+  command, `python3 tools/qa/run.py`, plays through every feature and fix
+  in PyBoy and checks that saves from the previous release still work.
+  It needs PyBoy, installed once in a virtual environment:
+
+  ```bash
+  python3 -m venv tools/qa/.venv && tools/qa/.venv/bin/pip install pyboy
+  ```
+- [tools/release](tools/release/make_release.py): builds the IPS patch and
+  checksums of a release, for the version in [VERSION](VERSION).
 
 
 ## Based on pret/pokecrystal

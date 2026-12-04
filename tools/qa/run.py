@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Run the emulator regression suite of this fork.
+
+    python3 tools/qa/run.py                 # build, then run every suite
+    python3 tools/qa/run.py --only t_shiny  # some suites only
+    python3 tools/qa/run.py --list          # list the suites
+
+See tools/qa/README.md. Needs PyBoy in the Python used for the tests
+(tools/qa/.venv by default). The runner itself only uses the standard library.
+"""
+import argparse, os, re, shutil, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor
+
+QA = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(QA, '..', '..'))
+HARNESS = os.path.join(QA, 'harness')
+TESTS = os.path.join(QA, 'tests')
+
+# Shiny contexts, sampled in four groups so they run in parallel.
+SHINY_GROUPS = [
+    'wild_pidgey,wild_bulbasaur,wild_fish_magikarp,wild_tree_aipom,wild_contest_scyther,static_snorlax',
+    'legend_suicune,legend_hooh,legend_mewtwo,legend_celebi,roaming_init',
+    'gift_eevee,starter_chikorita,gift_box_eevee,oddegg,red_gyarados',
+    'breed_ditto_pidgey,breed_shinyditto_pidgey,breed_pidgey_shinyfather',
+]
+
+# name: (script, extra arguments, area)
+SUITES = {
+    't_caves':          ('t_caves.py', [], 'Phase 1.4 Seafoam Islands and Cerulean Cave warps'),
+    't_cave_events':    ('t_cave_events.py', [], 'Phase 1.4 cave items, encounters, Articuno and Mewtwo'),
+    't_current':        ('t_current.py', [], 'Phase 1.4 Seafoam currents'),
+    't_surf':           ('t_surf.py', [], 'Phase 1.4 Cerulean Cave entrance'),
+    't_respawn':        ('t_respawn.py', [], 'Phase 1 Zapdos and Moltres stay until caught'),
+    't_zap_legacy':     ('t_zap_legacy.py', [], 'Phase 1.6 Zapdos restored for old saves'),
+    't_kurt':           ('t_kurt.py', [], 'Phase 1 GS Ball, Kurt and Celebi'),
+    't_mew':            ('t_mew.py', [], 'Phase 1.6 Mew event'),
+    't_hooh':           ('t_hooh.py', [], 'Phase 1.7 Rainbow Wing and Ho-Oh'),
+    't_lugia':          ('t_lugia.py', [], 'Phase 1.7 Silver Wing quest and Lugia'),
+    't_suicune':        ('t_suicune.py', [], 'Phase 1.7 Suicune'),
+    't_roam':           ('t_roam.py', [], 'Phase 1.7 roaming beasts'),
+    't_jsave':          ('t_jsave.py', [], 'Phase 1.7 legendaries survive saving'),
+    't_evo':            ('t_evo.py', [], 'Phase 1.3 evolutions'),
+    't_battlelvl2':     ('t_battlelvl2.py', [], 'Phase 1.3 level evolution in battle'),
+    't_shop':           ('t_shop.py', [], 'Phase 1.3 evolution shop'),
+    't_haircut':        ('t_haircut.py', [], 'Phase 1.5 Haircut Brothers'),
+    't_soothe':         ('t_soothe.py', [], 'Phase 1.5 Soothe Bell'),
+    't_friend_screen':  ('t_friend_screen.py', [], 'Phase 1.5 friendship on the stats screen'),
+    't_p0a':            ('t_p0a.py', [], 'P0 engine stability (in game)'),
+    't_p0b':            ('t_p0b.py', [], 'P0 script stack and sprite list'),
+    't_p0c':            ('t_p0c.py', [], 'P0 surf, object masks, animations, experience'),
+    't_cap2':           ('t_cap2.py', [], 'P1 capture'),
+    't_bat2':           ('t_bat2.py', [], 'P1 battle'),
+    't_eff100':         ('t_eff100.py', [], 'P1 effect chance'),
+    't_held':           ('t_held.py', [], 'P1 held items'),
+    't_realistic':      ('t_realistic.py', [], "P1 Day-Care and King's Rock in real play"),
+    't_ai':             ('t_ai.py', [], 'P2 trainer AI'),
+    't_vis':            ('t_vis.py', [], 'P2 visual and audio'),
+    't_roam_shiny':     ('t_roam_shiny.py', [], 'Phase 1.8 roaming shininess persists'),
+    't_saves':          ('t_saves.py', [], 'Saves: baseline upgrade, corruption, power cut'),
+    't_compat_shiny':   ('t_compat_shiny.py', [], 'Saves: DVs, Eggs and roamers after an upgrade'),
+}
+for i, g in enumerate(SHINY_GROUPS, 1):
+    SUITES[f't_shiny{i}'] = ('t_shiny.py', [g, 'N', str(i)], 'Phase 1.8 shiny rates')
+
+
+def sh(cmd, cwd, log=None, env=None):
+    with open(log, 'w') if log else open(os.devnull, 'w') as f:
+        return subprocess.run(cmd, cwd=cwd, stdout=f, stderr=subprocess.STDOUT, env=env).returncode
+
+
+def build(src, log):
+    if sh(['make', 'crystal', '-j8'], src, log) != 0:
+        sys.exit(f'build failed, see {log}')
+
+
+def boot(py, rom, sym, root, out):
+    """Boot a ROM to the overworld and keep the state in out/start.state."""
+    os.makedirs(out, exist_ok=True)
+    env = dict(os.environ, QA_ROM=rom, QA_SYM=sym, QA_ROOT=root, QA_OUT=out, QA_SUFFIX='')
+    log = os.path.join(out, 'boot.log')
+    if sh([py, '-I', os.path.join(HARNESS, 'boot.py'), HARNESS], QA, log, env) != 0 or \
+            not os.path.exists(os.path.join(out, 'start.state')):
+        sys.exit(f'boot failed, see {log}')
+    return os.path.join(out, 'start.state')
+
+
+def resolve_baseline(ref):
+    def git(*a):
+        return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True)
+    if ref == 'none':
+        return None
+    if ref == 'auto':
+        r = git('describe', '--tags', '--abbrev=0', 'HEAD^')
+        ref = r.stdout.strip() if r.returncode == 0 else 'HEAD~1'
+    r = git('rev-parse', '--short', ref)
+    if r.returncode != 0:
+        sys.exit(f'unknown baseline {ref}')
+    return ref, r.stdout.strip()
+
+
+def build_baseline(ref, sha, out):
+    """Build the ROM of a past commit in out/baseline/<sha> (kept as a cache)."""
+    d = os.path.join(out, 'baseline', sha)
+    rom = os.path.join(d, 'src', 'pokecrystal.gbc')
+    if not os.path.exists(rom):
+        shutil.rmtree(d, ignore_errors=True); os.makedirs(os.path.join(d, 'src'))
+        subprocess.run(f'git archive {sha} | tar -x -C "{d}/src"', shell=True, cwd=ROOT, check=True)
+        build(os.path.join(d, 'src'), os.path.join(d, 'build.log'))
+    return d, rom, rom[:-3] + 'sym'
+
+
+def ram_symbols(path):
+    d = {}
+    for l in open(path):
+        m = re.match(r'([0-9a-f]+):([0-9a-f]+) (\S+)', l)
+        if m and int(m.group(2), 16) >= 0x8000:
+            d[m.group(3)] = (int(m.group(1), 16), int(m.group(2), 16))
+    return d
+
+
+def run_suite(py, name, out, env_base, samples, timeout):
+    script, args, _ = SUITES[name]
+    tout = os.path.join(out, 'current', name)
+    shutil.rmtree(tout, ignore_errors=True); os.makedirs(tout)
+    shutil.copy(os.path.join(out, 'current', 'start.state'), tout)
+    args = [samples if a == 'N' else a for a in args]
+    env = dict(env_base, QA_OUT=tout)
+    log = os.path.join(out, 'logs', name + '.log')
+    t = time.time()
+    try:
+        with open(log, 'w') as f:
+            rc = subprocess.run([py, '-I', os.path.join(TESTS, script), HARNESS, *args], cwd=QA,
+                                stdout=f, stderr=subprocess.STDOUT, env=env, timeout=timeout).returncode
+    except subprocess.TimeoutExpired:
+        rc = 'timeout'
+    text = open(log, errors='replace').read()
+    passes = [l for l in text.splitlines() if l.startswith('PASS ')]
+    fails = [l for l in text.splitlines() if l.startswith('FAIL ')]
+    if re.search(r'^SKIP', text, re.M):
+        status = 'SKIP'
+    elif rc == 0 and passes and not fails:
+        status = 'PASS'
+    else:
+        status = 'FAIL'
+        if rc != 0: fails.append(f'exit {rc}' + (' (Traceback in log)' if 'Traceback' in text else ''))
+        if not passes and not fails: fails.append('no checks ran')
+    return name, status, len(passes), fails, time.time() - t
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--only', nargs='+', metavar='SUITE', help='run these suites only')
+    ap.add_argument('--list', action='store_true', help='list the suites and exit')
+    ap.add_argument('--no-build', action='store_true', help='test the pokecrystal.gbc already built')
+    ap.add_argument('--baseline', default='auto',
+                    help='git ref of the release whose saves must keep working (default: latest tag '
+                         'before HEAD, else HEAD~1; "none" skips the save upgrade suites)')
+    ap.add_argument('--samples', default='20000', help='Pokemon generated per shiny context (default 20000)')
+    ap.add_argument('-j', '--jobs', type=int, default=max(1, (os.cpu_count() or 2) - 2))
+    ap.add_argument('--timeout', type=int, default=1800, help='seconds per suite')
+    ap.add_argument('--python', default=os.environ.get('QA_PYTHON') or
+                    (os.path.join(QA, '.venv', 'bin', 'python') if os.path.exists(os.path.join(QA, '.venv')) else sys.executable))
+    ap.add_argument('--out', default=os.path.join(QA, 'out'))
+    a = ap.parse_args()
+    if a.list:
+        for n, (_, _, area) in SUITES.items(): print(f'{n:18} {area}')
+        return 0
+    names = a.only or list(SUITES)
+    for n in names:
+        if n not in SUITES: sys.exit(f'unknown suite {n} (see --list)')
+    if subprocess.run([a.python, '-c', 'import pyboy'], capture_output=True).returncode != 0:
+        sys.exit(f'{a.python} has no PyBoy; see tools/qa/README.md')
+    os.makedirs(os.path.join(a.out, 'logs'), exist_ok=True)
+    t0 = time.time()
+
+    print('build ...', flush=True)
+    if not a.no_build:
+        build(ROOT, os.path.join(a.out, 'logs', 'build.log'))
+    cur = os.path.join(a.out, 'current'); os.makedirs(os.path.join(cur, 'rom'), exist_ok=True)
+    rom, sym = os.path.join(cur, 'rom', 'pokecrystal.gbc'), os.path.join(cur, 'rom', 'pokecrystal.sym')
+    shutil.copy(os.path.join(ROOT, 'pokecrystal.gbc'), rom); shutil.copy(os.path.join(ROOT, 'pokecrystal.sym'), sym)
+    print('boot ...', flush=True)
+    boot(a.python, rom, sym, ROOT, cur)
+    env = dict(os.environ, QA_ROM=rom, QA_SYM=sym, QA_ROOT=ROOT, QA_SUFFIX='')
+
+    results = []
+    base = resolve_baseline(a.baseline)
+    if base:
+        ref, sha = base
+        print(f'baseline {ref} ({sha}) ...', flush=True)
+        bdir, brom, bsym = build_baseline(ref, sha, a.out)
+        bstate = boot(a.python, brom, bsym, os.path.join(bdir, 'src'), bdir)
+        env.update(QA_BASE_ROM=brom, QA_BASE_STATE=bstate)
+        old, new = ram_symbols(bsym), ram_symbols(sym)
+        moved = [k for k in old if new.get(k) != old[k]]
+        added = [k for k in new if k not in old]
+        results.append(('ram_layout', 'FAIL' if moved else 'PASS', len(old) - len(moved),
+                        [f'moved or removed: {", ".join(moved[:10])}'] if moved else [], 0))
+        print(f'  RAM/SRAM symbols vs {ref}: {len(old)} compared, {len(moved)} moved, {len(added)} added', flush=True)
+    else:
+        print('baseline: none (save upgrade suites skipped)', flush=True)
+
+    print(f'running {len(names)} suites, {a.jobs} at a time ...', flush=True)
+    with ThreadPoolExecutor(a.jobs) as ex:
+        futs = [ex.submit(run_suite, a.python, n, a.out, env, a.samples, a.timeout) for n in names]
+        for f in futs:
+            r = f.result(); results.append(r)
+            print(f'  {r[1]:4} {r[0]:18} {r[2]:3} checks {r[4]:5.0f}s' + (f'  {r[3][0]}' if r[3] else ''), flush=True)
+
+    bad = [r for r in results if r[1] == 'FAIL']
+    lines = ['# QA report', '', f'- Commit: {subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()}'
+             + (' (uncommitted changes)' if subprocess.run(['git', 'status', '--porcelain', '--untracked-files=no'], cwd=ROOT, capture_output=True, text=True).stdout.strip() else ''),
+             f'- Baseline: {base[0] + " (" + base[1] + ")" if base else "none"}',
+             f'- Time: {time.time() - t0:.0f}s', '',
+             '| Suite | Area | Result | Checks | Failures |', '|---|---|---|---:|---|']
+    for n, st, k, fails, _ in results:
+        area = SUITES[n][2] if n in SUITES else 'RAM/SRAM symbols unchanged since the baseline'
+        lines.append(f'| {n} | {area} | {st} | {k} | {"<br>".join(x.replace("|", "/") for x in fails)} |')
+    open(os.path.join(a.out, 'report.md'), 'w').write('\n'.join(lines) + '\n')
+    print(f'\n{len(results) - len(bad)} passed or skipped, {len(bad)} failed, {time.time() - t0:.0f}s. '
+          f'Report: {os.path.relpath(os.path.join(a.out, "report.md"), ROOT)}; logs in {os.path.relpath(os.path.join(a.out, "logs"), ROOT)}')
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

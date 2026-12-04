@@ -40,3 +40,9 @@ gfx/pokemon/*/frames.asm
 
 # macOS Finder metadata
 .DS_Store
+
+# Emulator QA output and environment (tools/qa)
+tools/qa/out/
+tools/qa/.venv/
+tools/release/out/
+/release/
