@@ -22,6 +22,7 @@ keeping the original Generation II feel.
 | 1.5.5 | P2: trainer AI fixes | Done; RIVAL2 DVs deferred |
 | 1.5.6 | P2: visual and audio fixes | Done; bird sprite and two PNG fixes deferred |
 | 1.5.7 | P2: final regression audit | Done |
+| 1.8 | Shiny Pokémon: 10% wild, 14% starters, gifts, legendaries and Eggs ([SHINY_SYSTEM.md](SHINY_SYSTEM.md)) | Done |
 
 
 ## Phase 1 — Obtainable species

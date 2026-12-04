@@ -6074,6 +6074,16 @@ LoadEnemyMon:
 .InitDVs:
 ; Trainer DVs
 
+; Phase 1.8 (see docs/SHINY_SYSTEM.md): outside of battle, LoadEnemyMon only
+; builds a gift Pokemon that goes to the box (GivePoke with a full party).
+; It used the leftover trainer DVs; it now uses the gift shiny rate.
+	ld a, [wBattleMode]
+	and a
+	jr nz, .TrainerDVs
+	farcall GenerateGiftDVs
+	jr .UpdateDVs
+
+.TrainerDVs:
 ; All trainers have preset DVs, determined by class
 ; See GetTrainerDVs for more on that
 	farcall GetTrainerDVs
@@ -6113,14 +6123,15 @@ LoadEnemyMon:
 
 ; If it hasn't, we need to initialize the DVs
 ; (HP is initialized at the end of the battle)
+; Phase 1.8 (see docs/SHINY_SYSTEM.md): SHINY_RATE_LEGENDARY. The DVs are
+; kept in the RoamMon struct, so later encounters keep the same shininess.
+	farcall GenerateRoamingDVs
+	push bc
 	call GetRoamMonDVs
-	inc hl
-	call BattleRandom
-	ld [hld], a
-	ld c, a
-	call BattleRandom
-	ld [hl], a
-	ld b, a
+	pop bc
+	ld a, b
+	ld [hli], a
+	ld [hl], c
 ; We're done with DVs
 	jr .UpdateDVs
 
@@ -6137,11 +6148,19 @@ LoadEnemyMon:
 	jr .UpdateDVs
 
 .GenerateDVs:
-; Generate new random DVs
-	call BattleRandom
+; Phase 1.8 (see docs/SHINY_SYSTEM.md): one shiny roll (SHINY_RATE_WILD, or
+; SHINY_RATE_LEGENDARY for LegendaryShinySpecies), then DVs from that set.
+	farcall GenerateWildDVs
+	jr .UpdateDVs
+
+.RegenerateDVs:
+; Magikarp length filters: new DVs, same shininess, so the filters do not
+; change the shiny chance.
+	ld hl, wEnemyMonDVs
+	ld a, [hli]
 	ld b, a
-	call BattleRandom
-	ld c, a
+	ld c, [hl]
+	farcall RegenerateDVsKeepShininess
 
 .UpdateDVs:
 ; Input DVs in register bc
@@ -6201,7 +6220,7 @@ LoadEnemyMon:
 ; Try again if length >= 1616 mm (i.e. if LOW(length) >= 4 inches)
 	ld a, [wMagikarpLength + 1]
 	cp LOW(1616)
-	jr nc, .GenerateDVs
+	jr nc, .RegenerateDVs
 
 ; 20% chance of skipping this check
 	call Random
@@ -6210,7 +6229,7 @@ LoadEnemyMon:
 ; Try again if length >= 1600 mm (i.e. if LOW(length) >= 3 inches)
 	ld a, [wMagikarpLength + 1]
 	cp LOW(1600)
-	jr nc, .GenerateDVs
+	jr nc, .RegenerateDVs
 
 .CheckMagikarpArea:
 ; BUG: Magikarp in Lake of Rage are shorter, not longer (see docs/bugs_and_glitches.md)
@@ -6227,7 +6246,7 @@ LoadEnemyMon:
 ; Try again if length < 1024 mm (i.e. if HIGH(length) < 3 feet)
 	ld a, [wMagikarpLength]
 	cp HIGH(1024)
-	jr c, .GenerateDVs ; try again
+	jr c, .RegenerateDVs ; try again
 
 ; Finally done with DVs
 
@@ -8643,15 +8662,21 @@ BattleEnd_HandleRoamMons:
 	jr .update_roam_mons
 
 .caught_or_defeated_roam_mon
-	call GetRoamMonHP
-	ld [hl], 0 ; next encounter gets fresh HP and stats
 	ld a, [wBattleResult]
 	bit BATTLERESULT_CAUGHT_CELEBI, a ; set for any wild catch
 	jr nz, .caught_roam_mon
-; Defeated, not caught: keep it roaming so it can still be caught
+; Defeated, not caught: keep it roaming so it can still be caught.
+; Phase 1.8 (see docs/SHINY_SYSTEM.md): it comes back with full HP, but its
+; HP stays non-zero so LoadEnemyMon keeps its DVs (and its shininess)
+; instead of generating new ones. Roaming max HP fits in one byte.
+	call GetRoamMonHP
+	ld a, [wEnemyMonMaxHP + 1]
+	ld [hl], a
 	jr .update_roam_mons
 
 .caught_roam_mon
+	call GetRoamMonHP
+	ld [hl], 0
 	call GetRoamMonMapGroup
 	ld [hl], GROUP_N_A
 	call GetRoamMonMapNumber

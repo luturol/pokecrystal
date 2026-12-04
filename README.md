@@ -154,6 +154,24 @@ While building this event, two bugs from phase 1 were found and fixed:
 The old man in Pewter City, who gives the Silver Wing in the original game,
 recognizes the one from Cianwood and does not give a second one.
 
+### Phase 1.8: shiny Pokémon
+
+Shiny Pokémon are much more common. The game still decides it the original
+way (by the Pokémon's DVs), with the same colors and sparkle:
+
+| Pokémon | Shiny chance |
+|---|---:|
+| Wild Pokémon, including fishing, Headbutt, Rock Smash and the Bug-Catching Contest | 10% |
+| Starters, Pokémon and Eggs given by NPCs | 14% |
+| Legendaries, including Raikou and Entei | 14% |
+| Day-Care Eggs | 14% |
+| Odd Egg | 14% (unchanged) |
+| Red Gyarados | 100% |
+
+A roaming Raikou or Entei stays shiny (or not) for every encounter until it
+is caught. Pokémon and Eggs you already have are not changed. Details are
+in [docs/SHINY_SYSTEM.md](docs/SHINY_SYSTEM.md).
+
 ### Phase 1.5.1: engine stability and save integrity
 
 Twelve bugs inherited from the original game were fixed, among them a crash

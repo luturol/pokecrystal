@@ -486,7 +486,7 @@ Only code, text, palette and metatile data changed.
 
 ### Regression run
 
-Every scripted test of the fork was run on the final build (phases 1 to 1.7,
+Every scripted test of the fork was run on the final build (phases 1 to 1.8,
 P0, P1, P2), 33 suites in the PyBoy emulator:
 
 | Area | Suites | Result |
@@ -497,6 +497,7 @@ P0, P1, P2), 33 suites in the PyBoy emulator:
 | P0 | Script stack, sprite list, object masks, invalid object, surf across Route 34, `ClearObjs`, max HP < 4, level 1 experience | All pass |
 | P1 | Catch rates and balls, Transform catch, Belly Drum, Berserk Gene, switch-in PRZ/BRN, 100% effects, held items, Day-Care experience, King's Rock and Hyper Beam | All pass |
 | P2 | Trainer AI scores (`t_ai`), visual and audio (`t_vis`) | Same results as the 1.5.5 and 1.5.6 validation |
+| Phase 1.8 | Shiny rates, roaming persistence, save with existing DVs | All pass (see [SHINY_SYSTEM.md](SHINY_SYSTEM.md)) |
 
 ### Regressions found
 
@@ -506,7 +507,8 @@ P0, P1, P2), 33 suites in the PyBoy emulator:
 
 Two other differences were checked and are not regressions: the Hyper Beam
 test counted a Hyper Beam after a missed one (a miss needs no recharge;
-the test now leaves misses out, 0 repeats on both builds),.
+the test now leaves misses out, 0 repeats on both builds), and the roaming
+test now expects a knocked-out beast to keep its HP (Phase 1.8).
 
 ### Consolidated status
 
@@ -525,8 +527,9 @@ a five-digit experience gain).
 WRAM, SRAM or HRAM symbol moved (16,118 compared with the P1 build). Saves
 from before P0, from P0 and from P1 load, save and reload with identical data.
 
-**ROM impact:** P2 +125 bytes (ROMX free space 449,942 → 449,817 bytes, as
-reported by `rgblink`). No bank overflowed.
+**ROM impact:** P2 +125 bytes, Phase 1.8 +213 bytes (ROMX free space
+449,942 → 449,817 → 449,604 bytes, as reported by `rgblink`). No bank
+overflowed.
 
 
 ## Engine limits for new content

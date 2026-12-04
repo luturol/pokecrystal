@@ -202,10 +202,11 @@ endr
 	and a
 	jr nz, .copywildmonDVs
 
-	call Random
-	ld b, a
-	call Random
-	ld c, a
+; Phase 1.8 (see docs/SHINY_SYSTEM.md): gifts (givepoke, giveegg) use
+; SHINY_RATE_GIFT, or SHINY_RATE_STARTER for the Johto starters.
+	push hl
+	farcall GenerateGiftDVs
+	pop hl
 .initializeDVs
 	ld a, b
 	ld [de], a

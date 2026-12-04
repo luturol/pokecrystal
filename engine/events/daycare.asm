@@ -642,6 +642,25 @@ DayCare_InitBreeding:
 	ld [hli], a
 	dec b
 	jr nz, .loop2
+
+; Phase 1.8 (see docs/SHINY_SYSTEM.md): one roll with SHINY_RATE_BREEDING.
+; A shiny Egg gets shiny DVs instead of the inherited Defense and Special.
+; Otherwise the usual inheritance runs, and is repeated if it happens to give
+; shiny DVs, so the final chance stays SHINY_RATE_BREEDING.
+	ld b, SHINY_RATE_BREEDING
+	farcall RollShinyChance
+	jr nc, .InheritDVs
+	farcall GenerateShinyDVs
+	ld hl, wEggMonDVs
+	ld a, b
+	ld [hli], a
+	ld [wTempMonDVs], a
+	ld a, c
+	ld [hl], a
+	ld [wTempMonDVs + 1], a
+	jr .EggDVsDone
+
+.InheritDVs:
 	ld hl, wEggMonDVs
 	call Random
 	ld [hli], a
@@ -698,6 +717,14 @@ DayCare_InitBreeding:
 	ld [hl], a
 
 .SkipDVs:
+	ld hl, wEggMonDVs
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+	farcall CheckShinyDVsBC
+	jr c, .InheritDVs
+
+.EggDVsDone:
 	ld hl, wStringBuffer1
 	ld de, wMonOrItemNameBuffer
 	ld bc, NAME_LENGTH
