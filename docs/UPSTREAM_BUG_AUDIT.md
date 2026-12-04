@@ -1,0 +1,296 @@
+# Upstream bug audit
+
+This document tracks bugs inherited from Pokémon Crystal and the
+[pret/pokecrystal](https://github.com/pret/pokecrystal) disassembly, and what
+this fork did about each one.
+
+The upstream descriptions live in [bugs_and_glitches.md](bugs_and_glitches.md),
+which is kept unchanged as a reference: it describes the **original** behavior.
+This file describes **this fork's** behavior. In the code, every fixed bug's
+`; BUG:` comment was replaced by `; Fixed in this fork (<id>, see
+docs/UPSTREAM_BUG_AUDIT.md)`.
+
+- **Fork base (upstream revision):** pret/pokecrystal `96e5274b5`
+  ("Document Buena's midnight radio sign-off glitch (#1275)").
+- **Upstream reference consulted:** `docs/bugs_and_glitches.md` at that
+  revision (the copy in this repository). Upstream issues and pull requests
+  were not reviewed online during phase 1.5.1.
+
+Status values: Pending investigation · Confirmed · Already fixed ·
+Implemented — validated · Implemented — validation pending · Not applicable ·
+Deferred · Blocked.
+
+
+## Phase 1.5.1 — P0: engine stability and save integrity
+
+### Summary
+
+| ID | Bug | Applicability | Status | Validation | Remaining risk |
+|---|---|---|---|---|---|
+| P0-001 | Saves corrupted by mid-save shutoff | Present (by design of the SRAM layout) | Blocked: needs an SRAM layout change | Recovery paths tested | PC box not covered by the backup |
+| P0-002 | `ScriptCall` overflows `wScriptStack` | Present | Implemented — validated | Reproduced before, fixed after | Script nesting deeper than 5 silently skips the call |
+| P0-003 | `LoadSpriteGFX` does not limit `UsedSprites` | Present | Implemented — validated | Reproduced before, fixed after | None known |
+| P0-004 | `ReadObjectEvents` overflows into `wObjectMasks` | Present | Implemented — validated | Reproduced before, fixed after | None known |
+| P0-005 | `TryObjectEvent` arbitrary code execution | Present | Implemented — validated | Crash before, safe after | None known |
+| P0-006 | `ChooseWildEncounter` does not validate species | Present | Implemented — validated | Glitch battles before, none after | None known |
+| P0-007 | Surfing across a map connection does not load the map | Present (Goldenrod City → Route 34) | Implemented — validated | Reproduced before, fixed after | Surf now starts at walking speed |
+| P0-008 | `LoadMetatiles` wraps past 128 blocks | Present (latent) | Implemented — validated (no regression) | 16 maps identical; > 128 not exercised | No tileset uses more than 128 yet |
+| P0-009a | `ClearWRAM` only clears bank 1 | Present | Implemented — validated | Reproduced before, fixed after | None known |
+| P0-009b | `BattleAnimCmd_ClearObjs` clears 6⅔ objects | Present | Implemented — validated | Reproduced before, fixed after | None known |
+| P0-009c | Max HP below 4 freezes the game on switch | Present | Implemented — validated | Freeze before, fixed after | None known |
+| P0-009d | Dude's tutorial may crash with a full party and box | Present (not reachable in normal play) | Implemented — validation pending | Scenario could not be driven in the test harness | Low |
+| P0-009e | Experience underflow at level 1 (Medium-Slow) | Present | Implemented — validated | Reproduced before, fixed after | None known |
+| P0-009f | Unused `phonecall` script command may crash | Present but unreachable (no script uses it) | Deferred | — | Fix before using `phonecall` |
+
+**Save compatibility of the phase: fully backward compatible — validated.**
+No WRAM, SRAM or HRAM symbol moved (16,118 symbols compared between the
+builds before and after). A battery save made with the previous release loads
+in the new ROM with party, money and quest flags intact, and still loads after
+saving again with the new ROM.
+
+**ROM impact:** +27 bytes (407,684 → 407,657 bytes free). No WRAM or SRAM
+change.
+
+**How it was validated:** each fix was tested in the PyBoy emulator on two
+ROMs built from the same tree, the release before this phase ("before") and
+this phase ("after"), so each bug was first reproduced and then shown fixed.
+Tests used RAM setup, direct calls into the routine (CPU registers and a
+hooked return address), hooks between two routines, and, for invalid data,
+patched copies of the ROM that were never used for anything else.
+
+
+### P0-001 — Saves corrupted by mid-save shutoff
+
+- **Upstream:** [bugs_and_glitches.md](bugs_and_glitches.md#saves-corrupted-by-mid-save-shutoff-are-not-handled).
+  Upstream says it has no simple fix and would need redesigning the box save.
+- **Files / symbols:** `engine/menus/save.asm` (`_SaveGameData`,
+  `TryLoadSaveFile`, `VerifyChecksum`, `VerifyBackupChecksum`).
+- **How saving works:** the game writes the primary copy (options, player,
+  Pokémon) in SRAM bank 1, then the **current PC box** (`sBox`, not covered by
+  any checksum), then the primary checksum, then a backup copy in SRAM bank 0
+  (without the box). On load, a bad primary checksum falls back to the
+  backup and rewrites the primary from it; if both are bad, the game shows
+  "The save file is corrupted".
+- **Root cause:** the current box is written between the primary data and its
+  checksum, and has no backup. If power is cut after the box is written but
+  before the primary checksum, the game loads the previous save from the
+  backup while the box already holds the new state. That is the
+  duplication/loss upstream describes. The other 13 boxes live in other SRAM
+  banks and are written when the player changes box, also without backup.
+- **Why it is blocked:** a real fix needs the box covered by the backup. The
+  backup region in SRAM bank 0 has about 390 free bytes and a box needs
+  about 1,100, so it would mean moving SRAM data, which the project's save
+  compatibility policy does not allow without approval. A versioned migration
+  (detect the old layout on load and move the data) is possible but needs
+  approval.
+- **What was validated (copies of saves only):**
+  - Normal save and reload: data intact.
+  - Primary corrupted (one byte flipped in bank 1): the game loads the backup,
+    with the same party, and repairs the primary.
+  - Backup corrupted: the game loads the primary.
+  - Both corrupted: the game shows the corrupted-file message and does not
+    crash.
+  - Power cut at every frame around the save (frames 318–335 after the first
+    confirmation; SRAM is written between frames 323 and 330): the game always
+    loads a consistent save, the previous one up to frame 323 and the new one
+    from frame 324. The emulator cannot cut power in the middle of a frame,
+    so a half-written primary block is covered by the "primary corrupted" test.
+- **Remaining risk:** PC box changes and the 7-frame write window, as above.
+
+
+### P0-002 — `ScriptCall` can overflow `wScriptStack`
+
+- **Upstream:** [bugs_and_glitches.md](bugs_and_glitches.md#scriptcall-can-overflow-wscriptstack-and-crash).
+- **Files / symbols:** `engine/overworld/scripting.asm` `ScriptCall`;
+  `wScriptStack` (`ds 3 * 5`), `wScriptStackSize`.
+- **Root cause:** `ScriptCall` pushed the return position without checking
+  the depth, so a sixth nested `scall`, `callstd` or `farscall` wrote past
+  `wScriptStack`.
+- **Correction:** upstream's: return without calling when 5 entries are
+  already on the stack. Same as upstream.
+- **Validation:** direct call with the stack full. Before: the depth went to 6
+  and the 3 bytes after `wScriptStack` were overwritten. After: depth stays 5,
+  those bytes are untouched. With room on the stack, the call still pushes the
+  return position and jumps (same in both ROMs). All map script tests of the
+  earlier phases still pass.
+- **Limit for new content:** at most 5 nested script calls. A deeper call is
+  skipped instead of crashing, which would show up as missing behavior.
+
+
+### P0-003 — `LoadSpriteGFX` does not limit `UsedSprites`
+
+- **Upstream:** [bugs_and_glitches.md](bugs_and_glitches.md#loadspritegfx-does-not-limit-the-capacity-of-usedsprites).
+- **Files / symbols:** `engine/overworld/overworld.asm` `LoadSpriteGFX`;
+  `wUsedSprites` (`SPRITE_GFX_LIST_CAPACITY` = 32 entries).
+- **Root cause:** `GetSprite` clobbers `b`, the loop counter, so the loop
+  only stopped at a 0 entry.
+- **Correction:** save and restore `bc` around `GetSprite`. Same as upstream.
+- **Validation:** direct call with all 32 entries used and no terminator.
+  Before: it wrote past `wUsedSprites`. After: it stops at 32. Sprites of all
+  tested maps still load (screenshots of every phase).
+
+
+### P0-004 — `ReadObjectEvents` overflows into `wObjectMasks`
+
+- **Upstream:** [bugs_and_glitches.md](bugs_and_glitches.md#readobjectevents-overflows-into-wobjectmasks).
+- **Files / symbols:** `home/map.asm` `ReadObjectEvents`; `wMapObjects`
+  (16 slots, slot 0 is the player), `wObjectMasks`;
+  `macros/scripts/maps.asm` `def_object_events`;
+  `constants/map_object_constants.asm` `MAX_OBJECT_EVENTS` (new).
+- **Root cause:** the routine cleared `NUM_OBJECTS - count` slots after the
+  map's objects, but only `NUM_OBJECTS - 1 - count` exist, so one slot past
+  the end of `wMapObjects` was written: bytes 1 and 2 of `wObjectMasks`.
+  `LoadObjectMasks` rewrites the masks right afterwards during a normal map
+  load, which is why it had no visible effect.
+- **Correction:** upstream's (`NUM_OBJECTS - 1`, and skip when negative),
+  plus a compile-time check: the `def_object_events` assertion inherited from
+  upstream allowed 16 `object_event`s, which would overflow; it now allows
+  `MAX_OBJECT_EVENTS` = 15. Every map builds (the largest, Goldenrod City,
+  has 15).
+- **Validation:** hooks on `ReadObjectEvents` and `LoadObjectMasks` with the
+  masks pre-filled. Before: `wObjectMasks[1..2]` became `00 FF`. After:
+  untouched.
+- **Limit for new content:** 15 `object_event`s per map (checked at build
+  time).
+
+
+### P0-005 — `TryObjectEvent` arbitrary code execution
+
+- **Upstream:** [bugs_and_glitches.md](bugs_and_glitches.md#tryobjectevent-arbitrary-code-execution).
+- **Files / symbols:** `engine/overworld/events.asm` `TryObjectEvent`.
+- **Root cause:** for an unknown object type, the routine returned with `bc`
+  still pushed, so `ret` jumped to that value.
+- **Correction:** `pop bc` before checking the result. Same as upstream.
+- **Validation:** an NPC's type changed to an invalid value in RAM, then
+  talked to. Before: the game crashed. After: nothing happens and the player
+  can keep walking. Every NPC, item ball and trainer of the earlier phases'
+  tests still works.
+
+
+### P0-006 — `ChooseWildEncounter` does not validate the species
+
+- **Upstream:** [bugs_and_glitches.md](bugs_and_glitches.md#choosewildencounter-doesnt-really-validate-the-wild-pokémon-species).
+- **Files / symbols:** `engine/overworld/wildmons.asm` `ChooseWildEncounter`,
+  `ValidateTempWildMonSpecies`.
+- **Root cause:** the level was passed to the validation instead of the
+  species.
+- **Correction:** pass the species. Same as upstream.
+- **Validation:** a copy of each ROM with species 0 in every Route 32 slot.
+  Before: 198 battles against a "species 0" glitch Pokémon in 1,500 steps.
+  After: no battle. On the real ROM, encounter species, levels and rates are
+  unchanged (all encounter tests of the earlier phases pass).
+- **Rule for new content:** wild species must be 1–251.
+
+
+### P0-007 — Surfing across a map connection does not load the map
+
+- **Upstream:** [bugs_and_glitches.md](bugs_and_glitches.md#surfing-directly-across-a-map-connection-does-not-load-the-new-map).
+- **Files / symbols:** `engine/events/overworld.asm` `UsedSurfScript`;
+  `engine/overworld/player_object.asm` `SurfStartStep`.
+- **Root cause:** the first step into the water was a scripted movement,
+  which does not check for map connections.
+- **Correction:** upstream's: the first step is made with auto input, like a
+  normal step. As upstream notes, the player now enters the water at walking
+  speed instead of with a slow step.
+- **Where it happens in this ROM:** a search over every connection found two
+  spots, Goldenrod City (12,35) and (13,35), where the water belongs to
+  Route 34.
+- **Validation:** Surf from Goldenrod (12,35). Before: the game stayed on the
+  Goldenrod map with coordinates past its edge. After: Route 34 loads. Surf
+  elsewhere, the Cerulean Cave entrance and the Seafoam current still work.
+
+
+### P0-008 — `LoadMetatiles` wraps around past 128 blocks
+
+- **Upstream:** [bugs_and_glitches.md](bugs_and_glitches.md#loadmetatiles-wraps-around-past-128-blocks).
+- **Files / symbols:** `home/map.asm` `LoadMetatiles`.
+- **Root cause:** the block index was doubled in 8 bits before widening.
+- **Correction:** compute the offset in 16 bits. Same as upstream.
+- **Validation:** the screen tilemap of 16 maps (towns, routes, caves,
+  Seafoam, Cerulean Cave, Tin Tower, Whirl Islands, Ice Path, interiors) is
+  identical byte for byte between the two ROMs. No tileset has more than 128
+  metatiles yet (cave: 87, Kanto: 128), so the > 128 case was not exercised.
+- **Limit for new content:** up to 256 metatiles per tileset. Collision and
+  rendering for blocks 128–255 should be checked when the first such tileset
+  is added.
+
+
+### P0-009a — `ClearWRAM` only clears WRAM bank 1
+
+- **Upstream:** [bugs_and_glitches.md](bugs_and_glitches.md#clearwram-only-clears-wram-bank-1).
+- **Files / symbols:** `home/init.asm` `ClearWRAM`.
+- **Root cause:** inverted loop condition.
+- **Correction:** same as upstream. It only runs in `Init` (power-on and soft
+  reset), with the screen off. The CPU stack is in WRAM0, not in the banks
+  being cleared, and nothing in banks 2–7 (pic animations, Battle Tower, news,
+  video, scratch, window stack) needs to survive a reset.
+- **Validation:** banks 2–7 filled with `AB`, then a soft reset. Before: the
+  values stayed. After: zero. The game boots and loads saves normally.
+
+
+### P0-009b — `BattleAnimCmd_ClearObjs` only clears 6⅔ objects
+
+- **Upstream:** [bugs_and_glitches.md](bugs_and_glitches.md#battleanimcmd_clearobjs-only-clears-the-first-6-objects).
+- **Files / symbols:** `engine/battle_anims/anim_commands.asm`.
+- **Correction:** clear `NUM_BATTLE_ANIM_STRUCTS * BATTLEANIMSTRUCT_LENGTH`
+  bytes. Same as upstream.
+- **Validation:** direct call with every animation object filled. Before: 80
+  of 240 bytes stayed set. After: all cleared. Battles of every earlier test
+  still work.
+
+
+### P0-009c — Max HP below 4 freezes the game when switching
+
+- **Upstream:** [bugs_and_glitches.md](bugs_and_glitches.md#switching-out-or-switching-against-a-pokémon-with-max-hp-below-4-freezes-the-game).
+- **Files / symbols:** `engine/battle/core.asm` `SendOutMonText`,
+  `WithdrawMonText`.
+- **Root cause:** max HP was divided by 4 to fit a byte, giving 0 for max HP
+  below 4, and `Divide` loops forever on 0.
+- **Correction:** upstream's: multiply by 100 and only shift while the max HP
+  does not fit a byte.
+- **Validation:** wild battle, enemy max HP set to 3, then a switch. Before:
+  the game froze. After: the switch completes and the battle continues.
+
+
+### P0-009d — The Dude's catching tutorial may crash
+
+- **Upstream:** [bugs_and_glitches.md](bugs_and_glitches.md#the-dudes-catching-tutorial-may-crash-if-his-poké-ball-cant-be-used).
+- **Files / symbols:** `engine/items/item_effects.asm` `PokeBallEffect`.
+- **Correction:** the tutorial's ball skips the "box full" check. Same as
+  upstream.
+- **Applicability:** only with a full party **and** a full PC box when the
+  first tutorial plays, early in the game. The repeatable tutorial on Route 29
+  already refuses when the box is full.
+- **Validation pending:** the test harness could not drive the tutorial
+  dialogue in this scenario. Manual test: give the player 6 Pokémon and a full
+  box before the first Route 29 tutorial, then watch the Dude's catch.
+
+
+### P0-009e — Experience underflow at level 1 (Medium-Slow)
+
+- **Upstream:** [bugs_and_glitches.md](bugs_and_glitches.md#experience-underflow-for-level-1-pokémon-with-medium-slow-growth-rate).
+- **Files / symbols:** `engine/pokemon/experience.asm` `CalcExpAtLevel`.
+- **Correction:** level 1 always means 0 experience. Same as upstream.
+- **Validation:** catching a level 1 Mareep (Medium-Slow). Before: 16,777,162
+  experience points. After: 0.
+
+
+### P0-009f — The unused `phonecall` script command may crash
+
+- **Upstream:** [bugs_and_glitches.md](bugs_and_glitches.md#the-unused-phonecall-script-command-may-crash).
+- **Applicability:** no script in this ROM uses `phonecall`.
+- **Status:** deferred. Apply the upstream fix in `engine/phone/phone.asm`
+  before adding the first script that uses it, and test that script.
+
+
+## Engine limits for new content
+
+| Limit | Value | Where it is enforced |
+|---|---|---|
+| Nested script calls | 5 | `ScriptCall` skips deeper calls (P0-002) |
+| `object_event`s per map | 15 | Build-time assertion `MAX_OBJECT_EVENTS` (P0-004) |
+| Sprite graphics loaded at once | 32 (`SPRITE_GFX_LIST_CAPACITY`) | `LoadSpriteGFX` (P0-003) |
+| Outdoor sprites per map group | 23 (`MAX_OUTDOOR_SPRITES`) | `data/maps/outdoor_sprites.asm`; an NPC whose sprite is not in its group's list is drawn wrong |
+| Metatiles per tileset | 256 (128 before P0-008) | `LoadMetatiles` |
+| Wild species | 1–251 | `ValidateTempWildMonSpecies` (P0-006) |
+| Save layout | Fixed | See the save compatibility policy in `CLAUDE.md` |

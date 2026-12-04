@@ -154,6 +154,16 @@ While building this event, two bugs from phase 1 were found and fixed:
 The old man in Pewter City, who gives the Silver Wing in the original game,
 recognizes the one from Cianwood and does not give a second one.
 
+### Phase 1.5.1: engine stability and save integrity
+
+Twelve bugs inherited from the original game were fixed, among them a crash
+when talking to a malformed object, a freeze when switching against a Pokémon
+with less than 4 max HP, glitch Pokémon from invalid encounter data, the map
+not loading when surfing into Route 34 from Goldenrod, and a level 1 Pokémon
+receiving millions of experience points. Saves from earlier versions keep
+working. Details, validation and engine limits for new content are in
+[docs/UPSTREAM_BUG_AUDIT.md](docs/UPSTREAM_BUG_AUDIT.md).
+
 ### Not done yet
 
 - Zapdos, Articuno, Mewtwo and Mew use generic overworld sprites (bird,

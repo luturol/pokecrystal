@@ -15,6 +15,7 @@ keeping the original Generation II feel.
 | 1.5 | Friendship: visible value, evolution notice, Soothe Bell, daily haircuts, Friend Ball | Done |
 | 1.6 | Mew event on Cinnabar Island; all 251 Pokémon obtainable | Done |
 | 1.7 | All five Johto legendaries before the Elite Four; Silver Wing side quest in Cianwood | Done |
+| 1.5.1 | P0: engine stability and save integrity (inherited bugs, see [UPSTREAM_BUG_AUDIT.md](UPSTREAM_BUG_AUDIT.md)) | Done; save shutoff fix blocked pending approval |
 
 
 ## Phase 1 — Obtainable species

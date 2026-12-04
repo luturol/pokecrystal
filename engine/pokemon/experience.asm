@@ -32,7 +32,18 @@ CalcLevel:
 
 CalcExpAtLevel:
 ; (a/b)*n**3 + c*n**2 + d*n - e
-; BUG: Experience underflow for level 1 Pokémon with Medium-Slow growth rate (see docs/bugs_and_glitches.md)
+; Fixed in this fork (P0-009e, see docs/UPSTREAM_BUG_AUDIT.md): level 1 always means 0 experience
+	ld a, d
+	dec a
+	jr nz, .UseExpFormula
+	ld hl, hProduct
+	ld [hli], a
+	ld [hli], a
+	ld [hli], a
+	ld [hl], a
+	ret
+
+.UseExpFormula
 	ld a, [wBaseGrowthRate]
 	add a
 	add a
