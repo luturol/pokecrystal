@@ -12,9 +12,9 @@ BattleCommand_Spite:
 	ld a, BATTLE_VARS_LAST_COUNTER_MOVE_OPP
 	call GetBattleVar
 	and a
-	jr z, .failed
+	jp z, .failed
 	cp STRUGGLE
-	jr z, .failed
+	jp z, .failed
 	ld b, a
 	ld c, -1
 .loop
@@ -69,7 +69,31 @@ BattleCommand_Spite:
 	jr nz, .not_wildmon
 	ld hl, wWildMonPP
 	add hl, bc
+	jr .wild_pp
 .not_wildmon
+	ld b, MON_PP - MON_MOVES
+	jr .check_mimic
+
+.wild_pp
+	ld b, wWildMonPP - wWildMonMoves
+.check_mimic
+; Fixed in this fork (P1-BAT-011, see docs/UPSTREAM_BUG_AUDIT.md): a move copied by Mimic only exists in battle,
+; so do not write its PP over Mimic's PP (and PP Ups) in the party data.
+	ld a, [wNamedObjectIndex]
+	cp MIMIC
+	jr z, .write_pp
+	push hl
+	ld a, l
+	sub b
+	ld l, a
+	jr nc, .got_slot_move
+	dec h
+.got_slot_move
+	ld a, [hl]
+	pop hl
+	cp MIMIC
+	jr z, .transformed
+.write_pp
 	ld [hl], e
 .transformed
 	push de

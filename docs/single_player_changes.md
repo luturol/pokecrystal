@@ -16,6 +16,9 @@ keeping the original Generation II feel.
 | 1.6 | Mew event on Cinnabar Island; all 251 Pokémon obtainable | Done |
 | 1.7 | All five Johto legendaries before the Elite Four; Silver Wing side quest in Cianwood | Done |
 | 1.5.1 | P0: engine stability and save integrity (inherited bugs, see [UPSTREAM_BUG_AUDIT.md](UPSTREAM_BUG_AUDIT.md)) | Done; save shutoff fix blocked pending approval |
+| 1.5.2 | P1: capture and Poké Ball fixes | Done |
+| 1.5.3 | P1: battle engine and held item fixes | Done; Battle Tower Spikes deferred |
+| 1.5.4 | P1: evolution, friendship and progression fixes | Done |
 
 
 ## Phase 1 — Obtainable species
@@ -60,9 +63,12 @@ it on an incompatible Pokémon (or one holding an Everstone) does not consume it
 As with stones, an item evolution cannot be cancelled with B, so the item is
 never lost to a cancelled evolution.
 
-The items keep their held effects (King's Rock flinch, Metal Coat Steel boost,
-Dragon Scale Dragon boost), and the original trade evolutions are unchanged:
-trading the Pokémon while it holds the item still evolves it.
+The items keep their held effects (King's Rock flinch, Metal Coat Steel boost),
+and the original trade evolutions are unchanged:
+trading the Pokémon while it holds the item still evolves it. (Since phase
+1.5.3, the Dragon-type boost belongs to Dragon Fang, as intended, and Dragon
+Scale has no held effect; see P1-BAT-001 in
+[UPSTREAM_BUG_AUDIT.md](UPSTREAM_BUG_AUDIT.md).)
 
 Branching evolutions are untouched: Water Stone still evolves Poliwhirl into
 Poliwrath, and Slowpoke still evolves into Slowbro at level 37.

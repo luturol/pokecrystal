@@ -2,6 +2,13 @@ DragonsDen1F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, DragonsDen1FUnsetClairSceneCallback
+
+DragonsDen1FUnsetClairSceneCallback:
+; Fixed in this fork (P1-PRO-004, see docs/UPSTREAM_BUG_AUDIT.md): leaving the den cancels Clair's TM scene,
+; so she cannot hand out TM24 a second time
+	setmapscene DRAGONS_DEN_B1F, SCENE_DRAGONSDENB1F_NOOP
+	endcallback
 
 DragonsDen1F_MapEvents:
 	db 0, 0 ; filler

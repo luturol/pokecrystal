@@ -283,6 +283,118 @@ patched copies of the ROM that were never used for anything else.
   before adding the first script that uses it, and test that script.
 
 
+## Phases 1.5.2–1.5.4 — P1: capture, battle and progression
+
+### Summary
+
+| ID | Subphase | Bug | Applicability | Status | Validation | Save compatibility |
+|---|---|---|---|---|---|---|
+| P1-CAP-001 | 1.5.2 | Moon Ball does not boost catch rate | Present | Implemented — validated | ×1 → ×4 for Nidorina, Nidorino, Clefairy, Jigglypuff; Pidgey ×1 | Compatible |
+| P1-CAP-002 | 1.5.2 | Love Ball boosts the wrong gender | Present | Implemented — validated | Opposite gender ×8, same gender ×1 (was reversed) | Compatible |
+| P1-CAP-003 | 1.5.2 | Fast Ball only boosts three Pokémon | Present | Implemented — validated | All 23 flee-list species, including Raikou and Entei | Compatible |
+| P1-CAP-004 | 1.5.2 | Heavy Ball uses the wrong weight for three Pokémon | Present | Implemented — validated | Kadabra, Tauros, Sunflora fixed (Sunflora froze the game) | Compatible |
+| P1-CAP-005 | 1.5.2 | BRN/PSN/PAR do not affect catch rate | Present | Implemented — validated | +5 for each (SLP/FRZ +10 unchanged) | Compatible |
+| P1-CAP-006 | 1.5.2 | Catch rate breaks above 341 max HP | Present | Implemented — validated (goes further than upstream) | 342 froze before; 682–999 now consistent | Compatible |
+| P1-CAP-007 | 1.5.2 | Catching a Transformed Pokémon gives a Ditto | Present | Implemented — validated | A transformed Mew is caught as Mew with its own moves | Compatible |
+| P1-CAP-008a | 1.5.2 | `HELD_CATCH_CHANCE` has no effect | Not applicable (no item uses it) | Not applicable | — | — |
+| P1-CAP-008b | 1.5.2 | Park Ball animation outside the Contest | Present, cosmetic | Deferred | — | — |
+| P1-BAT-001 | 1.5.3 | Dragon Scale, not Dragon Fang, boosts Dragon moves | Present | Implemented — validated | Fang ≈ ×1.1, Scale ≈ ×1.0 (was reversed) | Compatible |
+| P1-BAT-002 | 1.5.3 | Belly Drum raises Attack with under 50% HP | Present | Implemented — validated | Below half: Attack unchanged (was +2 stages) | Compatible |
+| P1-BAT-003 | 1.5.3 | Light Ball / Thick Club stat wraps above 1024 | Present | Implemented — validated | Doubled stat capped at 999 | Compatible |
+| P1-BAT-004 | 1.5.3 | Reflect / Light Screen wrap in link battles | Present (link battles) | Implemented — validated | 300 vs 1200 keeps its ratio (Defense became 44 before) | Compatible; link sync, see below |
+| P1-BAT-005 | 1.5.3 | Berserk Gene confusion lasts 256 turns | Present | Implemented — validated | 2–5 turns (was 0 = 256, or the previous count) | Compatible |
+| P1-BAT-006 | 1.5.3 | Return / Frustration deal no damage at extremes | Present | Implemented — validated | Minimum power 1 at 0–2 and 253–255 | Compatible |
+| P1-BAT-007 | 1.5.3 | 100% secondary effects fail 1 time in 256 | Present | Implemented — validated | Forced RNG 255: failed before, works now; 30% unchanged | Compatible |
+| P1-BAT-008 | 1.5.3 | PRZ/BRN stat drops missing on switched-in Pokémon | Present | Implemented — validated | Speed ÷4 (PAR), Attack ÷2 (BRN) on switch-in | Compatible |
+| P1-BAT-009 | 1.5.3 | King's Rock lets Hyper Beam skip its recharge ([#1270](https://github.com/pret/pokecrystal/issues/1270)) | Present | Implemented — validated | Moving second: recharge cleared 37/400 before, 0 now | Compatible |
+| P1-BAT-010 | 1.5.3 | No Spikes damage on manual switches in the Battle Tower ([#1201](https://github.com/pret/pokecrystal/issues/1201)) | Present (per upstream) | Deferred | — | — |
+| P1-BAT-011 | 1.5.3 | Spite overwrites Mimic's PP and PP Ups ([#1175](https://github.com/pret/pokecrystal/issues/1175)) | Present | Implemented — validated | Mimic's stored PP byte kept (was overwritten) | Compatible |
+| P1-PRO-001 | 1.5.4 | Daisy's grooming may fail | Present (worse than documented) | Implemented — validated | Roll $FF read past the table (+48) before; +3 now | Compatible |
+| P1-PRO-002 | 1.5.4 | Day-Care loses experience | Present | Implemented — validated | 5,960 exp kept (was reset to 5,460) | Compatible |
+| P1-PRO-003 | 1.5.4 | Evolution-item ABLE/NOT ABLE reads 3 entries; `EVOLVE_STAT` breaks it | Present, latent | Implemented — validated (no regression) | Current data showed no wrong case; fix is preventive | Compatible |
+| P1-PRO-004 | 1.5.4 | Clair can give TM24 twice | Present | Implemented — validated | TM scene cancelled when re-entering the den | Compatible |
+| P1-PRO-005 | 1.5.4 | Ownership checks ignore the Day-Care | Present | Implemented — validated | Raikou in the Day-Care now counts for the Rainbow Wing | Compatible |
+| P1-PRO-006 | 1.5.4 | OT names compared on 5 letters only | Present | Implemented — validated | "RAFAEX" no longer matches "RAFAEL" | Compatible |
+| P1-PRO-007 | 1.5.4 | Fan Club speech flag never set with a full bag ([#1194](https://github.com/pret/pokecrystal/issues/1194)) | Present | Implemented — validated | Speech not repeated; Rare Candy given later | Compatible |
+| P1-PRO-008 | 1.5.4 | Friendship audit | Audit | Validated, no new defect | All 7 friendship evolutions, Soothe Bell, haircuts, friendship screen | — |
+
+**Save compatibility of the phase: fully backward compatible — validated.** No
+WRAM, SRAM or HRAM symbol moved (16,118 symbols compared with the P0 build).
+Battery saves made with the release before P0 and with the P0 release load in
+the new ROM with party, money and flags intact, and still load after saving
+again. No item, move, map or event flag identifier changed.
+
+**Link Cable compatibility:** the battle fixes (P1-BAT-001 to 009 and 011)
+change calculations that both Game Boys run during a link battle, so a link
+battle against an unmodified Gold, Silver or Crystal can desync. Two copies of
+this ROM stay in sync. The project owner chose this trade-off ("fix
+everywhere"). Trades and the capture and progression fixes are not affected.
+
+**ROM impact:** +156 bytes (407,657 → 407,501 bytes free). No RAM change.
+
+**Commits:** the seven P1-CAP fixes were already in the working tree when the
+P0 commit (`f9fe6bd`) was made, so they are part of that commit; the HP loop of
+P1-CAP-006 and phases 1.5.3–1.5.4 are in the following commit.
+
+**How it was validated:** as for P0, each fix was compared on the build before
+and after it, in PyBoy. Capture used the catch rate computed by
+`PokeBallEffect` (read with a hook at `.skip_hp_calc`), so no random captures
+were needed. Battle and progression fixes were called directly with prepared
+registers and RAM, with the RNG forced where needed (link-mode random list for
+P1-BAT-007, a hook after `Random` for P1-PRO-001). The call harness captures
+registers and RAM at the instant the routine returns; the P0 tests that used an
+earlier version of the harness were rerun this way with the same conclusions.
+
+
+### Notes per bug
+
+- **P1-CAP-001** (`MoonBallMultiplier`): read the item of the first evolution
+  entry and compare it with `MOON_STONE`. Every Moon Stone evolver has it as
+  its first entry, including after this fork's evolution changes.
+- **P1-CAP-003** (`FastBallMultiplier`): keep scanning a list on a mismatch.
+  Eligible: the `SometimesFleeMons`, `OftenFleeMons` and `AlwaysFleeMons`
+  lists, ×4. The Gen 2 rule is kept (no Speed-based check).
+- **P1-CAP-004** (`HeavyBall_GetDexEntryBank`): `dec a` before picking the
+  Pokédex bank. Before, Sunflora's lookup froze the game in testing.
+- **P1-CAP-006** (`PokeBallEffect`): upstream halves once more when 3 × max HP
+  still needs two bytes, which only covers max HP up to 681; this fork keeps
+  halving in a loop, which covers every value up to 999.
+- **P1-CAP-007** (`PokeBallEffect`): skip the Ditto substitution; the original
+  species and DVs (saved by Transform) are used. Important for this fork's Mew
+  event, since Mew learns Transform.
+- **P1-BAT-004** (`TruncateHL_BC`): Crystal already truncated correctly in
+  single-player; the fix removes the link-battle exception.
+- **P1-BAT-009** (`BattleCommand_HeldFlinch`): no upstream fix exists. King's
+  Rock now uses `CheckOpponentWentFirst`, like flinching moves, so it no longer
+  clears the target's recharge when the holder moved second.
+- **P1-BAT-010**: the only fix is a community patch on the issue, unconfirmed
+  upstream, that reorders the turn flow; the Battle Tower could not be tested
+  reliably. Deferred.
+- **P1-BAT-011** (`BattleCommand_Spite`): no upstream fix exists. When the
+  target slot holds a move copied by Mimic (the party or wild data still has
+  `MIMIC` there and the Spited move is not Mimic), the PP drop stays in battle
+  data only.
+- **P1-PRO-003** (`PlacePartyMonEvoStoneCompatibility`): read
+  `STRING_BUFFER_LENGTH` bytes (6 entries) and skip the fourth byte of
+  `EVOLVE_STAT`.
+- **P1-PRO-005** (`CheckOwnMonAnywhere`): upstream marks it as possibly
+  intentional. Applied because "owned" is the intended condition for the
+  Rainbow Wing, and a beast left in the Day-Care should not block Ho-Oh. The
+  party size is reloaded after the two Day-Care checks (the upstream diff
+  reuses register `a`, which those calls change).
+- **P1-PRO-007**: rewards given by `verbosegiveitem` without a check before
+  setting their flag were audited: all 14 are key items or HMs. HMs have their
+  own slots and the game has 22 key items for 25 key item slots, so none of
+  those rewards can be lost to a full bag. The side quests of this fork check
+  the result before setting their flag.
+
+Other battle bugs in [bugs_and_glitches.md](bugs_and_glitches.md) (Metal
+Powder, Perish Song and Spikes leaving 0 HP, Substitute and Defense drops,
+Pursuit and status, Beat Up and King's Rock, confusion damage boosted by items,
+Glacier Badge, AI items) were not part of this phase and remain as in the
+original game.
+
+
 ## Engine limits for new content
 
 | Limit | Value | Where it is enforced |

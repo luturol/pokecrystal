@@ -1861,8 +1861,12 @@ BattleCommand_EffectChance:
 	jr z, .got_move_chance
 	ld hl, wEnemyMoveStruct + MOVE_CHANCE
 .got_move_chance
-; BUG: Moves with a 100% secondary effect chance will not trigger it in 1/256 uses (see docs/bugs_and_glitches.md)
-	call BattleRandom
+; Fixed in this fork (P1-BAT-007, see docs/UPSTREAM_BUG_AUDIT.md): a 100% chance skips the RNG and always succeeds
+	ld a, [hl]
+	sub 100 percent
+	; If chance was 100%, RNG won't be called (carry not set)
+	; Thus chance will be subtracted from 0, guaranteeing a carry
+	call c, BattleRandom
 	cp [hl]
 	pop hl
 	ret c
@@ -2642,10 +2646,7 @@ TruncateHL_BC:
 	inc l
 
 .finish
-; BUG: Reflect and Light Screen can make (Special) Defense wrap around above 1024 (see docs/bugs_and_glitches.md)
-	ld a, [wLinkMode]
-	cp LINK_COLOSSEUM
-	jr z, .done
+; Fixed in this fork (P1-BAT-004, see docs/UPSTREAM_BUG_AUDIT.md): truncate in every battle, link battles included
 ; If we go back to the loop point,
 ; it's the same as doing this exact
 ; same check twice.
@@ -2653,7 +2654,6 @@ TruncateHL_BC:
 	or b
 	jr nz, .loop
 
-.done
 	ld b, l
 	ret
 
@@ -2769,9 +2769,20 @@ SpeciesItemBoost:
 	ret nz
 
 ; Double the stat
-; BUG: Thick Club and Light Ball can make (Special) Attack wrap around above 1024 (see docs/bugs_and_glitches.md)
+; Fixed in this fork (P1-BAT-003, see docs/UPSTREAM_BUG_AUDIT.md): cap the doubled stat at MAX_STAT_VALUE
 	sla l
 	rl h
+
+	ld a, HIGH(MAX_STAT_VALUE)
+	cp h
+	jr c, .cap
+	ret nz
+	ld a, LOW(MAX_STAT_VALUE)
+	cp l
+	ret nc
+
+.cap
+	ld hl, MAX_STAT_VALUE
 	ret
 
 EnemyAttackDamage:
@@ -5394,6 +5405,11 @@ BattleCommand_HeldFlinch:
 
 	ld a, [wAttackMissed]
 	and a
+	ret nz
+
+; Fixed in this fork (P1-BAT-009, see docs/UPSTREAM_BUG_AUDIT.md): like flinching moves, only flinch if the holder moved first.
+; Otherwise EndRechargeOpp below let the target skip its Hyper Beam recharge.
+	call CheckOpponentWentFirst
 	ret nz
 
 	call GetUserItem

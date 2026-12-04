@@ -312,7 +312,8 @@ PokeBallEffect:
 	srl b
 	rr c
 
-	; Fixed in this fork (P1-CAP-006, see docs/UPSTREAM_BUG_AUDIT.md): divide by 2 again if max HP still uses the high byte
+	; Fixed in this fork (P1-CAP-006, see docs/UPSTREAM_BUG_AUDIT.md): keep halving while 3 * max HP still uses the high byte
+.shrink_loop
 	ld a, d
 	and a
 	jr z, .check_cur_low
@@ -320,6 +321,7 @@ PokeBallEffect:
 	rr e
 	srl b
 	rr c
+	jr .shrink_loop
 .check_cur_low
 	ld a, c
 	and a

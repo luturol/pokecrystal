@@ -164,6 +164,26 @@ receiving millions of experience points. Saves from earlier versions keep
 working. Details, validation and engine limits for new content are in
 [docs/UPSTREAM_BUG_AUDIT.md](docs/UPSTREAM_BUG_AUDIT.md).
 
+### Phases 1.5.2 to 1.5.4: capture, battle and progression fixes
+
+Twenty-four more inherited bugs were fixed. The ones you will notice most:
+
+- **Capture:** the Moon, Love, Fast and Heavy Balls work as intended (the
+  Fast Ball now covers Raikou and Entei), paralysis, poison and burn now help
+  catching, a transformed Mew is caught as a Mew instead of a Ditto, and very
+  high HP no longer breaks the catch rate.
+- **Battle:** the Dragon Fang (not the Dragon Scale) boosts Dragon moves;
+  Belly Drum no longer raises Attack when it fails; Berserk Gene confusion
+  lasts 2–5 turns instead of up to 256; King's Rock no longer lets a Hyper
+  Beam skip its recharge; Spite no longer erases Mimic's PP Ups.
+- **Progression:** Pokémon no longer lose experience in the Day-Care, Daisy's
+  grooming always works, Clair cannot give TM24 twice, and a legendary beast
+  left in the Day-Care still counts for Ho-Oh.
+
+Link battles against an unmodified Pokémon Crystal can desync, because some
+battle calculations changed. Saves from earlier versions keep working.
+Details are in [docs/UPSTREAM_BUG_AUDIT.md](docs/UPSTREAM_BUG_AUDIT.md).
+
 ### Not done yet
 
 - Zapdos, Articuno, Mewtwo and Mew use generic overworld sprites (bird,

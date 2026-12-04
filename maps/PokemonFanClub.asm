@@ -27,7 +27,7 @@ PokemonFanClubChairmanScript:
 	writetext PokemonFanClubChairmanIWantYouToHaveThisText
 	promptbutton
 	verbosegiveitem RARE_CANDY
-	iffalse .BagFull
+	iffalse .BagFullAfterSpeech
 	setevent EVENT_LISTENED_TO_FAN_CLUB_PRESIDENT
 	writetext PokemonFanClubChairmanItsARareCandyText
 	waitbutton
@@ -37,6 +37,12 @@ PokemonFanClubChairmanScript:
 .HeardSpeech:
 	writetext PokemonFanClubChairmanMoreTalesToTellText
 	waitbutton
+	closetext
+	end
+
+.BagFullAfterSpeech:
+; Fixed in this fork (P1-PRO-007, see docs/UPSTREAM_BUG_AUDIT.md) (issue #1194): remember the speech, so it is not repeated
+	setevent EVENT_LISTENED_TO_FAN_CLUB_PRESIDENT_BUT_BAG_WAS_FULL
 	closetext
 	end
 
