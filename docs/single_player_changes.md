@@ -15,6 +15,7 @@ keeping the original Generation II feel.
 | 1.5 | Friendship: visible value, evolution notice, Soothe Bell, daily haircuts, Friend Ball | Done |
 | 1.6 | Mew event on Cinnabar Island; all 251 Pokémon obtainable | Done |
 | 1.7 | All five Johto legendaries before the Elite Four; Silver Wing side quest in Cianwood | Done |
+| 1.7.1 | Eleven more species in Johto's wild before the Elite Four | Done |
 | 1.5.1 | P0: engine stability and save integrity (inherited bugs, see [UPSTREAM_BUG_AUDIT.md](UPSTREAM_BUG_AUDIT.md)) | Done; save shutoff fix blocked pending approval |
 | 1.5.2 | P1: capture and Poké Ball fixes | Done |
 | 1.5.3 | P1: battle engine and held item fixes | Done; Battle Tower Spikes deferred |
@@ -362,6 +363,91 @@ phases were rerun without regressions.
 Not tested end to end: a full playthrough of the Radio Tower, the Clear Bell
 and Eusine's earlier scenes (those scripts were not changed), and the Elite
 Four and Kanto after this phase.
+
+
+## Phase 1.7.1 — More wild Pokémon in Johto
+
+Eleven species that were only found in Kanto or Mt. Silver can now be caught
+in Johto before the Elite Four, so more varied teams can be built early.
+Only `data/wild/johto_grass.asm` changed.
+
+| Pokémon | Map | Time | Chance | Level (morning / day / night) |
+|---|---|---|---:|---|
+| Pikachu | National Park | all day | 5% | 12 / 14 / 15 |
+| Clefairy | Mt. Mortar, entrance from Route 42 (`MOUNT_MORTAR_1F_OUTSIDE`) | all day | 5% | 15 / 16 / 18 |
+| Houndour | Route 36 | night | 10% | 14 |
+| Murkrow | Route 37 | night | 10% | 16 |
+| Slugma | Burned Tower 1F | all day | 10% | 14 / 15 / 16 |
+| Magmar | Burned Tower 1F | all day | 5% | 15 / 16 / 17 |
+| Misdreavus | Burned Tower B1F | night | 5% | 15 |
+| Grimer | Route 34 | all day | 10% | 12 / 13 / 15 |
+| Electabuzz | Route 38 | all day | 5% | 16 / 17 / 18 |
+| Chansey | Route 39 | all day | 1% | 15 / 16 / 17 |
+| Larvitar | Dark Cave, Blackthorn side | all day | 5% | 20 / 22 / 25 |
+
+The chance is per wild encounter on that map. New encounters use the normal
+10% shiny rate (Phase 1.8).
+
+### How it fits the encounter tables
+
+A grass or cave table has 7 slots per time of day, with fixed chances of
+30, 30, 20, 10, 5, 4 and 1%, chosen from a number between 1 and 100. Each
+slot has one species and one level. So:
+
+- **The requested rates are exact:** 10% is slot 4, 5% is slot 5, 1% is
+  slot 7.
+- **A slot cannot have a level range.** Where a range was asked for, the
+  levels go from the lowest in the morning to the highest at night; species
+  that only appear at night use a level in the middle of the range.
+- **Misdreavus** is on Burned Tower B1F: at night, 1F's only 5% slot is
+  Magmar's.
+
+When a new species took the only slot of a species on that map at that time,
+the old one moved to a slot that held a duplicate, so every species stays on
+the same map at the same time:
+
+| Map | Moved species | Now | Duplicate it replaced |
+|---|---|---|---|
+| National Park (morning, day) | Caterpie | 4% (was 5%) | Weedle, which keeps 1% |
+| Mt. Mortar entrance | Geodude | 4% (was 5%) | Raticate, which keeps 1% |
+| Route 36 (night) | Vulpix | 5% (was 10%) | Hoothoot, which keeps 30% |
+| Route 37 (night) | Stantler | 4% (was 10%) | Ariados, which keeps 1% |
+| Route 34 | Abra | 4% (was 10%) | Ditto, which keeps 1% (and Route 35) |
+| Route 38 (morning, day) | Tauros | 4% (was 5%) | Miltank, which keeps 1% |
+| Dark Cave, Blackthorn side (morning) | Teddiursa | 4% (was 5%) | Golbat, which keeps 1% |
+| Burned Tower 1F | Zubat | 1% (was 10%) | Raticate, which keeps 4% |
+
+Other replaced slots held a species that had another slot on the same map at
+the same time (Venonat, Meowth, Tauros on Route 39, Ursaring, Wobbuffet,
+Koffing, Rattata).
+
+Snorlax, the Kanto tables, baby Pokémon, trainers and legendaries did not
+change.
+
+### Validation
+
+`tools/qa/tests/t_wild_johto.py` (97 checks):
+
+- `ChooseWildEncounter` was called 4,000 times for each changed map and time
+  of day. A hook reads the slot the game picked; every slot gave the species
+  and level of the table, all 7 slots occurred, and every requested species
+  is at the requested rate, level and time (and absent at other times).
+- Every species that was on a changed map before is still there at the same
+  time of day.
+- On each changed map, the player walked in the grass (or on the cave floor)
+  until a wild battle started; the Pokémon always came from that map's table
+  for the time of day (Slugma and Misdreavus were met this way).
+- The same suite fails 52 checks on the v1.8.0 ROM.
+- Larvitar and Chansey were added to the shiny sampling: 10%.
+
+The sampler draws slots with frequencies of about 30, 26, 18, 11, 7, 6 and
+1.5%. Vanilla maps such as Route 29 give the same numbers, so this comes from
+how the test drives the random number generator (or from the engine) and
+not from this phase; the table rates above are what the game data defines.
+
+**Save compatibility: fully backward compatible — validated.** Only ROM data
+changed; no WRAM or SRAM symbol moved. Saves made with v1.8.0 load, save and
+reload with the same data (full QA run).
 
 
 ## Known limitations

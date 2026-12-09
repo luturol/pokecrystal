@@ -167,6 +167,16 @@ While building this event, two bugs from phase 1 were found and fixed:
 The old man in Pewter City, who gives the Silver Wing in the original game,
 recognizes the one from Cianwood and does not give a second one.
 
+### Phase 1.7.1: more wild Pokémon in Johto
+
+Eleven species can now be caught in Johto before the Elite Four: Pikachu
+(National Park), Clefairy (Mt. Mortar), Houndour (Route 36, night), Murkrow
+(Route 37, night), Slugma and Magmar (Burned Tower), Misdreavus (Burned Tower
+basement, night), Grimer (Route 34), Electabuzz (Route 38), Chansey (Route 39,
+rare) and Larvitar (Dark Cave, Blackthorn side). Every Pokémon that was on
+those maps is still there. Details are in
+[docs/single_player_changes.md](docs/single_player_changes.md#phase-171--more-wild-pokémon-in-johto).
+
 ### Phase 1.8: shiny Pokémon
 
 Shiny Pokémon are much more common. The game still decides it the original
@@ -248,7 +258,7 @@ Saves from earlier versions keep working. Details are in
   It needs PyBoy, installed once in a virtual environment:
 
   ```bash
-  python3 -m venv tools/qa/.venv && tools/qa/.venv/bin/pip install pyboy
+  python3 -m venv tools/qa/.venv && tools/qa/.venv/bin/pip install pyboy pillow
   ```
 - [tools/release](tools/release/make_release.py): builds the IPS patch and
   checksums of a release, for the version in [VERSION](VERSION).

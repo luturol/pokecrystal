@@ -4,6 +4,24 @@ Versions follow the roadmap phases in
 [docs/single_player_changes.md](docs/single_player_changes.md). Every
 version keeps battery saves (`.sav`) from the earlier ones working.
 
+## Unreleased
+
+**Save compatibility: fully backward compatible — validated** (saves from
+1.8.0).
+
+### New
+
+- **More wild Pokémon in Johto before the Elite Four** (Phase 1.7.1):
+  Pikachu, Clefairy, Houndour, Murkrow, Slugma, Magmar, Misdreavus, Grimer,
+  Electabuzz, Chansey and Larvitar. See
+  [docs/single_player_changes.md](docs/single_player_changes.md#phase-171--more-wild-pokémon-in-johto).
+
+### QA
+
+- `t_wild_johto` checks the new encounters; the runner uses the latest tag
+  (including `HEAD` with uncommitted changes) as the save baseline.
+- The QA environment needs Pillow as well as PyBoy.
+
 ## 1.8.0
 
 First tagged release. It contains every phase so far.

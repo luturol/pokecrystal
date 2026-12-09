@@ -288,26 +288,26 @@ JohtoGrassWildMons:
 	db 13, RATTATA
 	db 14, KOFFING
 	db 15, RATTATA
+	db 14, SLUGMA
+	db 15, MAGMAR
+	db 15, RATICATE
 	db 14, ZUBAT
-	db 15, RATTATA
-	db 15, RATICATE
-	db 15, RATICATE
 	; day
 	db 13, RATTATA
 	db 14, KOFFING
 	db 15, RATTATA
+	db 15, SLUGMA
+	db 16, MAGMAR
+	db 15, RATICATE
 	db 14, ZUBAT
-	db 15, RATTATA
-	db 15, RATICATE
-	db 15, RATICATE
 	; nite
 	db 13, RATTATA
 	db 14, KOFFING
 	db 15, RATTATA
+	db 16, SLUGMA
+	db 17, MAGMAR
+	db 15, RATICATE
 	db 14, ZUBAT
-	db 15, RATTATA
-	db 15, RATICATE
-	db 15, RATICATE
 	end_grass_wildmons
 
 	def_grass_wildmons BURNED_TOWER_B1F
@@ -333,7 +333,7 @@ JohtoGrassWildMons:
 	db 14, KOFFING
 	db 16, KOFFING
 	db 15, ZUBAT
-	db 12, KOFFING
+	db 15, MISDREAVUS
 	db 16, KOFFING
 	db 16, WEEZING
 	end_grass_wildmons
@@ -345,23 +345,23 @@ JohtoGrassWildMons:
 	db 12, NIDORAN_F
 	db 14, LEDYBA
 	db 13, PIDGEY
+	db 12, PIKACHU
 	db 10, CATERPIE
-	db 10, WEEDLE
 	db 10, WEEDLE
 	; day
 	db 12, NIDORAN_F
 	db 12, NIDORAN_M
 	db 14, SUNKERN
 	db 13, PIDGEY
+	db 14, PIKACHU
 	db 10, CATERPIE
-	db 10, WEEDLE
 	db 10, WEEDLE
 	; nite
 	db 12, PSYDUCK
 	db 13, HOOTHOOT
 	db 14, SPINARAK
 	db 15, HOOTHOOT
-	db 10, VENONAT
+	db 15, PIKACHU
 	db 12, VENONAT
 	db 12, VENONAT
 	end_grass_wildmons
@@ -597,24 +597,24 @@ JohtoGrassWildMons:
 	db 13, ZUBAT
 	db 14, MACHOP
 	db 13, GOLBAT
+	db 15, CLEFAIRY
 	db 14, GEODUDE
-	db 16, RATICATE
 	db 16, RATICATE
 	; day
 	db 14, RATTATA
 	db 13, ZUBAT
 	db 14, MACHOP
 	db 13, GOLBAT
+	db 16, CLEFAIRY
 	db 14, GEODUDE
-	db 16, RATICATE
 	db 16, RATICATE
 	; nite
 	db 14, RATTATA
 	db 13, ZUBAT
 	db 14, MARILL
 	db 13, GOLBAT
+	db 18, CLEFAIRY
 	db 14, GEODUDE
-	db 16, RATICATE
 	db 16, RATICATE
 	end_grass_wildmons
 
@@ -1213,15 +1213,15 @@ JohtoGrassWildMons:
 	db 23, ZUBAT
 	db 25, GRAVELER
 	db 25, URSARING
+	db 20, LARVITAR
 	db 20, TEDDIURSA
-	db 23, GOLBAT
 	db 23, GOLBAT
 	; day
 	db 23, GEODUDE
 	db 23, ZUBAT
 	db 25, GRAVELER
 	db 25, URSARING
-	db 30, URSARING
+	db 22, LARVITAR
 	db 23, GOLBAT
 	db 23, GOLBAT
 	; nite
@@ -1229,7 +1229,7 @@ JohtoGrassWildMons:
 	db 23, ZUBAT
 	db 25, GRAVELER
 	db 20, WOBBUFFET
-	db 25, WOBBUFFET
+	db 25, LARVITAR
 	db 23, GOLBAT
 	db 23, GOLBAT
 	end_grass_wildmons
@@ -1380,25 +1380,25 @@ JohtoGrassWildMons:
 	db 10, SNUBBULL
 	db 11, RATTATA
 	db 12, PIDGEY
-	db 10, ABRA
+	db 12, GRIMER
 	db 12, JIGGLYPUFF
-	db 10, DITTO
+	db 10, ABRA
 	db 10, DITTO
 	; day
 	db 10, SNUBBULL
 	db 11, RATTATA
 	db 12, PIDGEY
-	db 10, ABRA
+	db 13, GRIMER
 	db 12, JIGGLYPUFF
-	db 10, DITTO
+	db 10, ABRA
 	db 10, DITTO
 	; nite
 	db 12, DROWZEE
 	db 11, RATTATA
 	db 12, HOOTHOOT
-	db 10, ABRA
+	db 15, GRIMER
 	db 12, JIGGLYPUFF
-	db 10, DITTO
+	db 10, ABRA
 	db 10, DITTO
 	end_grass_wildmons
 
@@ -1452,8 +1452,8 @@ JohtoGrassWildMons:
 	db 4, SPINARAK
 	db 4, HOOTHOOT
 	db 5, BELLSPROUT
+	db 14, HOUNDOUR
 	db 5, VULPIX
-	db 5, HOOTHOOT
 	db 5, GASTLY
 	db 5, GASTLY
 	end_grass_wildmons
@@ -1480,9 +1480,9 @@ JohtoGrassWildMons:
 	db 13, SPINARAK
 	db 14, VULPIX
 	db 15, HOOTHOOT
-	db 16, STANTLER
+	db 16, MURKROW
 	db 15, NOCTOWL
-	db 15, ARIADOS
+	db 16, STANTLER
 	db 15, ARIADOS
 	end_grass_wildmons
 
@@ -1493,23 +1493,23 @@ JohtoGrassWildMons:
 	db 16, RATICATE
 	db 16, MAGNEMITE
 	db 16, PIDGEOTTO
+	db 16, ELECTABUZZ
 	db 13, TAUROS
-	db 13, MILTANK
 	db 13, MILTANK
 	; day
 	db 16, RATTATA
 	db 16, RATICATE
 	db 16, MAGNEMITE
 	db 16, PIDGEOTTO
+	db 17, ELECTABUZZ
 	db 13, TAUROS
-	db 13, MILTANK
 	db 13, MILTANK
 	; nite
 	db 16, MEOWTH
 	db 16, RATICATE
 	db 16, MAGNEMITE
 	db 16, NOCTOWL
-	db 16, MEOWTH
+	db 18, ELECTABUZZ
 	db 16, MEOWTH
 	db 16, MEOWTH
 	end_grass_wildmons
@@ -1523,7 +1523,7 @@ JohtoGrassWildMons:
 	db 16, PIDGEOTTO
 	db 15, MILTANK
 	db 15, TAUROS
-	db 15, TAUROS
+	db 15, CHANSEY
 	; day
 	db 16, RATTATA
 	db 16, RATICATE
@@ -1531,7 +1531,7 @@ JohtoGrassWildMons:
 	db 16, PIDGEOTTO
 	db 15, MILTANK
 	db 15, TAUROS
-	db 15, TAUROS
+	db 16, CHANSEY
 	; nite
 	db 16, MEOWTH
 	db 16, RATICATE
@@ -1539,7 +1539,7 @@ JohtoGrassWildMons:
 	db 16, NOCTOWL
 	db 18, MEOWTH
 	db 18, MEOWTH
-	db 18, MEOWTH
+	db 17, CHANSEY
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_42

@@ -18,7 +18,7 @@ TESTS = os.path.join(QA, 'tests')
 
 # Shiny contexts, sampled in four groups so they run in parallel.
 SHINY_GROUPS = [
-    'wild_pidgey,wild_bulbasaur,wild_fish_magikarp,wild_tree_aipom,wild_contest_scyther,static_snorlax',
+    'wild_pidgey,wild_bulbasaur,wild_fish_magikarp,wild_tree_aipom,wild_contest_scyther,static_snorlax,wild_larvitar,wild_chansey',
     'legend_suicune,legend_hooh,legend_mewtwo,legend_celebi,roaming_init',
     'gift_eevee,starter_chikorita,gift_box_eevee,oddegg,red_gyarados',
     'breed_ditto_pidgey,breed_shinyditto_pidgey,breed_pidgey_shinyfather',
@@ -55,6 +55,7 @@ SUITES = {
     't_realistic':      ('t_realistic.py', [], "P1 Day-Care and King's Rock in real play"),
     't_ai':             ('t_ai.py', [], 'P2 trainer AI'),
     't_vis':            ('t_vis.py', [], 'P2 visual and audio'),
+    't_wild_johto':     ('t_wild_johto.py', [], 'Phase 1.7.1 extra Johto wild encounters'),
     't_roam_shiny':     ('t_roam_shiny.py', [], 'Phase 1.8 roaming shininess persists'),
     't_saves':          ('t_saves.py', [], 'Saves: baseline upgrade, corruption, power cut'),
     't_compat_shiny':   ('t_compat_shiny.py', [], 'Saves: DVs, Eggs and roamers after an upgrade'),
@@ -90,8 +91,10 @@ def resolve_baseline(ref):
     if ref == 'none':
         return None
     if ref == 'auto':
-        r = git('describe', '--tags', '--abbrev=0', 'HEAD^')
-        ref = r.stdout.strip() if r.returncode == 0 else 'HEAD~1'
+        # uncommitted changes: the release to stay compatible with may be HEAD itself
+        dirty = git('status', '--porcelain', '--untracked-files=no').stdout.strip()
+        r = git('describe', '--tags', '--abbrev=0', 'HEAD' if dirty else 'HEAD^')
+        ref = r.stdout.strip() if r.returncode == 0 else ('HEAD' if dirty else 'HEAD~1')
     r = git('rev-parse', '--short', ref)
     if r.returncode != 0:
         sys.exit(f'unknown baseline {ref}')
@@ -153,8 +156,8 @@ def main():
     ap.add_argument('--list', action='store_true', help='list the suites and exit')
     ap.add_argument('--no-build', action='store_true', help='test the pokecrystal.gbc already built')
     ap.add_argument('--baseline', default='auto',
-                    help='git ref of the release whose saves must keep working (default: latest tag '
-                         'before HEAD, else HEAD~1; "none" skips the save upgrade suites)')
+                    help='git ref of the release whose saves must keep working (default: latest tag, '
+                         'including HEAD when the tree has uncommitted changes; "none" skips the save suites)')
     ap.add_argument('--samples', default='20000', help='Pokemon generated per shiny context (default 20000)')
     ap.add_argument('-j', '--jobs', type=int, default=max(1, (os.cpu_count() or 2) - 2))
     ap.add_argument('--timeout', type=int, default=1800, help='seconds per suite')

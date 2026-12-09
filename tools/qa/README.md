@@ -7,14 +7,14 @@ rates, and save compatibility with the previous release.
 
 ## Setup (once)
 
-Python 3.9 or newer with PyBoy. The runner looks for `tools/qa/.venv` first:
+Python 3.9 or newer with PyBoy and Pillow (for screenshots). The runner looks for `tools/qa/.venv` first:
 
 ```bash
 python3 -m venv tools/qa/.venv
 ```
 
 ```bash
-tools/qa/.venv/bin/pip install pyboy
+tools/qa/.venv/bin/pip install pyboy pillow
 ```
 
 Another Python can be used with `--python` or the `QA_PYTHON` variable.
@@ -29,7 +29,7 @@ python3 tools/qa/run.py
 ```
 
 This builds the ROM, boots it to the overworld, builds the baseline ROM (the
-latest git tag before `HEAD`, or `HEAD~1` when there is none), and runs every
+latest git tag, including `HEAD` when the working tree has uncommitted changes; `HEAD` or `HEAD~1` when there is no tag), and runs every
 suite in parallel. It takes about 10 minutes on a 12-core machine. The exit
 code is 0 only if every suite passes.
 
