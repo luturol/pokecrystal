@@ -25,18 +25,26 @@ version keeps battery saves (`.sav`) from the earlier ones working.
   movesets, held items and slightly larger parties. See
   [docs/KANTO_TRAINERS.md](docs/KANTO_TRAINERS.md).
 - **Kanto gyms** (Phase 1.8.2): the eight Kanto Gym Leaders have six
-  Pokémon of their type, aces at levels 65–70 (Blue 70), and the gym
-  trainers are levels 56–64 with held items. Red is unchanged. See
+  Pokémon of their type, aces at levels 57–70 (57–61 for the gyms open on
+  arrival, after Phase 1.8.4; Blue 70), and the gym trainers sit 3–7
+  levels below their leader with held items. Red is unchanged. See
   [docs/KANTO_GYMS.md](docs/KANTO_GYMS.md).
 
 - **Elite Four rematch** (Phase 1.8.3): with all 16 badges, the Elite Four
   and Lance use six-Pokémon teams at levels 68–77; repeatable, and existing
   saves with 16 badges qualify automatically.
 
+- **Difficulty curve** (Phase 1.8.4): the gyms open on arrival in Kanto
+  (Lt. Surge, Misty, Erika, Sabrina) now have aces at 57–61 instead of
+  65–67, after real-battle tests showed a spike there. See
+  [docs/BALANCE.md](docs/BALANCE.md).
+
 ### QA
 
 - `t_kanto_gyms` checks the gym parties, the ROM data and two real battles
   in Pewter Gym (Camper Jerry and Brock).
+- `t_balance` (slow, `--slow`) plays real battles with legitimate teams;
+  the trainer generators are deterministic.
 - `t_elite_four` plays three full League challenges (15 badges, 16 badges,
   16 again) and checks the teams and the Hall of Fame.
 - `t_kanto_trainers` checks the rebalanced parties, the ROM data and three

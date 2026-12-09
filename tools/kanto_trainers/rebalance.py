@@ -159,7 +159,8 @@ def score(m, sp):
 def moveset(sp, level):
     """Up to 4 legal moves: STAB, coverage of new types, one status move."""
     legal = legal_moves(sp, level)
-    dmg = sorted((m for m in legal if score(m, sp) > 0), key=lambda m: -score(m, sp))
+    # ties broken by name: iterating a set is not stable between runs (Phase 1.8.4)
+    dmg = sorted((m for m in legal if score(m, sp) > 0), key=lambda m: (-score(m, sp), m))
     chosen, types = [], set()
     def add(m): chosen.append(m); types.add(MOVES[m]['type'])
     for t in BASE[sp]['types']:                       # best move of each own type

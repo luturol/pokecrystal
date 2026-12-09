@@ -1,7 +1,8 @@
 # Phase 1.8.2: Kanto gyms.
 # 1. Data: only the Kanto gym parties changed against the Phase 1.8.1 data
 #    (Red, the Elite Four, the rival and Johto untouched); leaders have six
-#    Pokemon with the ace at the target level (65-70, above every Kanto route
+#    Pokemon with the ace at the target level (above every Kanto route reachable
+#    before that gym, Phase 1.8.4; was: above every Kanto route
 #    trainer), of the gym's type (Blue excepted); gym trainers sit 3-8 levels
 #    below their leader; every move is legal and every Pokemon evolved.
 # 2. ROM: ReadTrainerParty loads each rebalanced party exactly as written.
@@ -50,7 +51,13 @@ changed={k for k in cur if k in old and cur[k]['text']!=old[k]['text']}
 check('only Kanto gym and route trainers changed (Red, Elite Four, rival, Johto untouched)',changed<=tkeys|route_keys and set(old)<=set(cur) and tkeys<=changed,f'other={sorted(changed-tkeys-route_keys)[:5]} unchanged gyms={sorted(tkeys-changed)[:5]}')
 red=[k for k in cur if k[0]=='RED']
 check('Red is unchanged',red and all(cur[k]['text']==old[k]['text'] for k in red),red)
-route_max=max(x['level'] for k in route_keys for x in cur[k]['mons'])
+ORDER=['early','intermediate','advanced']
+def route_max_before(mapname):
+  # strongest route trainer reachable before this gym (Phase 1.8.4 tiers)
+  tiers=ORDER[:ORDER.index(G.ROUTE_TIER_BEFORE[mapname])+1]
+  maps=[m for m,(t,_,_) in RB_.ROUTES.items() if t in tiers]
+  ks=[(c,RB_.CLASS_IDS[c].index(t)+1) for m in maps for c,t in re.findall(r'^\s*trainer (\w+), (\w+),',open(f'{ROOT}/maps/{m}.asm').read(),re.M)]
+  return max(x['level'] for k in ks for x in cur[k]['mons'])
 for mapname,role,typ,ace,cls,n,tid in targets:
   b=cur[(cls,n)]; lv=[x['level'] for x in b['mons']]
   bad_moves=[(x['species'],m) for x in b['mons'] for m in x['moves'] if m!='NO_MOVE' and m not in RB_.legal_moves(x['species'],x['level'])]
@@ -59,8 +66,9 @@ for mapname,role,typ,ace,cls,n,tid in targets:
   ok=not bad_moves and not unevolved and len(items)==len(lv) and all(len([m for m in x['moves'] if m!='NO_MOVE'])>=2 for x in b['mons'])
   if role=='leader':
     offtype=[x['species'] for x in b['mons'] if typ and typ not in RB_.BASE[x['species']]['types']]
-    ok=ok and len(lv)==6 and lv[-1]==ace==max(lv) and ace>route_max and min(lv)>=ace-5 and not offtype
-    detail=f'levels={lv} off-type={offtype}'
+    rmax=route_max_before(mapname)
+    ok=ok and len(lv)==6 and lv[-1]==ace==max(lv) and ace>rmax and min(lv)>=ace-5 and not offtype
+    detail=f'levels={lv} routes reachable before: up to {rmax} off-type={offtype}'
   else:
     newmons=b['mons'][:len(b['mons'])-len(old[(cls,n)]['mons'])]
     offtype=[x['species'] for x in newmons if typ and typ not in RB_.BASE[x['species']]['types']]

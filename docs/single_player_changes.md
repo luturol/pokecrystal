@@ -28,6 +28,7 @@ keeping the original Generation II feel.
 | 1.8.1 | Kanto route trainers rebalanced for after the Elite Four ([KANTO_TRAINERS.md](KANTO_TRAINERS.md)) | Done |
 | 1.8.2 | Kanto gyms rebalanced above the route trainers ([KANTO_GYMS.md](KANTO_GYMS.md)) | Done |
 | 1.8.3 | Elite Four rematch teams after all 16 badges | Done |
+| 1.8.4 | Post-Elite Four difficulty curve validated; early Kanto gyms lowered ([BALANCE.md](BALANCE.md)) | Done |
 
 
 ## Phase 1 — Obtainable species
@@ -742,6 +743,31 @@ SRAM symbol moved, no event flag was added; trainer IDs only exist in the
 ROM.
 
 
+## Phase 1.8.4 — Difficulty curve after the Elite Four
+
+A check of the whole post-Elite Four progression (Kanto routes, Kanto gyms,
+Elite Four rematch, Red) with an experience model and real battles in the
+emulator with ordinary teams. The full report, with every number, is in
+[BALANCE.md](BALANCE.md).
+
+- **Found:** the four gyms open as soon as the player arrives in Kanto
+  (Vermilion, Cerulean, Celadon, Saffron) had aces at 65–67, while a team
+  arriving there is around level 51–54. Sabrina won 0 of 6 test battles and
+  Lt. Surge and Misty 4 of 6.
+- **Changed:** their leaders to aces 57–61 (Lt. Surge 59, Misty 57, Erika 60,
+  Sabrina 61) with their 15 gym trainers; now 5–6 of 6 battles are won.
+  Everything else was checked and kept: Janine, Brock, Blaine and Blue, the
+  route trainers, the Elite Four rematch and Red.
+- **Fixed in the tools:** the trainer generators gave different moves on
+  equal scores from one run to the next; they are now deterministic, and the
+  gym generator can rewrite only some gyms.
+- **Kept as a limitation:** the Elite Four rematch is meant as endgame content
+  and needs a team around level 65–70.
+
+**Save compatibility: fully backward compatible — validated.** Only trainer
+party data changed.
+
+
 ## Known limitations
 
 - Because sell prices are half the new base prices, held items found on wild
@@ -763,6 +789,10 @@ The full before/after list, with Pokémon, levels, moves, items and
 experience, is in [KANTO_GYMS.md](KANTO_GYMS.md).
 
 ### Leaders
+
+Phase 1.8.4 lowered the four gyms open on arrival in Kanto: Lt. Surge
+54–59, Misty 52–57, Erika 55–60, Sabrina 56–61 (see [BALANCE.md](BALANCE.md)).
+The table below shows Phase 1.8.2.
 
 | Leader | Type | Before | After |
 |---|---|---|---|

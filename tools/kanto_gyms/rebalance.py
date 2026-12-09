@@ -4,8 +4,12 @@
     python3 tools/kanto_gyms/rebalance.py          # rewrite their parties
     python3 tools/kanto_gyms/rebalance.py --check  # only print the plan
 
-Leaders' aces sit at levels 65-70, above every Kanto route trainer (45-63,
-Phase 1.8.1), so the gyms can be fought in any order. Each leader keeps a
+Leaders' aces follow when each gym can be reached (Phase 1.8.4, see
+docs/BALANCE.md): the gyms open on arrival in Kanto (Vermilion, Cerulean,
+Celadon, Saffron) 57-61 (Misty 57, see docs/BALANCE.md); Fuchsia 67, Pewter and Cinnabar 68-69 and Viridian
+(7 badges) 70, as in Phase 1.8.2.
+Each ace sits above every route trainer reachable before that gym, so the
+gyms can still be fought in any order. Each leader keeps a
 six-Pokemon team of their type (Blue keeps his mixed team); gym trainers sit
 3-8 levels below their leader and gain at most one Pokemon of the gym's type.
 Red, the Elite Four and the rival are not touched. Species, moves and items
@@ -22,14 +26,17 @@ R = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(R)
 
 AUDIT = os.path.join(R.ROOT, 'docs', 'KANTO_GYMS.md')
 # gym map -> (type, leader, leader ace level, leader team in order, ace last)
+# Before Phase 1.8.4 every ace was 65-70; see docs/BALANCE.md for the evidence.
+ROUTE_TIER_BEFORE = {'VermilionGym': 'early', 'CeruleanGym': 'early', 'CeladonGym': 'early', 'SaffronGym': 'early',
+                     'FuchsiaGym': 'intermediate', 'PewterGym': 'advanced', 'SeafoamGym': 'advanced', 'ViridianGym': 'advanced'}
 GYMS = OrderedDict([
-    ('VermilionGym', ('ELECTRIC', ('LT_SURGE', 'LT_SURGE1'), 65,
+    ('VermilionGym', ('ELECTRIC', ('LT_SURGE', 'LT_SURGE1'), 59,
                       ['ELECTRODE', 'MAGNETON', 'AMPHAROS', 'JOLTEON', 'RAICHU', 'ELECTABUZZ'])),
-    ('CeruleanGym',  ('WATER', ('MISTY', 'MISTY1'), 65,
+    ('CeruleanGym',  ('WATER', ('MISTY', 'MISTY1'), 57,
                       ['GOLDUCK', 'QUAGSIRE', 'VAPOREON', 'LAPRAS', 'KINGDRA', 'STARMIE'])),
-    ('CeladonGym',   ('GRASS', ('ERIKA', 'ERIKA1'), 66,
+    ('CeladonGym',   ('GRASS', ('ERIKA', 'ERIKA1'), 60,
                       ['TANGELA', 'JUMPLUFF', 'EXEGGUTOR', 'VILEPLUME', 'VICTREEBEL', 'BELLOSSOM'])),
-    ('SaffronGym',   ('PSYCHIC_TYPE', ('SABRINA', 'SABRINA1'), 67,
+    ('SaffronGym',   ('PSYCHIC_TYPE', ('SABRINA', 'SABRINA1'), 61,
                       ['HYPNO', 'GIRAFARIG', 'MR__MIME', 'SLOWBRO', 'ESPEON', 'ALAKAZAM'])),
     ('FuchsiaGym',   ('POISON', ('JANINE', 'JANINE1'), 67,
                       ['ARIADOS', 'VENOMOTH', 'NIDOKING', 'WEEZING', 'MUK', 'CROBAT'])),
@@ -111,16 +118,35 @@ def audit(ps):
     return '\n'.join(o)
 
 
+def actual(text, t):
+    """The party of t as written in text (for the audit)."""
+    n = R.CLASS_IDS[t['cls']].index(t['tid']) + 1
+    m = re.search(rf'\t; {t["cls"]} \({n}\)\n\tdb "[^"]*@", (\w+)\n(.*?)\tdb -1 ; end\n', text, re.S)
+    out = []
+    for l in m.group(2).strip('\n').split('\n'):
+        f = [x.strip() for x in l.strip()[3:].split(',')]
+        items = m.group(1) == 'TRAINERTYPE_ITEM_MOVES'
+        out.append(dict(level=int(f[0]), species=f[1], item=f[2] if items else 'NO_ITEM', moves=f[3:7] if items else f[2:6]))
+    return out
+
+
 if __name__ == '__main__':
+    # --gyms=VermilionGym,...: rewrite only these gyms and keep the others as
+    # they are in data/trainers/parties.asm (Phase 1.8.4 changed only the
+    # four gyms open on arrival).
+    only = next((a.split('=', 1)[1].split(',') for a in sys.argv if a.startswith('--gyms=')), None)
     ps = plan()
     if '--check' in sys.argv:
         for t in ps: print(t['map'], t['cls'], t['name'], [(x['species'], x['level'], x['item'], x['moves']) for x in t['after']])
         sys.exit(0)
     new = open(R.PARTIES).read()
     for t in ps:
+        if only and t['map'] not in only: continue
         n = R.CLASS_IDS[t['cls']].index(t['tid']) + 1
         new, k = re.subn(rf'\t; {t["cls"]} \({n}\)\n.*?\tdb -1 ; end\n', lambda _: R.render(t), new, count=1, flags=re.S)
         assert k == 1, (t['cls'], n)
     open(R.PARTIES, 'w').write(new)
+    for t in ps: t['after'] = actual(new, t)   # the audit shows what the ROM really contains
     open(AUDIT, 'w').write(audit(ps) + '\n')
-    print(f'{len(ps)} trainers rewritten; audit in {os.path.relpath(AUDIT, R.ROOT)}')
+    n = sum(1 for t in ps if not only or t['map'] in only)
+    print(f'{n} trainers rewritten; audit in {os.path.relpath(AUDIT, R.ROOT)}')

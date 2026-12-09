@@ -64,6 +64,9 @@ SUITES = {
     't_saves':          ('t_saves.py', [], 'Saves: baseline upgrade, corruption, power cut'),
     't_compat_shiny':   ('t_compat_shiny.py', [], 'Saves: DVs, Eggs and roamers after an upgrade'),
 }
+# Slow suites run only with --slow or when named with --only.
+SLOW = {'t_balance'}
+SUITES['t_balance'] = ('t_balance.py', ['', '1'], 'Phase 1.8.4 gameplay balance: real battles with legitimate teams (slow)')
 for i, g in enumerate(SHINY_GROUPS, 1):
     SUITES[f't_shiny{i}'] = ('t_shiny.py', [g, 'N', str(i)], 'Phase 1.8 shiny rates')
 
@@ -159,6 +162,7 @@ def main():
     ap.add_argument('--only', nargs='+', metavar='SUITE', help='run these suites only')
     ap.add_argument('--list', action='store_true', help='list the suites and exit')
     ap.add_argument('--no-build', action='store_true', help='test the pokecrystal.gbc already built')
+    ap.add_argument('--slow', action='store_true', help='also run the slow suites (t_balance, about 10 minutes)')
     ap.add_argument('--baseline', default='auto',
                     help='git ref of the release whose saves must keep working (default: latest tag, '
                          'including HEAD when the tree has uncommitted changes; "none" skips the save suites)')
@@ -170,9 +174,9 @@ def main():
     ap.add_argument('--out', default=os.path.join(QA, 'out'))
     a = ap.parse_args()
     if a.list:
-        for n, (_, _, area) in SUITES.items(): print(f'{n:18} {area}')
+        for n, (_, _, area) in SUITES.items(): print(f'{n:18} {area}' + ('  [slow]' if n in SLOW else ''))
         return 0
-    names = a.only or list(SUITES)
+    names = a.only or [n for n in SUITES if a.slow or n not in SLOW]
     for n in names:
         if n not in SUITES: sys.exit(f'unknown suite {n} (see --list)')
     if subprocess.run([a.python, '-c', 'import pyboy'], capture_output=True).returncode != 0:

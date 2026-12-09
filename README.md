@@ -263,9 +263,11 @@ is listed in [docs/KANTO_TRAINERS.md](docs/KANTO_TRAINERS.md).
 
 ### Phase 1.8.2: Kanto gyms
 
-The eight Kanto Gym Leaders now have six Pokémon of their type at levels
-60–70 (Lt. Surge and Misty 65 up to Blue 70), above every Kanto route
-trainer, and the trainers inside the gyms are levels 56–64 with held items.
+The eight Kanto Gym Leaders now have six Pokémon of their type, each above
+the route trainers you can meet before reaching their gym: aces at 57–61 for
+the gyms open on arrival (Phase 1.8.4) and 67–70 for Janine, Brock, Blaine and
+Blue. The trainers inside the gyms are 3–7 levels below their leader, with
+held items.
 Red did not change. Every gym is listed in
 [docs/KANTO_GYMS.md](docs/KANTO_GYMS.md).
 
@@ -276,6 +278,14 @@ at levels 68–77, with held items and full movesets, and Kingdra on Lance's
 team. The rematch can be repeated, and saves that already have 16 badges get
 it automatically. Before 16 badges, the League is unchanged. Teams are listed
 in [docs/single_player_changes.md](docs/single_player_changes.md#phase-183--elite-four-rematch).
+
+### Phase 1.8.4: difficulty curve after the Elite Four
+
+The whole Kanto progression was checked with real battles using ordinary
+teams. The four gyms open as soon as you arrive in Kanto (Lt. Surge, Misty,
+Erika, Sabrina) were too strong for that point and now have aces at levels
+57–61; the other gyms, the route trainers, the Elite Four rematch and Red did
+not change. The report is in [docs/BALANCE.md](docs/BALANCE.md).
 
 ### Not done yet
 
