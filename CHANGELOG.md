@@ -15,6 +15,10 @@ version keeps battery saves (`.sav`) from the earlier ones working.
   Pikachu, Clefairy, Houndour, Murkrow, Slugma, Magmar, Misdreavus, Grimer,
   Electabuzz, Chansey and Larvitar. See
   [docs/single_player_changes.md](docs/single_player_changes.md#phase-171--more-wild-pokémon-in-johto).
+- **Baby Pokémon in the wild** (Phase 1.7.2): Pichu, Cleffa, Igglybuff,
+  Togepi, Tyrogue, Smoochum, Elekid and Magby in Johto before the Elite
+  Four. See
+  [docs/single_player_changes.md](docs/single_player_changes.md#phase-172--baby-pokémon-in-the-wild).
 
 ### QA
 

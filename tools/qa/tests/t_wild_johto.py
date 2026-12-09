@@ -1,4 +1,4 @@
-# Phase 1.7.1: extra Johto wild encounters.
+# Phases 1.7.1 and 1.7.2: extra Johto wild encounters, including baby Pokemon.
 # 1. Sampling: ChooseWildEncounter (the game's own routine) is called many
 #    times per map and time of day; the species/level distribution must match
 #    data/wild/johto_grass.asm, and the requested species, rates, levels and
@@ -38,7 +38,16 @@ SPEC=[('NATIONAL_PARK','all','PIKACHU',5,(12,14,15)),
       ('BURNED_TOWER_1F','all','MAGMAR',5,(15,16,17)),
       ('ROUTE_39','all','CHANSEY',1,(15,16,17)),
       ('DARK_CAVE_BLACKTHORN_ENTRANCE','all','LARVITAR',5,(20,22,25)),
-      ('BURNED_TOWER_B1F','nite','MISDREAVUS',5,(15,))]
+      ('BURNED_TOWER_B1F','nite','MISDREAVUS',5,(15,)),
+      # Phase 1.7.2: baby Pokemon (rate per time of day where it differs)
+      ('ROUTE_36','all','PICHU',5,(5,6,8)),
+      ('MOUNT_MORTAR_1F_INSIDE','all','CLEFFA',5,(5,6,8)),
+      ('ROUTE_34','all','IGGLYBUFF',5,(5,6,8)),
+      ('ROUTE_35','all','TOGEPI',5,(5,6,8)),
+      ('MOUNT_MORTAR_B1F','all','TYROGUE',5,(10,11,12)),
+      ('ICE_PATH_1F','all','SMOOCHUM',5,(15,16,18)),
+      ('ROUTE_39','all','ELEKID',5,(10,11,12)),
+      ('BURNED_TOWER_B1F','all','MAGBY',(5,5,4),(10,11,12))]
 MAPS_MOD=sorted({s[0] for s in SPEC})
 import os
 if os.environ.get('QA_WILD_MAPS'): MAPS_MOD=os.environ['QA_WILD_MAPS'].split(',')
@@ -99,21 +108,33 @@ for mapc,times,sp,rate,lv in SPEC:
     seen=sum(v for k,v in OBS[(mapc,t)].items() if k[1]==sp)
     if times=='all' or times==t:
       want_lv=lv[TIMES.index(t)] if len(lv)>1 else lv[0]
-      check(f'{sp} on {mapc} at {t}: {rate}%, level {want_lv}',got==rate and levels==[want_lv] and seen>0,f'table rate {got}%, levels {levels}, met {seen}/{N} in sampling')
+      want=rate[TIMES.index(t)] if isinstance(rate,tuple) else rate
+      check(f'{sp} on {mapc} at {t}: {want}%, level {want_lv}',got==want and levels==[want_lv] and seen>0,f'table rate {got}%, levels {levels}, met {seen}/{N} in sampling')
     else:
       check(f'{sp} not on {mapc} at {t}',got==0 and seen==0,f'table rate {got}%, met {seen}/{N}')
 # every species of the original tables is still on the same map at the same time
 ORIG={'NATIONAL_PARK':{'morn':['CATERPIE','WEEDLE'],'day':['CATERPIE','WEEDLE'],'nite':['VENONAT']},
       'MOUNT_MORTAR_1F_OUTSIDE':{t:['GEODUDE','RATICATE'] for t in TIMES},
       'ROUTE_36':{'nite':['VULPIX','HOOTHOOT','GASTLY']},'ROUTE_37':{'nite':['STANTLER','ARIADOS']},
-      'BURNED_TOWER_1F':{t:['ZUBAT','RATTATA','RATICATE'] for t in TIMES},'BURNED_TOWER_B1F':{'nite':['KOFFING']},
-      'ROUTE_34':{t:['ABRA','DITTO'] for t in TIMES},'ROUTE_38':{'morn':['TAUROS','MILTANK'],'day':['TAUROS','MILTANK'],'nite':['MEOWTH']},
-      'ROUTE_39':{'morn':['TAUROS'],'day':['TAUROS'],'nite':['MEOWTH']},
+      'BURNED_TOWER_1F':{t:['ZUBAT','RATTATA','RATICATE'] for t in TIMES},'BURNED_TOWER_B1F':{t:['KOFFING'] for t in TIMES},
+      'ROUTE_34':{t:['JIGGLYPUFF','DITTO'] for t in TIMES},'ROUTE_38':{'morn':['TAUROS','MILTANK'],'day':['TAUROS','MILTANK'],'nite':['MEOWTH']},
+      'ROUTE_39':{'morn':['MILTANK'],'day':['MILTANK'],'nite':['MEOWTH']},
+      'ROUTE_35':{t:['ABRA','DITTO','YANMA'] for t in TIMES},
+      'MOUNT_MORTAR_1F_INSIDE':{'morn':['ZUBAT','GOLBAT'],'day':['ZUBAT','GOLBAT'],'nite':['MARILL','GOLBAT']},
+      'MOUNT_MORTAR_B1F':{t:['GEODUDE','RATICATE'] for t in TIMES},'ICE_PATH_1F':{t:['GOLBAT'] for t in TIMES},
       'DARK_CAVE_BLACKTHORN_ENTRANCE':{'morn':['TEDDIURSA','GOLBAT'],'day':['URSARING'],'nite':['WOBBUFFET']}}
 for mapc,d in ORIG.items():
   for t,sps in d.items():
     have={k[1] for k in OBS[(mapc,t)]}
     check(f'{mapc} {t}: displaced species still appear',all(s in have for s in sps),f'missing={[s for s in sps if s not in have]}')
+
+# no species that was in Johto's grass and cave tables in the baseline release is lost
+import os
+base_rom=os.environ.get('QA_BASE_ROM')
+if base_rom and os.path.exists(os.path.join(os.path.dirname(base_rom),'data','wild','johto_grass.asm')):
+  def species(path): return {m.group(1) for m in re.finditer(r'\tdb \d+, (\w+)\n',open(path).read())}
+  lost=species(os.path.join(os.path.dirname(base_rom),'data','wild','johto_grass.asm'))-species(f'{ROOT}/data/wild/johto_grass.asm')
+  check('every species of the baseline Johto tables is still in a Johto table',not lost,f'lost={sorted(lost)}')
 
 # ---- 2. real play: walk until a wild battle starts
 import os
@@ -129,7 +150,9 @@ WALK={'NATIONAL_PARK':('NationalPark','park',True),'MOUNT_MORTAR_1F_OUTSIDE':('M
       'ROUTE_36':('Route36','johto',True),'ROUTE_37':('Route37','johto',True),'BURNED_TOWER_1F':('BurnedTower1F','tower',False),
       'BURNED_TOWER_B1F':('BurnedTowerB1F','cave',False),'ROUTE_34':('Route34','johto_modern',True),
       'ROUTE_38':('Route38','johto',True),'ROUTE_39':('Route39','johto',True),
-      'DARK_CAVE_BLACKTHORN_ENTRANCE':('DarkCaveBlackthornEntrance','dark_cave',False)}
+      'DARK_CAVE_BLACKTHORN_ENTRANCE':('DarkCaveBlackthornEntrance','dark_cave',False),
+      'ROUTE_35':('Route35','johto',True),'MOUNT_MORTAR_1F_INSIDE':('MountMortar1FInside','dark_cave',False),
+      'MOUNT_MORTAR_B1F':('MountMortarB1F','dark_cave',False),'ICE_PATH_1F':('IcePath1F','ice_path',False)}
 for mapc in MAPS_MOD:
   t='nite' if mapc in ('ROUTE_36','ROUTE_37','BURNED_TOWER_B1F') else 'day'
   name,ts,grass=WALK[mapc]; cands=steps(name,ts,grass); R.shuffle(cands); met=None; tried=0

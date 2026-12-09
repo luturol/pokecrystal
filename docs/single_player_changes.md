@@ -16,6 +16,7 @@ keeping the original Generation II feel.
 | 1.6 | Mew event on Cinnabar Island; all 251 Pokémon obtainable | Done |
 | 1.7 | All five Johto legendaries before the Elite Four; Silver Wing side quest in Cianwood | Done |
 | 1.7.1 | Eleven more species in Johto's wild before the Elite Four | Done |
+| 1.7.2 | The eight baby Pokémon in Johto's wild before the Elite Four | Done |
 | 1.5.1 | P0: engine stability and save integrity (inherited bugs, see [UPSTREAM_BUG_AUDIT.md](UPSTREAM_BUG_AUDIT.md)) | Done; save shutoff fix blocked pending approval |
 | 1.5.2 | P1: capture and Poké Ball fixes | Done |
 | 1.5.3 | P1: battle engine and held item fixes | Done; Battle Tower Spikes deferred |
@@ -448,6 +449,83 @@ not from this phase; the table rates above are what the game data defines.
 **Save compatibility: fully backward compatible — validated.** Only ROM data
 changed; no WRAM or SRAM symbol moved. Saves made with v1.8.0 load, save and
 reload with the same data (full QA run).
+
+
+## Phase 1.7.2 — Baby Pokémon in the wild
+
+The eight Generation II baby Pokémon can be caught in Johto before the
+Elite Four, as an alternative to breeding, the Odd Egg and the gift Eggs
+(which did not change). Only `data/wild/johto_grass.asm` changed, with the
+same method as Phase 1.7.1: one slot per species, displaced species moved to
+a duplicate slot.
+
+| Pokémon | Map | Chance | Level (morning / day / night) | Requested |
+|---|---|---:|---|---|
+| Pichu | Route 36 | 5% | 5 / 6 / 8 | National Park |
+| Cleffa | Mt. Mortar 1F, inside (`MOUNT_MORTAR_1F_INSIDE`) | 5% | 5 / 6 / 8 | Mt. Mortar |
+| Igglybuff | Route 34 | 5% | 5 / 6 / 8 | Route 34 |
+| Togepi | Route 35 | 5% | 5 / 6 / 8 | Route 35 |
+| Tyrogue | Mt. Mortar B1F | 5% | 10 / 11 / 12 | Mt. Mortar |
+| Smoochum | Ice Path 1F | 5% | 15 / 16 / 18 | Ice Path |
+| Elekid | Route 39 | 5% | 10 / 11 / 12 | Route 38 |
+| Magby | Burned Tower B1F | 5% (night: 4%) | 10 / 11 / 12 | Burned Tower |
+
+All of them appear at every time of day and use the normal 10% shiny rate.
+
+### Deviations
+
+- **Pichu on Route 36, Elekid on Route 39:** the only 5% slot of National
+  Park is Pikachu's and Route 38's is Electabuzz's (Phase 1.7.1). Route 36
+  is next to National Park, and Route 39 follows Route 38.
+- **Cleffa and Tyrogue on two Mt. Mortar floors:** the entrance's 5% slot is
+  Clefairy's. Cleffa is on 1F inside and Tyrogue on B1F, where Kiyo gives
+  his Tyrogue.
+- **Magby at night is 4%:** Burned Tower B1F's 5% slot is Misdreavus's at
+  night (1F's is Magmar's).
+- Levels follow the 1.7.1 rule: the lowest of the range in the morning, the
+  highest at night.
+
+### Displaced encounters
+
+| Map | Species | Before | Now |
+|---|---|---:|---:|
+| Route 36 (night) | Vulpix | 5% | 4% |
+| Route 36 (night) | Gastly | 5% | 1% |
+| Mt. Mortar 1F inside (morning, day) | Zubat | 5% | 4% |
+| Mt. Mortar 1F inside (night) | Marill | 5% | 4% |
+| Mt. Mortar 1F inside | Golbat | 5% | 1% |
+| Mt. Mortar B1F | Geodude | 5% | 4% |
+| Mt. Mortar B1F | Raticate | 5% | 1% |
+| Route 34 | Jigglypuff | 5% | 4% |
+| Route 34 | Abra | 4% | — (Route 35: 10%) |
+| Route 35 | Jigglypuff | 5% | — (Route 34: 4%) |
+| Route 39 (morning, day) | Miltank | 5% | 4% |
+| Route 39 (morning, day) | Tauros | 4% | — (Route 38: 4%) |
+| Route 39 (night) | Meowth | 39% | 34% |
+| Ice Path 1F | Golbat | 30% | 25% |
+| Burned Tower B1F | Koffing | 59% (night: 54%) | 54% (night: 50%) |
+| Route 36 (morning, day) | Pidgey | 40% (day: 70%) | 35% (day: 65%) |
+
+Abra, Jigglypuff and Tauros each left one of two neighbouring routes: on
+Routes 34, 35 and 39 every slot already held a different species, so a new
+species there had to take one of them. Every species of the Johto tables
+before this phase is still in a Johto table.
+
+### Validation
+
+- `t_wild_johto` now covers both phases (152 checks): every slot of the 14
+  changed maps gives the table's species and level, each baby is at its
+  rate, level and times, the displaced species are still on their map, no
+  species of the v1.8.0 Johto tables was lost, and a real walk on every
+  changed map met a Pokémon of its table.
+- In real play, walking in the grass met a Togepi (level 6) on Route 35
+  after 4 wild battles and a Smoochum (level 16) in Ice Path 1F after 13.
+- Shiny sampling of wild Togepi and Tyrogue: 10.3% and 10.2% (20,000 each).
+- Full regression: 39 suites passed, including saves made with v1.8.0.
+
+**Save compatibility: fully backward compatible — validated.** Only ROM data
+changed; no WRAM or SRAM symbol moved; saves from v1.8.0 load, save and
+reload unchanged.
 
 
 ## Known limitations

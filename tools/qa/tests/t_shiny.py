@@ -75,7 +75,7 @@ if 'oddegg' in CTXS: pb.hook_register(OB,OA,ohk,None)
 def oddegg():
   w(pb,'wBattleMode',0); run('_GiveOddEgg'); return dv('wOddEgg',21)
 C={'wild_pidgey':wild('PIDGEY'),'wild_fish_magikarp':wild('MAGIKARP','FISH'),'wild_contest_scyther':wild('SCYTHER','CONTEST'),
- 'wild_tree_aipom':wild('AIPOM','TREE'),'wild_larvitar':wild('LARVITAR'),'wild_chansey':wild('CHANSEY'),'static_snorlax':wild('SNORLAX'),'wild_bulbasaur':wild('BULBASAUR'),
+ 'wild_tree_aipom':wild('AIPOM','TREE'),'wild_larvitar':wild('LARVITAR'),'wild_togepi':wild('TOGEPI'),'wild_tyrogue':wild('TYROGUE'),'wild_chansey':wild('CHANSEY'),'static_snorlax':wild('SNORLAX'),'wild_bulbasaur':wild('BULBASAUR'),
  'legend_suicune':wild('SUICUNE','SUICUNE'),'legend_hooh':wild('HO_OH'),'legend_celebi':wild('CELEBI','CELEBI'),'legend_mewtwo':wild('MEWTWO'),
  'roaming_init':roaming_init,'gift_eevee':gift('EEVEE'),'starter_chikorita':gift('CHIKORITA'),'gift_box_eevee':gift_box,
  'breed_ditto_pidgey':breed('DITTO',(0x55,0x55),'PIDGEY',(0x33,0x33)),

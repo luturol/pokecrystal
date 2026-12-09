@@ -177,6 +177,15 @@ rare) and Larvitar (Dark Cave, Blackthorn side). Every Pokémon that was on
 those maps is still there. Details are in
 [docs/single_player_changes.md](docs/single_player_changes.md#phase-171--more-wild-pokémon-in-johto).
 
+### Phase 1.7.2: baby Pokémon in the wild
+
+All eight baby Pokémon can be caught in Johto before the Elite Four: Pichu
+(Route 36), Cleffa and Tyrogue (Mt. Mortar), Igglybuff (Route 34), Togepi
+(Route 35), Smoochum (Ice Path), Elekid (Route 39) and Magby (Burned Tower
+basement). Breeding, the Odd Egg and the gift Eggs still work as before.
+Details are in
+[docs/single_player_changes.md](docs/single_player_changes.md#phase-172--baby-pokémon-in-the-wild).
+
 ### Phase 1.8: shiny Pokémon
 
 Shiny Pokémon are much more common. The game still decides it the original

@@ -19,6 +19,7 @@ TESTS = os.path.join(QA, 'tests')
 # Shiny contexts, sampled in four groups so they run in parallel.
 SHINY_GROUPS = [
     'wild_pidgey,wild_bulbasaur,wild_fish_magikarp,wild_tree_aipom,wild_contest_scyther,static_snorlax,wild_larvitar,wild_chansey',
+    'wild_togepi,wild_tyrogue',
     'legend_suicune,legend_hooh,legend_mewtwo,legend_celebi,roaming_init',
     'gift_eevee,starter_chikorita,gift_box_eevee,oddegg,red_gyarados',
     'breed_ditto_pidgey,breed_shinyditto_pidgey,breed_pidgey_shinyfather',
@@ -55,7 +56,7 @@ SUITES = {
     't_realistic':      ('t_realistic.py', [], "P1 Day-Care and King's Rock in real play"),
     't_ai':             ('t_ai.py', [], 'P2 trainer AI'),
     't_vis':            ('t_vis.py', [], 'P2 visual and audio'),
-    't_wild_johto':     ('t_wild_johto.py', [], 'Phase 1.7.1 extra Johto wild encounters'),
+    't_wild_johto':     ('t_wild_johto.py', [], 'Phases 1.7.1-1.7.2 extra Johto wild encounters and baby Pokemon'),
     't_roam_shiny':     ('t_roam_shiny.py', [], 'Phase 1.8 roaming shininess persists'),
     't_saves':          ('t_saves.py', [], 'Saves: baseline upgrade, corruption, power cut'),
     't_compat_shiny':   ('t_compat_shiny.py', [], 'Saves: DVs, Eggs and roamers after an upgrade'),

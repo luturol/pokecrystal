@@ -317,7 +317,7 @@ JohtoGrassWildMons:
 	db 14, KOFFING
 	db 16, KOFFING
 	db 15, ZUBAT
-	db 12, KOFFING
+	db 10, MAGBY
 	db 16, KOFFING
 	db 16, WEEZING
 	; day
@@ -325,7 +325,7 @@ JohtoGrassWildMons:
 	db 14, KOFFING
 	db 16, KOFFING
 	db 15, ZUBAT
-	db 12, KOFFING
+	db 11, MAGBY
 	db 16, KOFFING
 	db 16, WEEZING
 	; nite
@@ -334,7 +334,7 @@ JohtoGrassWildMons:
 	db 16, KOFFING
 	db 15, ZUBAT
 	db 15, MISDREAVUS
-	db 16, KOFFING
+	db 12, MAGBY
 	db 16, WEEZING
 	end_grass_wildmons
 
@@ -625,24 +625,24 @@ JohtoGrassWildMons:
 	db 14, RATTATA
 	db 15, MACHOP
 	db 14, RATICATE
+	db 5, CLEFFA
 	db 15, ZUBAT
-	db 15, GOLBAT
 	db 15, GOLBAT
 	; day
 	db 13, GEODUDE
 	db 14, RATTATA
 	db 15, MACHOP
 	db 14, RATICATE
+	db 6, CLEFFA
 	db 15, ZUBAT
-	db 15, GOLBAT
 	db 15, GOLBAT
 	; nite
 	db 13, GEODUDE
 	db 14, RATTATA
 	db 15, RATICATE
 	db 14, ZUBAT
+	db 8, CLEFFA
 	db 15, MARILL
-	db 15, GOLBAT
 	db 15, GOLBAT
 	end_grass_wildmons
 
@@ -681,24 +681,24 @@ JohtoGrassWildMons:
 	db 17, ZUBAT
 	db 17, GOLBAT
 	db 16, MACHOP
+	db 10, TYROGUE
 	db 16, GEODUDE
-	db 18, RATICATE
 	db 18, RATICATE
 	; day
 	db 15, ZUBAT
 	db 17, ZUBAT
 	db 17, GOLBAT
 	db 16, MACHOP
+	db 11, TYROGUE
 	db 16, GEODUDE
-	db 18, RATICATE
 	db 18, RATICATE
 	; nite
 	db 15, ZUBAT
 	db 17, ZUBAT
 	db 17, GOLBAT
 	db 16, MARILL
+	db 12, TYROGUE
 	db 16, GEODUDE
-	db 18, RATICATE
 	db 18, RATICATE
 	end_grass_wildmons
 
@@ -709,7 +709,7 @@ JohtoGrassWildMons:
 	db 22, ZUBAT
 	db 22, GOLBAT
 	db 23, SWINUB
-	db 24, GOLBAT
+	db 15, SMOOCHUM
 	db 22, GOLBAT
 	db 22, GOLBAT
 	; day
@@ -717,7 +717,7 @@ JohtoGrassWildMons:
 	db 22, ZUBAT
 	db 22, GOLBAT
 	db 23, SWINUB
-	db 24, GOLBAT
+	db 16, SMOOCHUM
 	db 22, GOLBAT
 	db 22, GOLBAT
 	; nite
@@ -725,7 +725,7 @@ JohtoGrassWildMons:
 	db 22, ZUBAT
 	db 22, GOLBAT
 	db 23, DELIBIRD
-	db 24, GOLBAT
+	db 18, SMOOCHUM
 	db 22, GOLBAT
 	db 22, GOLBAT
 	end_grass_wildmons
@@ -1381,24 +1381,24 @@ JohtoGrassWildMons:
 	db 11, RATTATA
 	db 12, PIDGEY
 	db 12, GRIMER
+	db 5, IGGLYBUFF
 	db 12, JIGGLYPUFF
-	db 10, ABRA
 	db 10, DITTO
 	; day
 	db 10, SNUBBULL
 	db 11, RATTATA
 	db 12, PIDGEY
 	db 13, GRIMER
+	db 6, IGGLYBUFF
 	db 12, JIGGLYPUFF
-	db 10, ABRA
 	db 10, DITTO
 	; nite
 	db 12, DROWZEE
 	db 11, RATTATA
 	db 12, HOOTHOOT
 	db 15, GRIMER
+	db 8, IGGLYBUFF
 	db 12, JIGGLYPUFF
-	db 10, ABRA
 	db 10, DITTO
 	end_grass_wildmons
 
@@ -1409,7 +1409,7 @@ JohtoGrassWildMons:
 	db 14, PIDGEY
 	db 13, GROWLITHE
 	db 10, ABRA
-	db 12, JIGGLYPUFF
+	db 5, TOGEPI
 	db 10, DITTO
 	db 12, YANMA
 	; day
@@ -1417,7 +1417,7 @@ JohtoGrassWildMons:
 	db 14, PIDGEY
 	db 13, GROWLITHE
 	db 10, ABRA
-	db 12, JIGGLYPUFF
+	db 6, TOGEPI
 	db 10, DITTO
 	db 12, YANMA
 	; nite
@@ -1425,7 +1425,7 @@ JohtoGrassWildMons:
 	db 14, HOOTHOOT
 	db 13, PSYDUCK
 	db 10, ABRA
-	db 12, JIGGLYPUFF
+	db 8, TOGEPI
 	db 10, DITTO
 	db 12, YANMA
 	end_grass_wildmons
@@ -1437,7 +1437,7 @@ JohtoGrassWildMons:
 	db 4, PIDGEY
 	db 5, BELLSPROUT
 	db 5, GROWLITHE
-	db 5, PIDGEY
+	db 5, PICHU
 	db 6, PIDGEY
 	db 6, PIDGEY
 	; day
@@ -1445,7 +1445,7 @@ JohtoGrassWildMons:
 	db 4, PIDGEY
 	db 5, BELLSPROUT
 	db 5, GROWLITHE
-	db 5, PIDGEY
+	db 6, PICHU
 	db 6, PIDGEY
 	db 6, PIDGEY
 	; nite
@@ -1453,8 +1453,8 @@ JohtoGrassWildMons:
 	db 4, HOOTHOOT
 	db 5, BELLSPROUT
 	db 14, HOUNDOUR
+	db 8, PICHU
 	db 5, VULPIX
-	db 5, GASTLY
 	db 5, GASTLY
 	end_grass_wildmons
 
@@ -1521,23 +1521,23 @@ JohtoGrassWildMons:
 	db 16, RATICATE
 	db 16, MAGNEMITE
 	db 16, PIDGEOTTO
+	db 10, ELEKID
 	db 15, MILTANK
-	db 15, TAUROS
 	db 15, CHANSEY
 	; day
 	db 16, RATTATA
 	db 16, RATICATE
 	db 16, MAGNEMITE
 	db 16, PIDGEOTTO
+	db 11, ELEKID
 	db 15, MILTANK
-	db 15, TAUROS
 	db 16, CHANSEY
 	; nite
 	db 16, MEOWTH
 	db 16, RATICATE
 	db 16, MAGNEMITE
 	db 16, NOCTOWL
-	db 18, MEOWTH
+	db 12, ELEKID
 	db 18, MEOWTH
 	db 17, CHANSEY
 	end_grass_wildmons
