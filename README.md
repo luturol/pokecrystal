@@ -204,6 +204,22 @@ A roaming Raikou or Entei stays shiny (or not) for every encounter until it
 is caught. Pokémon and Eggs you already have are not changed. Details are
 in [docs/SHINY_SYSTEM.md](docs/SHINY_SYSTEM.md).
 
+### Phase 1.8.2: Kanto gyms
+
+The eight Kanto Gym Leaders now have six Pokémon of their type at levels
+60–70 (Lt. Surge and Misty 65 up to Blue 70), above every Kanto route
+trainer, and the trainers inside the gyms are levels 56–64 with held items.
+Red did not change. Every gym is listed in
+[docs/KANTO_GYMS.md](docs/KANTO_GYMS.md).
+
+### Phase 1.8.1: Kanto trainers after the Elite Four
+
+The trainers on Kanto's routes used to be levels 12–38. They now range from
+45 near Vermilion to 63 on Route 3, with evolved Pokémon, better moves, held
+items and slightly larger teams, and give about three times as much
+experience. Gym Leaders, the Elite Four and Red did not change. Every trainer
+is listed in [docs/KANTO_TRAINERS.md](docs/KANTO_TRAINERS.md).
+
 ### Phase 1.5.1: engine stability and save integrity
 
 Twelve bugs inherited from the original game were fixed, among them a crash

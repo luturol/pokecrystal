@@ -20,8 +20,22 @@ version keeps battery saves (`.sav`) from the earlier ones working.
   Four. See
   [docs/single_player_changes.md](docs/single_player_changes.md#phase-172--baby-pokémon-in-the-wild).
 
+- **Kanto trainers after the Elite Four** (Phase 1.8.1): the 72 trainers
+  on Kanto's routes are now levels 45–63, with evolved Pokémon, legal
+  movesets, held items and slightly larger parties. See
+  [docs/KANTO_TRAINERS.md](docs/KANTO_TRAINERS.md).
+- **Kanto gyms** (Phase 1.8.2): the eight Kanto Gym Leaders have six
+  Pokémon of their type, aces at levels 65–70 (Blue 70), and the gym
+  trainers are levels 56–64 with held items. Red is unchanged. See
+  [docs/KANTO_GYMS.md](docs/KANTO_GYMS.md).
+
 ### QA
 
+- `t_kanto_gyms` checks the gym parties, the ROM data and two real battles
+  in Pewter Gym (Camper Jerry and Brock).
+- `t_kanto_trainers` checks the rebalanced parties, the ROM data and three
+  real battles; the runner no longer reports a suite as skipped when one of
+  its checks failed.
 - `t_wild_johto` checks the new encounters; the runner uses the latest tag
   (including `HEAD` with uncommitted changes) as the save baseline.
 - The QA environment needs Pillow as well as PyBoy.

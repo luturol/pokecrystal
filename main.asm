@@ -150,9 +150,16 @@ INCLUDE "engine/battle/effect_commands.asm"
 SECTION "Enemy Trainers", ROMX
 
 INCLUDE "engine/battle/ai/items.asm"
-INCLUDE "engine/battle/ai/scoring.asm"
 INCLUDE "engine/battle/read_trainer_attributes.asm"
 INCLUDE "engine/battle/read_trainer_party.asm"
+
+
+; Phase 1.8.1: the AI scoring routines moved out of "Enemy Trainers" to make
+; room for larger trainer parties. They are only reached through
+; BANK(AIScoring) and farcalls, so they can live in any bank.
+SECTION "AI Scoring", ROMX
+
+INCLUDE "engine/battle/ai/scoring.asm"
 
 
 SECTION "Battle Core", ROMX

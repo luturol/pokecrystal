@@ -25,6 +25,8 @@ keeping the original Generation II feel.
 | 1.5.6 | P2: visual and audio fixes | Done; bird sprite and two PNG fixes deferred |
 | 1.5.7 | P2: final regression audit | Done |
 | 1.8 | Shiny Pokémon: 10% wild, 14% starters, gifts, legendaries and Eggs ([SHINY_SYSTEM.md](SHINY_SYSTEM.md)) | Done |
+| 1.8.1 | Kanto route trainers rebalanced for after the Elite Four ([KANTO_TRAINERS.md](KANTO_TRAINERS.md)) | Done |
+| 1.8.2 | Kanto gyms rebalanced above the route trainers ([KANTO_GYMS.md](KANTO_GYMS.md)) | Done |
 
 
 ## Phase 1 — Obtainable species
@@ -528,6 +530,95 @@ changed; no WRAM or SRAM symbol moved; saves from v1.8.0 load, save and
 reload unchanged.
 
 
+## Phase 1.8.1 — Kanto trainers after the Elite Four
+
+The regular trainers on Kanto's routes kept their original levels, 12 to 38,
+although Kanto is only reached after the Elite Four (around level 50). They
+now give a real progression towards the Kanto Gym Leaders and Red.
+
+The full before/after list of every trainer, with Pokémon, levels, moves,
+items and experience, is in [KANTO_TRAINERS.md](KANTO_TRAINERS.md).
+
+### Scope
+
+72 trainers on Routes 1–4, 6, 8–15, 17–21, 24 and 25. Not changed: Gym
+Leaders and the trainers inside the gyms, the Elite Four, Red, the rival,
+Cal in the Trainer House, the S.S. Aqua, and the Kanto-side areas reached
+before the Elite Four (Routes 26–27, Tohjo Falls, Victory Road, Indigo
+Plateau). Wild Pokémon, trainer classes, AI, DVs, rewards and defeat flags
+did not change.
+
+### Progression
+
+| Tier | Routes | Levels | Trainers | Pokémon before → after | Held items |
+|---|---|---|---:|---|---|
+| Early | 6, 11, 24, 25, 9, 10, 4, 8 | 45–52 | 29 | 55 → 83 | none |
+| Intermediate | 12, 13, 14, 15, 18, 17 | 50–57 | 24 | 63 → 86 | type booster on the last Pokémon |
+| Advanced | 19, 20, 21, 1, 2, 3 | 55–63 | 19 | 42 → 61 | type booster on the last Pokémon, Gold Berry or MiracleBerry on the others |
+
+The tiers follow how Kanto opens up: the S.S. Aqua lands in Vermilion, so
+the routes around Vermilion, Saffron, Cerulean and Lavender come first; the
+southern routes need a long walk or the Cycling Road; the sea routes need
+Surf, and the west (Routes 1–3) is reached last, from Pallet Town or through
+Diglett's Cave. Inside a route, the trainers met later are a little stronger.
+
+### How the parties were built
+
+`tools/kanto_trainers/rebalance.py` builds every party from the game's own
+data, so everything is legal in Generation II:
+
+- **Identity:** each trainer keeps its name, class, location and Pokémon,
+  evolved as far as a trainer's Pokémon would be at the new level (branching
+  evolutions are fixed per trainer). Added Pokémon come from the species that
+  trainer class already uses, choosing new types first.
+- **Party size:** one more Pokémon, up to 4 (early), 5 (intermediate) or 6
+  (advanced). Only Pokéfan Joshua has six, as in the original game (his six
+  Pikachu, now Raichu).
+- **Moves:** only moves the Pokémon (or its earlier forms) learns by level up
+  to its level, or by TM, HM or the Crystal move tutor: the best move of each
+  of its own types, coverage moves of new types, and one status move
+  (sleep, paralysis, confusion, recovery, stat boosts).
+- **Experience:** what one Pokémon earns by beating all 72 trainers grows
+  from about 143,000 to 433,000 points (50,723 → 147,492 early, 51,310 →
+  160,333 intermediate, 40,729 → 125,169 advanced).
+
+### Engine change
+
+The trainer parties live in the "Enemy Trainers" ROM bank, which had 1.3 KB
+free. The AI scoring routines (`engine/battle/ai/scoring.asm`) moved to their
+own section, "AI Scoring"; they were only reached through `BANK(AIScoring)`
+and farcalls, so nothing else changed. The bank now has 4.1 KB free.
+
+### Known consequences
+
+- Kanto Gym Leaders (levels 33–58 in Crystal: Janine 33–39 up to Blue 54–58)
+  and the trainers inside their gyms were not changed, so most route
+  trainers became stronger than the gym nearby. Phase 1.8.2 rebalanced the
+  gyms.
+- Trainer DVs come from the trainer class, as before, so no trainer Pokémon
+  is shiny.
+
+### Validation
+
+`tools/qa/tests/t_kanto_trainers.py` (77 checks):
+
+- Only the 72 parties changed; every other party is identical to v1.8.0.
+- For each of the 72: levels inside its tier, party size, no Pokémon left
+  below its evolution level, every move legal at that level, held items from
+  the intermediate tier on.
+- `ReadTrainerParty` loads all 72 parties exactly as written (species,
+  level, item, moves).
+- Real battles against Pokéfan Rex (Route 6, early), Bird Keeper Perry
+  (Route 13, intermediate) and Firebreather Otis (Route 3, advanced): the
+  expected party appears, the AI uses its moves and items, the battle is
+  won, the defeat flag is set and experience is gained.
+- Full regression: 40 suites passed, including saves made with v1.8.0.
+
+**Save compatibility: fully backward compatible — validated.** Only ROM data
+and code placement changed; no WRAM or SRAM symbol moved; defeat flags are
+the same. Trainers already beaten in an existing save stay beaten.
+
+
 ## Known limitations
 
 - Because sell prices are half the new base prices, held items found on wild
@@ -536,3 +627,66 @@ reload unchanged.
 - Moon Stone had a price of 0 (unsellable); it now sells for 1,500.
 - Item evolutions cannot be cancelled, matching how evolution stones behave in
   Generation II.
+
+
+## Phase 1.8.2 — Kanto gyms
+
+After Phase 1.8.1 the trainers on Kanto's routes (levels 45–63) were
+stronger than most Kanto gyms (leaders 33–58). The eight gyms are now the
+strongest trainers in Kanto apart from Red, and since the gyms can be taken
+in any order every leader sits above every route trainer.
+
+The full before/after list, with Pokémon, levels, moves, items and
+experience, is in [KANTO_GYMS.md](KANTO_GYMS.md).
+
+### Leaders
+
+| Leader | Type | Before | After |
+|---|---|---|---|
+| Lt. Surge | Electric | 40–46, 5 Pokémon | 60–65: Electrode, Magneton, Ampharos, Jolteon, Raichu, Electabuzz |
+| Misty | Water | 42–47, 4 | 60–65: Golduck, Quagsire, Vaporeon, Lapras, Kingdra, Starmie |
+| Erika | Grass | 41–46, 4 | 61–66: Tangela, Jumpluff, Exeggutor, Vileplume, Victreebel, Bellossom |
+| Sabrina | Psychic | 46–48, 3 | 62–67: Hypno, Girafarig, Mr. Mime, Slowbro, Espeon, Alakazam |
+| Janine | Poison | 33–39, 5 | 62–67: Ariados, Venomoth, Nidoking, Weezing, Muk, Crobat |
+| Brock | Rock | 41–44, 5 | 63–68: Omastar, Kabutops, Aerodactyl, Tyranitar, Golem, Rhydon |
+| Blaine | Fire | 45–50, 3 | 64–69: Magcargo, Ninetales, Houndoom, Rapidash, Magmar, Arcanine |
+| Blue | mixed | 54–58, 6 | 65–70: same six Pokémon |
+
+Every leader has six Pokémon of their type (Blue keeps his mixed team) and
+keeps their original Pokémon, evolved where needed. Red (73–81), the Elite
+Four and the rival did not change.
+
+### Gym trainers
+
+The 20 trainers inside the gyms sit 3 to 8 levels below their leader (56–64),
+keep their Pokémon (evolved), and gain one Pokémon of the gym's type when
+they had fewer than four. All of them now hold items: a type booster on the
+last Pokémon and Gold Berry or MiracleBerry on the others, as the advanced
+route tier.
+
+### How the parties were built
+
+`tools/kanto_gyms/rebalance.py` reuses the legal-moveset, evolution and item
+logic of `tools/kanto_trainers/rebalance.py`: every move is learned by level
+up, TM, HM or the Crystal tutor at that level. The parties stay in the
+"Enemy Trainers" bank (about 3.6 KB still free).
+
+### Validation
+
+`tools/qa/tests/t_kanto_gyms.py` (34 checks):
+
+- Only the 28 gym parties changed against the Phase 1.8.1 data; Red is
+  unchanged.
+- Leaders: six Pokémon of the gym's type, the ace at the target level and
+  above every route trainer; gym trainers 3–10 levels below their leader;
+  every move legal, every Pokémon evolved, every Pokémon holding an item.
+- `ReadTrainerParty` loads all 28 parties exactly as written.
+- Real battles against Camper Jerry and Brock in Pewter Gym: party, win,
+  defeat flag and experience.
+- `t_kanto_trainers` accepts the gym changes; full regression run on top.
+
+**Save compatibility: fully backward compatible — validated.** Only trainer
+party data changed; no WRAM or SRAM symbol moved; defeat flags are the same.
+Leaders and gym trainers already beaten in an existing save stay beaten
+(Kanto leaders cannot be fought again), so the new teams only matter for the
+gyms not yet cleared.

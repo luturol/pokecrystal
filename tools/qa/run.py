@@ -57,6 +57,8 @@ SUITES = {
     't_ai':             ('t_ai.py', [], 'P2 trainer AI'),
     't_vis':            ('t_vis.py', [], 'P2 visual and audio'),
     't_wild_johto':     ('t_wild_johto.py', [], 'Phases 1.7.1-1.7.2 extra Johto wild encounters and baby Pokemon'),
+    't_kanto_trainers': ('t_kanto_trainers.py', [], 'Phase 1.8.1 Kanto route trainers'),
+    't_kanto_gyms': ('t_kanto_gyms.py', [], 'Phase 1.8.2 Kanto gyms'),
     't_roam_shiny':     ('t_roam_shiny.py', [], 'Phase 1.8 roaming shininess persists'),
     't_saves':          ('t_saves.py', [], 'Saves: baseline upgrade, corruption, power cut'),
     't_compat_shiny':   ('t_compat_shiny.py', [], 'Saves: DVs, Eggs and roamers after an upgrade'),
@@ -140,7 +142,7 @@ def run_suite(py, name, out, env_base, samples, timeout):
     text = open(log, errors='replace').read()
     passes = [l for l in text.splitlines() if l.startswith('PASS ')]
     fails = [l for l in text.splitlines() if l.startswith('FAIL ')]
-    if re.search(r'^SKIP', text, re.M):
+    if re.search(r'^SKIP', text, re.M) and not fails and not passes and rc == 0:
         status = 'SKIP'
     elif rc == 0 and passes and not fails:
         status = 'PASS'
