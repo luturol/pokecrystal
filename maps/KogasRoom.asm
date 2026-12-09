@@ -49,7 +49,15 @@ KogaScript_Battle:
 	waitbutton
 	closetext
 	winlosstext KogaScript_KogaBeatenText, 0
+; Phase 1.8.3: with all 16 badges, the rematch team
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .RematchTeam
 	loadtrainer KOGA, KOGA1
+	sjump .StartBattle
+
+.RematchTeam:
+	loadtrainer KOGA, KOGA2
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	setevent EVENT_BEAT_ELITE_4_KOGA

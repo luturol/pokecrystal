@@ -57,7 +57,15 @@ LancesRoomLanceScript:
 	closetext
 	winlosstext LanceBattleWinText, 0
 	setlasttalked LANCESROOM_LANCE
+; Phase 1.8.3: with all 16 badges, the rematch team
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .RematchTeam
 	loadtrainer CHAMPION, LANCE
+	sjump .StartBattle
+
+.RematchTeam:
+	loadtrainer CHAMPION, LANCE2
+.StartBattle:
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle

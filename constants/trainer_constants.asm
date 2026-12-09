@@ -73,6 +73,7 @@ DEF KRIS EQU __trainer_class__
 
 	trainerclass WILL ; b
 	const WILL1
+	const WILL2 ; rematch with all 16 badges (Phase 1.8.3)
 
 	trainerclass CAL ; c
 	const CAL1 ; unused
@@ -81,15 +82,19 @@ DEF KRIS EQU __trainer_class__
 
 	trainerclass BRUNO ; d
 	const BRUNO1
+	const BRUNO2 ; rematch with all 16 badges (Phase 1.8.3)
 
 	trainerclass KAREN ; e
 	const KAREN1
+	const KAREN2 ; rematch with all 16 badges (Phase 1.8.3)
 
 	trainerclass KOGA ; f
 	const KOGA1
+	const KOGA2 ; rematch with all 16 badges (Phase 1.8.3)
 
 	trainerclass CHAMPION ; 10
 	const LANCE
+	const LANCE2 ; rematch with all 16 badges (Phase 1.8.3)
 
 	trainerclass BROCK ; 11
 	const BROCK1

@@ -46,7 +46,7 @@ if base_src and os.path.exists(base_src):
   G_=importlib.util.module_from_spec(_s); _s.loader.exec_module(G_)
   gkeys={(c,RB_.CLASS_IDS[c].index(t)+1) for g,(_,l,_,_) in G_.GYMS.items() for c,t in [l]+G_.gym_trainers(g)}
   changed-=gkeys
-  check('only Kanto route trainers changed (Johto, Elite Four, Red, rival untouched; gyms: t_kanto_gyms)',changed<=tkeys and set(old)==set(cur),f'other changes={sorted(changed-tkeys)[:5]}')
+  check('only Kanto route trainers changed (Johto, Elite Four, Red, rival untouched; gyms: t_kanto_gyms)',changed<=tkeys and set(old)<=set(cur),f'other changes={sorted(changed-tkeys)[:5]}')
   grew=[k for k in tkeys if len(cur[k]['mons'])>len(old[k]['mons'])]
   check('some parties grew, none shrank, and not every party has six',grew and all(len(cur[k]['mons'])>=len(old[k]['mons']) for k in tkeys) and sum(len(cur[k]['mons'])==6 for k in tkeys)<len(tkeys)//4,f'{len(grew)} grew; sizes={sorted(len(cur[k]["mons"]) for k in tkeys)}')
 else:

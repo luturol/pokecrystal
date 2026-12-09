@@ -27,6 +27,7 @@ keeping the original Generation II feel.
 | 1.8 | Shiny Pokémon: 10% wild, 14% starters, gifts, legendaries and Eggs ([SHINY_SYSTEM.md](SHINY_SYSTEM.md)) | Done |
 | 1.8.1 | Kanto route trainers rebalanced for after the Elite Four ([KANTO_TRAINERS.md](KANTO_TRAINERS.md)) | Done |
 | 1.8.2 | Kanto gyms rebalanced above the route trainers ([KANTO_GYMS.md](KANTO_GYMS.md)) | Done |
+| 1.8.3 | Elite Four rematch teams after all 16 badges | Done |
 
 
 ## Phase 1 — Obtainable species
@@ -617,6 +618,128 @@ and farcalls, so nothing else changed. The bank now has 4.1 KB free.
 **Save compatibility: fully backward compatible — validated.** Only ROM data
 and code placement changed; no WRAM or SRAM symbol moved; defeat flags are
 the same. Trainers already beaten in an existing save stay beaten.
+
+
+## Phase 1.8.3 — Elite Four rematch
+
+After all 16 badges, the Elite Four and Lance use stronger teams (six
+Pokémon each, levels 68–77) every time the League is challenged. Before
+that, the League is exactly as before.
+
+### Unlock
+
+Each League room checks the badges when its battle starts:
+
+```
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .RematchTeam
+	loadtrainer WILL, WILL1      ; original team
+	sjump .StartBattle
+.RematchTeam:
+	loadtrainer WILL, WILL2      ; rematch team
+```
+
+The badges are read from the save, so an existing save with 16 badges gets
+the rematch teams at its next challenge, without anything to set. The
+challenge stays optional and repeatable: the Indigo Plateau Pokémon Center
+resets the League as before, and the Hall of Fame, the credits, rewards,
+Red, Mt. Silver and the rival are unchanged. Money after each battle grows
+with the level of the last Pokémon, as for every trainer.
+
+### Teams
+
+Only moves learned by level up, TM, HM or the Crystal move tutor, checked
+against the game data, plus Rock Slide on Steelix, Machamp and Aerodactyl:
+it was a Generation I TM, and the original League teams already use it on
+Onix, Machamp and Aerodactyl.
+
+#### Will (Psychic)
+
+| Level | Pokémon | Item | Moves |
+|---:|---|---|---|
+| 68 | Jynx | NeverMeltIce | Lovely Kiss, Ice Beam, Psychic, Dream Eater |
+| 69 | Exeggutor | Miracle Seed | Sleep Powder, Giga Drain, Psychic, Sludge Bomb |
+| 69 | Slowbro | Mint Berry | Surf, Psychic, Amnesia, Rest |
+| 70 | Espeon | Leftovers | Psychic, Shadow Ball, Bite, Morning Sun |
+| 71 | Alakazam | TwistedSpoon | Psychic, Fire Punch, ThunderPunch, Recover |
+| 72 | Xatu | Leftovers | Psychic, Giga Drain, Confuse Ray, Future Sight |
+
+#### Koga (Poison)
+
+| Level | Pokémon | Item | Moves |
+|---:|---|---|---|
+| 69 | Ariados | Poison Barb | Sludge Bomb, Psychic, Spider Web, Toxic |
+| 70 | Venomoth | SilverPowder | Sludge Bomb, Psychic, Sleep Powder, Giga Drain |
+| 70 | Forretress | Leftovers | Spikes, Double Edge, Toxic, Explosion |
+| 71 | Weezing | MiracleBerry | Sludge Bomb, Fire Blast, Thunderbolt, Explosion |
+| 72 | Muk | Leftovers | Sludge Bomb, Fire Punch, ThunderPunch, Minimize |
+| 73 | Crobat | Sharp Beak | Wing Attack, Confuse Ray, Toxic, Mean Look |
+
+#### Bruno (Fighting)
+
+| Level | Pokémon | Item | Moves |
+|---:|---|---|---|
+| 70 | Hitmontop | Quick Claw | Rolling Kick, Triple Kick, Dig, Detect |
+| 71 | Hitmonlee | Black Belt | Hi Jump Kick, Mega Kick, Endure, Reversal |
+| 71 | Hitmonchan | Kings Rock | Fire Punch, Ice Punch, ThunderPunch, Mach Punch |
+| 72 | Steelix | Soft Sand | Earthquake, Iron Tail, Rock Slide, Sandstorm |
+| 73 | Heracross | MiracleBerry | Megahorn, Reversal, Earthquake, Endure |
+| 74 | Machamp | Focus Band | Cross Chop, Rock Slide, Earthquake, Fire Punch |
+
+#### Karen (Dark)
+
+| Level | Pokémon | Item | Moves |
+|---:|---|---|---|
+| 71 | Umbreon | Leftovers | Faint Attack, Confuse Ray, Mean Look, Moonlight |
+| 72 | Vileplume | Miracle Seed | Petal Dance, Sludge Bomb, Stun Spore, Moonlight |
+| 72 | Murkrow | Sharp Beak | Faint Attack, Shadow Ball, Steel Wing, Mean Look |
+| 73 | Tyranitar | Blackglasses | Crunch, Rock Slide, Earthquake, Fire Blast |
+| 74 | Gengar | Spell Tag | Shadow Ball, Thunderbolt, Hypnosis, Destiny Bond |
+| 75 | Houndoom | Charcoal | Flamethrower, Crunch, SolarBeam, Sunny Day |
+
+#### Lance (Dragon)
+
+| Level | Pokémon | Item | Moves |
+|---:|---|---|---|
+| 73 | Gyarados | Mystic Water | Hydro Pump, Thunderbolt, Rain Dance, Hyper Beam |
+| 74 | Kingdra | Dragon Fang | Surf, DragonBreath, Ice Beam, Rain Dance |
+| 74 | Aerodactyl | Kings Rock | Rock Slide, Earthquake, Wing Attack, AncientPower |
+| 75 | Charizard | Charcoal | Flamethrower, Earthquake, Wing Attack, DragonBreath |
+| 76 | Dragonite | Leftovers | Outrage, Thunderbolt, Ice Beam, Thunder Wave |
+| 77 | Dragonite | Dragon Fang | Outrage, Fire Blast, Hyper Beam, Safeguard |
+
+### Changes
+
+- `constants/trainer_constants.asm`: `WILL2`, `KOGA2`, `BRUNO2`, `KAREN2`,
+  `LANCE2` after the existing IDs (trainer IDs are not saved).
+- `data/trainers/parties.asm`: the five rematch parties, after the original
+  ones, which did not change.
+- `maps/WillsRoom.asm`, `KogasRoom.asm`, `BrunosRoom.asm`, `KarensRoom.asm`,
+  `LancesRoom.asm`: the badge check above.
+- ROM: +248 bytes of party data in the "Enemy Trainers" bank (now $3284 of
+  $4000 bytes), which still has 3.4 KB
+  free for trainer data.
+
+### Validation
+
+`tools/qa/tests/t_elite_four.py` (26 checks):
+
+- The original League teams are identical to v1.8.0; each rematch team has
+  six Pokémon in its level range, a held item each and four legal moves;
+  Lance's team has Kingdra.
+- `ReadTrainerParty` loads all ten League parties as written.
+- Three full League challenges in the emulator, from the Indigo Plateau
+  Pokémon Center to the Hall of Fame: with 15 badges all five use the
+  original team; with 16 badges all five use the rematch team; a second
+  challenge with 16 badges uses the rematch teams again. Each challenge adds
+  a Hall of Fame entry and the game saves and returns home. The walk between
+  room doors is replaced by warps in the test; every battle, room script,
+  Lance's scene and the Hall of Fame run for real.
+- Full regression: 42 suites passed, including saves made with v1.8.0.
+
+**Save compatibility: fully backward compatible — validated.** No WRAM or
+SRAM symbol moved, no event flag was added; trainer IDs only exist in the
+ROM.
 
 
 ## Known limitations

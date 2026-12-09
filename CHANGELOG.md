@@ -29,10 +29,16 @@ version keeps battery saves (`.sav`) from the earlier ones working.
   trainers are levels 56–64 with held items. Red is unchanged. See
   [docs/KANTO_GYMS.md](docs/KANTO_GYMS.md).
 
+- **Elite Four rematch** (Phase 1.8.3): with all 16 badges, the Elite Four
+  and Lance use six-Pokémon teams at levels 68–77; repeatable, and existing
+  saves with 16 badges qualify automatically.
+
 ### QA
 
 - `t_kanto_gyms` checks the gym parties, the ROM data and two real battles
   in Pewter Gym (Camper Jerry and Brock).
+- `t_elite_four` plays three full League challenges (15 badges, 16 badges,
+  16 again) and checks the teams and the Hall of Fame.
 - `t_kanto_trainers` checks the rebalanced parties, the ROM data and three
   real battles; the runner no longer reports a suite as skipped when one of
   its checks failed.

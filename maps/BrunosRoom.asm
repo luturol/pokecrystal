@@ -49,7 +49,15 @@ BrunoScript_Battle:
 	waitbutton
 	closetext
 	winlosstext BrunoScript_BrunoBeatenText, 0
+; Phase 1.8.3: with all 16 badges, the rematch team
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .RematchTeam
 	loadtrainer BRUNO, BRUNO1
+	sjump .StartBattle
+
+.RematchTeam:
+	loadtrainer BRUNO, BRUNO2
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	setevent EVENT_BEAT_ELITE_4_BRUNO

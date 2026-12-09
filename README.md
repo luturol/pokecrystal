@@ -105,6 +105,55 @@ Full details, design notes and known limitations are in
   per day.
 - **Friend Ball:** also sold in the Goldenrod evolution shop.
 
+### Phase 1.5.1: engine stability and save integrity
+
+Twelve bugs inherited from the original game were fixed, among them a crash
+when talking to a malformed object, a freeze when switching against a Pokémon
+with less than 4 max HP, glitch Pokémon from invalid encounter data, the map
+not loading when surfing into Route 34 from Goldenrod, and a level 1 Pokémon
+receiving millions of experience points. Saves from earlier versions keep
+working. Details, validation and engine limits for new content are in
+[docs/UPSTREAM_BUG_AUDIT.md](docs/UPSTREAM_BUG_AUDIT.md).
+
+### Phases 1.5.2 to 1.5.4: capture, battle and progression fixes
+
+Twenty-four more inherited bugs were fixed. The ones you will notice most:
+
+- **Capture:** the Moon, Love, Fast and Heavy Balls work as intended (the
+  Fast Ball now covers Raikou and Entei), paralysis, poison and burn now help
+  catching, a transformed Mew is caught as a Mew instead of a Ditto, and very
+  high HP no longer breaks the catch rate.
+- **Battle:** the Dragon Fang (not the Dragon Scale) boosts Dragon moves;
+  Belly Drum no longer raises Attack when it fails; Berserk Gene confusion
+  lasts 2–5 turns instead of up to 256; King's Rock no longer lets a Hyper
+  Beam skip its recharge; Spite no longer erases Mimic's PP Ups.
+- **Progression:** Pokémon no longer lose experience in the Day-Care, Daisy's
+  grooming always works, Clair cannot give TM24 twice, and a legendary beast
+  left in the Day-Care still counts for Ho-Oh.
+
+Link battles against an unmodified Pokémon Crystal can desync, because some
+battle calculations changed. Saves from earlier versions keep working.
+Details are in [docs/UPSTREAM_BUG_AUDIT.md](docs/UPSTREAM_BUG_AUDIT.md).
+
+### Phases 1.5.5 to 1.5.7: trainer AI, visual and audio fixes
+
+- **Trainer AI:** trainers now judge type matchups correctly when choosing
+  moves and switching, stop using Nightmare against Pokémon that are not
+  asleep or Future Sight while it is pending, use Sunny Day with Solar Beam,
+  and their Full Heal and Full Restore cure everything the player's do.
+  Teams, levels and items are unchanged.
+- **Wild Teleport:** a much weaker wild Pokémon no longer always escapes.
+- **Visual:** an opponent sent in by Baton Pass behind a Substitute is no
+  longer drawn garbled, HP bars animate correctly, battle transitions account
+  for the opponent's level, a hatching Unown shows its own letter, the Ruins
+  of Alph research center has a proper roof at night, and five-digit
+  experience gains are printed correctly.
+- **Audio:** Team Rocket Executives and Scientists use the Team Rocket battle
+  music, and several sound effects no longer cut each other off.
+
+Saves from earlier versions keep working. Details are in
+[docs/UPSTREAM_BUG_AUDIT.md](docs/UPSTREAM_BUG_AUDIT.md).
+
 ### Phase 1.6: Mew
 
 Neither Generation I nor II has an in-game way to catch Mew: it was only
@@ -204,14 +253,6 @@ A roaming Raikou or Entei stays shiny (or not) for every encounter until it
 is caught. Pokémon and Eggs you already have are not changed. Details are
 in [docs/SHINY_SYSTEM.md](docs/SHINY_SYSTEM.md).
 
-### Phase 1.8.2: Kanto gyms
-
-The eight Kanto Gym Leaders now have six Pokémon of their type at levels
-60–70 (Lt. Surge and Misty 65 up to Blue 70), above every Kanto route
-trainer, and the trainers inside the gyms are levels 56–64 with held items.
-Red did not change. Every gym is listed in
-[docs/KANTO_GYMS.md](docs/KANTO_GYMS.md).
-
 ### Phase 1.8.1: Kanto trainers after the Elite Four
 
 The trainers on Kanto's routes used to be levels 12–38. They now range from
@@ -220,54 +261,21 @@ items and slightly larger teams, and give about three times as much
 experience. Gym Leaders, the Elite Four and Red did not change. Every trainer
 is listed in [docs/KANTO_TRAINERS.md](docs/KANTO_TRAINERS.md).
 
-### Phase 1.5.1: engine stability and save integrity
+### Phase 1.8.2: Kanto gyms
 
-Twelve bugs inherited from the original game were fixed, among them a crash
-when talking to a malformed object, a freeze when switching against a Pokémon
-with less than 4 max HP, glitch Pokémon from invalid encounter data, the map
-not loading when surfing into Route 34 from Goldenrod, and a level 1 Pokémon
-receiving millions of experience points. Saves from earlier versions keep
-working. Details, validation and engine limits for new content are in
-[docs/UPSTREAM_BUG_AUDIT.md](docs/UPSTREAM_BUG_AUDIT.md).
+The eight Kanto Gym Leaders now have six Pokémon of their type at levels
+60–70 (Lt. Surge and Misty 65 up to Blue 70), above every Kanto route
+trainer, and the trainers inside the gyms are levels 56–64 with held items.
+Red did not change. Every gym is listed in
+[docs/KANTO_GYMS.md](docs/KANTO_GYMS.md).
 
-### Phases 1.5.2 to 1.5.4: capture, battle and progression fixes
+### Phase 1.8.3: Elite Four rematch
 
-Twenty-four more inherited bugs were fixed. The ones you will notice most:
-
-- **Capture:** the Moon, Love, Fast and Heavy Balls work as intended (the
-  Fast Ball now covers Raikou and Entei), paralysis, poison and burn now help
-  catching, a transformed Mew is caught as a Mew instead of a Ditto, and very
-  high HP no longer breaks the catch rate.
-- **Battle:** the Dragon Fang (not the Dragon Scale) boosts Dragon moves;
-  Belly Drum no longer raises Attack when it fails; Berserk Gene confusion
-  lasts 2–5 turns instead of up to 256; King's Rock no longer lets a Hyper
-  Beam skip its recharge; Spite no longer erases Mimic's PP Ups.
-- **Progression:** Pokémon no longer lose experience in the Day-Care, Daisy's
-  grooming always works, Clair cannot give TM24 twice, and a legendary beast
-  left in the Day-Care still counts for Ho-Oh.
-
-Link battles against an unmodified Pokémon Crystal can desync, because some
-battle calculations changed. Saves from earlier versions keep working.
-Details are in [docs/UPSTREAM_BUG_AUDIT.md](docs/UPSTREAM_BUG_AUDIT.md).
-
-### Phases 1.5.5 to 1.5.7: trainer AI, visual and audio fixes
-
-- **Trainer AI:** trainers now judge type matchups correctly when choosing
-  moves and switching, stop using Nightmare against Pokémon that are not
-  asleep or Future Sight while it is pending, use Sunny Day with Solar Beam,
-  and their Full Heal and Full Restore cure everything the player's do.
-  Teams, levels and items are unchanged.
-- **Wild Teleport:** a much weaker wild Pokémon no longer always escapes.
-- **Visual:** an opponent sent in by Baton Pass behind a Substitute is no
-  longer drawn garbled, HP bars animate correctly, battle transitions account
-  for the opponent's level, a hatching Unown shows its own letter, the Ruins
-  of Alph research center has a proper roof at night, and five-digit
-  experience gains are printed correctly.
-- **Audio:** Team Rocket Executives and Scientists use the Team Rocket battle
-  music, and several sound effects no longer cut each other off.
-
-Saves from earlier versions keep working. Details are in
-[docs/UPSTREAM_BUG_AUDIT.md](docs/UPSTREAM_BUG_AUDIT.md).
+With all 16 badges, the Elite Four and Lance use new teams: six Pokémon each
+at levels 68–77, with held items and full movesets, and Kingdra on Lance's
+team. The rematch can be repeated, and saves that already have 16 badges get
+it automatically. Before 16 badges, the League is unchanged. Teams are listed
+in [docs/single_player_changes.md](docs/single_player_changes.md#phase-183--elite-four-rematch).
 
 ### Not done yet
 
