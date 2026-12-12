@@ -287,10 +287,25 @@ Erika, Sabrina) were too strong for that point and now have aces at levels
 57–61; the other gyms, the route trainers, the Elite Four rematch and Red did
 not change. The report is in [docs/BALANCE.md](docs/BALANCE.md).
 
+### Phase 1.9.1: party-wide experience
+
+Every Pokémon in your party now gains experience from each victory. The ones
+that fought get their normal experience; the others get 60% of what they
+would have earned alone (fainted Pokémon, Eggs and level 100 Pokémon get
+nothing). Level-ups, new moves and evolutions happen as usual. Details are in
+[docs/PARTY_EXP_SHARE.md](docs/PARTY_EXP_SHARE.md).
+
 ### Not done yet
 
 - Zapdos, Articuno, Mewtwo and Mew use generic overworld sprites (bird,
   monster and fairy), since Crystal has no sprites for them.
+- Candidate two-frame overworld sprites have been prepared for
+  [Articuno](artwork/articuno/v4/articuno.png),
+  [Mewtwo](artwork/mewtwo/v1/mewtwo.png),
+  [Zapdos](artwork/zapdos/v1/zapdos.png) and
+  [Mew](artwork/mew/v1/mew.png). Their 16×32 images were converted to the
+  game's 2bpp format without pixel loss; they have **not been integrated or
+  tested in-game**.
 
 ### Building and testing
 

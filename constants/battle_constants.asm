@@ -271,3 +271,8 @@ DEF BATTLERESULT_BITMASK EQU (1 << BATTLERESULT_CAUGHT_CELEBI) | (1 << BATTLERES
 ; link_battle_record struct
 DEF LINK_BATTLE_RECORD_LENGTH EQU 2 + (NAME_LENGTH - 1) + 2 * 3
 DEF NUM_LINK_BATTLE_RECORDS EQU 5
+
+; Phase 1.9.1: party-wide experience (docs/PARTY_EXP_SHARE.md). Party Pokemon
+; that did not take part get this percentage of what they would get as the
+; only participant. 0 turns the feature off.
+DEF PARTY_EXP_SHARE_PERCENT EQU 60

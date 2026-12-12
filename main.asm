@@ -704,3 +704,8 @@ SECTION "Stadium 2 Checksums", ROMX[$7DE0], BANK[$7F]
 SECTION "Shiny Generation", ROMX
 
 INCLUDE "engine/pokemon/shiny.asm"
+
+
+SECTION "Party Exp Share", ROMX
+
+INCLUDE "engine/battle/party_exp_share.asm"

@@ -340,6 +340,11 @@ BattleText_TargetsEncoreEnded:
 	line "ENCORE ended!"
 	prompt
 
+BattleText_RestOfPartyGainedExp: ; Phase 1.9.1
+	text "Your other #MON"
+	line "also gained EXP!"
+	prompt
+
 BattleText_StringBuffer1GrewToLevel:
 	text_ram wStringBuffer1
 	text " grew to"

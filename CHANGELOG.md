@@ -39,10 +39,16 @@ version keeps battery saves (`.sav`) from the earlier ones working.
   65–67, after real-battle tests showed a spike there. See
   [docs/BALANCE.md](docs/BALANCE.md).
 
+- **Party-wide experience** (Phase 1.9.1): Pokémon that did not fight get
+  60% of the experience they would get alone; participants keep their full
+  experience. See [docs/PARTY_EXP_SHARE.md](docs/PARTY_EXP_SHARE.md).
+
 ### QA
 
 - `t_kanto_gyms` checks the gym parties, the ROM data and two real battles
   in Pewter Gym (Camper Jerry and Brock).
+- `t_party_exp` checks the experience of every party slot in real battles
+  against independently computed values.
 - `t_balance` (slow, `--slow`) plays real battles with legitimate teams;
   the trainer generators are deterministic.
 - `t_elite_four` plays three full League challenges (15 badges, 16 badges,

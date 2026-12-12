@@ -60,6 +60,7 @@ SUITES = {
     't_kanto_trainers': ('t_kanto_trainers.py', [], 'Phase 1.8.1 Kanto route trainers'),
     't_kanto_gyms': ('t_kanto_gyms.py', [], 'Phase 1.8.2 Kanto gyms'),
     't_elite_four':     ('t_elite_four.py', [], 'Phase 1.8.3 Elite Four rematch with 16 badges'),
+    't_party_exp':      ('t_party_exp.py', [], 'Phase 1.9.1 party-wide experience'),
     't_roam_shiny':     ('t_roam_shiny.py', [], 'Phase 1.8 roaming shininess persists'),
     't_saves':          ('t_saves.py', [], 'Saves: baseline upgrade, corruption, power cut'),
     't_compat_shiny':   ('t_compat_shiny.py', [], 'Saves: DVs, Eggs and roamers after an upgrade'),

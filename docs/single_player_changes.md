@@ -29,6 +29,9 @@ keeping the original Generation II feel.
 | 1.8.2 | Kanto gyms rebalanced above the route trainers ([KANTO_GYMS.md](KANTO_GYMS.md)) | Done |
 | 1.8.3 | Elite Four rematch teams after all 16 badges | Done |
 | 1.8.4 | Post-Elite Four difficulty curve validated; early Kanto gyms lowered ([BALANCE.md](BALANCE.md)) | Done |
+| 1.9.1 | Party-wide experience: non-participants get 60% ([PARTY_EXP_SHARE.md](PARTY_EXP_SHARE.md)) | Done |
+| 1.9.2 | Experience share setting and battle presentation | Planned |
+| 1.9.3 | Progression balance and regression testing with the party share | Planned |
 
 
 ## Phase 1 — Obtainable species
@@ -766,6 +769,22 @@ emulator with ordinary teams. The full report, with every number, is in
 
 **Save compatibility: fully backward compatible — validated.** Only trainer
 party data changed.
+
+
+## Phase 1.9.1 — Party-wide experience
+
+Every conscious party Pokémon now gains experience from each victory:
+participants exactly as before, and every other Pokémon (not an Egg, below
+level 100) 60% of what it would get as the only participant, with its own
+trade and Lucky Egg bonuses and no stat experience. One line, "Your other
+#MON also gained EXP!", replaces the per-Pokémon messages; level-ups, move
+learning and evolutions work as usual. The original Exp. Share is unchanged
+and does not stack with the share.
+
+Rules, rounding, implementation and the 15 exact emulator checks are in
+[PARTY_EXP_SHARE.md](PARTY_EXP_SHARE.md).
+
+**Save compatibility: fully backward compatible — validated.**
 
 
 ## Known limitations

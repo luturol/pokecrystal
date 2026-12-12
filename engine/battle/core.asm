@@ -2182,9 +2182,11 @@ UpdateBattleStateAndExperienceAfterEnemyFaint:
 	call CopyBytes
 	xor a
 	ld [wGivingExperienceToExpShareHolders], a
+	ld a, [wBattleParticipantsNotFainted] ; Phase 1.9.1: kept for the party-wide share
+	push af
 	call GiveExperiencePoints
 	call IsAnyMonHoldingExpShare
-	ret z
+	jr z, .party_share
 
 	ld a, [wBattleParticipantsNotFainted]
 	push af
@@ -2199,7 +2201,42 @@ UpdateBattleStateAndExperienceAfterEnemyFaint:
 	call GiveExperiencePoints
 	pop af
 	ld [wBattleParticipantsNotFainted], a
-	ret
+
+.party_share
+	pop af
+	; fallthrough
+
+GivePartyShareExperience:
+; Phase 1.9.1 (see docs/PARTY_EXP_SHARE.md): every conscious party Pokemon
+; that got no experience from this opponent (not a participant, not an
+; Exp. Share holder, not an Egg, below level 100) gets
+; PARTY_EXP_SHARE_PERCENT of what it would get as the only participant.
+; Input: a = the participants of the battle against this opponent.
+	ld b, a
+	push bc
+	call IsAnyMonHoldingExpShare ; d = Exp. Share holders
+	pop bc
+	ld a, d
+	or b
+	ld c, a
+	farcall GetPartyShareRecipients ; b = recipients
+	ld a, b
+	and a
+	ret z
+	ld [wBattleParticipantsNotFainted], a
+	ld a, [wEnemyMonSpecies]
+	ld [wCurSpecies], a
+	call GetBaseData
+	ld a, [wBaseExp] ; the full base experience (the passes above may have divided it)
+	ld [wEnemyMonBaseExp], a
+	ld a, 2
+	ld [wGivingExperienceToExpShareHolders], a
+	call GiveExperiencePoints
+	ld a, [wGivingExperienceToExpShareHolders]
+	cp 3 ; set when at least one Pokemon gained experience
+	ret nz
+	ld hl, BattleText_RestOfPartyGainedExp
+	jp StdBattleTextbox
 
 IsAnyMonHoldingExpShare:
 	ld a, [wPartyCount]
@@ -7023,7 +7060,9 @@ GiveExperiencePoints:
 	bit IN_BATTLE_TOWER_BATTLE_F, a
 	ret nz
 
-	call .EvenlyDivideExpAmongParticipants
+	ld a, [wGivingExperienceToExpShareHolders]
+	bit 1, a ; party-wide share (Phase 1.9.1): every recipient gets its own share
+	call z, .EvenlyDivideExpAmongParticipants
 	xor a
 	ld [wCurPartyMon], a
 	ld bc, wPartyMon1Species
@@ -7047,6 +7086,13 @@ GiveExperiencePoints:
 	pop bc
 	jp z, .next_mon
 
+	ld a, [wGivingExperienceToExpShareHolders]
+	bit 1, a ; the party-wide share gives no stat experience
+	jr z, .give_stat_exp
+	push bc
+	jr .calc_exp
+
+.give_stat_exp
 ; give stat exp
 	ld hl, MON_STAT_EXP + 1
 	add hl, bc
@@ -7101,6 +7147,7 @@ GiveExperiencePoints:
 	inc de
 	dec c
 	jr nz, .stat_exp_loop
+.calc_exp
 	xor a
 	ldh [hMultiplicand + 0], a
 	ldh [hMultiplicand + 1], a
@@ -7143,6 +7190,27 @@ GiveExperiencePoints:
 	ld a, [hl]
 	cp LUCKY_EGG
 	call z, BoostExp
+	ld a, [wGivingExperienceToExpShareHolders]
+	bit 1, a
+	jr z, .exp_message
+; party-wide share: PARTY_EXP_SHARE_PERCENT of the amount, rounded down
+	xor a
+	ldh [hMultiplicand + 0], a
+	ld a, PARTY_EXP_SHARE_PERCENT
+	ldh [hMultiplier], a
+	call Multiply
+	ld a, 100
+	ldh [hDivisor], a
+	ld b, 4
+	call Divide
+	ld a, 3
+	ld [wGivingExperienceToExpShareHolders], a
+	ld a, [wCurPartyMon] ; for "grew to level"
+	ld hl, wPartyMonNicknames
+	call GetNickname
+	jr .exp_message_done
+
+.exp_message
 	ldh a, [hQuotient + 3]
 	ld [wStringBuffer2 + 1], a
 	ldh a, [hQuotient + 2]
@@ -7156,6 +7224,7 @@ GiveExperiencePoints:
 	ldh [hQuotient + 3], a
 	ld a, [wStringBuffer2]
 	ldh [hQuotient + 2], a
+.exp_message_done
 	pop bc
 	call AnimateExpBar
 	push bc
