@@ -32,10 +32,40 @@ link cable, no second game, and still the Generation II you remember.**
   </tr>
 </table>
 
+**New in 1.9.0:** more wild Pokémon in Johto, common shinies, a harder Kanto
+after the Elite Four, and experience for the whole party.
+
+<table>
+  <tr>
+    <td><img src="docs/images/fork/wild_pichu.png" alt="Wild Pichu"></td>
+    <td><img src="docs/images/fork/wild_larvitar.png" alt="Wild Larvitar"></td>
+    <td><img src="docs/images/fork/shiny_houndour.png" alt="Wild shiny Houndour"></td>
+    <td><img src="docs/images/fork/lt_surge.png" alt="Lt. Surge's level 54 Electrode"></td>
+  </tr>
+  <tr>
+    <td align="center">Wild Pichu, Route 36</td>
+    <td align="center">Wild Larvitar, Dark Cave</td>
+    <td align="center">Shiny Houndour (10% of wild Pokémon)</td>
+    <td align="center">Lt. Surge, rebalanced Kanto gym</td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/fork/lance_rematch.png" alt="Lance's level 73 Gyarados in the rematch"></td>
+    <td><img src="docs/images/fork/options_party_exp.png" alt="PARTY EXP line in the Option menu"></td>
+    <td><img src="docs/images/fork/party_exp_message.png" alt="Your other Pokémon also gained EXP"></td>
+    <td><img src="docs/images/fork/exp_share_bag.png" alt="New Exp. Share description in the Bag"></td>
+  </tr>
+  <tr>
+    <td align="center">Elite Four rematch, levels 68–77</td>
+    <td align="center">PARTY EXP in the Option menu</td>
+    <td align="center">Experience for the whole party</td>
+    <td align="center">Exp. Share: full EXP without battling</td>
+  </tr>
+</table>
+
 
 ## Download and play
 
-**Current version: 1.8.0** (see [CHANGELOG.md](CHANGELOG.md)).
+**Current version: 1.9.0** (see [CHANGELOG.md](CHANGELOG.md)).
 
 Each [release](https://github.com/luturol/pokecrystal/releases) has an IPS
 patch. Apply it to your own **Pokémon Crystal (UE) v1.0** ROM, SHA-1
@@ -290,13 +320,16 @@ not change. The report is in [docs/BALANCE.md](docs/BALANCE.md).
 ### Phase 1.9.1: party-wide experience
 
 Every Pokémon in your party now gains experience from each victory. The ones
-that fought get their normal experience; the others get 60% of what they
-would have earned alone (fainted Pokémon, Eggs and level 100 Pokémon get
+that fought get their normal experience; the others get a share of what they
+would have earned alone, 25% by default (fainted Pokémon, Eggs and level 100 Pokémon get
 nothing). Level-ups, new moves and evolutions happen as usual.
 
 **Phase 1.9.2:** the share can be changed in the Option menu (PARTY EXP: OFF,
 ×0.25, ×0.5, ×0.6 or ×1), and the Exp. Share now gives its holder full
-experience without fighting. Details are in
+experience without fighting.
+
+**Phase 1.9.3:** the default share is now ×0.25, which keeps the difficulty
+curve of the Kanto trainers; pick ×0.6 or ×1 for less grinding. Details are in
 [docs/PARTY_EXP_SHARE.md](docs/PARTY_EXP_SHARE.md).
 
 ### Not done yet

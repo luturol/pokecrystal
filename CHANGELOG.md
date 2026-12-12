@@ -4,10 +4,10 @@ Versions follow the roadmap phases in
 [docs/single_player_changes.md](docs/single_player_changes.md). Every
 version keeps battery saves (`.sav`) from the earlier ones working.
 
-## Unreleased
+## 1.9.0
 
-**Save compatibility: fully backward compatible — validated** (saves from
-1.8.0).
+**Save compatibility: fully backward compatible — validated** (battery
+saves from 1.8.0 and every phase since load, save and reload intact).
 
 ### New
 
@@ -45,6 +45,10 @@ version keeps battery saves (`.sav`) from the earlier ones working.
 - **Party EXP option and Exp. Share** (Phase 1.9.2): choose OFF, ×0.25,
   ×0.5, ×0.6 or ×1 in the Option menu; the Exp. Share now gives its holder
   full experience without halving the participants.
+- **Party EXP default 25%** (Phase 1.9.3): at 60% teams outgrew the Kanto
+  curve and the Elite Four rematch, so the default is now ×0.25. Saves that
+  kept the default switch to ×0.25; a value chosen in the menu is kept. See
+  [docs/BALANCE.md](docs/BALANCE.md#phase-193-progression-with-the-party-share).
 
 ### QA
 
