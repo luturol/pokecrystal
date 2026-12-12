@@ -1,4 +1,4 @@
-# Party-wide experience (Phases 1.9.1–1.9.2)
+# Party-wide experience (Phases 1.9.1–1.9.3)
 
 Every Pokémon in the party earns experience from each victory, not only the
 ones that fought, and the Exp. Share gives its holder full experience. This is
@@ -16,7 +16,7 @@ When an opponent faints:
 2. **Exp. Share holders** that did not take part get **100%** of what they
    would get as the only participant, whatever the Party EXP setting, even OFF.
 3. **Every other party Pokémon** gets the **Party EXP** share of what it would
-   get as the only participant: OFF, 25%, 50%, **60%** (default) or 100%.
+   get as the only participant: OFF, **25%** (default since Phase 1.9.3), 50%, 60% or 100%.
 
 Rules 2 and 3 apply to conscious Pokémon that are not Eggs and are below level
 100, give no stat experience, and come in addition to the participants'
@@ -60,9 +60,14 @@ game's font has no "%" sign.
 
 The setting is stored in `wPartyExpShareOption`, a byte of the options block
 that was unused (`ds 2` after `wOptions2`) and is saved in `sOptions` with the
-other options. Value 0 means 60%, so saves made before the setting (where the
-byte is 0) get the default without any migration; values 1–4 are OFF, 25%,
-50% and 100%, and any other value counts as 60%. The SRAM layout and every
+other options. Value 0 is the default, so saves made before the setting (where
+the byte is 0) get it without any migration. It meant 60% in Phase 1.9.2 and
+means 25% since Phase 1.9.3 (see [BALANCE.md](BALANCE.md#phase-193-progression-with-the-party-share)).
+The other values keep their meaning across versions: 1 OFF, 2 25% (as saved by
+Phase 1.9.2), 3 50%, 4 100%, 5 60% (new in 1.9.3); the menu writes 0 for 25%,
+and any unused value counts as 25%. A player who kept the default in 1.9.2
+moves to 25%; one who chose a value keeps it, except 60%, which was stored as
+0 and becomes 25%. The SRAM layout and every
 offset are unchanged.
 
 To make room, the menu moved up one row (the top row was empty); the seven
@@ -114,7 +119,7 @@ Share" 142 bytes, the options menu bank (0x39) 1,277 bytes free.
 
 `tools/qa/tests/t_party_exp.py` plays real battles in the emulator and compares
 the experience of every party slot, the stat experience and the party message
-with values computed independently in Python. All 27 checks pass.
+with values computed independently in Python. All 29 checks pass.
 
 | Case | Result (experience per slot) |
 |---|---|
@@ -131,11 +136,11 @@ with values computed independently in Python. All 27 checks pass.
 | Level 100 Chansey | 3,642 participant, 4,916 traded Lucky Egg at 60% |
 | Trainer battle against two Pokémon | trainer bonus and one share per opponent |
 | Stat experience | participants only, never holders or passive Pokémon |
-| Options menu | layout and alignment, default ×0.6, ←/→ cycle, cursor wraps from CANCEL |
+| Options menu | layout and alignment, default ×0.25, value 2 from Phase 1.9.2 shown and used as 25%, ←/→ cycle, cursor wraps from CANCEL |
 | Persistence | the setting survives saving and restarting |
 
 `t_saves` checks that saves made with v1.8.0 and with Phase 1.9.1 load with
-the setting at ×0.6, and the full regression suite (43 suites) passes.
+the default setting, and the full regression suite (43 suites) passes.
 
 ## Save compatibility
 
@@ -147,6 +152,7 @@ experience.
 ## Known limitations
 
 - The share messages need one button press per defeated opponent.
-- Teams level up faster than the experience model of Phase 1.8.4 assumed.
-  Reviewing the progression with the party share is Phase 1.9.3.
+- At 60% or 100%, teams end up well above the Kanto curve and the Elite Four
+  rematch; the 25% default keeps the intended curve. See
+  [BALANCE.md](BALANCE.md#phase-193-progression-with-the-party-share).
 - The values are shown as multipliers (×0.6) because the font has no "%".

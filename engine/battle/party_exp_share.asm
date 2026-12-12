@@ -16,8 +16,9 @@ GetPartyExpSharePercent:
 	ret
 
 PartyExpSharePercents:
-; indexed by the PARTY_EXP_* value of the option; unused values give 60%
-	db 60, 0, 25, 50, 100, 60, 60, 60
+; indexed by the PARTY_EXP_* value of the option; unused values give the
+; default, 25%
+	db 25, 0, 25, 50, 100, 60, 25, 25
 
 GetPartyShareRateForCurMon:
 ; Output: b = EXP_SHARE_HOLDER_PERCENT if party Pokemon wCurPartyMon holds an

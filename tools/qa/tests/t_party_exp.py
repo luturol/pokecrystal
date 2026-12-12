@@ -10,7 +10,7 @@ import sys,os,re;sys.path.insert(0,sys.argv[1])
 from capture_lib import *
 sys.path.insert(0,os.path.join(ROOT,'tools','kanto_trainers'))
 import rebalance as RB_
-OPT={60:0,0:1,25:2,50:3,100:4}   # share in percent -> PARTY_EXP_* value of the option byte
+OPT={25:0,0:1,50:3,100:4,60:5}   # Phase 1.9.3: 0 = 25%, the default; 2 = 25% as saved by 1.9.2   # share in percent -> PARTY_EXP_* value of the option byte
 CUR={'pct':60}
 GROWTH={}; BASEXP={}; STATS={}
 for f in os.listdir(f'{ROOT}/data/pokemon/base_stats'):
@@ -54,7 +54,7 @@ def setup(p,mons):
   if mons[0]['L']!=100:
     b=SYM['wPartyMon1']; m[b+31]=mons[0]['L']; e=exp_at(mons[0]['sp'],mons[0]['L']); m[b+8]=e>>16; m[b+9]=(e>>8)&255; m[b+10]=e&255
   m[SYM['wPartyCount']]=len(mons); m[SYM['wPartySpecies']+len(mons)]=0xff
-  w(p,'wPartyExpShareOption',OPT[CUR['pct']])
+  w(p,'wPartyExpShareOption',CUR.get('raw',OPT[CUR['pct']]))
   w(p,'wOptions',r(p,'wOptions')|(1<<6)|(1<<7))
 SEEN=['']
 def finish_battle(p):
@@ -127,6 +127,9 @@ PARTY=[LEAD,dict(sp='PIDGEY',L=12,item='EXP_SHARE'),dict(sp='RATTATA',L=20,trade
 for pct in (0,25,50,60,100):   # every option; two Exp. Share holders always get 100%
   CUR['pct']=pct
   run(f'every option, two Exp. Share holders, traded and Lucky Egg passive Pokemon',PARTY)
+CUR['pct']=25; CUR['raw']=2   # 25% as saved by Phase 1.9.2
+run('option value 2 (25% chosen in Phase 1.9.2) still gives 25%',PARTY)
+del CUR['raw']
 CUR['pct']=60
 run('participating Exp. Share holder gets only its participant experience',[dict(sp='FERALIGATR',L=40,item='EXP_SHARE'),dict(sp='PIDGEY',L=12)])
 run('two participants (one with an Exp. Share) split, holder in the back gets 100%',
@@ -174,17 +177,28 @@ def open_options(p):
     if y is not None and p.memory[SYM['wTilemap']+y*20+t[y].index('OPTION')-1]==0xed: break
     press(p,'down',wait=10)
   press(p,'a',wait=90)
+import re as _re
+_cm={}
+for _l in open(f'{ROOT}/constants/charmap.asm'):
+  _m=_re.match(r'\s*charmap "(.)",\s*\$([0-9a-f]{2})',_l)
+  if _m and int(_m.group(2),16) not in _cm: _cm[int(_m.group(2),16)]=_m.group(1)
+def opt_value(p):   # PARTY EXP value text, row 15 from column 13
+  return ''.join(_cm.get(p.memory[SYM['wTilemap']+15*20+x],' ') for x in range(13,18)).strip()
 p=base(); w(p,'wPartyExpShareOption',0); open_options(p)
 t=screen_text(p).split('\n')
-check('Options menu shows PARTY EXP at x0.6 by default, all other options in place',
-      any('PARTY EXP' in l for l in t) and 'CANCEL' in t[16] and 'TEXT SPEED' in t[1] and 'FRAME' in t[13],
-      ' | '.join(l.strip() for l in t[1:17]))
+check('Options menu shows PARTY EXP at x0.25 by default, all other options in place',
+      any('PARTY EXP' in l for l in t) and opt_value(p)=='×0.25' and 'CANCEL' in t[16] and 'TEXT SPEED' in t[1] and 'FRAME' in t[13],
+      ' | '.join(l.strip() for l in t[1:17])+' value '+opt_value(p))
 for _ in range(7): press(p,'down',wait=10)
 cur=[r(p,'wPartyExpShareOption')]
 for _ in range(5): press(p,'right',wait=15); cur.append(r(p,'wPartyExpShareOption'))
 for _ in range(2): press(p,'left',wait=15); cur.append(r(p,'wPartyExpShareOption'))
-# start 60 -> right: 100, OFF, 25, 50, 60 -> left: 50, 25
-check('PARTY EXP cycles OFF, x0.25, x0.5, x0.6, x1 with left and right',cur==[0,4,1,2,3,0,3,2],cur)
+# start 25 -> right: 50, 60, 100, OFF, 25 -> left: OFF, 100
+check('PARTY EXP cycles OFF, x0.25, x0.5, x0.6, x1 with left and right',cur==[0,3,5,4,1,0,1,4],cur)
+w(p,'wPartyExpShareOption',2); press(p,'up',wait=10); press(p,'down',wait=10)   # value saved as 25% by Phase 1.9.2
+leg=opt_value(p)
+press(p,'right',wait=15)
+check('25% chosen in a Phase 1.9.2 save shows x0.25 and steps to x0.5',leg=='×0.25' and r(p,'wPartyExpShareOption')==3,(leg,r(p,'wPartyExpShareOption')))
 press(p,'down',wait=10); press(p,'down',wait=10)
 check('cursor moves from PARTY EXP to CANCEL and wraps to TEXT SPEED',r(p,'wJumptableIndex')==0,r(p,'wJumptableIndex'))
 rom=f'{OUT}/opt_save.gbc'; shutil.copy(ROMPATH,rom)
@@ -193,7 +207,7 @@ for f in (rom+'.ram',rom+'.rtc'):
 q=open_rom(rom); q.load_state(open(f'{OUT}/start.state','rb')); give_test_mon(q)
 open_options(q); 
 for _ in range(7): press(q,'down',wait=10)
-press(q,'left',wait=15)   # 60 -> 50
+press(q,'left',wait=15)   # 25 -> OFF
 press(q,'b',wait=60); q.tick(120)   # close the options; the start menu comes back
 for _ in range(5):                  # close the start menu
   if 'SAVE' not in screen_text(q): break
@@ -201,4 +215,4 @@ for _ in range(5):                  # close the start menu
 q.tick(60)
 set_=r(q,'wPartyExpShareOption'); do_save(q); q.stop(save=True)
 q=open_rom(rom); boot_continue(q)
-check('Party EXP setting survives saving and restarting',set_==3 and r(q,'wPartyExpShareOption')==3,f'set {set_}, after restart {r(q,"wPartyExpShareOption")}')
+check('Party EXP setting survives saving and restarting',set_==1 and r(q,"wPartyExpShareOption")==1,f'set {set_}, after restart {r(q,"wPartyExpShareOption")}')

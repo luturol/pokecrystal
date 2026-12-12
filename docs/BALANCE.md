@@ -156,6 +156,85 @@ Blaine, Blue, the route trainers, the Elite Four rematch and Red did not change.
 - The model ignores wild Pokémon, Exp. Share and the Lucky Egg, and assumes
   every trainer is fought.
 
+## Phase 1.9.3: progression with the party share
+
+Phases 1.9.1–1.9.2 let every party Pokémon earn experience (default 60% for
+those that do not fight, configurable in the Option menu). This section checks
+what that does to the curve above.
+
+### Model
+
+`tools/balance/curve.py [start level] [team size] [share %]` now includes the
+share: with one participant per defeated Pokémon rotating through a team of n,
+each Pokémon gets reward × (1/n + share × (n − 1)/n), about four times more than
+without the share at 60%.
+
+Johto, before the first Elite Four (the 185 regular trainers, the eight leaders
+and the League, no phone rematches, no wild Pokémon), team of six from level 5:
+
+| Share | Level at Lance (medium fast / medium slow / slow) |
+|---:|---|
+| OFF | 34 / 35 / 31 (real players arrive around 45 with wild battles) |
+| 25% | 44 / 45 / 41 |
+| 60% | 53 / 54 / 50 |
+
+Kanto, team of six arriving at level 53 (the 60% Johto estimate):
+
+| Point | Opponents | 60% | 25% | OFF |
+|---|---|---:|---:|---:|
+| Early gyms | 57–61 | 63 | 59 | 55 |
+| Janine | 67 | 76 | 68 | 60 |
+| Brock, Blaine | 68–69 | 82 | 72 | 63 |
+| Blue | 70 | 84 | 73 | 63 |
+| Elite Four rematch | 72–77 | 84 | 73 | 63 |
+
+(medium fast growth; slow growth is 3–6 levels lower.)
+
+### Battles
+
+Same method as above (two teams, three runs, no items), at the levels of the
+model:
+
+| Battle | Share 60% | Share 25% |
+|---|---|---|
+| Lt. Surge | level 63: 6/6, 0–2 fainted | level 59: 6/6, 0–2 fainted |
+| Janine | level 76: 6/6 | level 68: 6/6 |
+| Blue | level 84: 6/6, 0–2 fainted, 65–97% HP left | level 73: 6/6, 0–3 fainted, 50–89% HP left |
+| Lance rematch | level 84: 6/6, 1–2 fainted | level 73: 6/6, 1–3 fainted |
+| Karen rematch | level 84: 3/3, 1–3 fainted | level 73: 3/3, 0–3 fainted |
+
+### Findings
+
+- At the default 60%, a team that fights the trainers it meets is above the
+  whole Kanto curve after the first gyms and 7–12 levels above the Elite Four
+  rematch; the post-Elite Four content of Phases 1.8.1–1.8.4 becomes easy.
+- At 25%, the team follows the opponents' curve closely (early gyms at the
+  same level, Blue and the rematch about level 73), and the battles stay
+  challenging and are always won.
+- OFF gives the curve measured in Phase 1.8.4, with the grinding it implies.
+- Nothing is wrong technically: the share works as designed. The question is
+  which default the game should have.
+
+### Decision
+
+The project owner chose a **25% default**: the curve of the trainer phases is
+kept, and players can still pick ×0.6 or ×1 for less grinding. Trainers, wild
+Pokémon and experience yields stay as they are.
+
+Option byte 0 (the default, and every save made before the option) now means
+25%. The values a Phase 1.9.2 player could choose keep their meaning (2 is
+still 25%), and 60% got the new value 5, so no save needs a migration; only a
+1.9.2 player who left the default at 60% moves to 25%.
+
+### Regression
+
+- Full suite and the slow `t_balance` suite pass on the Phase 1.9.2 build.
+  `t_balance` now also recognizes a lost battle when every Pokémon has
+  fainted (it used to report such a battle as not finished).
+- Battery saves from v1.8.0, Phase 1.9.1 and Phase 1.9.2 load, save and
+  reload with their data intact (`t_saves`, `t_compat_shiny` with each as
+  baseline).
+
 ## Save compatibility
 
 **Fully backward compatible — validated.** Only trainer party data changed; no

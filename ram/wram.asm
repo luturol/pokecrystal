@@ -1894,8 +1894,8 @@ wOptions2::
 ; bit 1: menu account off/on
 	db
 wPartyExpShareOption::
-; Phase 1.9.2: bits 0-2: PARTY_EXP_* (0 = 60%, the default; this byte was
-; unused and is 0 in saves made before the option)
+; Phase 1.9.2: bits 0-2: PARTY_EXP_* (0 = the default, 25% since Phase
+; 1.9.3; this byte was unused and is 0 in saves made before the option)
 	db
 	ds 1
 wOptionsEnd::

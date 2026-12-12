@@ -97,7 +97,7 @@ def fight(p,team,won):
     if mx: WORST[0]=max(WORST[0],fainted); WORST[1]=min(WORST[1],hp/mx)
     t=screen_text(p)
     if won(p) and r(p,'wBattleMode')==0 and 'FIGHT' not in t: return True,turns
-    if 'whited out' in t or 'out of useable' in t: return False,turns
+    if 'whited out' in t or 'out of useable' in t or (mx and fainted==len(team)): return False,turns   # lost: every Pokemon fainted
     if 'FIGHT' in t and 'RUN' in t:
       turns+=1
       w(p,'wCurMoveNum',best_slot(p,team))

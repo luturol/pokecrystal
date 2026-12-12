@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 1.8.4: experience model of the post-Elite Four progression.
 
-    python3 tools/balance/curve.py
+    python3 tools/balance/curve.py [start level] [team size] [party share %]
 
 Reads the trainer parties from data/trainers/parties.asm and prints, for each
 step of Kanto, the trainer experience available and the level a player team
@@ -74,8 +74,8 @@ STEPS = [  # label, cumulative experience sources, opponents met at that point
 ]
 
 
-def main(start=48, team=6):
-    print(f'Player team: {team} Pokemon starting at level {start}\n')
+def main(start=48, team=6, share=60):
+    print(f'Player team: {team} Pokemon starting at level {start}, party share {share}%\n')
     print('| Point | Trainer experience so far | Level (medium fast) | Level (medium slow) | Level (slow) | Next opponents | Their aces |')
     print('|---|---:|---:|---:|---:|---|---|')
     aces = {'early routes 45-52': '45-52', 'early gyms (Surge, Misty, Erika, Sabrina)': ', '.join(str(G.GYMS[m][2]) for m in ['VermilionGym', 'CeruleanGym', 'CeladonGym', 'SaffronGym']),
@@ -83,7 +83,8 @@ def main(start=48, team=6):
             'Blue': str(G.GYMS['ViridianGym'][2]), 'Elite Four rematch 68-77, Red 73-81': '72-77, 81'}
     for label, src, nxt in STEPS:
         e = sum(route_exp(v) if k == 'routes' else gym_exp(v) for k, v in src)
-        lv = [level_of(g, exp_at(g, start) + e // team) for g in ('GROWTH_MEDIUM_FAST', 'GROWTH_MEDIUM_SLOW', 'GROWTH_SLOW')]
+        each = e * (100 + share * (team - 1)) // (100 * team)
+        lv = [level_of(g, exp_at(g, start) + each) for g in ('GROWTH_MEDIUM_FAST', 'GROWTH_MEDIUM_SLOW', 'GROWTH_SLOW')]
         print(f'| {label} | {e:,} | {lv[0]} | {lv[1]} | {lv[2]} | {nxt} | {aces[nxt]} |')
     one = sum(exp(party(c, 2)) for c in ('WILL', 'KOGA', 'BRUNO', 'KAREN', 'CHAMPION'))
     orig = sum(exp(party(c, 1)) for c in ('WILL', 'KOGA', 'BRUNO', 'KAREN', 'CHAMPION'))

@@ -31,7 +31,7 @@ keeping the original Generation II feel.
 | 1.8.4 | Post-Elite Four difficulty curve validated; early Kanto gyms lowered ([BALANCE.md](BALANCE.md)) | Done |
 | 1.9.1 | Party-wide experience: non-participants get 60% ([PARTY_EXP_SHARE.md](PARTY_EXP_SHARE.md)) | Done |
 | 1.9.2 | Party EXP option (OFF/25/50/60/100%) and redesigned Exp. Share (100% to its holder) | Done |
-| 1.9.3 | Progression balance and regression testing with the party share | Planned |
+| 1.9.3 | Progression with the party share analyzed and regression tested; Party EXP default 25% ([BALANCE.md](BALANCE.md)) | Done |
 
 
 ## Phase 1 — Obtainable species
@@ -797,6 +797,20 @@ Rules, rounding, implementation and the 15 exact emulator checks are in
   It does not stack with the party share.
 
 Details and the 27 emulator checks are in [PARTY_EXP_SHARE.md](PARTY_EXP_SHARE.md).
+
+**Save compatibility: fully backward compatible — validated.**
+
+
+## Phase 1.9.3 — Progression with the party share
+
+- **Analysis:** with the party share, the experience model and real emulator
+  battles show that 60% puts teams 7–12 levels above the Kanto Elite Four
+  rematch, while 25% follows the trainers' curve and keeps battles
+  challenging ([BALANCE.md](BALANCE.md#phase-193-progression-with-the-party-share)).
+- **Changed:** the Party EXP default is now ×0.25. Saves that kept the
+  default switch to it; values chosen in the menu are kept.
+- **Regression:** full and slow suites pass; saves from v1.8.0, 1.9.1 and
+  1.9.2 load intact.
 
 **Save compatibility: fully backward compatible — validated.**
 
