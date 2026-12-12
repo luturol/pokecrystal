@@ -42,6 +42,9 @@ version keeps battery saves (`.sav`) from the earlier ones working.
 - **Party-wide experience** (Phase 1.9.1): Pokémon that did not fight get
   60% of the experience they would get alone; participants keep their full
   experience. See [docs/PARTY_EXP_SHARE.md](docs/PARTY_EXP_SHARE.md).
+- **Party EXP option and Exp. Share** (Phase 1.9.2): choose OFF, ×0.25,
+  ×0.5, ×0.6 or ×1 in the Option menu; the Exp. Share now gives its holder
+  full experience without halving the participants.
 
 ### QA
 

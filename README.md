@@ -292,7 +292,11 @@ not change. The report is in [docs/BALANCE.md](docs/BALANCE.md).
 Every Pokémon in your party now gains experience from each victory. The ones
 that fought get their normal experience; the others get 60% of what they
 would have earned alone (fainted Pokémon, Eggs and level 100 Pokémon get
-nothing). Level-ups, new moves and evolutions happen as usual. Details are in
+nothing). Level-ups, new moves and evolutions happen as usual.
+
+**Phase 1.9.2:** the share can be changed in the Option menu (PARTY EXP: OFF,
+×0.25, ×0.5, ×0.6 or ×1), and the Exp. Share now gives its holder full
+experience without fighting. Details are in
 [docs/PARTY_EXP_SHARE.md](docs/PARTY_EXP_SHARE.md).
 
 ### Not done yet

@@ -1893,7 +1893,11 @@ wGBPrinterBrightness::
 wOptions2::
 ; bit 1: menu account off/on
 	db
-	ds 2
+wPartyExpShareOption::
+; Phase 1.9.2: bits 0-2: PARTY_EXP_* (0 = 60%, the default; this byte was
+; unused and is 0 in saves made before the option)
+	db
+	ds 1
 wOptionsEnd::
 
 ; Time buffer, for counting the amount of time since

@@ -7,8 +7,9 @@
 	const OPT_PRINT         ; 4
 	const OPT_MENU_ACCOUNT  ; 5
 	const OPT_FRAME         ; 6
-	const OPT_CANCEL        ; 7
-DEF NUM_OPTIONS EQU const_value ; 8
+	const OPT_PARTY_EXP     ; 7 (Phase 1.9.2)
+	const OPT_CANCEL        ; 8
+DEF NUM_OPTIONS EQU const_value ; 9
 
 _Option:
 ; BUG: Options menu fails to clear joypad state on initialization (see docs/bugs_and_glitches.md)
@@ -21,7 +22,7 @@ _Option:
 	ld b, SCREEN_HEIGHT - 2
 	ld c, SCREEN_WIDTH - 2
 	call Textbox
-	hlcoord 2, 2
+	hlcoord 2, 1 ; Phase 1.9.2: one row higher, to make room for PARTY EXP
 	ld de, StringOptions
 	call PlaceString
 	xor a
@@ -40,6 +41,9 @@ _Option:
 	dec c
 	jr nz, .print_text_loop
 	call UpdateFrame ; display the frame type
+	ld a, OPT_PARTY_EXP
+	ld [wJumptableIndex], a
+	call GetOptionPointer ; display the Party EXP share
 
 	xor a
 	ld [wJumptableIndex], a
@@ -89,6 +93,7 @@ StringOptions:
 	db "        :<LF>"
 	db "FRAME<LF>"
 	db "        :TYPE<LF>"
+	db "PARTY EXP :<LF>"
 	db "CANCEL@"
 
 GetOptionPointer:
@@ -103,6 +108,7 @@ GetOptionPointer:
 	dw Options_Print
 	dw Options_MenuAccount
 	dw Options_Frame
+	dw Options_PartyExp
 	dw Options_Cancel
 
 	const_def
@@ -152,7 +158,7 @@ Options_TextSpeed:
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
-	hlcoord 11, 3
+	hlcoord 11, 2
 	call PlaceString
 	and a
 	ret
@@ -222,7 +228,7 @@ Options_BattleScene:
 	ld de, .Off
 
 .Display:
-	hlcoord 11, 5
+	hlcoord 11, 4
 	call PlaceString
 	and a
 	ret
@@ -260,7 +266,7 @@ Options_BattleStyle:
 	ld de, .Set
 
 .Display:
-	hlcoord 11, 7
+	hlcoord 11, 6
 	call PlaceString
 	and a
 	ret
@@ -305,7 +311,7 @@ Options_Sound:
 	ld de, .Stereo
 
 .Display:
-	hlcoord 11, 9
+	hlcoord 11, 8
 	call PlaceString
 	and a
 	ret
@@ -359,7 +365,7 @@ Options_Print:
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
-	hlcoord 11, 11
+	hlcoord 11, 10
 	call PlaceString
 	and a
 	ret
@@ -445,7 +451,7 @@ Options_MenuAccount:
 	ld de, .On
 
 .Display:
-	hlcoord 11, 13
+	hlcoord 11, 12
 	call PlaceString
 	and a
 	ret
@@ -477,12 +483,84 @@ Options_Frame:
 	ld [hl], a
 UpdateFrame:
 	ld a, [wTextboxFrame]
-	hlcoord 16, 15 ; where on the screen the number is drawn
+	hlcoord 16, 14 ; where on the screen the number is drawn
 	add '1'
 	ld [hl], a
 	call LoadFontsExtra
 	and a
 	ret
+
+Options_PartyExp:
+; Phase 1.9.2 (see docs/PARTY_EXP_SHARE.md): the share of experience for
+; party Pokemon that did not take part. Left/right cycle through
+; OFF, x0.25, x0.5, x0.6 (default) and x1.
+	ld hl, wPartyExpShareOption
+	ld a, [hl]
+	and PARTY_EXP_OPTION_MASK
+	cp NUM_PARTY_EXP_OPTIONS
+	jr c, .valid
+	xor a ; PARTY_EXP_60
+.valid
+	ld c, a
+	ld b, 0
+	ld de, .Order
+.find ; b = position of the current value in .Order
+	ld a, [de]
+	cp c
+	jr z, .found
+	inc de
+	inc b
+	jr .find
+.found
+	ldh a, [hJoyPressed]
+	bit B_PAD_LEFT, a
+	jr nz, .LeftPressed
+	bit B_PAD_RIGHT, a
+	jr z, .Display
+	ld a, b
+	inc a
+	cp NUM_PARTY_EXP_OPTIONS
+	jr c, .Save
+	xor a
+	jr .Save
+.LeftPressed:
+	ld a, b
+	and a
+	jr nz, .dec
+	ld a, NUM_PARTY_EXP_OPTIONS
+.dec
+	dec a
+.Save:
+	ld b, a
+.Display:
+	ld a, b
+	ld de, .Order
+	add e
+	ld e, a
+	adc d
+	sub e
+	ld d, a
+	ld a, [de]
+	ld [hl], a
+	ld a, b
+	ld hl, .Strings
+	ld bc, 6
+	call AddNTimes
+	ld d, h
+	ld e, l
+	hlcoord 13, 15 ; after "PARTY EXP :"
+	call PlaceString
+	and a
+	ret
+
+.Order: ; PARTY_EXP_* values in display order
+	db PARTY_EXP_OFF, PARTY_EXP_25, PARTY_EXP_50, PARTY_EXP_60, PARTY_EXP_100
+.Strings: ; the font has no "%", so the shares are shown as multipliers
+	db "OFF  @"
+	db "×0.25@"
+	db "×0.5 @"
+	db "×0.6 @"
+	db "×1   @"
 
 Options_Cancel:
 	ldh a, [hJoyPressed]
@@ -552,9 +630,18 @@ Options_UpdateCursorPosition:
 	add hl, de
 	dec c
 	jr nz, .loop
-	hlcoord 1, 2
-	ld bc, 2 * SCREEN_WIDTH
+; two-line options on rows 1, 3, ..., 13; PARTY EXP and CANCEL on rows 15-16
 	ld a, [wJumptableIndex]
+	cp OPT_PARTY_EXP
+	jr c, .two_line_option
+	add 15 - OPT_PARTY_EXP
+	jr .got_row
+.two_line_option
+	add a
+	inc a
+.got_row
+	hlcoord 1, 0
+	ld bc, SCREEN_WIDTH
 	call AddNTimes
 	ld [hl], '▶'
 	ret

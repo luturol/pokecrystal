@@ -272,7 +272,15 @@ DEF BATTLERESULT_BITMASK EQU (1 << BATTLERESULT_CAUGHT_CELEBI) | (1 << BATTLERES
 DEF LINK_BATTLE_RECORD_LENGTH EQU 2 + (NAME_LENGTH - 1) + 2 * 3
 DEF NUM_LINK_BATTLE_RECORDS EQU 5
 
-; Phase 1.9.1: party-wide experience (docs/PARTY_EXP_SHARE.md). Party Pokemon
-; that did not take part get this percentage of what they would get as the
-; only participant. 0 turns the feature off.
-DEF PARTY_EXP_SHARE_PERCENT EQU 60
+; Phases 1.9.1-1.9.2: party-wide experience (docs/PARTY_EXP_SHARE.md). The
+; Party EXP option (wPartyExpShareOption) picks the share that party Pokemon
+; which did not take part get; 0 in the option is the default, 60%.
+	const_def
+	const PARTY_EXP_60  ; 0 (default, also for saves made before the option)
+	const PARTY_EXP_OFF ; 1
+	const PARTY_EXP_25  ; 2
+	const PARTY_EXP_50  ; 3
+	const PARTY_EXP_100 ; 4
+DEF NUM_PARTY_EXP_OPTIONS EQU const_value
+DEF PARTY_EXP_OPTION_MASK EQU %111
+DEF EXP_SHARE_HOLDER_PERCENT EQU 100 ; an Exp. Share holder's share, whatever the option

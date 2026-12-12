@@ -30,7 +30,7 @@ keeping the original Generation II feel.
 | 1.8.3 | Elite Four rematch teams after all 16 badges | Done |
 | 1.8.4 | Post-Elite Four difficulty curve validated; early Kanto gyms lowered ([BALANCE.md](BALANCE.md)) | Done |
 | 1.9.1 | Party-wide experience: non-participants get 60% ([PARTY_EXP_SHARE.md](PARTY_EXP_SHARE.md)) | Done |
-| 1.9.2 | Experience share setting and battle presentation | Planned |
+| 1.9.2 | Party EXP option (OFF/25/50/60/100%) and redesigned Exp. Share (100% to its holder) | Done |
 | 1.9.3 | Progression balance and regression testing with the party share | Planned |
 
 
@@ -783,6 +783,20 @@ and does not stack with the share.
 
 Rules, rounding, implementation and the 15 exact emulator checks are in
 [PARTY_EXP_SHARE.md](PARTY_EXP_SHARE.md).
+
+**Save compatibility: fully backward compatible — validated.**
+
+
+## Phase 1.9.2 — Party EXP setting and Exp. Share
+
+- **Option menu:** a PARTY EXP line chooses the share of the Pokémon that did
+  not fight: OFF, ×0.25, ×0.5, ×0.6 (default) or ×1. It is saved in a byte
+  of the options that was unused, so older saves get ×0.6.
+- **Exp. Share:** its holder now gets 100% of its own reward without
+  fighting, whatever the setting, and the participants are no longer halved.
+  It does not stack with the party share.
+
+Details and the 27 emulator checks are in [PARTY_EXP_SHARE.md](PARTY_EXP_SHARE.md).
 
 **Save compatibility: fully backward compatible — validated.**
 

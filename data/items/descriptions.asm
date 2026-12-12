@@ -478,9 +478,9 @@ ItemfinderDesc:
 TeruSama5Desc:
 	db   "?@"
 
-ExpShareDesc:
-	db   "Shares battle EXP."
-	next "Points. (HOLD)@"
+ExpShareDesc: ; Phase 1.9.2
+	db   "Full EXP. without"
+	next "battling. (HOLD)@"
 
 OldRodDesc:
 	db   "Use by water to"

@@ -2165,59 +2165,27 @@ UpdateBattleStateAndExperienceAfterEnemyFaint:
 	ld a, [wBattleResult]
 	and BATTLERESULT_BITMASK
 	ld [wBattleResult], a ; WIN
-	call IsAnyMonHoldingExpShare
-	jr z, .skip_exp
-	ld hl, wEnemyMonBaseStats
-	ld b, wEnemyMonEnd - wEnemyMonBaseStats
-.loop
-	srl [hl]
-	inc hl
-	dec b
-	jr nz, .loop
-
-.skip_exp
+; Phase 1.9.2 (see docs/PARTY_EXP_SHARE.md): the Exp. Share no longer halves
+; the experience and has no pass of its own; its holders get their reward in
+; the party-wide pass below.
 	ld hl, wEnemyMonBaseStats
 	ld de, wBackupEnemyMonBaseStats
 	ld bc, wEnemyMonEnd - wEnemyMonBaseStats
 	call CopyBytes
 	xor a
 	ld [wGivingExperienceToExpShareHolders], a
-	ld a, [wBattleParticipantsNotFainted] ; Phase 1.9.1: kept for the party-wide share
+	ld a, [wBattleParticipantsNotFainted] ; kept for the party-wide pass
 	push af
 	call GiveExperiencePoints
-	call IsAnyMonHoldingExpShare
-	jr z, .party_share
-
-	ld a, [wBattleParticipantsNotFainted]
-	push af
-	ld a, d
-	ld [wBattleParticipantsNotFainted], a
-	ld hl, wBackupEnemyMonBaseStats
-	ld de, wEnemyMonBaseStats
-	ld bc, wEnemyMonEnd - wEnemyMonBaseStats
-	call CopyBytes
-	ld a, $1
-	ld [wGivingExperienceToExpShareHolders], a
-	call GiveExperiencePoints
-	pop af
-	ld [wBattleParticipantsNotFainted], a
-
-.party_share
 	pop af
 	; fallthrough
 
 GivePartyShareExperience:
-; Phase 1.9.1 (see docs/PARTY_EXP_SHARE.md): every conscious party Pokemon
-; that got no experience from this opponent (not a participant, not an
-; Exp. Share holder, not an Egg, below level 100) gets
-; PARTY_EXP_SHARE_PERCENT of what it would get as the only participant.
+; Phases 1.9.1-1.9.2 (see docs/PARTY_EXP_SHARE.md): every conscious party
+; Pokemon that did not take part (not an Egg, below level 100) gets a share of
+; what it would get as the only participant: 100% when it holds an Exp. Share,
+; otherwise the Party EXP option (OFF, 25%, 50%, 60% or 100%).
 ; Input: a = the participants of the battle against this opponent.
-	ld b, a
-	push bc
-	call IsAnyMonHoldingExpShare ; d = Exp. Share holders
-	pop bc
-	ld a, d
-	or b
 	ld c, a
 	farcall GetPartyShareRecipients ; b = recipients
 	ld a, b
@@ -2227,7 +2195,7 @@ GivePartyShareExperience:
 	ld a, [wEnemyMonSpecies]
 	ld [wCurSpecies], a
 	call GetBaseData
-	ld a, [wBaseExp] ; the full base experience (the passes above may have divided it)
+	ld a, [wBaseExp] ; the full base experience (the participant pass divided it)
 	ld [wEnemyMonBaseExp], a
 	ld a, 2
 	ld [wGivingExperienceToExpShareHolders], a
@@ -7193,10 +7161,11 @@ GiveExperiencePoints:
 	ld a, [wGivingExperienceToExpShareHolders]
 	bit 1, a
 	jr z, .exp_message
-; party-wide share: PARTY_EXP_SHARE_PERCENT of the amount, rounded down
+; party-wide share: a percentage of the amount, rounded down
+	farcall GetPartyShareRateForCurMon ; b = 100 for an Exp. Share, else the option
 	xor a
 	ldh [hMultiplicand + 0], a
-	ld a, PARTY_EXP_SHARE_PERCENT
+	ld a, b
 	ldh [hMultiplier], a
 	call Multiply
 	ld a, 100
