@@ -182,8 +182,8 @@ _cm={}
 for _l in open(f'{ROOT}/constants/charmap.asm'):
   _m=_re.match(r'\s*charmap "(.)",\s*\$([0-9a-f]{2})',_l)
   if _m and int(_m.group(2),16) not in _cm: _cm[int(_m.group(2),16)]=_m.group(1)
-def opt_value(p):   # PARTY EXP value text, row 15 from column 13
-  return ''.join(_cm.get(p.memory[SYM['wTilemap']+15*20+x],' ') for x in range(13,18)).strip()
+def opt_value(p):   # PARTY EXP value text, row 14 from column 13
+  return ''.join(_cm.get(p.memory[SYM['wTilemap']+14*20+x],' ') for x in range(13,18)).strip()
 p=base(); w(p,'wPartyExpShareOption',0); open_options(p)
 t=screen_text(p).split('\n')
 check('Options menu shows PARTY EXP at x0.25 by default, all other options in place',
@@ -199,7 +199,7 @@ w(p,'wPartyExpShareOption',2); press(p,'up',wait=10); press(p,'down',wait=10)   
 leg=opt_value(p)
 press(p,'right',wait=15)
 check('25% chosen in a Phase 1.9.2 save shows x0.25 and steps to x0.5',leg=='×0.25' and r(p,'wPartyExpShareOption')==3,(leg,r(p,'wPartyExpShareOption')))
-press(p,'down',wait=10); press(p,'down',wait=10)
+for _ in range(3): press(p,'down',wait=10)   # TYPE TAGS (Phase 1.10.1), CANCEL, first option
 check('cursor moves from PARTY EXP to CANCEL and wraps to TEXT SPEED',r(p,'wJumptableIndex')==0,r(p,'wJumptableIndex'))
 rom=f'{OUT}/opt_save.gbc'; shutil.copy(ROMPATH,rom)
 for f in (rom+'.ram',rom+'.rtc'):

@@ -287,4 +287,11 @@ DEF NUM_LINK_BATTLE_RECORDS EQU 5
 DEF NUM_PARTY_EXP_VALUES EQU const_value
 DEF NUM_PARTY_EXP_OPTIONS EQU 5 ; choices in the menu: OFF, 25%, 50%, 60%, 100%
 DEF PARTY_EXP_OPTION_MASK EQU %111
+; Phase 1.10.1: type tags in battle (wTypeTagsOption)
+	const_def
+	const TYPE_TAGS_FOE  ; 0 (default, also for saves made before the option)
+	const TYPE_TAGS_OFF  ; 1
+	const TYPE_TAGS_BOTH ; 2
+DEF NUM_TYPE_TAGS_OPTIONS EQU const_value
+
 DEF EXP_SHARE_HOLDER_PERCENT EQU 100 ; an Exp. Share holder's share, whatever the option

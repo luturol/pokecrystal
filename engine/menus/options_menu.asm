@@ -8,8 +8,9 @@
 	const OPT_MENU_ACCOUNT  ; 5
 	const OPT_FRAME         ; 6
 	const OPT_PARTY_EXP     ; 7 (Phase 1.9.2)
-	const OPT_CANCEL        ; 8
-DEF NUM_OPTIONS EQU const_value ; 9
+	const OPT_TYPE_TAGS     ; 8 (Phase 1.10.1)
+	const OPT_CANCEL        ; 9
+DEF NUM_OPTIONS EQU const_value ; 10
 
 _Option:
 ; BUG: Options menu fails to clear joypad state on initialization (see docs/bugs_and_glitches.md)
@@ -29,7 +30,7 @@ _Option:
 	ld [wJumptableIndex], a
 
 ; display the settings of each option when the menu is opened
-	ld c, NUM_OPTIONS - 2 ; omit frame type, the last option
+	ld c, OPT_CANCEL ; every option before it
 .print_text_loop
 	push bc
 	xor a
@@ -41,9 +42,6 @@ _Option:
 	dec c
 	jr nz, .print_text_loop
 	call UpdateFrame ; display the frame type
-	ld a, OPT_PARTY_EXP
-	ld [wJumptableIndex], a
-	call GetOptionPointer ; display the Party EXP share
 
 	xor a
 	ld [wJumptableIndex], a
@@ -91,9 +89,9 @@ StringOptions:
 	db "        :<LF>"
 	db "MENU ACCOUNT<LF>"
 	db "        :<LF>"
-	db "FRAME<LF>"
-	db "        :TYPE<LF>"
+	db "FRAME     :TYPE<LF>"
 	db "PARTY EXP :<LF>"
+	db "TYPE TAGS :<LF>"
 	db "CANCEL@"
 
 GetOptionPointer:
@@ -109,6 +107,7 @@ GetOptionPointer:
 	dw Options_MenuAccount
 	dw Options_Frame
 	dw Options_PartyExp
+	dw Options_TypeTags
 	dw Options_Cancel
 
 	const_def
@@ -483,7 +482,7 @@ Options_Frame:
 	ld [hl], a
 UpdateFrame:
 	ld a, [wTextboxFrame]
-	hlcoord 16, 14 ; where on the screen the number is drawn
+	hlcoord 17, 13 ; where on the screen the number is drawn
 	add '1'
 	ld [hl], a
 	call LoadFontsExtra
@@ -547,7 +546,7 @@ Options_PartyExp:
 	call AddNTimes
 	ld d, h
 	ld e, l
-	hlcoord 13, 15 ; after "PARTY EXP :"
+	hlcoord 13, 14 ; after "PARTY EXP :"
 	call PlaceString
 	and a
 	ret
@@ -560,6 +559,53 @@ Options_PartyExp:
 	db "×0.5 @"
 	db "×0.6 @"
 	db "×1   @"
+
+Options_TypeTags:
+; Phase 1.10.1: whose types are shown in battle. Left/right cycle through OFF,
+; FOE (default) and BOTH.
+	ld hl, wTypeTagsOption
+	ld a, [hl]
+	cp NUM_TYPE_TAGS_OPTIONS
+	jr c, .valid
+	ld a, TYPE_TAGS_FOE
+.valid
+	ld c, a
+	ldh a, [hJoyPressed]
+	bit B_PAD_LEFT, a
+	ld de, .Previous
+	jr nz, .Change
+	bit B_PAD_RIGHT, a
+	ld de, .Next
+	jr z, .Display
+.Change:
+	ld a, e
+	add c
+	ld e, a
+	adc d
+	sub e
+	ld d, a
+	ld a, [de]
+	ld c, a
+.Display:
+	ld [hl], c
+	ld a, c
+	ld hl, .Strings
+	ld bc, 5
+	call AddNTimes
+	ld d, h
+	ld e, l
+	hlcoord 13, 15 ; after "TYPE TAGS :"
+	call PlaceString
+	and a
+	ret
+
+; indexed by TYPE_TAGS_* values
+.Next:     db TYPE_TAGS_BOTH, TYPE_TAGS_FOE, TYPE_TAGS_OFF
+.Previous: db TYPE_TAGS_OFF, TYPE_TAGS_BOTH, TYPE_TAGS_FOE
+.Strings:
+	db "FOE @"
+	db "OFF @"
+	db "BOTH@"
 
 Options_Cancel:
 	ldh a, [hJoyPressed]
@@ -629,11 +675,11 @@ Options_UpdateCursorPosition:
 	add hl, de
 	dec c
 	jr nz, .loop
-; two-line options on rows 1, 3, ..., 13; PARTY EXP and CANCEL on rows 15-16
+; two-line options on rows 1, 3, ..., 11; FRAME and the rest on rows 13-16
 	ld a, [wJumptableIndex]
-	cp OPT_PARTY_EXP
+	cp OPT_FRAME
 	jr c, .two_line_option
-	add 15 - OPT_PARTY_EXP
+	add 13 - OPT_FRAME
 	jr .got_row
 .two_line_option
 	add a

@@ -334,19 +334,21 @@ curve of the Kanto trainers; pick ×0.6 or ×1 for less grinding. Details are in
 
 ### Phase 1.10.1: type tags in battle
 
-The battle screen now shows the types of both Pokémon as small colored tags
-next to their level. They show the current type, so they change with
-Transform, Conversion and Conversion2. The move menu also lists the type of
-each move.
+The battle screen now shows the enemy's types as small colored tags next to
+its level. They show the current type, so they change with Transform,
+Conversion and Conversion2. In the Option menu, TYPE TAGS can be set to FOE
+(only the enemy, the default), BOTH or OFF.
 
 <table>
   <tr>
+    <td><img src="docs/images/fork/type_tags_foe.png" alt="Type tag of a wild Ekans"></td>
     <td><img src="docs/images/fork/type_tags.png" alt="Type tags of Sandslash and Gyarados"></td>
-    <td><img src="docs/images/fork/move_types.png" alt="Move menu with the type of each move"></td>
+    <td><img src="docs/images/fork/options_type_tags.png" alt="TYPE TAGS line in the Option menu"></td>
   </tr>
   <tr>
-    <td align="center">Type tags on both sides</td>
-    <td align="center">Types in the move menu</td>
+    <td align="center">FOE, the default</td>
+    <td align="center">BOTH</td>
+    <td align="center">TYPE TAGS in the Option menu</td>
   </tr>
 </table>
 

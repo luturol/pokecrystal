@@ -71,8 +71,9 @@ moves to 25%; one who chose a value keeps it, except 60%, which was stored as
 offset are unchanged.
 
 To make room, the menu moved up one row (the top row was empty); the seven
-original options keep their two-line layout, PARTY EXP takes one line under
-FRAME, and CANCEL stays on the last line.
+original options kept their two-line layout, PARTY EXP takes one line under
+FRAME, and CANCEL stays on the last line. Since Phase 1.10.1 FRAME takes one
+line too, and TYPE TAGS is under PARTY EXP.
 
 ## Exp. Share
 

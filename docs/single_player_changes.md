@@ -32,7 +32,7 @@ keeping the original Generation II feel.
 | 1.9.1 | Party-wide experience: non-participants get 60% ([PARTY_EXP_SHARE.md](PARTY_EXP_SHARE.md)) | Done |
 | 1.9.2 | Party EXP option (OFF/25/50/60/100%) and redesigned Exp. Share (100% to its holder) | Done |
 | 1.9.3 | Progression with the party share analyzed and regression tested; Party EXP default 25% ([BALANCE.md](BALANCE.md)) | Done |
-| 1.10.1 | Type tags in the battle HUD and types in the move menu | Done |
+| 1.10.1 | Type tags in the battle HUD, with an option (FOE, BOTH, OFF) | Done |
 
 
 ## Phase 1 — Obtainable species
@@ -829,9 +829,13 @@ cramped to read.
 | BG palette | 5 | 6 |
 | Types read from | `wEnemyMonType` | `wBattleMonType` |
 
+- **Option:** TYPE TAGS in the Option menu: FOE (only the enemy, the
+  default), BOTH or OFF. It is stored in `wTypeTagsOption`, the last unused
+  byte of the options block. That byte is 0 in older saves, and 0 is FOE, so
+  no migration is needed. FRAME now takes one line of the menu.
 - **Code:** [engine/battle/type_tags.asm](../engine/battle/type_tags.asm), in
   its own ROMX section. Artwork: `gfx/battle/type_tags.png`,
-  `type_tags_small.png` and `type_tags.pal`. No new RAM.
+  `type_tags_small.png` and `type_tags.pal`. No RAM moved.
 - **No wrong tiles:** the attribute and the tile of a cell are written in the
   same HBlank. The tile IDs are used for nothing else in battle and are blank
   in bank 0.
@@ -840,9 +844,9 @@ cramped to read.
   back.
 - **Genderless Pokémon** have their level at the same column as the others
   (it was one column to the left).
-- **Move menu:** the box uses the full width, with a 3-letter type right of
-  each name. Hidden Power shows NOR, as the type box always did. The
-  Ether/Elixer menu keeps its old layout, without types.
+- **Move menu:** the type and PP box is one column narrower, so it does not
+  cover the player's tag. A 3-letter type next to each move was tried and
+  dropped: it crowded the screen and repeated the type box.
 - **Lost battles:** the grayscale screen hides the tags.
 
 **Limitations:** link and mobile battles share the HUD code but were not

@@ -64,6 +64,7 @@ SUITES = {
     't_type_tags1':     ('t_type_tags.py', ['1'], 'Phase 1.10.1 type tags: types, levels, status, attacks'),
     't_type_tags2':     ('t_type_tags.py', ['2'], 'Phase 1.10.1 type tags: menus, switching, capture'),
     't_type_tags3':     ('t_type_tags.py', ['3'], 'Phase 1.10.1 type tags: trainer battles'),
+    't_type_tags4':     ('t_type_tags.py', ['4'], 'Phase 1.10.1 type tags: the TYPE TAGS option, saves'),
     't_roam_shiny':     ('t_roam_shiny.py', [], 'Phase 1.8 roaming shininess persists'),
     't_saves':          ('t_saves.py', [], 'Saves: baseline upgrade, corruption, power cut'),
     't_compat_shiny':   ('t_compat_shiny.py', [], 'Saves: DVs, Eggs and roamers after an upgrade'),

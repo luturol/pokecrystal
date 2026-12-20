@@ -7,6 +7,9 @@
 ; in wTilemap. Tile and attribute of a cell are written to VRAM in the same
 ; HBlank, so a tag never shows the wrong tiles.
 ;
+; The TYPE TAGS option decides which tags are drawn. A tag that is not drawn has
+; no tiles in wTilemap, so the other routines ignore it.
+;
 ; Anything that draws over a tag must call one of the Hide routines first, and
 ; RefreshTypeTags after restoring the tilemap.
 
@@ -46,11 +49,17 @@ PlayerTypeTag:
 	type_tag 10, 8, PLAYER_TYPE_TAG_TILE, PAL_BATTLE_BG_PLAYER_TYPE, PAL_BATTLE_BG_PLAYER_HP, wBattleMonType
 
 DrawEnemyTypeTag::
+	ld a, [wTypeTagsOption]
+	cp TYPE_TAGS_OFF
+	ret z
 	push bc
 	ld bc, EnemyTypeTag
 	jr DrawTypeTag
 
 DrawPlayerTypeTag::
+	ld a, [wTypeTagsOption]
+	cp TYPE_TAGS_BOTH
+	ret nz
 	push bc
 	ld bc, PlayerTypeTag
 DrawTypeTag:
@@ -452,59 +461,6 @@ ApplyTypeTagCells:
 	dec a
 	jr nz, .loop
 	ret
-
-ListMoveTypeCodes::
-; Print the 3-letter type of each move in wListMoves_MoveIndicesBuffer, right
-; of its name in the battle move menu.
-	hlcoord 15, 17 - NUM_MOVES
-	ld de, wListMoves_MoveIndicesBuffer
-	ld b, NUM_MOVES
-.loop
-	ld a, [de]
-	inc de
-	and a
-	ret z
-	push bc
-	push de
-	push hl
-	dec a
-	ld hl, Moves + MOVE_TYPE
-	ld bc, MOVE_LENGTH
-	call AddNTimes
-	ld a, BANK(Moves)
-	call GetFarByte
-	call GetTypeTagTypes.index
-	ld c, a
-	ld b, 0
-	ld hl, TypeCodes
-	add hl, bc
-	add hl, bc
-	add hl, bc
-	ld d, h
-	ld e, l
-	pop hl
-	push hl
-	ld c, 3
-.copy
-	ld a, [de]
-	inc de
-	ld [hli], a
-	dec c
-	jr nz, .copy
-	pop hl
-	ld bc, SCREEN_WIDTH
-	add hl, bc
-	pop de
-	pop bc
-	dec b
-	jr nz, .loop
-	ret
-
-TypeCodes:
-	db "NOR", "FIG", "FLY", "PSN", "GRD", "RCK"
-	db "   " ; BIRD
-	db "BUG", "GHO", "STL"
-	db "FIR", "WAT", "GRS", "ELE", "PSY", "ICE", "DRG", "DRK"
 
 TypeTagPalettes:
 INCLUDE "gfx/battle/type_tags.pal"

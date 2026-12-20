@@ -11,22 +11,24 @@ saves from 1.9.0 load, save and reload intact).
 
 ### New
 
-- **Type tags in battle** (Phase 1.10.1): each Pokémon's current types are
-  shown in color left of its level, on both sides, and follow Transform,
-  Conversion and Conversion2. The move menu lists the type of every move. See
+- **Type tags in battle** (Phase 1.10.1): the enemy's current types are shown
+  in color left of its level, and follow Transform, Conversion and
+  Conversion2. TYPE TAGS in the Option menu picks FOE (default), BOTH or OFF.
+  See
   [docs/single_player_changes.md](docs/single_player_changes.md#phase-1101--type-tags-in-battle).
 
 ### Changed
 
 - The level of a genderless Pokémon is one column further right in battle,
   where every other Pokémon has it, to make room for its type tag.
+- FRAME takes one line in the Option menu, to make room for TYPE TAGS.
 - The type and PP box of the move menu is one column narrower, and says
   "DISABLED" instead of "Disabled!".
 
 ### QA
 
-- `t_type_tags1`–`3` check the tags pixel by pixel, and the video memory
-  behind them in every frame, in wild and trainer battles.
+- `t_type_tags1`–`4` check the tags pixel by pixel, and the video memory
+  behind them in every frame, in wild and trainer battles, and the option.
 
 ## 1.9.0
 

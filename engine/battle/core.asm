@@ -5365,9 +5365,9 @@ MoveSelectionScreen:
 	xor a
 	ldh [hBGMapMode], a
 
-	hlcoord 0, 17 - NUM_MOVES - 1
+	hlcoord 4, 17 - NUM_MOVES - 1
 	ld b, 4
-	ld c, 18
+	ld c, 14
 	ld a, [wMoveSelectionMenuType]
 	cp $2
 	jr nz, .got_dims
@@ -5377,7 +5377,7 @@ MoveSelectionScreen:
 .got_dims
 	call Textbox
 
-	hlcoord 2, 17 - NUM_MOVES
+	hlcoord 6, 17 - NUM_MOVES
 	ld a, [wMoveSelectionMenuType]
 	cp $2
 	jr nz, .got_start_coord
@@ -5387,13 +5387,7 @@ MoveSelectionScreen:
 	ld [wListMovesLineSpacing], a
 	predef ListMoves
 
-	ld a, [wMoveSelectionMenuType]
-	cp $2
-	jr z, .no_types
-	farcall ListMoveTypeCodes
-.no_types
-
-	ld b, 1
+	ld b, 5
 	ld a, [wMoveSelectionMenuType]
 	cp $2
 	ld a, 17 - NUM_MOVES
@@ -5458,7 +5452,7 @@ MoveSelectionScreen:
 	ld a, [wSwappingMove]
 	and a
 	jr z, .interpret_joypad
-	hlcoord 1, 13
+	hlcoord 5, 13
 	ld bc, SCREEN_WIDTH
 	dec a
 	call AddNTimes

@@ -4,7 +4,7 @@
 # battle menu is up, both tags are compared pixel by pixel and color by color
 # with the artwork in gfx/battle, for the types in wBattleMon and wEnemyMon.
 # Argument: 1 = types, levels, status, attacks; 2 = menus, switching, capture;
-# 3 = trainer battles.
+# 3 = trainer battles, 4 = the TYPE TAGS option. Parts 1-3 use BOTH.
 import sys,io,re;sys.path.insert(0,sys.argv[1])
 PART=int(sys.argv[2])
 from callharness import BANKSYM
@@ -128,6 +128,7 @@ for s in range(3):
   for i in range(34,48,2): m[b+i]=1; m[b+i+1]=44
   m[b+2]=MOVE['SPLASH']; m[b+23]=35; m[b+32]=0
 for i in range(32): m[SYM['wPokedexCaught']+i]=0xff
+if 'wTypeTagsOption' in SYM: w(pb,'wTypeTagsOption',2)   # BOTH
 overworld=io.BytesIO(); pb.save_state(overworld)
 W=pb=Watch(pb); W.start('wild battle start')
 wild_battle(pb); W.done(); to_menu(pb); both(pb,'wild battle, caught icon')
@@ -215,9 +216,7 @@ if PART==2:
 
   # move menu
   p=fresh('move menu'); moves(p,['DOUBLE_EDGE','DYNAMICPUNCH','SELFDESTRUCT','SPLASH']); cursor(p,0,0); press(p,'a',wait=40)
-  shot(p,'move_menu'); row=lambda y: ''.join(screen_text(p).split('\n')[y])
-  check('the move menu shows the type of each move',[row(13+i)[15:18] for i in range(4)]==['NOR','FIG','NOR','NOR'] and cell(p,1,13,1)==[0xed],[row(13+i) for i in range(4)])
-  check('the move menu leaves both tags visible',tag_ok(p,'player') and tag_ok(p,'enemy'))
+  shot(p,'move_menu');check('the move menu leaves both tags visible',tag_ok(p,'player') and tag_ok(p,'enemy'))
   check('TYPE box shows the type and PP',all(x in screen_text(p) for x in ('TYPE','NORMAL')) and cell(p,4,11,5)[2]==0xf3,cell(p,4,11,5))
   press(p,'down',wait=30); check('TYPE box shows an 8-letter type','FIGHTING' in screen_text(p)); shot(p,'move_menu_fighting')
   press(p,'up',wait=20); press(p,'select',wait=30)
@@ -225,13 +224,6 @@ if PART==2:
   shot(p,'move_menu_swapping'); press(p,'select',wait=30)
   check('SELECT swaps two moves',[p.memory[SYM['wBattleMonMoves']+i] for i in range(4)]==[MOVE[x] for x in ('SELFDESTRUCT','DYNAMICPUNCH','DOUBLE_EDGE','SPLASH')],[p.memory[SYM['wBattleMonMoves']+i] for i in range(4)]); shot(p,'move_menu_swapped')
   press(p,'b',wait=40); to_menu(p); both(p,'after the move menu',False); W.done()
-  p=fresh('move types'); ok=[]
-  for a_,b_,c_,d_,want in (('GUST','SLUDGE','MUD_SLAP','ROCK_THROW',['FLY','PSN','GRD','RCK']),('LEECH_LIFE','LICK','IRON_TAIL','EMBER',['BUG','GHO','STL','FIR']),
-      ('ABSORB','THUNDERSHOCK','CONFUSION','ICE_BEAM',['GRS','ELE','PSY','ICE']),('TWISTER','BITE','HIDDEN_POWER',None,['DRG','DRK','NOR','   '])):
-    moves(p,[x_ for x_ in (a_,b_,c_,d_) if x_]); cursor(p,0,0); press(p,'a',wait=40); got=[row(13+i)[15:18] for i in range(4)]; ok.append(got==want)
-    if d_ is None: shot(p,'move_types')
-    press(p,'b',wait=40); to_menu(p)
-  check('every type code; empty slots have none; Hidden Power shows NOR',all(ok),ok); W.done()
   p=fresh('disabled move'); moves(p,['SPLASH','SURF']); w(p,'wPlayerDisableCount',0x14); w(p,'wDisabledMove',MOVE['SPLASH']); cursor(p,0,0); press(p,'a',wait=40)
   shot(p,'disabled'); check('a disabled move says so in the box','DISABLED' in screen_text(p) and tag_ok(p,'player')); press(p,'b',wait=40); W.done()
   # Mimic copies the last move in this generation; it opens no menu
@@ -279,7 +271,8 @@ if PART==2:
     t=screen_text(p)
     if 'fainted' in t: gone=gone or tag_gone(p,'player')
     if r(p,'wCurBattleMon')==1 and 'FIGHT' in t: break
-    if 'Use next' in t: press(p,'a',wait=90); press(p,'down',wait=20); press(p,'a',wait=40); press(p,'a',wait=60)
+    if 'CANCEL' in t: press(p,'down',wait=20); press(p,'a',wait=40); press(p,'a',wait=60)
+    elif 'Use' in t or 'YES' in t: press(p,'a' if 'YES' in t else 'up',wait=20)   # B would run away
     else: press(p,'b',wait=20)
   p.tick(12); check('the tag goes away when the player faints',gone); both(p,'after the next Pokemon'); W.done()
 
@@ -347,3 +340,45 @@ if PART==3:
     elif 'CANCEL' in t: sw=True; shot(p,'offer_party'); press(p,'down',wait=15); press(p,'a',wait=30); press(p,'a',wait=40)
     else: press(p,'b',wait=20)
   check('the offered switch happened',res and res[0]==1,res); W.done()
+if PART==4:
+  import os
+  from saves import emu,open_rom,do_save,boot_continue
+  def no_tag(p,side):   # blank on screen, and no tag tile or attribute
+    x,y,_,_,_=SIDE[side]; return tag_gone(p,side) and len(p.screen.image.convert('RGB').crop((x*8,y*8,x*8+32,y*8+8)).getcolors())==1
+  for v,l,e_,q_ in ((0,'FOE',True,False),(1,'OFF',False,False),(2,'BOTH',True,True)):
+    overworld.seek(0); pb.load_state(overworld); w(pb,'wTypeTagsOption',v); W.start(f'option {l}'); wild_battle(pb); to_menu(pb); p=pb
+    def look(when): check(f'option {l}: {when}',(tag_ok if e_ else no_tag)(p,'enemy') and (tag_ok if q_ else no_tag)(p,'player'),f'enemy {name(types(p,"enemy"))} player {name(types(p,"player"))}')
+    look('battle start'); shot(p,f'option_{l}'); scene(p,True); moves(p,['SURF','SPLASH'],['TACKLE']); attack(p); to_menu(p); look('after an attack')
+    cursor(p,0,1); press(p,'a',wait=90); press(p,'b',wait=60); to_menu(p); look('after the Pack')
+    cursor(p,1,0); press(p,'a',wait=90); press(p,'down',wait=20); press(p,'a',wait=40); press(p,'a',wait=60); to_menu(p); look(f'after switching ({r(p,"wCurBattleMon")})')
+    check(f'option {l}: no frame with a wrong or missing tag',not W.bad and not W.missing and bool(W.seen)==e_,f'bad {W.bad[:2]} missing {W.missing[:2]} tags up for {W.seen}')
+  # the menu
+  def open_options(p):
+    press(p,'start',wait=40)
+    for _ in range(10):
+      t=screen_text(p).split('\n'); y=next((i for i,l in enumerate(t) if 'OPTION' in l),None)
+      if y is not None and p.memory[SYM['wTilemap']+y*20+t[y].index('OPTION')-1]==0xed: break
+      press(p,'down',wait=10)
+    press(p,'a',wait=90)
+  val=lambda p: screen_text(p).split('\n')[15][13:18].strip()
+  row=lambda p: next((y for y in range(18) if p.memory[SYM['wTilemap']+20*y+1]==0xed),None)
+  p=base(hour=12); check('the option is FOE by default',r(p,'wTypeTagsOption')==0); open_options(p); shot(p,'options'); t=screen_text(p).split('\n')
+  check('options menu layout',all(x in t[y] for y,x in ((1,'TEXT SPEED'),(11,'MENU ACCOUNT'),(13,'FRAME'),(14,'PARTY EXP'),(15,'TYPE TAGS'),(16,'CANCEL'))) and val(p)=='FOE',[l.strip() for l in t[1:17]])
+  rows=[]
+  for _ in range(10): rows.append(row(p)); press(p,'down',wait=10)
+  check('the cursor visits every option and wraps',rows==[1,3,5,7,9,11,13,14,15,16] and row(p)==1,rows)
+  for _ in range(2): press(p,'up',wait=10)
+  got=[val(p)]
+  for b in ('right',)*3+('left',)*3: press(p,b,wait=15); got.append(val(p))
+  check('left and right cycle OFF, FOE, BOTH',got==['FOE','BOTH','OFF','FOE','OFF','BOTH','FOE'],got)
+  w(p,'wTypeTagsOption',0xff); press(p,'up',wait=10); press(p,'down',wait=10); check('an invalid value counts as FOE',val(p)=='FOE' and r(p,'wTypeTagsOption')==0)
+  for _ in range(2): press(p,'up',wait=10)
+  f0=r(p,'wTextboxFrame'); press(p,'right',wait=15); n_=p.memory[SYM['wTilemap']+13*20+17]; check('FRAME still changes the frame',r(p,'wTextboxFrame')==f0+1 and n_==0xf6+f0+2,(f0,r(p,'wTextboxFrame'),hex(n_))); shot(p,'options_frame')
+  # a battery save from the previous release
+  old=os.environ.get('QA_BASE_ROM')
+  if old:
+    rom=emu(old,'tags'); q=open_rom(rom); q.load_state(open(os.environ['QA_BASE_STATE'],'rb')); give_test_mon(q); do_save(q); was=party(q); q.stop(save=True)
+    import shutil; shutil.copy(ROMPATH,rom); q=open_rom(rom); boot_continue(q)
+    check('a save from the previous release starts with FOE',r(q,'wTypeTagsOption')==0 and party(q)==was,(r(q,'wTypeTagsOption'),party(q)))
+    w(q,'wTypeTagsOption',2); do_save(q); q.stop(save=True); q=open_rom(rom); boot_continue(q)
+    check('the option survives saving and restarting',r(q,'wTypeTagsOption')==2 and party(q)==was,r(q,'wTypeTagsOption')); q.stop(save=False)
