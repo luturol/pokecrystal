@@ -2087,9 +2087,7 @@ DoubleSwitch:
 	cp USING_EXTERNAL_CLOCK
 	jr z, .player_1
 	call ClearSprites
-	hlcoord 1, 0
-	lb bc, 4, 10
-	call ClearBox
+	call ClearEnemyHUD
 	call PlayerPartyMonEntrance
 	ld a, $1
 	call EnemyPartyMonEntrance
@@ -2274,9 +2272,7 @@ FaintYourPokemon:
 	ld a, [wBattleMonSpecies]
 	call PlayStereoCry
 	call PlayerMonFaintedAnimation
-	hlcoord 9, 7
-	lb bc, 5, 11
-	call ClearBox
+	call ClearPlayerHUD
 	ld hl, BattleText_MonFainted
 	jp StdBattleTextbox
 
@@ -2287,9 +2283,7 @@ FaintEnemyPokemon:
 	call EnemyMonFaintedAnimation
 	ld de, SFX_FAINT
 	call PlaySFX
-	hlcoord 1, 0
-	lb bc, 4, 10
-	call ClearBox
+	call ClearEnemyHUD
 	ld hl, BattleText_EnemyMonFainted
 	jp StdBattleTextbox
 
@@ -2940,6 +2934,7 @@ LostBattle:
 	jr nz, .not_canlose
 
 ; Remove the enemy from the screen.
+	farcall HideEnemyTypeTag
 	hlcoord 0, 0
 	lb bc, 8, 21
 	call ClearBox
@@ -2957,6 +2952,7 @@ LostBattle:
 
 .battle_tower
 ; Remove the enemy from the screen.
+	farcall HideEnemyTypeTag
 	hlcoord 0, 0
 	lb bc, 8, 21
 	call ClearBox
@@ -3009,6 +3005,7 @@ LostBattle:
 
 .mobile
 ; Remove the enemy from the screen.
+	farcall HideEnemyTypeTag
 	hlcoord 0, 0
 	lb bc, 8, 21
 	call ClearBox
@@ -3549,9 +3546,7 @@ ClearEnemyMonBox:
 	ldh [hBGMapMode], a
 	call ExitMenu
 	call ClearSprites
-	hlcoord 1, 0
-	lb bc, 4, 10
-	call ClearBox
+	call ClearEnemyHUD
 	call WaitBGMap
 	jp FinishBattleAnim
 
@@ -4620,6 +4615,7 @@ DrawPlayerHUD:
 	hlcoord 18, 9
 	ld [hl], $73 ; vertical bar
 	call PrintPlayerHUD
+	farcall DrawPlayerTypeTag
 
 	; HP bar
 	hlcoord 10, 9
@@ -4716,22 +4712,26 @@ PrintPlayerHUD:
 	hlcoord 17, 8
 	ld [hl], a
 	hlcoord 14, 8
-	push af ; back up gender
 	push hl
 	ld de, wBattleMonStatus
 	predef PlaceNonFaintStatus
 	pop hl
-	pop bc
 	ret nz
-	ld a, b
-	cp ' '
-	jr nz, .copy_level ; male or female
-	dec hl ; genderless
-
-.copy_level
 	ld a, [wBattleMonLevel]
 	ld [wTempMonLevel], a
 	jp PrintLevel
+
+ClearPlayerHUD:
+	farcall HidePlayerTypeTag
+	hlcoord 9, 7
+	lb bc, 5, 11
+	jp ClearBox
+
+ClearEnemyHUD:
+	farcall HideEnemyTypeTag
+	hlcoord 1, 0
+	lb bc, 4, 10
+	jp ClearBox
 
 UpdateEnemyHUD::
 	push hl
@@ -4793,22 +4793,16 @@ DrawEnemyHUD:
 	ld [hl], a
 
 	hlcoord 6, 1
-	push af
 	push hl
 	ld de, wEnemyMonStatus
 	predef PlaceNonFaintStatus
 	pop hl
-	pop bc
 	jr nz, .skip_level
-	ld a, b
-	cp ' '
-	jr nz, .print_level
-	dec hl
-.print_level
 	ld a, [wEnemyMonLevel]
 	ld [wTempMonLevel], a
 	call PrintLevel
 .skip_level
+	farcall DrawEnemyTypeTag
 
 	ld hl, wEnemyMonHP
 	ld a, [hli]
@@ -5278,9 +5272,7 @@ BattleMonEntrance:
 	call RecallPlayerMon
 .ok
 
-	hlcoord 9, 7
-	lb bc, 5, 11
-	call ClearBox
+	call ClearPlayerHUD
 
 	ld a, [wCurBattleMon]
 	ld [wCurPartyMon], a
@@ -5303,9 +5295,7 @@ PassedBattleMonEntrance:
 	ld c, 50
 	call DelayFrames
 
-	hlcoord 9, 7
-	lb bc, 5, 11
-	call ClearBox
+	call ClearPlayerHUD
 
 	ld a, [wCurPartyMon]
 	ld [wCurBattleMon], a
@@ -5375,9 +5365,9 @@ MoveSelectionScreen:
 	xor a
 	ldh [hBGMapMode], a
 
-	hlcoord 4, 17 - NUM_MOVES - 1
+	hlcoord 0, 17 - NUM_MOVES - 1
 	ld b, 4
-	ld c, 14
+	ld c, 18
 	ld a, [wMoveSelectionMenuType]
 	cp $2
 	jr nz, .got_dims
@@ -5387,7 +5377,7 @@ MoveSelectionScreen:
 .got_dims
 	call Textbox
 
-	hlcoord 6, 17 - NUM_MOVES
+	hlcoord 2, 17 - NUM_MOVES
 	ld a, [wMoveSelectionMenuType]
 	cp $2
 	jr nz, .got_start_coord
@@ -5397,7 +5387,13 @@ MoveSelectionScreen:
 	ld [wListMovesLineSpacing], a
 	predef ListMoves
 
-	ld b, 5
+	ld a, [wMoveSelectionMenuType]
+	cp $2
+	jr z, .no_types
+	farcall ListMoveTypeCodes
+.no_types
+
+	ld b, 1
 	ld a, [wMoveSelectionMenuType]
 	cp $2
 	ld a, 17 - NUM_MOVES
@@ -5462,7 +5458,7 @@ MoveSelectionScreen:
 	ld a, [wSwappingMove]
 	and a
 	jr z, .interpret_joypad
-	hlcoord 5, 13
+	hlcoord 1, 13
 	ld bc, SCREEN_WIDTH
 	dec a
 	call AddNTimes
@@ -5663,7 +5659,7 @@ MoveInfoBox:
 
 	hlcoord 0, 8
 	ld b, 3
-	ld c, 9
+	ld c, 8 ; keep the player's type tag visible
 	call Textbox
 	call MobileTextBorder
 
@@ -5716,29 +5712,29 @@ MoveInfoBox:
 	ld de, .Type
 	call PlaceString
 
-	hlcoord 7, 11
+	hlcoord 6, 11
 	ld [hl], '/'
 
 	callfar UpdateMoveData
 	ld a, [wPlayerMoveStruct + MOVE_ANIM]
 	ld b, a
-	hlcoord 2, 10
+	hlcoord 1, 10
 	predef PrintMoveType
 
 .done
 	ret
 
 .Disabled:
-	db "Disabled!@"
+	db "DISABLED@"
 .Type:
 	db "TYPE/@"
 
 .PrintPP:
-	hlcoord 5, 11
+	hlcoord 4, 11
 	ld a, [wLinkMode] ; What's the point of this check?
 	cp LINK_MOBILE
 	jr c, .ok
-	hlcoord 5, 11
+	hlcoord 4, 11
 .ok
 	push hl
 	ld de, wStringBuffer1
@@ -7372,6 +7368,7 @@ GiveExperiencePoints:
 	xor a ; PARTYMON
 	ld [wMonType], a
 	predef CopyMonToTempMon
+	farcall HidePlayerTypeTag
 	hlcoord 9, 0
 	ld b, 10
 	ld c, 9
@@ -7383,6 +7380,7 @@ GiveExperiencePoints:
 	call DelayFrames
 	call WaitPressAorB_BlinkCursor
 	call SafeLoadTempTilemapToTilemap
+	farcall RefreshTypeTags
 	xor a ; PARTYMON
 	ld [wMonType], a
 	ld a, [wCurSpecies]
@@ -8153,12 +8151,8 @@ BattleIntro:
 	xor a
 	ldh [hBGMapMode], a
 	call EmptyBattleTextbox
-	hlcoord 9, 7
-	lb bc, 5, 11
-	call ClearBox
-	hlcoord 1, 0
-	lb bc, 4, 10
-	call ClearBox
+	call ClearPlayerHUD
+	call ClearEnemyHUD
 	call ClearSprites
 	ld a, [wBattleMode]
 	cp WILD_BATTLE

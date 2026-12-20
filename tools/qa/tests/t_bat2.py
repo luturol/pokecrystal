@@ -26,14 +26,15 @@ for prev in (0,7):
     r_=call(p,'HandleBerserkGene',max_frames=1500,press_a=True,snap=(('wPlayerConfuseCount',1),))
     counts.append(r_['wPlayerConfuseCount'][0])
   check(f'P1-BAT-005 Berserk Gene confusion lasts 2-5 turns (previous count {prev})',all(2<=c<=5 for c in counts),counts)
-# PRZ/BRN on a switched-in trainer Pokemon (LoadEnemyMon, trainer battle)
+# PRZ/BRN on a switched-in trainer Pokemon (LoadEnemyMon, trainer battle).
+# Class 1 (Falkner): DVs 9/10/7/7. Class 0 has none and reads past the table.
 for st,label in ((1<<6,'PAR'),(1<<4,'BRN'),(0,'none')):
-  p=fresh(); m=p.memory; w(p,'wBattleMode',2); w(p,'wCurOTMon',0); w(p,'wOTPartyCount',1)
+  p=fresh(); m=p.memory; w(p,'wBattleMode',2); w(p,'wOtherTrainerClass',1); w(p,'wCurOTMon',0); w(p,'wOTPartyCount',1)
   o=SYM['wOTPartyMon1']
   for i in range(48): m[o+i]=0
   m[o]=MONID['PIDGEY']; m[o+31]=20; m[o+32]=st; m[o+34]=0; m[o+35]=50; m[o+36]=0; m[o+37]=50
   for i,v in enumerate((100,100,100,100,100)): m[o+38+2*i]=0; m[o+39+2*i]=v
   w(p,'wTempEnemyMonSpecies',MONID['PIDGEY']); w(p,'wCurPartySpecies',MONID['PIDGEY']); w(p,'wCurPartyLevel',20)
   r_=call(p,'LoadEnemyMon',max_frames=300,snap=(('wEnemyMonAttack',2),('wEnemyMonSpeed',2),('wEnemyMonStatus',1)))
-  at,sp=hp(r_,'wEnemyMonAttack'),hp(r_,'wEnemyMonSpeed'); want={'PAR':(24,7),'BRN':(12,30),'none':(24,30)}[label]
+  at,sp=hp(r_,'wEnemyMonAttack'),hp(r_,'wEnemyMonSpeed'); want={'PAR':(26,7),'BRN':(13,30),'none':(26,30)}[label]
   check(f'P1-BAT-008 switched-in {label} Pokemon gets its stat drop',(at,sp)==want and r_.get('returned',True),f'attack={at} speed={sp} expected {want}')

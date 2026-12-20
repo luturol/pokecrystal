@@ -1,0 +1,17 @@
+{
+  "dimensoes": [
+    16,
+    32
+  ],
+  "tons": [
+    0,
+    85,
+    170,
+    255
+  ],
+  "quadros": 2,
+  "pixels_alterados_da_v4": 14,
+  "conversao_2bpp_bytes": 128,
+  "conversao_exata": true,
+  "integrado": false
+}

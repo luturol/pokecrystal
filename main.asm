@@ -709,3 +709,8 @@ INCLUDE "engine/pokemon/shiny.asm"
 SECTION "Party Exp Share", ROMX
 
 INCLUDE "engine/battle/party_exp_share.asm"
+
+
+SECTION "Type Tags", ROMX
+
+INCLUDE "engine/battle/type_tags.asm"

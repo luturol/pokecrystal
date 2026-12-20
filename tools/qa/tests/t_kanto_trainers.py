@@ -38,7 +38,7 @@ check('72 Kanto route trainers are rebalanced',len(targets)==72,len(targets))
 
 # ---- 1. data
 if base_src and os.path.exists(base_src):
-  old=blocks(open(base_src).read())
+  old=blocks(RB_.SRC)   # the parties before Phase 1.8.1; later releases already have the new ones
   changed={k for k in cur if k in old and cur[k]['text']!=old[k]['text']}
   # Phase 1.8.2 rewrote the Kanto gyms on purpose (checked by t_kanto_gyms)
   import importlib.util

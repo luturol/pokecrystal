@@ -1,0 +1,64 @@
+{
+  "dimensions": [
+    16,
+    32
+  ],
+  "frame_dimensions": [
+    16,
+    16
+  ],
+  "frames": 2,
+  "frame_order": [
+    "wings raised",
+    "wings lowered"
+  ],
+  "png_bit_depth": 2,
+  "png_color_type": "grayscale (0)",
+  "grayscale_values": [
+    0,
+    85,
+    170,
+    255
+  ],
+  "alpha_channel": false,
+  "transparency": "white -> 2bpp index 0, matching Ho-Oh",
+  "identical_regions_in_both_frames": {
+    "head_and_crest": [
+      5,
+      0,
+      10,
+      6
+    ],
+    "body": [
+      5,
+      6,
+      10,
+      11
+    ],
+    "tail": [
+      5,
+      11,
+      13,
+      16
+    ]
+  },
+  "changed_pixels_between_frames": 64,
+  "changes_only_in_wings": true,
+  "silhouettes_8_connected": true,
+  "manually_changed_pixels_from_downscaled_draft": 206,
+  "pipeline": "make artwork/articuno/articuno.2bpp",
+  "pipeline_warnings": [],
+  "rgbgfx_version": "rgbgfx v1.0.4",
+  "2bpp_bytes": 128,
+  "2bpp_tiles": 8,
+  "2bpp_roundtrip_pixel_exact": true,
+  "rom_symbols_saves_unchanged": true,
+  "protected_file_sha256": {
+    "pokecrystal.gbc": "7d2a0c5e1a0df47034202da3d3ba142386cb68654e7ebe5ee5c1580d0f04d80a",
+    "pokecrystal.sym": "cc0aa328945572c401c7fe560f5ba9ad3dda32420d2e07854e5a83dead9417f2"
+  },
+  "save_compatibility": "expected to be compatible \u2014 validation pending",
+  "scope": "Standalone art; not integrated. No ROM build, save migration or emulator testing.",
+  "preview_frame_duration_ms": 200,
+  "preview_timing": "For visual review only; does not define in-game timing."
+}

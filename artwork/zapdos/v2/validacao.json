@@ -1,0 +1,19 @@
+{
+  "dimensoes": [
+    16,
+    32
+  ],
+  "quadros": [
+    16,
+    16
+  ],
+  "tons": [
+    0,
+    85,
+    170,
+    255
+  ],
+  "2bpp_bytes": 128,
+  "conversao_exata": true,
+  "integrado": false
+}

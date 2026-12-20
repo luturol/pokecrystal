@@ -1,0 +1,18 @@
+{
+  "dimensoes": [
+    16,
+    32
+  ],
+  "tons": [
+    0,
+    85,
+    170,
+    255
+  ],
+  "frames": 2,
+  "conversao_2bpp_bytes": 128,
+  "conversao_exata": true,
+  "origem": "imagem fornecida pelo usu\u00e1rio, com ajustes localizados",
+  "pixels_alterados": 12,
+  "integrado": false
+}

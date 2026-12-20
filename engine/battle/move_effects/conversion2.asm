@@ -55,6 +55,7 @@ BattleCommand_Conversion2:
 	ld a, [hl]
 	ld [wNamedObjectIndex], a
 	predef GetTypeName
+	farcall RefreshTypeTags
 	ld hl, TransformedTypeText
 	jp StdBattleTextbox
 

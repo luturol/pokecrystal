@@ -1,0 +1,108 @@
+{
+  "starting_image": "gfx/icons/ho_oh.png",
+  "starting_image_sha256": "c9ebc9231cd06a6143457f5c72b6316a72b9b556877a081f48a28d60347fc7e0",
+  "method": "copy Ho-Oh; apply localized pixel edits; no redraw, scaling or mirroring",
+  "canvas": [
+    16,
+    32
+  ],
+  "frame_size": [
+    16,
+    16
+  ],
+  "palette": [
+    0,
+    85,
+    170,
+    255
+  ],
+  "png_bit_depth": 2,
+  "png_color_type": 0,
+  "alpha_or_trns": false,
+  "transparency": "white -> 2bpp index 0, same as Ho-Oh",
+  "changed_pixels_per_frame": [
+    21,
+    34
+  ],
+  "unchanged_pixels_total": 457,
+  "changed_regions": [
+    "head",
+    "chest highlights",
+    "tail"
+  ],
+  "unaltered_wing_pixels_checked": 344,
+  "wing_animation_identical_to_ho_oh": true,
+  "wing_mask": "x <= 4 or x >= 11 or (x == 10 and y >= 4), in each 16x16 frame",
+  "new_head_and_tail_alignment_exact": {
+    "crest_and_face": [
+      5,
+      0,
+      11,
+      4
+    ],
+    "beak_and_neck": [
+      5,
+      4,
+      10,
+      6
+    ],
+    "ribbon_tail": [
+      5,
+      11,
+      10,
+      16
+    ]
+  },
+  "original_body_shading_animation_preserved_except_two_highlights_per_frame": true,
+  "crest_and_eye_landmarks_checked": true,
+  "visible_pixels_per_frame": {
+    "Ho-Oh original": [
+      146,
+      151
+    ],
+    "Articuno V1": [
+      114,
+      98
+    ],
+    "Articuno V2": [
+      143,
+      141
+    ],
+    "Articuno V3": [
+      153,
+      162
+    ]
+  },
+  "native_and_16x_previews_pixel_exact": true,
+  "pipeline": "make artwork/articuno/v3/articuno.2bpp",
+  "2bpp_bytes": 128,
+  "2bpp_roundtrip_pixel_exact": true,
+  "previous_versions_and_rom_unchanged": true,
+  "protected_file_sha256": {
+    "artwork/articuno/articuno.png": "e93767c70439b16e1c25bb8de10a335c3fc3b7c2bc9d615073778d48e28b5278",
+    "artwork/articuno/build.py": "b211ee69bc5a0a99cb5cb4a048251cac50de368a436c6cbbde3d8b9a97fb8cb5",
+    "artwork/articuno/frame_1_16x.png": "e0f48901137f2d2bfc7493990603f8ff917788d334d1d78d95bc7190ef79ec63",
+    "artwork/articuno/frame_2_16x.png": "95221bc35fe3982c43fb10bf2515cba40217a5fe5425353993f384df1babf5bc",
+    "artwork/articuno/articuno_preview.gif": "947497aabca67ec928ab9c40cb232d1e9379ed12e1b7a8c19965cb61d5adf9ac",
+    "artwork/articuno/comparison.png": "c76a3487d62b40aa393f99b6ed259a6ffcbb9652dda13a4c08dfd8a90bc9a4e5",
+    "artwork/articuno/visual_reference.png": "b18a5a6fb1ed4914b10efc17446b8d95677923997e8d84d297360f5114696c72",
+    "artwork/articuno/README.md": "89529d4f903be12d96292499247b7d553023b60e68ab85bfaebd629bce2f5e27",
+    "artwork/articuno/downscaled_draft.png": "aba79ae63dd0ff97e8ce8a85702d311ad09a91fc547aa3a0222bd4fed1bbf123",
+    "artwork/articuno/validation.json": "42f703d8d282970d1e7eba037236d97e447b6162049f378ed8ee1a206eab8692",
+    "artwork/articuno/articuno.2bpp": "9737c8f1a45a0c74ea431f7fd0fdc72d78d9d239b7a51f91a9192cad9dfa9d2b",
+    "artwork/articuno/v1/articuno.png": "e93767c70439b16e1c25bb8de10a335c3fc3b7c2bc9d615073778d48e28b5278",
+    "artwork/articuno/v2/articuno.png": "3bfca9d1e2f0dee18e159fbdf679a5a279b68bdebdfbcf7c67602f45f08c964d",
+    "artwork/articuno/v2/build.py": "c5a73c6e404ef15cb7ca649185c050768fe9de4c0bfdb8c797f85211838600f4",
+    "artwork/articuno/v2/comparison_native.png": "3cc5840585dd39cb95a90c6e13419f9255dcfe82e3f03c517e4627bd9fdaf9bb",
+    "artwork/articuno/v2/comparison_16x.png": "c23c76c57c9c080cc163b2144a41a985c06d15b94c28868ca36c3a5f622d4edf",
+    "artwork/articuno/v2/README.md": "c82f4bada40a0655282f739e9d9a6fc000f56fc3c2351e72e7bab6c68370f55a",
+    "artwork/articuno/v2/comparison_animated.gif": "a4d0bf63c8bfbd53d372f3a62602ae9a1b9bb57938b273ad03cc1b19d4c4997d",
+    "artwork/articuno/v2/validation.json": "130e70aaed6c773bccf7bc7287eaaa5d9623aa407c28efdc327b04d4257b030c",
+    "artwork/articuno/v2/articuno.2bpp": "b363462e2c21554036bf17489dc3bd262761b5cf2846d7bc58039895c6c9571b",
+    "gfx/icons/ho_oh.png": "c9ebc9231cd06a6143457f5c72b6316a72b9b556877a081f48a28d60347fc7e0",
+    "pokecrystal.gbc": "7d2a0c5e1a0df47034202da3d3ba142386cb68654e7ebe5ee5c1580d0f04d80a",
+    "pokecrystal.sym": "cc0aa328945572c401c7fe560f5ba9ad3dda32420d2e07854e5a83dead9417f2"
+  },
+  "save_compatibility": "expected to be compatible \u2014 validation pending",
+  "scope": "Standalone art; no ROM integration, build, emulator testing or commit."
+}

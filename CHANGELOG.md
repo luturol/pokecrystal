@@ -4,6 +4,30 @@ Versions follow the roadmap phases in
 [docs/single_player_changes.md](docs/single_player_changes.md). Every
 version keeps battery saves (`.sav`) from the earlier ones working.
 
+## Unreleased
+
+**Save compatibility: fully backward compatible — validated** (battery
+saves from 1.9.0 load, save and reload intact).
+
+### New
+
+- **Type tags in battle** (Phase 1.10.1): each Pokémon's current types are
+  shown in color left of its level, on both sides, and follow Transform,
+  Conversion and Conversion2. The move menu lists the type of every move. See
+  [docs/single_player_changes.md](docs/single_player_changes.md#phase-1101--type-tags-in-battle).
+
+### Changed
+
+- The level of a genderless Pokémon is one column further right in battle,
+  where every other Pokémon has it, to make room for its type tag.
+- The type and PP box of the move menu is one column narrower, and says
+  "DISABLED" instead of "Disabled!".
+
+### QA
+
+- `t_type_tags1`–`3` check the tags pixel by pixel, and the video memory
+  behind them in every frame, in wild and trainer battles.
+
 ## 1.9.0
 
 **Save compatibility: fully backward compatible — validated** (battery

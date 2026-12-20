@@ -132,6 +132,7 @@ BattleCommand_Transform:
 	pop af
 	ld a, SUBSTITUTE
 	call nz, LoadAnim
+	farcall RefreshTypeTags
 	ld hl, TransformedText
 	jp StdBattleTextbox
 

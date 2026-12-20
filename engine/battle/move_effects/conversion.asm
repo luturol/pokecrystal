@@ -90,5 +90,6 @@ BattleCommand_Conversion:
 	ld [wNamedObjectIndex], a
 	farcall GetTypeName
 	call AnimateCurrentMove
+	farcall RefreshTypeTags
 	ld hl, TransformedTypeText
 	jp StdBattleTextbox

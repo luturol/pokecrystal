@@ -100,7 +100,10 @@ check('P2-AI-001 Sunny Day encouraged with Solar Beam',has('AI001/sunnyday+SOLAR
 check('P2-AI-006 Mean Look not encouraged by its own poison',not has('AI006/meanlook/enemy_toxic','(17,)'),L.get('AI006/meanlook/enemy_toxic'))
 check("P2-AI-006 Mean Look encouraged by the player's poison",has('AI006/meanlook/player_toxic','(17,)'),L.get('AI006/meanlook/player_toxic'))
 check('P2-AI-006 Conversion2 encouraged after a super effective player move',has('AI006/conversion2/ember_vs_grass','(19,)'),L.get('AI006/conversion2/ember_vs_grass'))
-check('P2-AI-008 Cautious AI checks every residual move',not has('AI008/cautious','(20, 20,'),L.get('AI008/cautious'))
+# Each residual move is discouraged 90% of the time, so (20, 20, 20) is possible
+# (1%). The bug never discouraged the second move together with the first.
+_both=re.search(r'\(21, 21, 20\)x(\d+)',L.get('AI008/cautious',''))
+check('P2-AI-008 Cautious AI checks every residual move',_both and int(_both.group(1))>=36,L.get('AI008/cautious'))
 check('P2-AI-005 CheckTypeMatchup uses the type passed in a',has('AI005/CheckTypeMatchup(FIRE vs GRASS)','matchup=20'),L.get('AI005/CheckTypeMatchup(FIRE vs GRASS)'))
 m_=_re.search(r'sub3=(\S+) sub1=(\S+) confuse=(\d+) speed \d+->(\d+) \(unparalyzed (\d+)\)',L.get('AI004/healstatus',''))
 check('P2-AI-004 Full Heal cures confusion and Nightmare and restores Speed',m_ and m_.group(1)=='0x0' and m_.group(2)=='0x0' and m_.group(3)=='0' and m_.group(4)==m_.group(5),L.get('AI004/healstatus'))

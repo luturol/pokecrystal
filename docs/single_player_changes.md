@@ -32,6 +32,7 @@ keeping the original Generation II feel.
 | 1.9.1 | Party-wide experience: non-participants get 60% ([PARTY_EXP_SHARE.md](PARTY_EXP_SHARE.md)) | Done |
 | 1.9.2 | Party EXP option (OFF/25/50/60/100%) and redesigned Exp. Share (100% to its holder) | Done |
 | 1.9.3 | Progression with the party share analyzed and regression tested; Party EXP default 25% ([BALANCE.md](BALANCE.md)) | Done |
+| 1.10.1 | Type tags in the battle HUD and types in the move menu | Done |
 
 
 ## Phase 1 — Obtainable species
@@ -811,6 +812,42 @@ Details and the 27 emulator checks are in [PARTY_EXP_SHARE.md](PARTY_EXP_SHARE.m
   default switch to it; values chosen in the menu are kept.
 - **Regression:** full and slow suites pass; saves from v1.8.0, 1.9.1 and
   1.9.2 load intact.
+
+**Save compatibility: fully backward compatible — validated.**
+
+
+## Phase 1.10.1 — Type tags in battle
+
+Each Pokémon's types are shown left of its level: one 24 px tag, or two 16 px
+tags with a 4×5 px font. Twelve pixels per tag, the first idea, was too
+cramped to read.
+
+| | Enemy | Player |
+|---|---|---|
+| Tilemap cells | row 1, columns 2–5 | row 8, columns 10–13 |
+| Tiles (VRAM bank 1) | `$c6`–`$c9` | `$ca`–`$cd` |
+| BG palette | 5 | 6 |
+| Types read from | `wEnemyMonType` | `wBattleMonType` |
+
+- **Code:** [engine/battle/type_tags.asm](../engine/battle/type_tags.asm), in
+  its own ROMX section. Artwork: `gfx/battle/type_tags.png`,
+  `type_tags_small.png` and `type_tags.pal`. No new RAM.
+- **No wrong tiles:** the attribute and the tile of a cell are written in the
+  same HBlank. The tile IDs are used for nothing else in battle and are blank
+  in bank 0.
+- **Boxes over the HUD** (level-up stats, the list of moves to forget) and
+  everything that clears it hide the tag first. `RefreshTypeTags` brings it
+  back.
+- **Genderless Pokémon** have their level at the same column as the others
+  (it was one column to the left).
+- **Move menu:** the box uses the full width, with a 3-letter type right of
+  each name. Hidden Power shows NOR, as the type box always did. The
+  Ether/Elixer menu keeps its old layout, without types.
+- **Lost battles:** the grayscale screen hides the tags.
+
+**Limitations:** link and mobile battles share the HUD code but were not
+tested. The move menu option for copying an enemy move (Generation I's
+Mimic) is never opened by the game; Mimic copies the last move directly.
 
 **Save compatibility: fully backward compatible — validated.**
 

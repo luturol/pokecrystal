@@ -332,6 +332,24 @@ experience without fighting.
 curve of the Kanto trainers; pick ×0.6 or ×1 for less grinding. Details are in
 [docs/PARTY_EXP_SHARE.md](docs/PARTY_EXP_SHARE.md).
 
+### Phase 1.10.1: type tags in battle
+
+The battle screen now shows the types of both Pokémon as small colored tags
+next to their level. They show the current type, so they change with
+Transform, Conversion and Conversion2. The move menu also lists the type of
+each move.
+
+<table>
+  <tr>
+    <td><img src="docs/images/fork/type_tags.png" alt="Type tags of Sandslash and Gyarados"></td>
+    <td><img src="docs/images/fork/move_types.png" alt="Move menu with the type of each move"></td>
+  </tr>
+  <tr>
+    <td align="center">Type tags on both sides</td>
+    <td align="center">Types in the move menu</td>
+  </tr>
+</table>
+
 ### Not done yet
 
 - Zapdos, Articuno, Mewtwo and Mew use generic overworld sprites (bird,

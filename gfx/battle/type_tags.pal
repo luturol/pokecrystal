@@ -1,0 +1,18 @@
+	RGB 21, 21, 18 ; normal
+	RGB 29, 13, 10 ; fighting
+	RGB 19, 21, 31 ; flying
+	RGB 24, 13, 26 ; poison
+	RGB 28, 21, 10 ; ground
+	RGB 21, 17, 08 ; rock
+	RGB 31, 31, 31 ; bird (unused)
+	RGB 21, 25, 04 ; bug
+	RGB 17, 14, 25 ; ghost
+	RGB 20, 23, 26 ; steel
+	RGB 31, 17, 05 ; fire
+	RGB 11, 19, 31 ; water
+	RGB 12, 25, 09 ; grass
+	RGB 31, 27, 04 ; electric
+	RGB 31, 15, 20 ; psychic
+	RGB 16, 28, 29 ; ice
+	RGB 17, 15, 31 ; dragon
+	RGB 17, 14, 12 ; dark

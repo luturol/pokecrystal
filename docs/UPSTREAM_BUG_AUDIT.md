@@ -541,5 +541,6 @@ overflowed.
 | Sprite graphics loaded at once | 32 (`SPRITE_GFX_LIST_CAPACITY`) | `LoadSpriteGFX` (P0-003) |
 | Outdoor sprites per map group | 23 (`MAX_OUTDOOR_SPRITES`) | `data/maps/outdoor_sprites.asm`; an NPC whose sprite is not in its group's list is drawn wrong |
 | Metatiles per tileset | 256 (128 before P0-008) | `LoadMetatiles` |
+| Battle tiles `$c6`–`$cd` and BG palettes 5–6 | Reserved for the type tags | `engine/battle/type_tags.asm`; code that draws over a tag calls `HidePlayerTypeTag` or `HideEnemyTypeTag` first |
 | Wild species | 1–251 | `ValidateTempWildMonSpecies` (P0-006) |
 | Save layout | Fixed | See the save compatibility policy in `CLAUDE.md` |

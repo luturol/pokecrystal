@@ -1,0 +1,21 @@
+{
+  "dimensoes": [
+    16,
+    32
+  ],
+  "quadros": [
+    16,
+    16
+  ],
+  "tons": [
+    0,
+    85,
+    170,
+    255
+  ],
+  "cabeca_e_base_alinhadas": true,
+  "conversao_2bpp_bytes": 128,
+  "conversao_exata": true,
+  "testado_no_jogo": false,
+  "integrado": false
+}

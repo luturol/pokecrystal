@@ -209,12 +209,14 @@ ClearActorHud:
 	and a
 	jr z, .player
 
+	farcall HideEnemyTypeTag
 	hlcoord 1, 0
 	lb bc, 4, 10
 	call ClearBox
 	ret
 
 .player
+	farcall HidePlayerTypeTag
 	hlcoord 9, 7
 	lb bc, 5, 11
 	call ClearBox

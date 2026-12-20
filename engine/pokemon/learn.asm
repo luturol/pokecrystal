@@ -136,6 +136,7 @@ ForgetMove:
 	push hl
 	ld hl, MoveAskForgetText
 	call PrintText
+	farcall HidePlayerTypeTag
 	hlcoord 5, 2
 	ld b, NUM_MOVES * 2
 	ld c, MOVE_NAME_LENGTH
@@ -167,6 +168,7 @@ ForgetMove:
 	call StaticMenuJoypad
 	push af
 	call SafeLoadTempTilemapToTilemap
+	farcall RefreshTypeTags
 	pop af
 	pop hl
 	bit B_PAD_B, a
@@ -194,7 +196,7 @@ ForgetMove:
 	ld hl, MoveCantForgetHMText
 	call PrintText
 	pop hl
-	jr .loop
+	jp .loop
 
 .cancel
 	scf

@@ -77,7 +77,10 @@ _CGB_BattleGrayscale:
 	ld de, wOBPals1
 	ld c, 2
 	call CopyPalettes
-	jr _CGB_FinishBattleScreenLayout
+	; The type tags need their colors. Without their attributes they are blank.
+	call _CGB_FinishBattleScreenLayout
+	call ApplyAttrmap
+	ret
 
 _CGB_BattleColors:
 	ld de, wBGPals1
@@ -105,6 +108,7 @@ _CGB_BattleColors:
 	call LoadPalette_White_Col1_Col2_Black ; PAL_BATTLE_BG_PLAYER_HP
 	ld hl, ExpBarPalette
 	call LoadPalette_White_Col1_Col2_Black ; PAL_BATTLE_BG_EXP
+	farcall LoadTypeTagPalettes ; PAL_BATTLE_BG_ENEMY_TYPE, PAL_BATTLE_BG_PLAYER_TYPE
 	ld de, wOBPals1
 	pop hl
 	call LoadPalette_White_Col1_Col2_Black ; PAL_BATTLE_OB_ENEMY
@@ -113,6 +117,11 @@ _CGB_BattleColors:
 	ld a, SCGB_BATTLE_COLORS
 	ld [wDefaultSGBLayout], a
 	call ApplyPals
+	call _CGB_FinishBattleScreenLayout
+	farcall RestoreTypeTags
+	call ApplyAttrmap
+	ret
+
 _CGB_FinishBattleScreenLayout:
 	call InitPartyMenuBGPal7
 	hlcoord 0, 0, wAttrmap
@@ -148,7 +157,6 @@ _CGB_FinishBattleScreenLayout:
 	ld bc, 6 palettes
 	ld a, BANK(wOBPals1)
 	call FarCopyWRAM
-	call ApplyAttrmap
 	ret
 
 InitPartyMenuBGPal7:

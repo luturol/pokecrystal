@@ -14,6 +14,7 @@ _ReturnToBattle_UseBall:
 	farcall _LoadBattleFontsHPBar
 	call GetMemSGBLayout
 	call CloseWindow
+	farcall RefreshTypeTags
 	call LoadStandardMenuHeader
 	call WaitBGMap
 	jp SetDefaultBGPAndOBP
