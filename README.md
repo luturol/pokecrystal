@@ -32,6 +32,21 @@ link cable, no second game, and still the Generation II you remember.**
   </tr>
 </table>
 
+**New in 1.10.0:** colored type tags, in battle and in the Pokédex.
+
+<table>
+  <tr>
+    <td><img src="docs/images/fork/type_tags_foe.png" alt="Type tag of a wild Ekans"></td>
+    <td><img src="docs/images/fork/options_type_tags.png" alt="TYPE TAGS line in the Option menu"></td>
+    <td><img src="docs/images/fork/pokedex_types.png" alt="Gyarados in the Pokédex with its Water and Flying tags"></td>
+  </tr>
+  <tr>
+    <td align="center">The enemy's types in battle</td>
+    <td align="center">TYPE TAGS in the Option menu</td>
+    <td align="center">Types in the Pokédex</td>
+  </tr>
+</table>
+
 **New in 1.9.0:** more wild Pokémon in Johto, common shinies, a harder Kanto
 after the Elite Four, and experience for the whole party.
 
@@ -65,7 +80,7 @@ after the Elite Four, and experience for the whole party.
 
 ## Download and play
 
-**Current version: 1.9.0** (see [CHANGELOG.md](CHANGELOG.md)).
+**Current version: 1.10.0** (see [CHANGELOG.md](CHANGELOG.md)).
 
 Each [release](https://github.com/luturol/pokecrystal/releases) has an IPS
 patch. Apply it to your own **Pokémon Crystal (UE) v1.0** ROM, SHA-1

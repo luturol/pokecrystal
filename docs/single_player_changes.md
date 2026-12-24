@@ -37,10 +37,10 @@ keeping the original Generation II feel.
 
 ### Planned: 1.11 — Johto difficulty overhaul
 
-Planned, not started, and before the narrative phases that add battles. Each
-phase needs the project owner's approval. Each region covers its trainers,
-gym, Team Rocket and Silver's existing battle. Findings, targets and open
-decisions are in [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md).
+Approved, not started, and before the narrative phases that add battles. Phase
+1.11.1 starts once the 1.10 release is approved as the baseline. Each region
+covers its trainers, gym, Team Rocket and Silver's existing battle. Findings,
+targets and decisions are in [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md).
 
 | Phase | Scope | Status |
 |---|---|---|
@@ -54,7 +54,7 @@ decisions are in [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md).
 | 1.11.8 | Mahogany Town and the Rocket Base: Pryce, 6 | Planned |
 | 1.11.9 | Radio Tower to Blackthorn City: Clair, 6 | Planned |
 | 1.11.10 | Victory Road and the first Elite Four | Planned |
-| 1.11.11 | Trainers for Jasmine's gym | Planned |
+| 1.11.11 | Three trainers for Jasmine's gym | Planned |
 | 1.11.12 | Pokégear rematches, with a tier for 16 badges | Planned |
 | 1.11.13 | Kanto and endgame revalidation | Planned |
 | 1.11.14 | Campaign validation and release | Planned |
@@ -79,11 +79,11 @@ provisional; no earlier phase number changes. Phases 2.0 (audit) and 2.5
 | 2.7 | Team Rocket I: the investigation | Planned |
 | 2.8 | Team Rocket II: laboratories and headquarters | Planned |
 | 2.9 | Giovanni, and his confrontation with Silver | Planned |
-| 2.10 | New Island I: the island and Mewtwo's origin | Planned |
-| 2.11 | New Island II: clones, Armored Mewtwo and the final encounter | Planned |
+| 2.10 | New Island I: the island and Mewtwo's origin | Subject to feasibility and approval |
+| 2.11 | New Island II: clones, Armored Mewtwo and the final encounter | Subject to feasibility and approval |
 | 2.12 | Silver: endgame rematch after 16 badges | Planned |
 | 2.13 | Integration, balance and release | Planned |
-| — | Other movie-inspired expansions | Reserved: no earlier record found, list needed from the project owner |
+| — | Movie-inspired expansions (movies 1 to 4) | [Long-term concepts](NARRATIVE_EXPANSION.md#long-term-concepts-movie-inspired-expansions) only; game not decided |
 
 Work deferred from earlier phases stays deferred: the save shutoff fix
 (1.5.1), Battle Tower Spikes (1.5.3) and the visual fixes of 1.5.6. The

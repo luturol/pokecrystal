@@ -66,6 +66,7 @@ unless marked otherwise. Everything else is provisional.
   fortress, laboratory and arena; Mewtwo's origin and independence; Armored
   Mewtwo and clone Pokémon as visual variants; clone teams; a final
   encounter with a chance to capture Mewtwo; no legendary lost for good.
+  Building it in Crystal is [not decided](#long-term-concepts-movie-inspired-expansions).
 
 ### Limits
 
@@ -77,14 +78,25 @@ unless marked otherwise. Everything else is provisional.
 - Existing story progression and finished features stay.
 - Difficulty comes from strategy, not from required grinding.
 
-### Earlier movie-inspired ideas
+### Long-term concepts: movie-inspired expansions
 
-The request asks to keep the "previously planned movie-inspired expansions".
-**No record of them was found** in this repository's documents or commit
-messages, or in a search of the other sessions' transcripts. New Island is
-planned below from the current request. The others have a reserved row in the
-roadmap and need their list from the project owner (D1); nothing was invented
-or removed.
+Recorded from the project owner's list. These are **ideas, not planned work**.
+The owner is considering larger geographical and movie-inspired expansions in a
+separate Pokémon Emerald project instead of Crystal. No engine has been
+approved for any of them.
+
+| Movie | Concept |
+|---|---|
+| 1. Mewtwo Strikes Back | New Island, Armored Mewtwo, laboratories and clone Pokémon |
+| 2. Pokémon 2000 | Shamouti Islands, the elemental islands, the legendary birds, Lawrence III and Lugia |
+| 3. Pokémon 3 | Greenfield, the Crystal Palace, Unown puzzles and a manifestation of Entei |
+| 4. Pokémon 4Ever | Arborville, time travel, the Iron Masked Marauder, Celebi and Suicune |
+
+New Island also has phases in this plan, 2.10 and 2.11. They stay in the
+backlog, but as a major geographical expansion they are **subject to technical
+feasibility and product approval**. The rest of the 2.x story must be complete
+without them. The new places of phases 2.7 and 2.8 are smaller, but their number of
+maps also depends on the findings of 2.0.
 
 
 ## Phases and order
@@ -109,8 +121,8 @@ number changes. Numbers from 2.1 on are provisional.
 | 8 | [2.7](#phase-27--team-rocket-i-the-investigation) | Team Rocket I: the investigation | 2.6 |
 | 9 | [2.8](#phase-28--team-rocket-ii-laboratories-and-headquarters) | Team Rocket II: laboratories and headquarters | 2.7 |
 | 10 | [2.9](#phase-29--giovanni-the-rocket-legacy) | Giovanni, and his confrontation with Silver | 2.3, 2.8 |
-| 11 | [2.10](#phase-210--new-island-i-the-island) | New Island I: the island and its story | 2.9 |
-| 12 | [2.11](#phase-211--new-island-ii-clones-and-mewtwo) | New Island II: clones and Mewtwo | 2.1, 2.10 |
+| 11 | [2.10](#phase-210--new-island-i-the-island) | New Island I: the island and its story (needs product approval) | 2.9 |
+| 12 | [2.11](#phase-211--new-island-ii-clones-and-mewtwo) | New Island II: clones and Mewtwo (needs product approval) | 2.1, 2.10 |
 | 13 | [2.12](#phase-212--silver-endgame-rematch) | Silver: endgame rematch and epilogue | 2.4, 2.9 |
 | 14 | [2.13](#phase-213--integration-and-release) | Integration, balance and release | all |
 
@@ -140,7 +152,7 @@ Read from the source and from `pokecrystal.map` of the current build
 |---|---|---|
 | ROM | 445,500 bytes free in 127 banks of a 2 MB ROM; 15 banks have more than 8 KB free | Enough in total, but scattered. New text, scripts and pictures go in their own sections. 2 MB is the limit of the MBC3 cartridge type; growing it is not planned |
 | Map headers | Bank `$25` ("Maps" and "Events") has 54 bytes free, and a header takes 9 | **Only 6 new maps fit today.** Some code or data must leave that bank before Rocket or New Island maps (gap G1) |
-| Trainer parties | 300 bytes free in the bank of "Enemy Trainers", or about 3.4 KB if "Extra Songs 1", which shares it, moves. Phase 1.11.2 plans a second bank | A party of six with items and moves takes about 50 bytes. Three starter variants multiply Silver's |
+| Trainer parties | 300 bytes free in the bank of "Enemy Trainers", or about 3.4 KB if "Extra Songs 1", which shares it, moves. Phase 1.11.2 adds room, with headroom for this series | A party of six with items and moves takes about 50 bytes. Three starter variants multiply Silver's |
 | Pokémon and trainer pictures | Banks of "Pics 1"–"17" are full. Free: about 5.5 KB in each of the banks of "Pics 18" and "19", 10 KB in "20", 2.4 to 2.7 KB in each of "21" to "23" | Enough for some new pictures; the clone list must be budgeted |
 | Event flags | 2,048 declared, 654 unnamed: 40 single gaps and blocks of 6, 339, 167, 116 and 26 | Enough. Existing flags never move. Before using a block, check that no released version used it |
 | Saved bytes with no name | Runs of 13, 49 and 100 bytes in the saved player data | Possible room for counters or scene variables without moving anything. A new game clears them; check that nothing writes there |
@@ -353,7 +365,7 @@ These apply to every phase below and are not repeated there.
   D9 have a recommendation.
 - **QA:** the regression suite passes with no change.
 - **Saves:** not affected.
-- **Open:** D1, D2.
+- **Open:** D2; gives the first input for D1.
 
 ### Phase 2.1 — Targeted infrastructure and asset pilot
 
@@ -603,6 +615,8 @@ These apply to every phase below and are not repeated there.
 
 ### Phase 2.10 — New Island I: the island
 
+**Subject to technical feasibility and product approval.**
+
 - **Objective:** a place worth the journey, which tells Mewtwo's origin.
 - **Functional requirements:** the sea around it, the island, the fortress,
   the laboratory and the arena. Mewtwo's independence from Giovanni.
@@ -624,9 +638,11 @@ These apply to every phase below and are not repeated there.
 - **QA:** reachability, Fly, Dig, Escape Rope and Teleport, Surf at the edges,
   day and night, caught location of a Pokémon caught there.
 - **Saves:** new landmark and map numbers are final once released.
-- **Open:** D12.
+- **Open:** D1, D12.
 
 ### Phase 2.11 — New Island II: clones and Mewtwo
+
+**Subject to technical feasibility and product approval.**
 
 - **Objective:** the climax: Mewtwo decides what it is, apart from Giovanni.
 - **Functional requirements:** Armored Mewtwo and clone Pokémon with their
@@ -701,7 +717,7 @@ These apply to every phase below and are not repeated there.
 
 | ID | Question | Recommendation | Needed before |
 |---|---|---|---|
-| D1 | Which other movie-inspired expansions were planned? No record was found | The owner gives the list; each gets its own row later | The end of 2.0 |
+| D1 | Does New Island belong in Crystal or in a possible Pokémon Emerald project? The other movie concepts are not planned for Crystal | Decide with the feasibility results of 2.0 and 2.1 | 2.10 |
 | D2 | One 2.0.0 release at the end, or a release for each storyline? | Several, since every phase is complete by itself. Version numbers decided then | 2.2 release |
 | D3 | After losing to Silver: blackout and retry, or go on? | Keep today's behavior: go on only at Cherrygrove | 2.2 |
 | D4 | How far do Silver's teams adapt? | Items, moves or one member, in Kanto and the endgame only. Never weaker as a punishment or much stronger after player wins | 2.2 |

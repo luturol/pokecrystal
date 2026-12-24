@@ -3,12 +3,13 @@
 **Status: planned. Nothing in this document is implemented.** It is the backlog
 of phases 1.11.1 to 1.11.14 of the
 [roadmap](single_player_changes.md#planned-111--johto-difficulty-overhaul).
-Each phase starts only when the project owner approves it. The series comes
+The roadmap and its order by region are approved. Phase 1.11.1 starts once the
+1.10 release is approved as the baseline. The series comes
 before the narrative phases that add battles
 ([NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md)).
 
-Phase numbers, targets and the recommendations under
-[Open decisions](#open-decisions) are provisional.
+The [decisions](#decisions) are approved. The [targets](#initial-targets) are a
+starting point that Phase 1.11.1 refines.
 
 
 ## Why
@@ -24,7 +25,8 @@ level 8 to 13 in Sprout Tower.
 - Moderately challenging to challenging, not a Kaizo-style hack.
 - Favorite Pokémon stay usable, and grinding is never required.
 - Ordinary trainers can beat an unprepared player but stay below the gyms.
-  Battle length and difficulty vary.
+  They usually have 2–4 Pokémon, and strong late-game trainers may have 5 or 6.
+  Some short battles stay, for pacing.
 - One Pokémon with basic attacks should not clear whole gyms.
 - Difficulty comes from teams and strategy, not from excessive levels,
   artificial stats or unfair rules.
@@ -32,6 +34,8 @@ level 8 to 13 in Sprout Tower.
 - Teams use Pokémon from Kanto and Johto, fitting evolutionary stages,
   meaningful moves, coverage, status, held items and an identity for each
   trainer class. No repeated species without a thematic reason.
+- The AI may be improved where a test shows the need, always with the Kanto
+  regression.
 - Species, levels, moves and items are chosen only after Phase 1.11.1.
 
 ### Gym leaders
@@ -183,20 +187,28 @@ player's level in the next one.
 ### Phase 1.11.1 — Johto progression baseline
 
 - **Scope:** extend `tools/balance/curve.py` and the battle suite to Johto.
-  Three players (necessary battles, casual explorer, completionist), several
-  starters and team sizes, Party EXP at OFF, 25, 50, 60 and 100%, wild
-  experience and wild levels, evolution timing, and battle length.
-- **Deliverables:** the tools, a baseline in [BALANCE.md](BALANCE.md), and the
-  approved targets.
-- **Acceptance:** the Falkner case is reproduced; two runs give the same
-  model; no gameplay change.
+  - Three players (necessary battles, casual explorer, completionist), several
+    starters, team compositions and party sizes, and every Party EXP setting.
+  - Realistic wild experience: encounters met while exploring, their levels,
+    and Pokémon caught along the way.
+  - Mid-Johto is not linear: after Ecruteak, Olivine, Cianwood and Mahogany can
+    be visited in more than one order. The model covers the realistic orders.
+  - Evolution timing and battle length.
+- **Not in this phase:** no change to trainer parties, moves, AI or balance.
+- **Deliverables:** the tools, reproducible emulator benchmarks, a baseline in
+  [BALANCE.md](BALANCE.md), and measurable targets for each region.
+- **Acceptance:** the reported Falkner case is reproduced; two runs give the
+  same results; the ROM is identical to 1.10.0.
 
 ### Phase 1.11.2 — Trainer data capacity and AI audit
 
-- **Scope:** room for the new parties; one AI test for each strategy planned
-  for the leaders; only the AI changes that a test proves necessary.
-- **Acceptance:** every existing party loads as before; if a class changes,
-  the Kanto battles are measured again.
+- **Scope:** room for the new parties, with headroom for the battles of the 2.x
+  series (Silver, Green, Giovanni, Team Rocket) and possible expansions, by the
+  simplest change that gives it; one AI test for each strategy planned for the
+  leaders; only the AI changes that a test proves necessary.
+- **Acceptance:** every existing party loads as before; the free space left after
+  1.11 and the estimate for 2.x are written down; if a class changes, the Kanto
+  battles are measured again.
 
 ### Phases 1.11.3 to 1.11.10 — The regions
 
@@ -214,8 +226,8 @@ player's level in the next one.
 
 ### Phase 1.11.11 — Trainers for Jasmine's gym
 
-- **Scope:** a separate content change: two or three trainers with dialogue,
-  flags and existing sprites.
+- **Scope:** a separate content change: three trainers with dialogue, flags and
+  existing sprites.
 - **Acceptance:** the gym works before and after the badge, and in saves that
   already have it.
 
@@ -241,26 +253,34 @@ player's level in the next one.
 - **Acceptance:** no spike, no required grinding and no progression lock.
 
 
-## Provisional targets
+## Initial targets
 
-For a sensible team of the casual explorer at 50%, to be confirmed in 1.11.1:
+For a sensible team of the casual explorer at 50%, to be refined in 1.11.1.
+They guide the design and are not rigid requirements.
 
-- leaders: 60–80% of first attempts won, with 2–4 Pokémon fainted;
-- a single Pokémon rarely beats a whole gym;
-- ordinary trainers cost real HP and beat an unprepared player.
+- About 60–80% of first attempts against a leader are won.
+- A single Pokémon rarely beats a whole gym.
+- Ordinary trainers cost real HP and beat an unprepared player.
+
+The number of fainted Pokémon is measured to understand a battle. It is not a
+target.
 
 
-## Open decisions
+## Decisions
 
-| ID | Question | Recommendation | Needed before |
-|---|---|---|---|
-| J1 | Which Party EXP setting is the reference? | The explorer at 50%, also checked at the 25% default and 100% | 1.11.1 |
-| J2 | Are the targets above right? | Yes, adjusted with the results of 1.11.1 | 1.11.3 |
-| J3 | How is the level gap between players handled? | Balance between the profiles, with strategy instead of levels | 1.11.3 |
-| J4 | May class AI change although it affects Kanto? | Only with proof, and Kanto measured again | 1.11.2 |
-| J5 | How large are ordinary parties? | Mostly 2–4, with some short battles | 1.11.3 |
-| J6 | Does Jasmine's gym get trainers? | Yes, two or three | 1.11.11 |
-| J7 | Is 1.10 released first? | Yes: a clean baseline for saves | 1.11.1 |
+Approved by the project owner on 2026-12-24.
+
+| ID | Subject | Decision |
+|---|---|---|
+| J1 | Reference | The casual explorer with Party EXP at 50%. Every setting and player profile is validated too |
+| J2 | Targets | 60–80% first-attempt wins against leaders, as an initial target |
+| J3 | Source of difficulty | Strategy, teams, moves, coverage, held items and AI before levels. No required grinding |
+| J4 | Trainer AI | Targeted improvements backed by evidence, with mandatory Kanto regression |
+| J5 | Party sizes | Leaders as in the table above. Ordinary trainers 2–4, strong late-game trainers up to 5–6, some short battles |
+| J6 | Jasmine's gym | Three new trainers |
+| J7 | Release | 1.10 is released first, as the baseline |
+| J8 | Silver | His existing battles are rebalanced in the regions of 1.11; his story stays in 2.x |
+| J9 | Party data | Headroom for 2.x and possible expansions, without unnecessary engine complexity |
 
 
 ## Risks
