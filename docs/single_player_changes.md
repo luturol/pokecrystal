@@ -35,18 +35,43 @@ keeping the original Generation II feel.
 | 1.10.1 | Type tags in the battle HUD, with an option (FOE, BOTH, OFF) | Done |
 | 1.10.2 | Types on the Pokédex page of caught Pokémon | Done |
 
+### Planned: 1.11 — Johto difficulty overhaul
+
+Planned, not started, and before the narrative phases that add battles. Each
+phase needs the project owner's approval. Each region covers its trainers,
+gym, Team Rocket and Silver's existing battle. Findings, targets and open
+decisions are in [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md).
+
+| Phase | Scope | Status |
+|---|---|---|
+| 1.11.1 | Johto progression baseline (no gameplay change) | Planned, next |
+| 1.11.2 | Trainer data capacity and AI audit | Planned |
+| 1.11.3 | New Bark Town to Violet City: Falkner, 3 Pokémon | Planned |
+| 1.11.4 | Route 32 to Azalea Town: Bugsy, 4 | Planned |
+| 1.11.5 | Ilex Forest to Goldenrod City: Whitney, 6 | Planned |
+| 1.11.6 | Ecruteak City: Morty, 6 | Planned |
+| 1.11.7 | Olivine City and Cianwood City: Chuck and Jasmine, 6 each | Planned |
+| 1.11.8 | Mahogany Town and the Rocket Base: Pryce, 6 | Planned |
+| 1.11.9 | Radio Tower to Blackthorn City: Clair, 6 | Planned |
+| 1.11.10 | Victory Road and the first Elite Four | Planned |
+| 1.11.11 | Trainers for Jasmine's gym | Planned |
+| 1.11.12 | Pokégear rematches, with a tier for 16 badges | Planned |
+| 1.11.13 | Kanto and endgame revalidation | Planned |
+| 1.11.14 | Campaign validation and release | Planned |
+
 ### Planned: ROM 2.0 — Narrative expansion
 
 Planned, not started. Each phase needs the project owner's approval. The
 backlog, technical findings, asset workflow, open decisions and risks are in
 [NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md). Numbers from 2.1 on are
-provisional; no earlier phase number changes.
+provisional; no earlier phase number changes. Phases 2.0 (audit) and 2.5
+(dialogue) do not depend on 1.11; the others wait for Phase 1.11.13.
 
 | Phase | Scope | Status |
 |---|---|---|
-| 2.0 | Narrative infrastructure audit (no gameplay change) | Planned, next |
+| 2.0 | Narrative infrastructure audit (no gameplay change) | Planned |
 | 2.1 | Targeted infrastructure and asset pilot, only for gaps found in 2.0 | Planned |
-| 2.2 | Silver: existing battles rebalanced, results remembered | Planned |
+| 2.2 | Silver: results remembered, dialogue and Crobat in his existing battles | Planned |
 | 2.3 | Silver: new encounters in Johto and early Kanto | Planned |
 | 2.4 | Silver: the abandoned Pokémon | Planned |
 | 2.5 | Blue and Red: expanded lore | Planned |
@@ -62,7 +87,7 @@ provisional; no earlier phase number changes.
 
 Work deferred from earlier phases stays deferred: the save shutoff fix
 (1.5.1), Battle Tower Spikes (1.5.3) and the visual fixes of 1.5.6. The
-`RIVAL2` DVs (1.5.5) are decided in Phase 2.2, and the prepared Mewtwo
+`RIVAL2` DVs (1.5.5) are decided in Phase 1.11.13, and the prepared Mewtwo
 overworld sprite is a candidate for Phase 2.11.
 
 

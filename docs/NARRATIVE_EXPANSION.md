@@ -89,6 +89,11 @@ or removed.
 
 ## Phases and order
 
+**The Johto difficulty overhaul (1.11, [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md))
+comes first.** New battles need a stable difficulty curve, so these phases wait
+for Phase 1.11.13. Only 2.0 (audit) and 2.5 (dialogue) do not depend on it. The
+rebalancing of Silver's existing battles moved from 2.2 to 1.11.
+
 Phase numbers follow the existing roadmap, which ends at 1.10.2. No existing
 number changes. Numbers from 2.1 on are provisional.
 
@@ -96,7 +101,7 @@ number changes. Numbers from 2.1 on are provisional.
 |---:|---|---|---|
 | 1 | [2.0](#phase-20--narrative-infrastructure-audit) | Narrative infrastructure audit | 1.10.x committed |
 | 2 | [2.1](#phase-21--targeted-infrastructure-and-asset-pilot) | Targeted infrastructure and asset pilot | 2.0 |
-| 3 | [2.2](#phase-22--silver-existing-battles) | Silver: existing battles, results remembered | 2.0; 2.1 if it adds a helper |
+| 3 | [2.2](#phase-22--silver-existing-battles) | Silver: existing battles, results remembered | 1.11.13, 2.0; 2.1 if it adds a helper |
 | 4 | [2.3](#phase-23--silver-new-encounters) | Silver: new encounters in Johto and early Kanto | 2.2 |
 | 5 | [2.4](#phase-24--silver-the-abandoned-pokémon) | Silver: the abandoned Pokémon | 2.1, 2.3 |
 | 6 | [2.5](#phase-25--blue-and-red-expanded-lore) | Blue and Red: expanded lore | 2.0 |
@@ -135,7 +140,7 @@ Read from the source and from `pokecrystal.map` of the current build
 |---|---|---|
 | ROM | 445,500 bytes free in 127 banks of a 2 MB ROM; 15 banks have more than 8 KB free | Enough in total, but scattered. New text, scripts and pictures go in their own sections. 2 MB is the limit of the MBC3 cartridge type; growing it is not planned |
 | Map headers | Bank `$25` ("Maps" and "Events") has 54 bytes free, and a header takes 9 | **Only 6 new maps fit today.** Some code or data must leave that bank before Rocket or New Island maps (gap G1) |
-| Trainer parties | About 3.4 KB free in "Enemy Trainers" | A party of six with items and moves takes about 50 bytes. Three starter variants multiply Silver's |
+| Trainer parties | 300 bytes free in the bank of "Enemy Trainers", or about 3.4 KB if "Extra Songs 1", which shares it, moves. Phase 1.11.2 plans a second bank | A party of six with items and moves takes about 50 bytes. Three starter variants multiply Silver's |
 | Pokémon and trainer pictures | Banks of "Pics 1"–"17" are full. Free: about 5.5 KB in each of the banks of "Pics 18" and "19", 10 KB in "20", 2.4 to 2.7 KB in each of "21" to "23" | Enough for some new pictures; the clone list must be budgeted |
 | Event flags | 2,048 declared, 654 unnamed: 40 single gaps and blocks of 6, 339, 167, 116 and 26 | Enough. Existing flags never move. Before using a block, check that no released version used it |
 | Saved bytes with no name | Runs of 13, 49 and 100 bytes in the saved player data | Possible room for counters or scene variables without moving anything. A new game clears them; check that nothing writes there |
@@ -294,7 +299,7 @@ These apply to every phase below and are not repeated there.
   This includes what Giovanni and Green call him.
 - New text fits the text box and matches the original's tone.
 - New moves in parties are legal in Generation II, as in Phase 1.8.1.
-- New battles follow the curve in [BALANCE.md](BALANCE.md): about level 48 on
+- New battles follow the curve in [BALANCE.md](BALANCE.md), as revised by 1.11: about level 48 on
   arrival in Kanto, 57–70 for the gym aces, 68–77 for the Elite Four rematch
   and 73–81 for Red. New trainers add experience, so the curve is computed
   again.
@@ -374,14 +379,15 @@ These apply to every phase below and are not repeated there.
 ### Phase 2.2 — Silver: existing battles
 
 - **Objective:** make Silver a rival worth remembering, and start his change
-  in the battles that already exist.
+  in the battles that already exist. Their teams are rebalanced before, in
+  phases 1.11.3 to 1.11.13.
 - **Functional requirements:**
-  - Rebalance all seven battles. Keep Gastly's and Zubat's lines, Magnemite's,
-    Sneasel, Kadabra's, and the starter that beats the player's.
+  - Keep the rebalanced teams recognizable: Gastly's and Zubat's lines,
+    Magnemite's, Sneasel, Kadabra's, and the starter that beats the player's.
   - Dialogue that differs after an earlier loss.
   - Golbat becomes Crobat as a visible moment. Today it happens unseen:
     Golbat at Mt. Moon, Crobat at Indigo Plateau.
-- **Encounters** (levels of the current game):
+- **Encounters** (levels before 1.11):
 
   | Place | Ace | Provisional role |
   |---|---:|---|
@@ -396,18 +402,18 @@ These apply to every phase below and are not repeated there.
 - **Technical requirements:** results as in
   [Remembering results](#remembering-results). Adaptive teams, if approved
   (D4), change items, moves or one member, never levels beyond the curve.
-  Budget: 7 battles × 3 starters, times the number of variants. `RIVAL2` has
-  lower DVs than `RIVAL1` (P2-AI-010b, deferred in 1.5.5): decide here.
+  Budget: 7 battles × 3 starters, times the number of variants. The lower
+  DVs of `RIVAL2` (P2-AI-010b, deferred in 1.5.5) are decided in 1.11.13.
 - **Assets:** none new.
 - **Crystal Map Studio:** none.
-- **Dependencies:** 2.0.
-- **Acceptance:** all 21 parties load as written with legal moves; each
-  battle has a dialogue for a first try, an earlier loss and an unknown
-  history; ordinary teams win about as often as BALANCE.md asks of gyms.
+- **Dependencies:** 1.11.13, 2.0.
+- **Acceptance:** each battle has a dialogue for a first try, an earlier loss
+  and an unknown history; any adaptive party loads as written with legal
+  moves; the results of 1.11 hold.
 - **QA:** every battle with the three starters, won and lost, in the
   emulator; blackout and retry; the weekly rematch.
-- **Saves:** battles already won stay won. A save after Mt. Moon meets the new
-  team at Indigo Plateau.
+- **Saves:** battles already won stay won. A save after Mt. Moon sees the new
+  dialogue at Indigo Plateau.
 - **Open:** D3, D4.
 
 ### Phase 2.3 — Silver: new encounters

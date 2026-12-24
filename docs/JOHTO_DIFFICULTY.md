@@ -1,0 +1,279 @@
+# Johto difficulty overhaul — plan (series 1.11)
+
+**Status: planned. Nothing in this document is implemented.** It is the backlog
+of phases 1.11.1 to 1.11.14 of the
+[roadmap](single_player_changes.md#planned-111--johto-difficulty-overhaul).
+Each phase starts only when the project owner approves it. The series comes
+before the narrative phases that add battles
+([NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md)).
+
+Phase numbers, targets and the recommendations under
+[Open decisions](#open-decisions) are provisional.
+
+
+## Why
+
+In casual play without grinding (sessions of 15–40 minutes, Party EXP at
+50%), the project owner reached Falkner with a Quilava around level 16 and a
+Pidgey at 13–14, and beat him easily with Pidgey alone. Pidgey had gone from
+level 8 to 13 in Sprout Tower.
+
+
+## Approved direction
+
+- Moderately challenging to challenging, not a Kaizo-style hack.
+- Favorite Pokémon stay usable, and grinding is never required.
+- Ordinary trainers can beat an unprepared player but stay below the gyms.
+  Battle length and difficulty vary.
+- One Pokémon with basic attacks should not clear whole gyms.
+- Difficulty comes from teams and strategy, not from excessive levels,
+  artificial stats or unfair rules.
+- The party-wide experience share stays.
+- Teams use Pokémon from Kanto and Johto, fitting evolutionary stages,
+  meaningful moves, coverage, status, held items and an identity for each
+  trainer class. No repeated species without a thematic reason.
+- Species, levels, moves and items are chosen only after Phase 1.11.1.
+
+### Gym leaders
+
+| Leader | Pokémon now | Wanted | Possible identity |
+|---|---:|---:|---|
+| Falkner | 2 | 3 | Speed, accuracy reduction, coverage |
+| Bugsy | 3 | 4 | Status, offensive pressure, coverage of common weaknesses |
+| Whitney | 2 | 6 | Durability, recovery, Attract, paralysis, strong physical attackers |
+| Morty | 4 | 6 | Sleep, confusion, immunities, special attacks |
+| Chuck | 2 | 6 | Physical pressure, coverage of Psychic and Flying |
+| Jasmine | 3 | 6 | Resistances, coverage of Fire and Ground |
+| Pryce | 3 | 6 | Speed control, Ice attacks, Water coverage |
+| Clair | 4 | 6 | Strong attacks, elemental coverage, paralysis |
+
+Each leader keeps their type and recognizable ace. Species of another type are
+allowed where they fit and Generation II has few choices. Whitney stays a
+memorable milestone with Miltank as her ace.
+
+
+## Audit findings
+
+Read from the source of 1.10.2 and measured with temporary scripts, which are
+not in the repository. Phase 1.11.1 makes the measurements repeatable.
+
+### Experience
+
+- The share does not explain the Falkner battle. Pidgey needs 947 points from
+  level 8 to 13 and Sprout Tower gives about 1,290 to a Pokémon that fights
+  every battle, even with the share OFF.
+- Wild battles matter early: Quilava needs about 2,400 points from level 5 to
+  16, and all the trainers before Falkner give 1,918 in total.
+
+Expected level before each leader, for medium slow growth and a team that
+grows to six. Wild battles are left out, so early values are low. The
+*explorer* beats every trainer available by then; *necessary* counts only the
+battles needed (an approximation).
+
+| Leader | Ace now | Necessary, 50% | Explorer, OFF | Explorer, 25% | Explorer, 50% | Explorer, 60% | Explorer, 100% |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Falkner | 9 | 11 | 12 | 13 | 13 | 14 | 15 |
+| Bugsy | 16 | 14 | 16 | 18 | 19 | 20 | 22 |
+| Whitney | 20 | 16 | 21 | 24 | 26 | 27 | 30 |
+| Morty | 25 | 19 | 23 | 27 | 29 | 30 | 34 |
+| Chuck | 30 | 20 | 27 | 32 | 37 | 38 | 43 |
+| Jasmine | 35 | 21 | 27 | 33 | 37 | 38 | 43 |
+| Pryce | 31 | 26 | 29 | 36 | 41 | 43 | 48 |
+| Clair | 40 | 36 | 35 | 44 | 50 | 52 | 59 |
+| Elite Four (Will) | 42 | 38 | 37 | 47 | 54 | 56 | 63 |
+
+- At 50%, the necessary battles and full exploration differ by up to 17
+  levels. Higher trainer levels alone would force grinding.
+- 50% more trainer experience, as larger parties may give, adds about 2
+  levels early and 7 at the Elite Four.
+
+### Trainers
+
+Of the 229 regular trainers met for the first time:
+
+- 154 have one or two Pokémon, and 79 have one;
+- 180 use automatic level-up moves, and 5 have held items;
+- 46 have a team of one repeated species.
+
+Levels stall in the middle: the median ace is 20 before Chuck and 19 before
+Pryce, and Pryce's ace (31) is below Jasmine's (35).
+
+### Battles against the current leaders
+
+Three emulator battles per case, one sample team, level-up moves only, no
+items and no voluntary switching: a small sample.
+
+| Leader | Team wins | One Pokémon alone, at the explorer's level |
+|---|---|---|
+| Falkner | — | Pidgey at 13: 3/3; at 9: 0/3 |
+| Bugsy | 6/6 at levels 17 and 19 | 4/6 |
+| Whitney | 0/3 at 22, 3/3 at 26 | 4/6 |
+| Morty | 1/3 at 25, 2/3 at 29 | 2/6 |
+| Chuck | 6/6 at 31 and 37 | Pidgeot 3/3, 3 turns each |
+| Jasmine | 6/6 at 31 and 37, over 90% HP left | Typhlosion 3/3 |
+| Pryce | 6/6 at 36 and 41, over 90% HP left | 6/6 |
+| Clair | 6/6 at 44 and 50, 2 fainted | 1/6 |
+
+Falkner, Chuck, Jasmine and Pryce are the weak points. Whitney and Morty are
+already dangerous.
+
+### Trainer AI
+
+The AI handles type matchups, the strongest move, knockouts, healing at low
+HP, status, weather and switching. Limits for team design:
+
+| Limit | Consequence |
+|---|---|
+| Youngster, Lass, Camper, Picnicker, Hiker and others have no type scoring; Twins have no AI | Good moves are partly wasted |
+| Stat moves are mostly used on the first turn (`AI_Setup`) | Long setups fail |
+| Paralysis moves are mostly avoided after the first turn (`AI_Cautious`) | Put them on leads and fast Pokémon |
+| Sleep is encouraged only with Dream Eater or Nightmare | Pair them |
+| After a knockout the next Pokémon is chosen by type | Only the lead is certain |
+| Bag items belong to the class, for its highest-level Pokémon only | Falkner, Bugsy, Whitney and Morty have none |
+
+AI settings belong to the class, so a change also reaches Kanto.
+
+### Capacity and saves
+
+- **Party data:** the plan needs about 5.8 KB more (a rough estimate). The
+  bank of "Enemy Trainers" has 300 bytes free, or about 3.4 KB if "Extra Songs
+  1", which shares it, moves. A second bank needs a small change in the code
+  that reads parties, which expects a single bank.
+- **Trainer IDs:** the order stays; new parties go at the end of their class.
+- **Saves:** no RAM or SRAM change is expected. Beaten trainers stay beaten,
+  so an existing save shows only the changes ahead of it.
+- **Rematches:** the Pokégear teams already unlock by story progress. A tier
+  for 16 badges needs scripts and parties, not engine work.
+- **Jasmine's gym** uses 2 of 15 `object_event`s. New trainers need unused
+  event flags.
+
+
+## Phases
+
+| Order | Phase | Scope | Needs |
+|---:|---|---|---|
+| 1 | 1.11.1 | Johto progression baseline | — |
+| 2 | 1.11.2 | Trainer data capacity and AI audit | 1.11.1 |
+| 3 | 1.11.3 | New Bark Town to Violet City: Falkner | 1.11.2 |
+| 4 | 1.11.4 | Route 32 to Azalea Town: Bugsy | 1.11.3 |
+| 5 | 1.11.5 | Ilex Forest to Goldenrod City: Whitney | 1.11.4 |
+| 6 | 1.11.6 | Ecruteak City: Morty | 1.11.5 |
+| 7 | 1.11.7 | Olivine City and Cianwood City: Chuck and Jasmine | 1.11.6 |
+| 8 | 1.11.8 | Mahogany Town and the Rocket Base: Pryce | 1.11.7 |
+| 9 | 1.11.9 | Radio Tower to Blackthorn City: Clair | 1.11.8 |
+| 10 | 1.11.10 | Victory Road and the first Elite Four | 1.11.9 |
+| 11 | 1.11.11 | Trainers for Jasmine's gym | 1.11.7 |
+| 12 | 1.11.12 | Pokégear rematches | 1.11.10 |
+| 13 | 1.11.13 | Kanto and endgame revalidation | 1.11.10, 1.11.12 |
+| 14 | 1.11.14 | Campaign validation and release | all |
+
+The work is split by region because the experience of each region sets the
+player's level in the next one.
+
+### Every phase
+
+- Moves are legal in Generation II.
+- The full regression suite passes, with new checks for the phase.
+- No WRAM or SRAM symbol moves. A battery save from the previous release
+  loads, saves and reloads. Until then the class is **expected to be
+  compatible — validation pending**.
+- A before/after list of the changed trainers, as in
+  [KANTO_TRAINERS.md](KANTO_TRAINERS.md).
+
+### Phase 1.11.1 — Johto progression baseline
+
+- **Scope:** extend `tools/balance/curve.py` and the battle suite to Johto.
+  Three players (necessary battles, casual explorer, completionist), several
+  starters and team sizes, Party EXP at OFF, 25, 50, 60 and 100%, wild
+  experience and wild levels, evolution timing, and battle length.
+- **Deliverables:** the tools, a baseline in [BALANCE.md](BALANCE.md), and the
+  approved targets.
+- **Acceptance:** the Falkner case is reproduced; two runs give the same
+  model; no gameplay change.
+
+### Phase 1.11.2 — Trainer data capacity and AI audit
+
+- **Scope:** room for the new parties; one AI test for each strategy planned
+  for the leaders; only the AI changes that a test proves necessary.
+- **Acceptance:** every existing party loads as before; if a class changes,
+  the Kanto battles are measured again.
+
+### Phases 1.11.3 to 1.11.10 — The regions
+
+- **Scope:** route, optional and dungeon trainers, gym trainers and leader,
+  Team Rocket, and Silver's existing battle in that region with its three
+  starter variants. Trainers reached later, such as those behind Surf, are
+  balanced for when they are reached.
+- **Silver:** Azalea Town (1.11.4), Burned Tower (1.11.6), Goldenrod
+  Underground (1.11.9), Victory Road (1.11.10); Cherrygrove City is reviewed
+  in 1.11.3. His Pokémon stay recognizable. No new scene or dialogue.
+- **1.11.10** also covers Routes 26 and 27, the Elite Four and Lance, and the
+  step into Kanto. The rematch teams of Phase 1.8.3 do not change here.
+- **Acceptance:** the battles meet the targets of 1.11.1, no profile has to
+  grind, and the model is computed again with the new parties.
+
+### Phase 1.11.11 — Trainers for Jasmine's gym
+
+- **Scope:** a separate content change: two or three trainers with dialogue,
+  flags and existing sprites.
+- **Acceptance:** the gym works before and after the badge, and in saves that
+  already have it.
+
+### Phase 1.11.12 — Pokégear rematches
+
+- **Scope:** better teams for each existing tier, compared with four badges,
+  eight badges and the first League, and a new tier for 16 badges.
+- **Acceptance:** every tier can be reached, also in saves already at the last
+  one; first encounters do not get harder.
+
+### Phase 1.11.13 — Kanto and endgame revalidation
+
+- **Scope:** Silver at Mt. Moon and Indigo Plateau, with the `RIVAL2` DVs
+  deferred in 1.5.5; a check of the Kanto trainers and gyms, the Elite Four
+  rematch and Red.
+- **Acceptance:** the finished Kanto phases change only where a test shows a
+  problem.
+
+### Phase 1.11.14 — Campaign validation and release
+
+- **Scope:** checkpoints of the whole campaign for each profile, a playtest by
+  the project owner, documentation and the release.
+- **Acceptance:** no spike, no required grinding and no progression lock.
+
+
+## Provisional targets
+
+For a sensible team of the casual explorer at 50%, to be confirmed in 1.11.1:
+
+- leaders: 60–80% of first attempts won, with 2–4 Pokémon fainted;
+- a single Pokémon rarely beats a whole gym;
+- ordinary trainers cost real HP and beat an unprepared player.
+
+
+## Open decisions
+
+| ID | Question | Recommendation | Needed before |
+|---|---|---|---|
+| J1 | Which Party EXP setting is the reference? | The explorer at 50%, also checked at the 25% default and 100% | 1.11.1 |
+| J2 | Are the targets above right? | Yes, adjusted with the results of 1.11.1 | 1.11.3 |
+| J3 | How is the level gap between players handled? | Balance between the profiles, with strategy instead of levels | 1.11.3 |
+| J4 | May class AI change although it affects Kanto? | Only with proof, and Kanto measured again | 1.11.2 |
+| J5 | How large are ordinary parties? | Mostly 2–4, with some short battles | 1.11.3 |
+| J6 | Does Jasmine's gym get trainers? | Yes, two or three | 1.11.11 |
+| J7 | Is 1.10 released first? | Yes: a clean baseline for saves | 1.11.1 |
+
+
+## Risks
+
+| Risk | Response |
+|---|---|
+| Larger parties give more experience and undo the balance | Compute the model again in every region |
+| Difficulty turns into grinding for players who skip trainers | Test the *necessary battles* profile |
+| The AI does not use a planned strategy | Test it in 1.11.2 before designing the team |
+| AI changes shift the finished Kanto balance | Prefer moves and items; measure Kanto again |
+| Party data does not fit | Second bank in 1.11.2 |
+| Long battles become tiring | Measure turns; vary party sizes |
+| Few test teams give misleading results | Several teams, starters and random states |
+
+No Crystal Map Studio feature is needed: Jasmine's trainers use existing
+sprites and simple placement.

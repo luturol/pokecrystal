@@ -362,6 +362,9 @@ weight.
 
 ### Not done yet
 
+- **Planned: Johto difficulty overhaul (1.11).** Better trainer teams, larger
+  gym leader parties and stronger rematches. Nothing is implemented yet; see
+  [docs/JOHTO_DIFFICULTY.md](docs/JOHTO_DIFFICULTY.md).
 - **Planned: narrative expansion (ROM 2.0).** Silver's story, Green, Team
   Rocket's return to Kanto, Giovanni and New Island. Nothing is implemented
   yet; see [docs/NARRATIVE_EXPANSION.md](docs/NARRATIVE_EXPANSION.md)
