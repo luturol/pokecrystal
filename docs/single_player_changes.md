@@ -37,15 +37,16 @@ keeping the original Generation II feel.
 
 ### Planned: 1.11 — Johto difficulty overhaul
 
-Approved, not started, and before the narrative phases that add battles. Phase
-1.11.1 starts once the 1.10 release is approved as the baseline. Each region
+Approved, and before the narrative phases that add battles. Phase 1.11.1
+measured the [baseline](BALANCE.md#phase-1111-johto-progression-baseline)
+without changing the game. Each region
 covers its trainers, gym, Team Rocket and Silver's existing battle. Findings,
 targets and decisions are in [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md).
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1.11.1 | Johto progression baseline (no gameplay change) | Planned, next |
-| 1.11.2 | Trainer data capacity and AI audit | Planned |
+| 1.11.1 | Johto progression baseline (no gameplay change) | Done |
+| 1.11.2 | Trainer data capacity and AI audit | Planned, next |
 | 1.11.3 | New Bark Town to Violet City: Falkner, 3 Pokémon | Planned |
 | 1.11.4 | Route 32 to Azalea Town: Bugsy, 4 | Planned |
 | 1.11.5 | Ilex Forest to Goldenrod City: Whitney, 6 | Planned |

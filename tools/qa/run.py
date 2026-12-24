@@ -74,6 +74,14 @@ for i in range(1, 6):
 # Slow suites run only with --slow or when named with --only.
 SLOW = {'t_balance'}
 SUITES['t_balance'] = ('t_balance.py', ['', '1'], 'Phase 1.8.4 gameplay balance: real battles with legitimate teams (slow)')
+SUITES['t_johto_play'] = ('t_johto_balance.py', ['playthrough'], 'Phase 1.11.1 progression model against the game, reported playthrough')
+for g in ('FALKNER', 'BUGSY', 'WHITNEY', 'MORTY', 'CHUCK', 'JASMINE', 'PRYCE', 'CLAIR', 'WILL', 'KOGA', 'BRUNO', 'KAREN', 'CHAMPION'):
+    for i in range(1, 5):
+        n = f't_johto_{g.lower()}{i}'; SLOW.add(n)
+        SUITES[n] = ('t_johto_balance.py', ['leader', g, f'{i}/4'], f'Phase 1.11.1 benchmark: {g.title()}, part {i} of 4 (slow)')
+for i in range(1, 21):
+    n = f't_johto_trainers{i}'; SLOW.add(n)
+    SUITES[n] = ('t_johto_balance.py', ['trainers', f'{i}/20'], f'Phase 1.11.1 benchmark: Johto trainers, part {i} of 20 (slow)')
 for i, g in enumerate(SHINY_GROUPS, 1):
     SUITES[f't_shiny{i}'] = ('t_shiny.py', [g, 'N', str(i)], 'Phase 1.8 shiny rates')
 
@@ -169,7 +177,7 @@ def main():
     ap.add_argument('--only', nargs='+', metavar='SUITE', help='run these suites only')
     ap.add_argument('--list', action='store_true', help='list the suites and exit')
     ap.add_argument('--no-build', action='store_true', help='test the pokecrystal.gbc already built')
-    ap.add_argument('--slow', action='store_true', help='also run the slow suites (t_balance, about 10 minutes)')
+    ap.add_argument('--slow', action='store_true', help='also run the slow suites (battle benchmarks: t_balance, t_johto_*)')
     ap.add_argument('--baseline', default='auto',
                     help='git ref of the release whose saves must keep working (default: latest tag, '
                          'including HEAD when the tree has uncommitted changes; "none" skips the save suites)')

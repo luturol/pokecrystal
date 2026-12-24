@@ -37,6 +37,7 @@ code is 0 only if every suite passes.
 |---|---|
 | `--list` | List the suites. |
 | `--only t_shiny1 t_ai` | Run some suites only. |
+| `--slow` | Also run the slow suites, the battle benchmarks (`t_balance`, `t_johto_*`). |
 | `--no-build` | Test the `pokecrystal.gbc` already built. |
 | `--baseline v1.8.0` | Release whose battery saves must keep working. `none` skips the save upgrade suites. |
 | `--samples 5000` | Pokémon generated per shiny context (default 20,000). |
@@ -73,6 +74,7 @@ compatibility policy in `CLAUDE.md` requires.
 |---|---|
 | `harness/lib.py` | Symbols, constants (maps, events, items, species), RAM access, buttons, warps, `check()` |
 | `harness/bag.py`, `catch.py`, `jlib.py`, `capture_lib.py` | Screen text, Bag, Master Ball, party setup, wild battles, ball throws |
+| `harness/bench.py` | Battle benchmarks: any trainer against a legitimate team (`t_johto_*`; tables with `tools/balance/bench_report.py`) |
 | `harness/callharness.py` | Calls a routine directly with prepared registers and RAM, and reads them when it returns |
 | `harness/respawn.py`, `saves.py`, `stats_screen.py`, `battlelvl_setup.py` | Helpers shared by several suites |
 | `harness/boot.py` | Boots a ROM from power-on to the player's room |

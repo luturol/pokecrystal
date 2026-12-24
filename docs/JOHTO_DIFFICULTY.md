@@ -1,10 +1,9 @@
 # Johto difficulty overhaul — plan (series 1.11)
 
-**Status: planned. Nothing in this document is implemented.** It is the backlog
+**Status: Phase 1.11.1 done; no trainer has changed yet.** It is the backlog
 of phases 1.11.1 to 1.11.14 of the
 [roadmap](single_player_changes.md#planned-111--johto-difficulty-overhaul).
-The roadmap and its order by region are approved. Phase 1.11.1 starts once the
-1.10 release is approved as the baseline. The series comes
+The roadmap and its order by region are approved. The series comes
 before the narrative phases that add battles
 ([NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md)).
 
@@ -58,8 +57,10 @@ memorable milestone with Miltank as her ace.
 
 ## Audit findings
 
-Read from the source of 1.10.2 and measured with temporary scripts, which are
-not in the repository. Phase 1.11.1 makes the measurements repeatable.
+This was the first estimate, before Phase 1.11.1. Its levels and battles are
+**replaced by the measured
+[baseline](BALANCE.md#phase-1111-johto-progression-baseline)**; the notes on
+trainers, AI and capacity still hold.
 
 ### Experience
 
@@ -133,6 +134,7 @@ HP, status, weather and switching. Limits for team design:
 | Paralysis moves are mostly avoided after the first turn (`AI_Cautious`) | Put them on leads and fast Pokémon |
 | Sleep is encouraged only with Dream Eater or Nightmare | Pair them |
 | After a knockout the next Pokémon is chosen by type | Only the lead is certain |
+| Silver's first Pokémon never has its held item (`RIVAL1`, in `InitEnemyTrainer`) | Give items to the others, or change it in 1.11.2 |
 | Bag items belong to the class, for its highest-level Pokémon only | Falkner, Bugsy, Whitney and Morty have none |
 
 AI settings belong to the class, so a change also reaches Kanto.
@@ -184,7 +186,7 @@ player's level in the next one.
 - A before/after list of the changed trainers, as in
   [KANTO_TRAINERS.md](KANTO_TRAINERS.md).
 
-### Phase 1.11.1 — Johto progression baseline
+### Phase 1.11.1 — Johto progression baseline (done)
 
 - **Scope:** extend `tools/balance/curve.py` and the battle suite to Johto.
   - Three players (necessary battles, casual explorer, completionist), several
@@ -256,7 +258,9 @@ player's level in the next one.
 ## Initial targets
 
 For a sensible team of the casual explorer at 50%, to be refined in 1.11.1.
-They guide the design and are not rigid requirements.
+They guide the design and are not rigid requirements. The measurable targets
+of each region are in the
+[baseline](BALANCE.md#targets-for-the-regional-phases).
 
 - About 60–80% of first attempts against a leader are won.
 - A single Pokémon rarely beats a whole gym.

@@ -235,6 +235,209 @@ still 25%), and 60% got the new value 5, so no save needs a migration; only a
   reload with their data intact (`t_saves`, `t_compat_shiny` with each as
   baseline).
 
+
+## Phase 1.11.1: Johto progression baseline
+
+Measured on 1.10.0, before any Johto trainer changes. Later phases of the
+[Johto difficulty overhaul](JOHTO_DIFFICULTY.md) are compared with it. No game
+data changed in this phase.
+
+### Tools
+
+| Tool | What it does | Time |
+|---|---|---|
+| `python3 tools/balance/johto.py` | Progression model: levels at every leader. `--route` shows each leg, `--trainers` every trainer next to the player's level, `--wander 0.5` fewer wild battles | 5 s |
+| `t_johto_play` (normal suite) | Checks the model against the game's experience and repeats the reported playthrough | 1 min |
+| `t_johto_<leader>1`–`4`, `t_johto_trainers1`–`20` (slow suites) | Real battles against every leader, the first League and every Johto trainer | 8 min in all |
+| `python3 tools/balance/bench_report.py` | Tables of the last benchmark run | — |
+
+The model walks the real maps ([world.py](../tools/balance/world.py)): it finds
+the trainers that cannot be avoided and counts the steps in grass, caves and
+water, which give the expected wild battles. The battles use the game's own
+engine, AI and experience.
+
+| Player | Way | Trainers | Wild Pokémon |
+|---|---|---|---|
+| Necessary | Shortest | Only those that cannot be avoided | Runs from all |
+| Explorer | The same, plus every item and trainer on the way | All | Fights those it meets |
+| Complete | The same, plus side areas | All | Fights those it meets |
+
+### The reported playthrough
+
+Reproduced. With Party EXP at 50%, a level 8 Pidgey that fights all of Sprout
+Tower reaches level 13, and the model's explorer meets Falkner with a starter
+at 15 and Pidgey at 14 (reported: about 16 and 13–14). Nothing was tuned to
+get there. Falkner against Pidgey alone, without items:
+
+| Pidgey's level | 9 | 11 | 13 | 14 |
+|---|---:|---:|---:|---:|
+| Won | 0/6 | 4/6 | 6/6 | 6/6 |
+
+### Levels
+
+Average level of the party when each leader is met, for three teams (one for
+each starter) that grow to six Pokémon caught on the way.
+
+| Leader | Ace | Necessary OFF | Necessary 25% | Necessary 50% | Necessary 60% | Necessary 100% | Explorer OFF | Explorer 25% | Explorer 50% | Explorer 60% | Explorer 100% | Complete OFF | Complete 25% | Complete 50% | Complete 60% | Complete 100% |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Falkner | 9 | 7 | 8 | 8 | 8 | 8 | 12 | 13 | 14 | 14 | 15 | 12 | 13 | 14 | 14 | 15 |
+| Bugsy | 16 | 10 | 11 | 12 | 12 | 13 | 16 | 17 | 19 | 19 | 21 | 16 | 17 | 19 | 19 | 21 |
+| Whitney | 20 | 12 | 14 | 14 | 15 | 16 | 19 | 22 | 24 | 25 | 28 | 19 | 22 | 24 | 25 | 28 |
+| Morty | 25 | 14 | 16 | 17 | 18 | 19 | 21 | 25 | 28 | 29 | 32 | 21 | 25 | 28 | 29 | 32 |
+| Chuck | 30 | 18 | 21 | 24 | 24 | 27 | 26 | 32 | 36 | 37 | 42 | 26 | 32 | 36 | 37 | 42 |
+| Jasmine | 35 | 18 | 22 | 24 | 25 | 28 | 26 | 32 | 36 | 38 | 42 | 26 | 32 | 36 | 38 | 42 |
+| Pryce | 31 | 19 | 23 | 26 | 27 | 30 | 28 | 35 | 40 | 42 | 47 | 29 | 36 | 40 | 42 | 48 |
+| Clair | 40 | 23 | 28 | 32 | 33 | 38 | 32 | 41 | 47 | 49 | 55 | 34 | 43 | 49 | 51 | 58 |
+| Will | 42 | 24 | 30 | 34 | 36 | 40 | 36 | 46 | 52 | 54 | 62 | 37 | 48 | 54 | 57 | 65 |
+
+Explorer at 50%, highest member / average:
+
+| Leader | 1 Pokémon | 2 Pokémon | 3 Pokémon | 4 Pokémon | 6 Pokémon | 4 Pokémon, starter 50% | 6 Pokémon, starter 40% |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Falkner | 16 / 16 | 15 / 14 | 14 / 14 | 15 / 14 | 15 / 14 | 15 / 14 | 14 / 14 |
+| Bugsy | 23 / 23 | 21 / 21 | 21 / 19 | 20 / 19 | 20 / 19 | 22 / 18 | 21 / 19 |
+| Whitney | 31 / 31 | 28 / 28 | 28 / 27 | 28 / 25 | 27 / 24 | 30 / 25 | 29 / 24 |
+| Morty | 35 / 35 | 32 / 32 | 31 / 30 | 31 / 29 | 30 / 28 | 34 / 29 | 33 / 28 |
+| Chuck | 45 / 45 | 41 / 41 | 40 / 39 | 39 / 38 | 39 / 36 | 42 / 38 | 42 / 36 |
+| Jasmine | 45 / 45 | 42 / 42 | 40 / 40 | 40 / 38 | 39 / 36 | 42 / 38 | 42 / 36 |
+| Pryce | 50 / 50 | 46 / 46 | 45 / 44 | 44 / 42 | 43 / 40 | 47 / 42 | 47 / 40 |
+| Clair | 58 / 58 | 53 / 53 | 51 / 51 | 50 / 49 | 49 / 47 | 53 / 49 | 53 / 47 |
+| Will | 64 / 64 | 59 / 58 | 56 / 56 | 55 / 54 | 54 / 52 | 59 / 54 | 59 / 52 |
+
+After Morty, Chuck, Jasmine and Pryce can be beaten in any order. Explorer at
+50%, average level:
+
+| Order | Chuck | Jasmine | Pryce | Clair | Will |
+|---|---:|---:|---:|---:|---:|
+| Chuck, Jasmine, Pryce | 36 | 36 | 40 | 47 | 52 |
+| Chuck, Pryce, Jasmine | 36 | 40 | 40 | 47 | 52 |
+| Jasmine, Chuck, Pryce | 38 | 36 | 41 | 48 | 53 |
+| Jasmine, Pryce, Chuck | 41 | 36 | 40 | 48 | 53 |
+| Pryce, Chuck, Jasmine | 40 | 40 | 35 | 47 | 52 |
+| Pryce, Jasmine, Chuck | 41 | 40 | 35 | 48 | 53 |
+
+Half as many wild battles change these levels by 1 at most, and twice as many
+by 2.
+
+### Leaders and first League
+
+Battles won. The player attacks with the best expected damage, uses only moves
+learned by level, no items, and never switches by choice, so a person does
+better. The *simple player* sends its Pokémon in order; the others lead with,
+and replace a fainted Pokémon by, the best matchup. *Alone* is each Pokémon of
+the explorer's team by itself. League members are fought one at a time, at
+full health.
+
+| Opponent | Level at 50% | explorer 50%, simple player | explorer 50% | necessary 50% | explorer 0% | explorer 25% | explorer 100% | alone | Fainted in wins | HP left in wins | Turns |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Falkner | 14 | 12/12 | 12/12 | 0/6 | 6/6 | 6/6 | 6/6 | 4/6 | 0.2 | 75% | 5 |
+| Bugsy | 19 | 12/12 | 12/12 | 4/6 | 6/6 | 5/6 | 6/6 | 5/10 | 0.5 | 78% | 8 |
+| Whitney | 24 | 12/12 | 12/12 | 0/6 | 4/6 | 6/6 | 6/6 | 7/14 | 0.5 | 82% | 7 |
+| Morty | 28 | 9/12 | 11/12 | 0/6 | 1/6 | 4/6 | 6/6 | 5/15 | 0.7 | 81% | 12 |
+| Chuck | 36 | 12/12 | 12/12 | 3/6 | 5/6 | 6/6 | 6/6 | 8/17 | 0.4 | 90% | 6 |
+| Jasmine | 36 | 12/12 | 12/12 | 0/6 | 1/6 | 6/6 | 6/6 | 2/17 | 0.9 | 79% | 8 |
+| Pryce | 40 | 12/12 | 12/12 | 4/6 | 6/6 | 6/6 | 6/6 | 11/18 | 0.1 | 95% | 6 |
+| Clair | 47 | 12/12 | 12/12 | 0/6 | 1/6 | 6/6 | 6/6 | 1/18 | 1.1 | 76% | 12 |
+| Will | 52 | 12/12 | 12/12 | 0/6 | 0/6 | 6/6 | 6/6 | 7/18 | 0.5 | 85% | 11 |
+| Koga | 52 | 12/12 | 12/12 | 2/6 | 3/6 | 6/6 | 6/6 | 5/18 | 0.8 | 81% | 14 |
+| Bruno | 52 | 12/12 | 12/12 | 0/6 | 3/6 | 6/6 | 6/6 | 4/18 | 0.6 | 83% | 10 |
+| Karen | 52 | 12/12 | 12/12 | 1/6 | 0/6 | 6/6 | 6/6 | 2/18 | 1.6 | 67% | 16 |
+| Champion | 52 | 8/12 | 9/12 | 0/6 | 0/6 | 2/6 | 6/6 | 0/18 | 3.6 | 34% | 20 |
+
+### Ordinary trainers
+
+Each trainer once with each team, explorer at 50%, simple player. HP lost is a
+share of the whole party's HP.
+
+| Before | Trainers | Battles won | Battles without a faint | Median HP lost | Trainers that cost 25% HP or more | Turns (median) |
+|---|---:|---:|---:|---:|---:|---:|
+| Falkner | 16 | 39/42 | 93% | 6% | 4 | 4 |
+| Bugsy | 23 | 69/69 | 100% | 3% | 0 | 3 |
+| Whitney | 31 | 87/87 | 97% | 0% | 3 | 3 |
+| Morty | 15 | 39/39 | 87% | 1% | 2 | 3 |
+| Chuck | 38 | 114/114 | 99% | 0% | 0 | 2 |
+| Pryce | 31 | 93/93 | 100% | 0% | 0 | 2 |
+| Clair | 61 | 177/177 | 99% | 0% | 0 | 2 |
+| Will | 22 | 60/60 | 100% | 0% | 0 | 3 |
+
+The typical trainer's strongest Pokémon is this far below the player's
+average:
+
+| Before | Falkner | Bugsy | Whitney | Morty | Chuck | Pryce | Clair | Elite Four |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Levels | −6 | −6 | −8 | −10 | −13 | −18 | −20 | −17 |
+
+### Findings
+
+1. **Ordinary trainers are no danger.** The explorer won 678 of 681 battles
+   and lost only Cherrygrove's equal battle with Silver. Most cost no HP worth
+   mentioning.
+2. **The main cause is the levels of the trainers, not the share.** The player
+   gains about 38 levels from Falkner to the League. The trainers fall behind
+   from 6 to 20 levels. With the share OFF the explorer still beats Falkner,
+   Bugsy and Pryce every time.
+3. **Leaders do not stop the explorer at 50%.** Only Morty (20 of 24) and Lance
+   (17 of 24) won any battle. Pryce and Chuck are the weakest: a single Pokémon
+   often beats them (11 of 18 and 8 of 17).
+4. **The setting matters a lot.** Without the share, Morty, Jasmine, Clair,
+   Will, Karen and Lance usually beat the explorer; at 100% nobody does.
+5. **Skipping everything already needs training.** The necessary player loses
+   every battle against Falkner, Whitney, Morty, Jasmine and Clair in the
+   current game. No design can suit both this player and the explorer.
+6. **Wild Pokémon stop being useful.** Routes 42 and 43 have levels 13–17 for a
+   player around 37, and Route 44 has 22–26 for one around 46. A new team member
+   starts far behind.
+7. **The League hands over a stronger team than Kanto expects:** about level
+   52 before the League at 50%, where Kanto's early routes are 45–52.
+
+### Targets for the regional phases
+
+For the explorer at 50%, measured with these tools. They are starting points,
+to be judged together with real play.
+
+| Measure | Now | Target |
+|---|---|---|
+| Battles won against a leader (24 per leader, both kinds of player) | 83–100% | 50–75%. A person, with items and switching, should then win about 60–80% of first attempts |
+| A leader beaten by one Pokémon alone | 1 of 18 to 11 of 18 | At most 1 in 10 |
+| Explorer at 25% | 4 to 6 of 6 | Can win: at least 2 of 6 |
+| Explorer at 100% | 6 of 6 | Easier, but the leader still makes Pokémon faint |
+| Ordinary trainers: median HP lost | 0–6% | 10–25% |
+| Ordinary trainers that cost 25% of the party's HP or more | 9 of 237 | About one in four |
+| Ordinary battles won | 99.6% | 90–97% |
+| Trainer's strongest Pokémon against the player's average | −6 to −20 | −4 to 0 |
+| Turns, ordinary trainers (median) | 2–4 | 4–8 |
+
+Starting level for each ace, near the explorer's level at 50%:
+
+| Leader | Ace now | Start testing at |
+|---|---:|---:|
+| Falkner | 9 | 13–14 |
+| Bugsy | 16 | 18–19 |
+| Whitney | 20 | 23–25 |
+| Morty | 25 | 27–29 |
+| Chuck, Jasmine, Pryce (any order) | 30, 35, 31 | 35–38 |
+| Clair | 40 | 45–48 |
+| Elite Four and Lance | 42–50 | 49–54 |
+
+Larger parties give more experience, so each region runs the model again
+before its levels are final, and levels are raised only as far as the battles
+need.
+
+### Limits of the baseline
+
+- Three teams and 24 battles per leader: a difference of two or three battles
+  means nothing.
+- The test player uses no status moves, items, TMs or voluntary switches.
+- Trainers that turn around count as looking everywhere; a careful player can
+  pass some of them.
+- Not in the model: rematches, the Bug-Catching Contest, fishing, Headbutt, the
+  Lucky Egg, traded Pokémon and lost battles.
+- The necessary player's count of trainers is a minimum. Nobody plays exactly
+  like that.
+- The complete player differs little from the explorer until Clair, because
+  Johto has few side areas with trainers before that.
+
+
 ## Save compatibility
 
 **Fully backward compatible — validated.** Only trainer party data changed; no

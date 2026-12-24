@@ -4,6 +4,17 @@ Versions follow the roadmap phases in
 [docs/single_player_changes.md](docs/single_player_changes.md). Every
 version keeps battery saves (`.sav`) from the earlier ones working.
 
+## Unreleased
+
+No gameplay change: the ROM is identical to 1.10.0.
+
+### QA
+
+- **Johto progression baseline** (Phase 1.11.1): a progression model of the
+  Johto campaign (`tools/balance/johto.py`) and battle benchmarks against every
+  leader, the first League and every Johto trainer (`t_johto_*`). See
+  [docs/BALANCE.md](docs/BALANCE.md#phase-1111-johto-progression-baseline).
+
 ## 1.10.0
 
 **Save compatibility: fully backward compatible — validated** (battery
