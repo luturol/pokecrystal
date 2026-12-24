@@ -23,7 +23,11 @@ def find_roamer(pb,maxsteps=3000):
   return None
 def roam_state(pb): return {p:(MON.get(r(pb,p+'Species')),r(pb,p+'HP'),(r(pb,p+'MapGroup'),r(pb,p+'MapNumber'))) for p in ('wRoamMon1','wRoamMon2')}
 pb=base(); strong(pb,999); warp(pb,'ROUTE_32',18,16)
-e=find_roamer(pb); res=finish_result(pb,'ko'); st=roam_state(pb)
+for _ in range(6):   # a beast can flee or use Roar before it is knocked out: meet it again
+  e=find_roamer(pb); res=finish_result(pb,'ko')
+  if res==0 or not e: break
+  warp(pb,'ROUTE_32',18,16)
+st=roam_state(pb)
 slot='wRoamMon1' if e and e[0]=='RAIKOU' else 'wRoamMon2'
 rep(f'{e} KO: keeps roaming with fresh HP', e and e[1]==40 and res==0 and st[slot][0]==e[0] and st[slot][1]>0 and st[slot][2]!=(0xff,0xff), f'result={res} state={st[slot]}')
 pb.save_state(open(f'{OUT}/roam_ko.state','wb'))

@@ -1,6 +1,6 @@
 # Johto difficulty overhaul — plan (series 1.11)
 
-**Status: Phase 1.11.1 done; no trainer has changed yet.** It is the backlog
+**Status: phases 1.11.1 and 1.11.2 done; no trainer's team has changed yet.** It is the backlog
 of phases 1.11.1 to 1.11.14 of the
 [roadmap](single_player_changes.md#planned-111--johto-difficulty-overhaul).
 The roadmap and its order by region are approved. The series comes
@@ -124,29 +124,52 @@ already dangerous.
 
 ### Trainer AI
 
-The AI handles type matchups, the strongest move, knockouts, healing at low
-HP, status, weather and switching. Limits for team design:
+Measured in Phase 1.11.2 by calling the game's own `AIChooseMove` on prepared
+battles (`t_ai_strategy`, `tools/qa/harness/aichoice.py`), and by counting
+switches and items in 72 real battles.
 
-| Limit | Consequence |
+**What works.** Gym Leaders, Silver, the League, Cooltrainers, Executives and a
+few other classes have the full AI. In the tests they heal at 20% HP (95–98%)
+and not at 90%, use Dream Eater only on a sleeping Pokémon, Sleep Talk while
+asleep and DynamicPunch after Mind Reader, take a sure knockout, and do not
+repeat Attract, Curse, Spikes, screens or weather that already work.
+
+**What changed.** Youngster, Lass, Bug Catcher, Camper, Picnicker, Hiker, Sailor,
+Burglar, Firebreather and Teacher ignored type advantage: with a move four times
+as strong they used it 20–48% of the time. Twins had no AI at all and even used
+moves without effect. They are 57 of Johto's 227 trainers in the model. All of
+them now have `AI_TYPES`, and Twins the basic checks too
+(`data/trainers/attributes.asm`). No AI code changed.
+
+In Kanto this reaches 34 trainers. In 136 battles against them the player still
+won all; HP left went from 80% to 75% and fainted Pokémon from 0.8 to 1.1.
+
+**Rules for designing teams**
+
+| Behavior | Rule |
 |---|---|
-| Youngster, Lass, Camper, Picnicker, Hiker and others have no type scoring; Twins have no AI | Good moves are partly wasted |
-| Stat moves are mostly used on the first turn (`AI_Setup`) | Long setups fail |
-| Paralysis moves are mostly avoided after the first turn (`AI_Cautious`) | Put them on leads and fast Pokémon |
-| Sleep is encouraged only with Dream Eater or Nightmare | Pair them |
+| Stat moves are used about half the time on the first turn and hardly ever later. Curse is the exception, up to +2 or +4 | One setup move at most; Curse for slow, bulky Pokémon |
+| Paralysis is used 80–90% of the time by a slower Pokémon, and hardly ever by a faster one after its first turn | Give it to slow Pokémon, or to the lead |
+| Sleep moves: about 70% with Dream Eater or Nightmare, 20–30% without | Pair them |
+| Without the full AI, a trainer heals about 30% of the time at any HP below full | No recovery moves for ordinary classes |
+| After Mind Reader or Lock-On, any inaccurate move may follow | Only one inaccurate move on that Pokémon |
+| Accuracy-lowering moves are repeated even at the minimum | Rare; harmless with other good moves |
+| Switching by choice happened 4 times in 72 battles | Do not count on it |
 | After a knockout the next Pokémon is chosen by type | Only the lead is certain |
-| Silver's first Pokémon never has its held item (`RIVAL1`, in `InitEnemyTrainer`) | Give items to the others, or change it in 1.11.2 |
-| Bag items belong to the class, for its highest-level Pokémon only | Falkner, Bugsy, Whitney and Morty have none |
-
-AI settings belong to the class, so a change also reaches Kanto.
+| Bag items belong to the class, for its highest-level Pokémon only | Falkner, Bugsy, Whitney and Morty have none; Chuck has a Full Heal |
+| Silver's first Pokémon never has its held item (`RIVAL1`, in `InitEnemyTrainer`) | Give items to the others |
 
 ### Capacity and saves
 
-- **Party data:** the plan needs about 5.8 KB more (a rough estimate). The
-  bank of "Enemy Trainers" has 300 bytes free, or about 3.4 KB if "Extra Songs
-  1", which shares it, moves. A second bank needs a small change in the code
-  that reads parties, which expects a single bank.
+- **Party data** (Phase 1.11.2): the parties moved out of the bank of "Enemy
+  Trainers", which had 300 bytes left, into two sections in banks of their
+  own. The 10.2 KB of today leave **17.6 KB free**. The regions of 1.11 need
+  about 6 KB, which leaves almost 12 KB, or some 230 parties of six with items
+  and moves, for 2.x and later ideas. A class can be in either bank, because
+  `TrainerGroupBanks` keeps the bank of each; its trainers stay together.
 - **Trainer IDs:** the order stays; new parties go at the end of their class.
-- **Saves:** no RAM or SRAM change is expected. Beaten trainers stay beaten,
+- **Saves:** no RAM or SRAM symbol moves. One byte of RAM that nothing used,
+  not saved, holds the bank being read. Beaten trainers stay beaten,
   so an existing save shows only the changes ahead of it.
 - **Rematches:** the Pokégear teams already unlock by story progress. A tier
   for 16 badges needs scripts and parties, not engine work.
@@ -202,7 +225,9 @@ player's level in the next one.
 - **Acceptance:** the reported Falkner case is reproduced; two runs give the
   same results; the ROM is identical to 1.10.0.
 
-### Phase 1.11.2 — Trainer data capacity and AI audit
+### Phase 1.11.2 — Trainer data capacity and AI audit (done)
+
+Results: [capacity](#capacity-and-saves) and [trainer AI](#trainer-ai).
 
 - **Scope:** room for the new parties, with headroom for the battles of the 2.x
   series (Silver, Green, Giovanni, Team Rocket) and possible expansions, by the
@@ -295,7 +320,7 @@ Approved by the project owner on 2026-12-24.
 | Difficulty turns into grinding for players who skip trainers | Test the *necessary battles* profile |
 | The AI does not use a planned strategy | Test it in 1.11.2 before designing the team |
 | AI changes shift the finished Kanto balance | Prefer moves and items; measure Kanto again |
-| Party data does not fit | Second bank in 1.11.2 |
+| Party data does not fit | Solved in 1.11.2: 17.6 KB free |
 | Long battles become tiring | Measure turns; vary party sizes |
 | Few test teams give misleading results | Several teams, starters and random states |
 

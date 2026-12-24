@@ -154,6 +154,10 @@ INCLUDE "engine/battle/read_trainer_attributes.asm"
 INCLUDE "engine/battle/read_trainer_party.asm"
 
 
+; Phase 1.11.2: "Enemy Trainer Parties 1" and "2", in banks of their own
+INCLUDE "data/trainers/parties.asm"
+
+
 ; Phase 1.8.1: the AI scoring routines moved out of "Enemy Trainers" to make
 ; room for larger trainer parties. They are only reached through
 ; BANK(AIScoring) and farcalls, so they can live in any bank.

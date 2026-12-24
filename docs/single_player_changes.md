@@ -46,8 +46,8 @@ targets and decisions are in [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md).
 | Phase | Scope | Status |
 |---|---|---|
 | 1.11.1 | Johto progression baseline (no gameplay change) | Done |
-| 1.11.2 | Trainer data capacity and AI audit | Planned, next |
-| 1.11.3 | New Bark Town to Violet City: Falkner, 3 Pokémon | Planned |
+| 1.11.2 | Trainer data capacity and AI audit | Done |
+| 1.11.3 | New Bark Town to Violet City: Falkner, 3 Pokémon | Planned, next |
 | 1.11.4 | Route 32 to Azalea Town: Bugsy, 4 | Planned |
 | 1.11.5 | Ilex Forest to Goldenrod City: Whitney, 6 | Planned |
 | 1.11.6 | Ecruteak City: Morty, 6 | Planned |

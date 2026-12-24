@@ -196,6 +196,13 @@ wTilePermissions::
 	db
 
 
+SECTION "Trainer Group Bank", WRAM0
+
+; Phase 1.11.2: bank of the trainer party being read (see FindTrainerParty). In
+; a byte that no section used, so nothing else moves. Not saved.
+wTrainerGroupBank:: db
+
+
 SECTION "wSpriteAnims", WRAM0
 
 UNION

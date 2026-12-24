@@ -27,34 +27,17 @@ ReadTrainerParty:
 	ld a, [wOtherTrainerClass]
 .not_cal2
 
-	dec a
 	ld c, a
-	ld b, 0
-	ld hl, TrainerGroups
-	add hl, bc
-	add hl, bc
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-
 	ld a, [wOtherTrainerID]
 	ld b, a
-.skip_trainer
-	dec b
-	jr z, .got_trainer
-.loop
-	ld a, [hli]
-	cp -1
-	jr nz, .loop
-	jr .skip_trainer
-.got_trainer
+	call FindTrainerParty
 
 .skip_name
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	cp '@'
 	jr nz, .skip_name
 
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	ld c, a
 	ld b, 0
 	ld d, h
@@ -94,12 +77,12 @@ TrainerType1:
 	ld h, d
 	ld l, e
 .loop
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	cp $ff
 	ret z
 
 	ld [wCurPartyLevel], a
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	ld [wCurPartySpecies], a
 	ld a, OTPARTYMON
 	ld [wMonType], a
@@ -113,12 +96,12 @@ TrainerType2:
 	ld h, d
 	ld l, e
 .loop
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	cp $ff
 	ret z
 
 	ld [wCurPartyLevel], a
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	ld [wCurPartySpecies], a
 	ld a, OTPARTYMON
 	ld [wMonType], a
@@ -136,7 +119,7 @@ TrainerType2:
 
 	ld b, NUM_MOVES
 .copy_moves
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	ld [de], a
 	inc de
 	dec b
@@ -189,12 +172,12 @@ TrainerType3:
 	ld h, d
 	ld l, e
 .loop
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	cp $ff
 	ret z
 
 	ld [wCurPartyLevel], a
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	ld [wCurPartySpecies], a
 	ld a, OTPARTYMON
 	ld [wMonType], a
@@ -208,7 +191,7 @@ TrainerType3:
 	ld d, h
 	ld e, l
 	pop hl
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	ld [de], a
 	jr .loop
 
@@ -217,12 +200,12 @@ TrainerType4:
 	ld h, d
 	ld l, e
 .loop
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	cp $ff
 	ret z
 
 	ld [wCurPartyLevel], a
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	ld [wCurPartySpecies], a
 
 	ld a, OTPARTYMON
@@ -239,7 +222,7 @@ TrainerType4:
 	ld e, l
 	pop hl
 
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	ld [de], a
 
 	push hl
@@ -254,7 +237,7 @@ TrainerType4:
 
 	ld b, NUM_MOVES
 .copy_moves
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	ld [de], a
 	inc de
 	dec b
@@ -301,7 +284,7 @@ TrainerType4:
 .copied_pp
 
 	pop hl
-	jr .loop
+	jp .loop
 
 ComputeTrainerReward:
 	ld hl, hProduct
@@ -353,32 +336,16 @@ GetTrainerName::
 	jp CloseSRAM
 
 .not_cal2
-	dec c
-	push bc
-	ld b, 0
-	ld hl, TrainerGroups
-	add hl, bc
-	add hl, bc
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	pop bc
-
-.loop
-	dec b
-	jr z, CopyTrainerName
-
-.skip
-	ld a, [hli]
-	cp $ff
-	jr nz, .skip
-	jr .loop
+	call FindTrainerParty
+	; fallthrough
 
 CopyTrainerName:
+; hl can also be in RAM, where the ROM bank does not matter
 	ld de, wStringBuffer1
 	push de
 	ld bc, NAME_LENGTH
-	call CopyBytes
+	ld a, [wTrainerGroupBank]
+	call FarCopyBytes
 	pop de
 	ret
 
@@ -390,7 +357,40 @@ IncompleteCopyNameFunction: ; unreferenced
 	pop de
 	ret
 
-INCLUDE "data/trainers/parties.asm"
+INCLUDE "data/trainers/party_pointers.asm"
+
+FindTrainerParty:
+; Point hl at the name of trainer b of class c, and set wTrainerGroupBank.
+; Phase 1.11.2: the parties are in banks of their own (see data/trainers/parties.asm).
+	push bc
+	ld b, 0
+	dec c
+	ld hl, TrainerGroupBanks
+	add hl, bc
+	ld a, [hl]
+	ld [wTrainerGroupBank], a
+	ld hl, TrainerGroups
+	add hl, bc
+	add hl, bc
+	pop bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+.next_trainer
+	dec b
+	ret z
+.skip
+	call GetNextTrainerDataByte
+	cp -1
+	jr nz, .skip
+	jr .next_trainer
+
+GetNextTrainerDataByte:
+; a = [wTrainerGroupBank:hl], hl += 1. Keeps bc and de.
+	ld a, [wTrainerGroupBank]
+	call GetFarByte
+	inc hl
+	ret
 
 SetTrainerBattleLevel:
 ; Fixed in this fork (P2-VIS-004, see docs/UPSTREAM_BUG_AUDIT.md): level of the
@@ -407,34 +407,17 @@ SetTrainerBattleLevel:
 	ret nz
 
 	ld a, [wOtherTrainerClass]
-	dec a
 	ld c, a
-	ld b, 0
-	ld hl, TrainerGroups
-	add hl, bc
-	add hl, bc
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-
 	ld a, [wOtherTrainerID]
 	ld b, a
-.skip_trainer
-	dec b
-	jr z, .got_trainer
-.skip_party
-	ld a, [hli]
-	cp $ff
-	jr nz, .skip_party
-	jr .skip_trainer
-.got_trainer
+	call FindTrainerParty
 
 .skip_name
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	cp '@'
 	jr nz, .skip_name
 
 	inc hl
-	ld a, [hl]
+	call GetNextTrainerDataByte
 	ld [wCurPartyLevel], a
 	ret

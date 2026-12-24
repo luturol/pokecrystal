@@ -85,13 +85,15 @@ def hp(p,s): b=SYM['wPartyMon1']+48*s; return p.memory[b+34]<<8|p.memory[b+35],p
 ADDR={}
 for l in open(SYMPATH):
   q=l.split()
-  if len(q)==2 and q[1] in ('InitEnemy','ExitBattle','ForcePlayerMonChoice.send_out_pokemon'): b,a=q[0].split(':'); ADDR[q[1]]=(int(b,16),int(a,16))
-def bench(tid,team,seed=0,policy='basic',badges=0,share=None):
-  """Fight PARTY[tid]. team: [(species, level[, exp])]. Returns a dict."""
+  if len(q)==2 and re.match(r'[0-9a-f]+:[4-7]',q[0]): b,a=q[0].split(':'); ADDR[q[1]]=(int(b,16),int(a,16))
+def bench(tid,team,seed=0,policy='basic',badges=0,share=None,watch=(),kanto=0):
+  """Fight PARTY[tid]. team: [(species, level[, exp])]. Returns a dict.
+
+  watch: routines whose calls are counted, in 'seen'."""
   foes=J.party(tid)
   if policy=='matchup': team=sorted(team,key=lambda t:-matchup(t[0],t[1],foes[0][1]))
   p=base(hour=12); set_team(p,team); m=p.memory
-  w(p,'wJohtoBadges',(1<<badges)-1)
+  w(p,'wJohtoBadges',(1<<badges)-1); w(p,'wKantoBadges',(1<<kanto)-1)
   if share is not None: w(p,'wPartyExpShareOption',{0:1,25:2,50:3,100:4,60:5}[share])
   for _ in range(seed*7): p.tick(1)
   end=[]
@@ -108,6 +110,8 @@ def bench(tid,team,seed=0,policy='basic',badges=0,share=None):
   p.hook_register(*ADDR['InitEnemy'],init,None); p.hook_register(*ADDR['ExitBattle'],over,None)
   p.hook_register(*ADDR['ForcePlayerMonChoice.send_out_pokemon'],send,None)
   w(p,'wRepelEffect',250); warp(p,'VIOLET_GYM',5,2); press(p,'up'); press(p,'a',wait=60)
+  seen={}
+  for x in watch: p.hook_register(*ADDR[x],lambda x:seen.__setitem__(x,seen.get(x,0)+1),x)
   turns=0
   for _ in range(2500):
     if end: break
@@ -124,7 +128,7 @@ def bench(tid,team,seed=0,policy='basic',badges=0,share=None):
     elif 'forget' in t or 'learn' in t: press(p,'b',wait=20)
     else: press(p,'a',wait=20)
   p.stop(save=False)
-  if not end: return dict(win=None,turns=turns)
+  if not end: return dict(win=None,turns=turns,seen=seen)
   e=end[0]
   win=e['result']==0 and any(h[0] for h in e['hp'])
-  return dict(win=win,turns=turns,fainted=sum(h[0]==0 for h in e['hp']),hp_left=round(100*sum(h[0] for h in e['hp'])/sum(h[1] for h in e['hp'])),exp=e['exp'],foes=e['foes'],order=[t[0] for t in team])
+  return dict(win=win,turns=turns,fainted=sum(h[0]==0 for h in e['hp']),hp_left=round(100*sum(h[0] for h in e['hp'])/sum(h[1] for h in e['hp'])),exp=e['exp'],foes=e['foes'],order=[t[0] for t in team],seen=seen)

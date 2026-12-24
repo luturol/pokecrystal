@@ -6,7 +6,21 @@ version keeps battery saves (`.sav`) from the earlier ones working.
 
 ## Unreleased
 
-No gameplay change: the ROM is identical to 1.10.0.
+**Save compatibility: fully backward compatible — validated** (battery
+saves from 1.10.0 load, save and reload intact).
+
+### Changed
+
+- **Trainer AI** (Phase 1.11.2): Youngsters, Lasses, Bug Catchers, Campers,
+  Picnickers, Hikers, Sailors, Burglars, Firebreathers and Teachers now use
+  type advantage, and Twins, who had no AI, no longer use moves without
+  effect. Kanto's trainers of these classes are slightly harder.
+
+### Internal
+
+- **Room for trainer parties** (Phase 1.11.2): the parties are in two banks of
+  their own, with 17.6 KB free instead of 300 bytes. Every party loads as
+  before. See [docs/JOHTO_DIFFICULTY.md](docs/JOHTO_DIFFICULTY.md#capacity-and-saves).
 
 ### QA
 
@@ -14,6 +28,9 @@ No gameplay change: the ROM is identical to 1.10.0.
   Johto campaign (`tools/balance/johto.py`) and battle benchmarks against every
   leader, the first League and every Johto trainer (`t_johto_*`). See
   [docs/BALANCE.md](docs/BALANCE.md#phase-1111-johto-progression-baseline).
+- `t_trainer_data` loads all 546 parties, names and phone callers;
+  `t_ai_strategy` tests the AI of 50 trainer classes and the strategies planned
+  for the Gym Leaders (Phase 1.11.2).
 
 ## 1.10.0
 

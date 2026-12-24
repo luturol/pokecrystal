@@ -68,6 +68,7 @@ ROMX $10
 	"Evolutions and Attacks"
 ROMX $11
 	"bank11"
+	"Enemy Trainer Parties 1"
 ROMX $12
 	"Crystal Features 1"
 ROMX $13
@@ -309,6 +310,7 @@ ROMX $7b
 	"Battle Tower Text"
 ROMX $7c
 	"Battle Tower Trainer Data"
+	"Enemy Trainer Parties 2"
 ROMX $7d
 	"Mobile News Data"
 ROMX $7e

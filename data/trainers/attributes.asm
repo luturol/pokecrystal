@@ -1,3 +1,7 @@
+; Phase 1.11.2: AI_TYPES was added to Youngster, Lass, Bug Catcher, Camper,
+; Picnicker, Hiker, Sailor, Burglar, Firebreather, Teacher and Twins (which had
+; no AI at all).
+
 TrainerClassAttributes:
 ; entries correspond to trainer classes (see constants/trainer_constants.asm)
 	table_width NUM_TRAINER_ATTRIBUTES
@@ -131,7 +135,7 @@ TrainerClassAttributes:
 ; Youngster
 	db NO_ITEM, NO_ITEM ; items
 	db 4 ; base reward
-	dw AI_BASIC | AI_STATUS
+	dw AI_BASIC | AI_TYPES | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Schoolboy
@@ -149,7 +153,7 @@ TrainerClassAttributes:
 ; Lass
 	db NO_ITEM, NO_ITEM ; items
 	db 6 ; base reward
-	dw AI_BASIC | AI_CAUTIOUS | AI_STATUS
+	dw AI_BASIC | AI_TYPES | AI_CAUTIOUS | AI_STATUS
 	dw CONTEXT_USE | SWITCH_OFTEN
 
 ; Janine
@@ -203,7 +207,7 @@ TrainerClassAttributes:
 ; Teacher
 	db NO_ITEM, NO_ITEM ; items
 	db 18 ; base reward
-	dw AI_BASIC | AI_OPPORTUNIST | AI_AGGRESSIVE | AI_STATUS
+	dw AI_BASIC | AI_TYPES | AI_OPPORTUNIST | AI_AGGRESSIVE | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Sabrina
@@ -215,7 +219,7 @@ TrainerClassAttributes:
 ; Bug Catcher
 	db NO_ITEM, NO_ITEM ; items
 	db 4 ; base reward
-	dw AI_BASIC | AI_SETUP | AI_STATUS
+	dw AI_BASIC | AI_SETUP | AI_TYPES | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Fisher
@@ -239,7 +243,7 @@ TrainerClassAttributes:
 ; Sailor
 	db NO_ITEM, NO_ITEM ; items
 	db 10 ; base reward
-	dw AI_BASIC | AI_OFFENSIVE | AI_OPPORTUNIST | AI_STATUS
+	dw AI_BASIC | AI_TYPES | AI_OFFENSIVE | AI_OPPORTUNIST | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Super Nerd
@@ -263,7 +267,7 @@ TrainerClassAttributes:
 ; Hiker
 	db NO_ITEM, NO_ITEM ; items
 	db 8 ; base reward
-	dw AI_BASIC | AI_OFFENSIVE | AI_STATUS
+	dw AI_BASIC | AI_TYPES | AI_OFFENSIVE | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Biker
@@ -281,13 +285,13 @@ TrainerClassAttributes:
 ; Burglar
 	db NO_ITEM, NO_ITEM ; items
 	db 22 ; base reward
-	dw AI_BASIC | AI_OFFENSIVE | AI_CAUTIOUS | AI_STATUS
+	dw AI_BASIC | AI_TYPES | AI_OFFENSIVE | AI_CAUTIOUS | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Firebreather
 	db NO_ITEM, NO_ITEM ; items
 	db 12 ; base reward
-	dw AI_BASIC | AI_SETUP | AI_OFFENSIVE | AI_OPPORTUNIST | AI_STATUS
+	dw AI_BASIC | AI_SETUP | AI_TYPES | AI_OFFENSIVE | AI_OPPORTUNIST | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Juggler
@@ -317,13 +321,13 @@ TrainerClassAttributes:
 ; Picnicker
 	db NO_ITEM, NO_ITEM ; items
 	db 5 ; base reward
-	dw AI_BASIC | AI_CAUTIOUS | AI_STATUS
+	dw AI_BASIC | AI_TYPES | AI_CAUTIOUS | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Camper
 	db NO_ITEM, NO_ITEM ; items
 	db 5 ; base reward
-	dw AI_BASIC | AI_CAUTIOUS | AI_STATUS
+	dw AI_BASIC | AI_TYPES | AI_CAUTIOUS | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Executivef
@@ -365,7 +369,7 @@ TrainerClassAttributes:
 ; Twins
 	db NO_ITEM, NO_ITEM ; items
 	db 5 ; base reward
-	dw NO_AI
+	dw AI_BASIC | AI_TYPES | AI_STATUS
 	dw CONTEXT_USE | SWITCH_OFTEN
 
 ; Pokefanf

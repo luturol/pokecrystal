@@ -1,4 +1,8 @@
-INCLUDE "data/trainers/party_pointers.asm"
+; Phase 1.11.2: the parties are split into two banks. A class can be in either
+; one, as TrainerGroupBanks keeps it, but its trainers have to stay together
+; and in order.
+
+SECTION "Enemy Trainer Parties 1", ROMX
 
 Trainers:
 ; Trainer data structure:
@@ -1708,6 +1712,9 @@ BugCatcherGroup:
 	db  8, LEDYBA
 	db 10, PARAS
 	db -1 ; end
+
+
+SECTION "Enemy Trainer Parties 2", ROMX
 
 FisherGroup:
 	; FISHER (1)

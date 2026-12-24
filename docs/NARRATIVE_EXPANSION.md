@@ -152,7 +152,7 @@ Read from the source and from `pokecrystal.map` of the current build
 |---|---|---|
 | ROM | 445,500 bytes free in 127 banks of a 2 MB ROM; 15 banks have more than 8 KB free | Enough in total, but scattered. New text, scripts and pictures go in their own sections. 2 MB is the limit of the MBC3 cartridge type; growing it is not planned |
 | Map headers | Bank `$25` ("Maps" and "Events") has 54 bytes free, and a header takes 9 | **Only 6 new maps fit today.** Some code or data must leave that bank before Rocket or New Island maps (gap G1) |
-| Trainer parties | 300 bytes free in the bank of "Enemy Trainers", or about 3.4 KB if "Extra Songs 1", which shares it, moves. Phase 1.11.2 adds room, with headroom for this series | A party of six with items and moves takes about 50 bytes. Three starter variants multiply Silver's |
+| Trainer parties | 17.6 KB free in two banks of their own since Phase 1.11.2; about 12 KB should remain after 1.11 | A party of six with items and moves takes about 50 bytes. Three starter variants multiply Silver's |
 | Pokémon and trainer pictures | Banks of "Pics 1"–"17" are full. Free: about 5.5 KB in each of the banks of "Pics 18" and "19", 10 KB in "20", 2.4 to 2.7 KB in each of "21" to "23" | Enough for some new pictures; the clone list must be budgeted |
 | Event flags | 2,048 declared, 654 unnamed: 40 single gaps and blocks of 6, 339, 167, 116 and 26 | Enough. Existing flags never move. Before using a block, check that no released version used it |
 | Saved bytes with no name | Runs of 13, 49 and 100 bytes in the saved player data | Possible room for counters or scene variables without moving anything. A new game clears them; check that nothing writes there |

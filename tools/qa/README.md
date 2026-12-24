@@ -75,6 +75,7 @@ compatibility policy in `CLAUDE.md` requires.
 | `harness/lib.py` | Symbols, constants (maps, events, items, species), RAM access, buttons, warps, `check()` |
 | `harness/bag.py`, `catch.py`, `jlib.py`, `capture_lib.py` | Screen text, Bag, Master Ball, party setup, wild battles, ball throws |
 | `harness/bench.py` | Battle benchmarks: any trainer against a legitimate team (`t_johto_*`; tables with `tools/balance/bench_report.py`) |
+| `harness/aichoice.py` | How often a trainer class picks each move in a prepared battle |
 | `harness/callharness.py` | Calls a routine directly with prepared registers and RAM, and reads them when it returns |
 | `harness/respawn.py`, `saves.py`, `stats_screen.py`, `battlelvl_setup.py` | Helpers shared by several suites |
 | `harness/boot.py` | Boots a ROM from power-on to the player's room |
