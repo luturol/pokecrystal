@@ -40,10 +40,11 @@ for sub,l in ((0,'no_sub'),(1<<4,'substitute')):
   p.hook_deregister(*af); p.hook_deregister(*cr)
   out.append(f'VIS001/sendout {l}: {ev}')
 L={x.split(':')[0]:x for x in out}
+_FALK=int(re.search(r'FALKNER \(1\)\n\tdb [^\n]*\n\tdb\s+(\d+)',open(f'{ROOT}/data/trainers/parties.asm').read()).group(1))
 for cls,want in (('GRUNTM',49),('EXECUTIVEM',49),('EXECUTIVEF',49),('SCIENTIST',49),('YOUNGSTER',42)):
   check(f'P2-AUD-002 battle music for {cls}',f'[0, {want}, True]' in L.get(f'AUD002/{cls}',''),L.get(f'AUD002/{cls}'))
 check('P2-VIS-004 transition: lead L5 against wild L50 is "stronger"','index=24' in L.get('VIS004/transition wild L50 lead L5',''))
 check('P2-VIS-004 transition: lead L5 against wild L2 is normal','index=16' in L.get('VIS004/transition wild L2 lead L5',''))
-check("P2-VIS-004 transition reads the trainer's first Pokemon level",'level read=7' in L.get('VIS004/transition Falkner lead L5',''),L.get('VIS004/transition Falkner lead L5'))
+check("P2-VIS-004 transition reads the trainer's first Pokemon level",f'level read={_FALK}' in L.get('VIS004/transition Falkner lead L5',''),L.get('VIS004/transition Falkner lead L5'))
 check('P2-VIS-001 enemy sent out normally is animated',"['anim', True]" in L.get('VIS001/sendout no_sub',''))
 check('P2-VIS-001 enemy sent out behind a Substitute: cry only',"['cry', True]" in L.get('VIS001/sendout substitute',''))

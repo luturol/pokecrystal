@@ -11,6 +11,12 @@ saves from 1.10.0 load, save and reload intact).
 
 ### Changed
 
+- **Trainers from New Bark Town to Violet City** (Phase 1.11.3): 13 trainers
+  with more varied and stronger teams, such as Ledyba, Spinarak, Natu and
+  Hoothoot, instead of rows of level 3 Bellsprout. **Falkner** has three
+  Pokémon: Hoothoot, Spearow and Pidgeotto (level 13), with Mud-Slap against
+  Rock and Electric types. Trainers already beaten in a save stay beaten. See
+  [docs/JOHTO_TRAINERS.md](docs/JOHTO_TRAINERS.md).
 - **Trainer AI** (Phase 1.11.2): Youngsters, Lasses, Bug Catchers, Campers,
   Picnickers, Hikers, Sailors, Burglars, Firebreathers and Teachers now use
   type advantage, and Twins, who had no AI, no longer use moves without
@@ -28,6 +34,8 @@ saves from 1.10.0 load, save and reload intact).
   Johto campaign (`tools/balance/johto.py`) and battle benchmarks against every
   leader, the first League and every Johto trainer (`t_johto_*`). See
   [docs/BALANCE.md](docs/BALANCE.md#phase-1111-johto-progression-baseline).
+- `t_johto_trainers` checks the changed Johto trainers: rules, levels, and the
+  leaders met in their gyms (Phase 1.11.3).
 - `t_trainer_data` loads all 546 parties, names and phone callers;
   `t_ai_strategy` tests the AI of 50 trainer classes and the strategies planned
   for the Gym Leaders (Phase 1.11.2).

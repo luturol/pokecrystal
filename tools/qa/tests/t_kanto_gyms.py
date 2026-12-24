@@ -48,6 +48,8 @@ for mapname in RB_.ROUTES:
   for cls,tid in re.findall(r'^\s*trainer (\w+), (\w+),',open(f'{ROOT}/maps/{mapname}.asm').read(),re.M):
     route_keys.add((cls,RB_.CLASS_IDS[cls].index(tid)+1))
 changed={k for k in cur if k in old and cur[k]['text']!=old[k]['text']}
+sys.path.insert(0,os.path.join(ROOT,'tools','balance')); import regions as REG_  # Johto trainers changed on purpose by series 1.11
+changed-=REG_.all_keys()
 check('only Kanto gym and route trainers changed (Red, Elite Four, rival, Johto untouched)',changed<=tkeys|route_keys and set(old)<=set(cur) and tkeys<=changed,f'other={sorted(changed-tkeys-route_keys)[:5]} unchanged gyms={sorted(tkeys-changed)[:5]}')
 red=[k for k in cur if k[0]=='RED']
 check('Red is unchanged',red and all(cur[k]['text']==old[k]['text'] for k in red),red)

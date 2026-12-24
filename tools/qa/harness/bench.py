@@ -131,4 +131,4 @@ def bench(tid,team,seed=0,policy='basic',badges=0,share=None,watch=(),kanto=0):
   if not end: return dict(win=None,turns=turns,seen=seen)
   e=end[0]
   win=e['result']==0 and any(h[0] for h in e['hp'])
-  return dict(win=win,turns=turns,fainted=sum(h[0]==0 for h in e['hp']),hp_left=round(100*sum(h[0] for h in e['hp'])/sum(h[1] for h in e['hp'])),exp=e['exp'],foes=e['foes'],order=[t[0] for t in team],seen=seen)
+  return dict(win=win,turns=turns,fainted=sum(h[0]==0 for h in e['hp']),hp_left=round(100*sum(h[0] for h in e['hp'])/sum(h[1] for h in e['hp'])),exp=e['exp'],hp=e['hp'],foes=e['foes'],order=[t[0] for t in team],seen=seen)

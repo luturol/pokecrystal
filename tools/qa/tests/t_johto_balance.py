@@ -28,21 +28,22 @@ if mode=='playthrough':
     part=sum((lambda e:e+e//2)(R_.BASE[s]['exp']*l//7)*share//100 for l,s in J.party(t))
     got=[r_['exp'][0]-J.exp_at('PIDGEY',13),r_['exp'][1]-J.exp_at('QUILAVA',16)]
     check(f'party share {share}%: the game gives the experience of the model',r_['win'] and got==[full,part],f'{got} expected {[full,part]}')
-  # the reported playthrough: Party EXP 50%, Pidgey fights all of Sprout Tower
-  pidgey,quil=J.exp_at('PIDGEY',8),J.exp_at('QUILAVA',14); log=[]
+  # the reported playthrough: Party EXP 50%, Pidgey fights all of Sprout Tower.
+  # In 1.10.0 it went from level 8 to 13 and then beat Falkner alone (6 of 6).
+  pidgey,quil=J.exp_at('PIDGEY',8),J.exp_at('QUILAVA',14); log=[]; want=[pidgey,quil]
   for t in [('SAGE',n) for n in ('CHOW','NICO','EDMOND','JIN','TROY','NEAL','LI')]:
-    for seed in range(4):   # a lost battle is tried again, as a player would
+    for l,s in J.party(t):
+      e=R_.BASE[s]['exp']*l//7; e+=e//2; want=[want[0]+e,want[1]+e*50//100]
+    for seed in range(20):   # Pidgey alone in front: a battle it does not finish by itself is tried again
       r_=bench(t,[('PIDGEY',lv('PIDGEY',pidgey),pidgey),(form('CYNDAQUIL',lv('QUILAVA',quil)),lv('QUILAVA',quil),quil)],seed,share=50)
-      if r_['win']: break
+      if r_['win'] and r_['hp'][0][0]: break
     pidgey,quil=r_['exp']; log.append(f"{t[1]} {lv('PIDGEY',pidgey)}")
-  check('Sprout Tower takes Pidgey from level 8 to 12-13',12<=lv('PIDGEY',pidgey)<=13,'; '.join(log)+f"; Quilava {lv('QUILAVA',quil)}")
-  m=J.play('explorer',J.CANON,'Cyndaquil',2,50)['FALKNER']
-  check('the explorer of the model reaches Falkner near the reported levels (16 and 13-14)',abs(m[0]-16)<=1 and abs(m[1]-13.5)<=1,f'model: starter {m[0]}, Pidgey {m[1]}')
+  check('Sprout Tower gives Pidgey and the starter the experience of the model',[pidgey,quil]==want,'; '.join(log)+f"; Quilava {lv('QUILAVA',quil)}; {[pidgey,quil]} expected {want}")
   check('the model is deterministic',J.play('explorer',J.CANON,'Totodile',6,50)==J.play('explorer',J.CANON,'Totodile',6,50))
-  for L in (9,11,13,14):
-    rs=[bench(('FALKNER','FALKNER1'),[('PIDGEY',L)],s) for s in range(6)]
-    print('RESULT',json.dumps(dict(kind='solo_falkner',level=L,wins=sum(bool(x['win']) for x in rs),runs=6)))
-    check(f'Falkner against a level {L} Pidgey alone ran to an end',all(x['win'] is not None for x in rs),f"{sum(x['win'] for x in rs)}/6 won")
+  for L in (13,14):
+    rs=[bench(('FALKNER','FALKNER1'),[('PIDGEY',L)],s) for s in range(6)]; won=sum(bool(x['win']) for x in rs)
+    print('RESULT',json.dumps(dict(kind='solo_falkner',level=L,wins=won,runs=6)))
+    check(f'Falkner is not beaten by a level {L} Pidgey alone, as he was in 1.10.0',won<=1 and all(x['win'] is not None for x in rs),f'{won}/6 won')
 
 def say(kind,leg,opp,cfg,pol,team,seed,x):
   print('RESULT',json.dumps(dict(kind=kind,leg=leg,opp=opp,cfg=cfg,policy=pol,team=[f'{l} {s}' for s,l in team],level=round(sum(l for _,l in team)/len(team),1),seed=seed,

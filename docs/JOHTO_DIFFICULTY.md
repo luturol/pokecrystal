@@ -1,6 +1,7 @@
 # Johto difficulty overhaul — plan (series 1.11)
 
-**Status: phases 1.11.1 and 1.11.2 done; no trainer's team has changed yet.** It is the backlog
+**Status: phases 1.11.1 to 1.11.3 done. The trainers up to Violet City have
+new teams.** It is the backlog
 of phases 1.11.1 to 1.11.14 of the
 [roadmap](single_player_changes.md#planned-111--johto-difficulty-overhaul).
 The roadmap and its order by region are approved. The series comes
@@ -238,6 +239,13 @@ Results: [capacity](#capacity-and-saves) and [trainer AI](#trainer-ai).
   battles are measured again.
 
 ### Phases 1.11.3 to 1.11.10 — The regions
+
+Done: **1.11.3** (New Bark Town to Violet City). Teams in
+[JOHTO_TRAINERS.md](JOHTO_TRAINERS.md), results in
+[BALANCE.md](BALANCE.md#series-111-results-by-region).
+
+The trainers changed by each phase are listed in `tools/balance/regions.py`,
+which writes JOHTO_TRAINERS.md and is read by the tests.
 
 - **Scope:** route, optional and dungeon trainers, gym trainers and leader,
   Team Rocket, and Silver's existing battle in that region with its three

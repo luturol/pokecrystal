@@ -438,6 +438,37 @@ need.
   Johto has few side areas with trainers before that.
 
 
+## Series 1.11: results by region
+
+Measured like the baseline above, after each regional phase. The parties before
+and after are in [JOHTO_TRAINERS.md](JOHTO_TRAINERS.md).
+
+### Phase 1.11.3: New Bark Town to Violet City
+
+| Measure (explorer at 50%) | 1.10.0 | Now | Target |
+|---|---:|---:|---:|
+| Battles won against Falkner | 24 of 24 | 32 of 48 (67%) | 50–75% |
+| The same with Party EXP at 25% | 6 of 6 | 7 of 12 | at least 1 in 3 |
+| The same with Party EXP at 100% | 6 of 6 | 12 of 12 | easier |
+| Falkner against Pidgey alone, level 13–14 | 12 of 12 | 0 of 12 | at most 1 in 10 |
+| Ordinary battles won | 93% | 93% | 90–97% |
+| Median HP lost to an ordinary trainer | 6% | 23% | 10–25% |
+| Trainer's strongest Pokémon against the player | −6 | −4 to −2 | −4 to 0 |
+
+- The player reaches Falkner around level 15–16 instead of 14, because the
+  trainers give 3,567 experience instead of 2,147. Later leaders are reached at
+  the same level as before, or one above.
+- **The starter matters.** Quilava with Pidgey won all 16 battles, and Quilava
+  alone still wins often. Chikorita with Pidgey won 13 of 16. Totodile with
+  Bellsprout, the worst pair against birds, usually loses and does better with
+  another partner.
+- Nine of the sixteen trainers cost 25% of the party's HP or more, above the
+  target of one in four. Parties of one or two Pokémon make that share high; the
+  median is in the target, and only Elder Li and Silver win battles.
+- Silver's first battle did not change: one starter against another, both at
+  level 5. A defeat there does not stop the game.
+
+
 ## Save compatibility
 
 **Fully backward compatible — validated.** Only trainer party data changed; no
