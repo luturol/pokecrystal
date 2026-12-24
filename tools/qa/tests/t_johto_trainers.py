@@ -28,13 +28,15 @@ check('docs/JOHTO_TRAINERS.md is up to date',open(f'{ROOT}/docs/JOHTO_TRAINERS.m
 # leader: (map, x, y in front, badge flag bit, event), gym trainer: (class, id, map, x, y, facing, event)
 GAME={'1.11.3':(('VIOLET_GYM',5,2,0,'EVENT_BEAT_FALKNER'),('BIRD_KEEPER','ROD','VIOLET_GYM',6,6,'right','EVENT_BEAT_BIRD_KEEPER_ROD')),
  '1.11.4':(('AZALEA_GYM',5,8,1,'EVENT_BEAT_BUGSY'),('BUG_CATCHER','AL','AZALEA_GYM',8,9,'up','EVENT_BEAT_BUG_CATCHER_AL')),
- '1.11.5':(('GOLDENROD_GYM',8,4,2,'EVENT_BEAT_WHITNEY'),('LASS','CARRIE','GOLDENROD_GYM',10,13,'left','EVENT_BEAT_LASS_CARRIE'))}
+ '1.11.5':(('GOLDENROD_GYM',8,4,2,'EVENT_BEAT_WHITNEY'),('LASS','CARRIE','GOLDENROD_GYM',10,13,'left','EVENT_BEAT_LASS_CARRIE')),
+ '1.11.6':(('ECRUTEAK_GYM',5,2,3,'EVENT_BEAT_MORTY'),('SAGE','PING','ECRUTEAK_GYM',4,13,'left','EVENT_BEAT_SAGE_PING'))}
 def meet(mapc,x,y,face,ev,strong_):
   p=base(hour=12); set_team(p,[('PIDGEY',90 if strong_ else 3)]); m=p.memory
   if strong_:
     for o in range(34,48,2): m[SYM['wPartyMon1']+o]=3; m[SYM['wPartyMon1']+o+1]=0xe7
+  w(p,'wEcruteakGymSceneID',1)   # Morty is back from the Burned Tower
   w(p,'wRepelEffect',250); warp(p,mapc,x,y); press(p,face); press(p,'a',wait=60); seen=None; lost=False
-  for i in range(900):
+  for i in range(3000):   # sleep can make a battle long
     t=screen_text(p)
     if r(p,'wBattleMode') and r(p,'wOTPartyCount') and not seen and 'FIGHT' in t:
       seen=[(m[SYM['wOTPartyMon1']+48*k+31],MON.get(m[SYM['wOTPartyMon1']+48*k])) for k in range(r(p,'wOTPartyCount'))]

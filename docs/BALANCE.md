@@ -530,6 +530,36 @@ and after are in [JOHTO_TRAINERS.md](JOHTO_TRAINERS.md).
   them.
 
 
+### Phase 1.11.6: Ecruteak City
+
+| Measure (explorer at 50%) | 1.10.0 | Now | Target |
+|---|---:|---:|---:|
+| Battles won against Morty | 20 of 24 | 63 of 84 (75%, two runs) | 50–75% |
+| The same with Party EXP at 25% (the game's default) | 4 of 6 | **12 of 84 (14%)** | at least 1 in 3 |
+| The same with Party EXP at 100% | 6 of 6 | 12 of 12 | easier |
+| Morty against one Pokémon alone | 5 of 15 | 0 of 15 | at most 1 in 10 |
+| Silver in the Burned Tower | 3 of 3 | 23 of 24; 13 of 24 at 25% | can be won at 25% |
+| Ordinary battles won | 100% | 100% | 90–97% |
+| Median HP lost to an ordinary trainer | 1% | 10% | 10–25% |
+
+- **Morty** puts the party to sleep for Dream Eater, confuses it, and has
+  Marowak against Electric types and Umbreon against Psychic ones.
+- **Silver** has Sneasel from here on, one battle earlier than before. This
+  battle cannot be avoided, so it is easier than a leader.
+- The Kimono Girls keep one evolution of Eevee each: five short battles.
+- The region gives 2.5 times the experience it gave. Morty is met at level 37
+  and Chuck around 42.
+- The *necessary* player, at level 23, cannot beat Morty (0 of 12, as in 1.10.0).
+
+**Open question: the default of Party EXP.** From Goldenrod City on, the
+explorer at 25% is 3 to 4 levels below the one at 50%, and that decides the
+battles: other teams tested for Morty gave 83–94% at 50% and still only 11–25%
+at 25%. The series is balanced for 50%, the approved reference, while the game
+starts at 25%, chosen in Phase 1.9.3 for the old trainers. At 25% the test
+player beat Bugsy in 14 of 36 battles and Whitney in 10 of 36. Whether the
+default changes is for the project owner to decide.
+
+
 ## Save compatibility
 
 **Fully backward compatible — validated.** Only trainer party data changed; no

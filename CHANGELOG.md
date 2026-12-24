@@ -11,6 +11,10 @@ saves from 1.10.0 load, save and reload intact).
 
 ### Changed
 
+- **Trainers in Ecruteak City** (Phase 1.11.6): 12 trainers, the Kimono Girls
+  included, with new teams. **Morty** has six Pokémon: Haunter, Misdreavus,
+  Marowak, Hypno, Umbreon and Gengar (level 34). **Silver's** battle in the
+  Burned Tower has five Pokémon, with Sneasel.
 - **Trainers from Ilex Forest to Goldenrod City** (Phase 1.11.5): 28 trainers
   with new teams. **Whitney** has six Pokémon: Clefairy, Dunsparce, Girafarig,
   Tauros, Snorlax and Miltank (level 30).
