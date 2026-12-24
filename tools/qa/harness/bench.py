@@ -61,16 +61,20 @@ def moves(sp,L):
   out=(out+[m for m in atk if m not in out])[:4]
   out+=sorted(m for m in known if m not in out)[:4-len(out)]
   return out
-# TMs the story gives, or that lie on the way, before Olivine City (one copy of
-# each) and the HMs, which every Pokemon that can learn them may know.
-STORY_TMS=['DIG','SHADOW_BALL','HEADBUTT','ROCK_SMASH','MUD_SLAP']; STORY_HMS=['SURF','STRENGTH','CUT']
+# TMs a player can have at each leader (one copy of each): given by the story, on
+# the way, or sold in Goldenrod City. HMs may be known by every Pokemon that can.
+LEADERS=['FALKNER','BUGSY','WHITNEY','MORTY','CHUCK','JASMINE','PRYCE','CLAIR']
+NEW_TMS=dict(BUGSY=['MUD_SLAP'],WHITNEY=['FURY_CUTTER','HEADBUTT','ROLLOUT','DIG','FIRE_PUNCH','ICE_PUNCH','THUNDERPUNCH'],
+ MORTY=['ROCK_SMASH'],CHUCK=['SHADOW_BALL'],PRYCE=['DYNAMICPUNCH','IRON_TAIL','THIEF'],CLAIR=['ICY_WIND','SLUDGE_BOMB'])
+NEW_HMS=dict(WHITNEY=['CUT'],MORTY=['SURF'],CHUCK=['STRENGTH'],PRYCE=['FLY'],CLAIR=['WHIRLPOOL','WATERFALL'])
+def available(new,leader): return [x for l in LEADERS[:LEADERS.index(leader)+1 if leader in LEADERS else None] for x in new.get(l,[])]
 TAUGHT={}
-def teach(team):
-  """Give each story TM to the Pokemon of the team that gains the most from it."""
+def teach(team,leader):
+  """Give each TM available at this leader to the Pokemon of the team that gains the most from it."""
   TAUGHT.clear(); types=sorted({b for _,b in EFF})
   cover=lambda sp,L:sum(max([power(m,sp)*EFF.get((R_.MOVES[m]['type'],t),1) for m in moves(sp,L)] or [0]) for t in types)
-  for sp,_ in team: TAUGHT[sp]=[h for h in STORY_HMS if h in R_.BASE[sp]['tm']]
-  for tm in STORY_TMS:
+  for sp,_ in team: TAUGHT[sp]=[h for h in available(NEW_HMS,leader) if h in R_.BASE[sp]['tm']]
+  for tm in available(NEW_TMS,leader):
     gain=[]
     for sp,L in team:
       if tm not in R_.BASE[sp]['tm']: continue
@@ -140,7 +144,8 @@ def bench(tid,team,seed=0,policy='basic',badges=0,share=None,watch=(),kanto=0):
         if sc>best[0]: best=(sc,k)
       w(p,'wCurMoveNum',best[1]); press(p,'up',wait=4); press(p,'left',wait=4); press(p,'a',wait=20); press(p,'a',wait=40)
     elif 'no will' in t: press(p,'b',wait=20); press(p,'down',wait=20)
-    elif 'forget' in t or 'learn' in t: press(p,'b',wait=20)
+    elif 'Stop' in t: press(p,'a',wait=20)   # "Stop learning": a level gained never costs a move
+    elif 'forg' in t or 'learn' in t or 'Which move' in t: press(p,'b',wait=20)
     else: press(p,'a',wait=20)
   p.stop(save=False)
   if not end: return dict(win=None,turns=turns,seen=seen)

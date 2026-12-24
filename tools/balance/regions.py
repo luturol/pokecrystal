@@ -81,6 +81,7 @@ def problems(t):
             bad = [m for m in mv if m not in known(sp, lv)]
             if bad: out.append(f'{sp} {lv} cannot know {bad}')
         natural = mv if mv is not None else [m for l, m in R.LEARN[sp] if l <= lv]
+        if 'THIEF' in natural: out.append(f'{sp} has Thief, which takes the player\'s item for good')
         if not any(R.MOVES[m]['power'] > 0 for m in natural): out.append(f'{sp} {lv} cannot attack')
         pre = R.PRE.get(sp)
         if any(e[0] == 'EVOLVE_LEVEL' and e[2] == sp and lv < int(e[1]) for e in R.EVOS.get(pre, [])) and t not in EARLY: out.append(f'{sp} {lv} is evolved too early')

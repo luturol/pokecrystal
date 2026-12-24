@@ -140,10 +140,23 @@ Burglar, Firebreather and Teacher ignored type advantage: with a move four times
 as strong they used it 20–48% of the time. Twins had no AI at all and even used
 moves without effect. They are 57 of Johto's 227 trainers in the model. All of
 them now have `AI_TYPES`, and Twins the basic checks too
-(`data/trainers/attributes.asm`). No AI code changed.
+(`data/trainers/attributes.asm`). No AI code changed in that phase.
 
 In Kanto this reaches 34 trainers. In 136 battles against them the player still
 won all; HP left went from 80% to 75% and fainted Pokémon from 0.8 to 1.1.
+
+**Phase 1.11.7.1.** The choices of the six finished leaders were measured against
+every Pokémon the model gives the player. Most of their Pokémon already picked
+their strongest attack. The problems were:
+
+- **Fury Cutter and Rollout** were encouraged even when resisted: Scyther used
+  Fury Cutter against Quilava and Pidgeotto 88% of the time. `AI_Smart_Rollout`
+  now discourages them when they are not very effective. This is the only change
+  of AI code, and it reaches every trainer with the full AI.
+- **Filler moves.** Leer, Growl, Scary Face and similar moves took up to half of
+  the turns. From Bugsy on, attacks took the place of most of them.
+- **Moves that hit many times** (Double Kick, Fury Attack) are never judged weak,
+  so they were used over a stronger attack.
 
 **Rules for designing teams**
 
@@ -154,6 +167,9 @@ won all; HP left went from 80% to 75% and fainted Pokémon from 0.8 to 1.1.
 | Sleep moves: about 70% with Dream Eater or Nightmare, 20–30% without | Pair them |
 | Without the full AI, a trainer heals about 30% of the time at any HP below full | No recovery moves for ordinary classes |
 | After Mind Reader or Lock-On, any inaccurate move may follow | Only one inaccurate move on that Pokémon |
+| Fury Cutter and Rollout are preferred over a stronger neutral attack | Only on the Pokémon built around them (Scyther, Shuckle, Miltank) |
+| Moves that hit two to five times are never judged weak | Not next to a stronger attack |
+| Thief takes the player's held item for good | Never; `regions.py` reports it |
 | Accuracy-lowering moves are repeated even at the minimum | Rare; harmless with other good moves |
 | Switching by choice happened 4 times in 72 battles | Do not count on it |
 | After a knockout the next Pokémon is chosen by type | Only the lead is certain |
@@ -242,7 +258,8 @@ Results: [capacity](#capacity-and-saves) and [trainer AI](#trainer-ai).
 
 Done: **1.11.3** (New Bark Town to Violet City), **1.11.4** (Route 32 to
 Azalea Town), **1.11.5** (Ilex Forest to Goldenrod City), **1.11.6** (Ecruteak
-City) and **1.11.7** (Olivine City and Cianwood City). Teams in
+City) and **1.11.7** (Olivine City and Cianwood City), all reviewed in
+**1.11.7.1** (TM and HM moves for leaders and notable trainers). Teams in
 [JOHTO_TRAINERS.md](JOHTO_TRAINERS.md), results in
 [BALANCE.md](BALANCE.md#series-111-results-by-region).
 
@@ -309,7 +326,8 @@ target.
 
 ## Decisions
 
-Approved by the project owner on 2026-12-24, and J10 during Phase 1.11.6.
+Approved by the project owner on 2026-12-24; J10 came during Phase 1.11.6 and J11
+after Phase 1.11.7.
 
 | ID | Subject | Decision |
 |---|---|---|
@@ -323,6 +341,7 @@ Approved by the project owner on 2026-12-24, and J10 during Phase 1.11.6.
 | J8 | Silver | His existing battles are rebalanced in the regions of 1.11; his story stays in 2.x |
 | J9 | Party data | Headroom for 2.x and possible expansions, without unnecessary engine complexity |
 | J10 | Party EXP default | From 25% to 50%, the reference of this series, in Phase 1.11.13 with the check of Kanto. Values chosen in the menu stay |
+| J11 | TMs | The owner plays with TMs, so leaders are calibrated against a team that has them. Leaders and notable trainers use TM and HM moves too, chosen so that the AI uses them well |
 
 
 ## Risks

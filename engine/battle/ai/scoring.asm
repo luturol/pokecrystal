@@ -2149,6 +2149,18 @@ AI_Smart_FuryCutter:
 AI_Smart_Rollout:
 ; Rollout, Fury Cutter
 
+; Changed in this fork (Phase 1.11.7.1, see docs/JOHTO_DIFFICULTY.md): 80% chance to
+; discourage this move if it is not very effective. It was encouraged as usual, so
+; Scyther insisted on Fury Cutter against Fire and Flying Pokemon.
+	push hl
+	ld a, 1
+	ldh [hBattleTurn], a
+	callfar BattleCheckTypeMatchup
+	pop hl
+	ld a, [wTypeMatchup]
+	cp EFFECTIVE
+	jr c, .maybe_discourage
+
 ; 80% chance to discourage this move if the enemy is in love, confused, or paralyzed.
 	ld a, [wEnemySubStatus1]
 	bit SUBSTATUS_IN_LOVE, a

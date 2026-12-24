@@ -24,11 +24,11 @@ Experience of these trainers together: 2,147 → 3,567.
 | Sage Li | Bellsprout 7<br>Bellsprout 7<br>Hoothoot 10 | Bellsprout 10: Vine Whip, Growth<br>Natu 11: Peck, Night Shade, Leer<br>Hoothoot 12 @ Berry: Peck, Foresight, Tackle, Growl | 375 → 499 |
 | Bird Keeper Rod | Pidgey 7<br>Pidgey 7 | Pidgey 10<br>Hoothoot 11 | 164 → 253 |
 | Bird Keeper Abe | Spearow 9 | Spearow 12 | 111 → 148 |
-| Falkner | Pidgey 7: Tackle, Mud Slap<br>Pidgeotto 9: Tackle, Mud Slap, Gust | Hoothoot 11: Peck, Mud Slap, Foresight, Tackle<br>Spearow 12: Peck, Leer, Mud Slap, Growl<br>Pidgeotto 13 @ Berry: Gust, Mud Slap, Sand Attack, Tackle | 299 → 597 |
+| Falkner | Pidgey 7: Tackle, Mud Slap<br>Pidgeotto 9: Tackle, Mud Slap, Gust | Hoothoot 11: Peck, Mud Slap, Foresight, Tackle<br>Spearow 12: Peck, Mud Slap, Leer, Growl<br>Pidgeotto 13 @ Berry: Gust, Steel Wing, Mud Slap, Sand Attack | 299 → 597 |
 
 ## Phase 1.11.4 — Route 32 to Azalea Town
 
-Experience of these trainers together: 9,366 → 21,178.
+Experience of these trainers together: 9,366 → 21,094.
 
 | Trainer | Before | After | Experience |
 |---|---|---|---:|
@@ -55,14 +55,14 @@ Experience of these trainers together: 9,366 → 21,178.
 | Bug Catcher Benny | Weedle 7<br>Kakuna 9<br>Beedrill 12 | Venonat 17<br>Beedrill 18 | 622 → 885 |
 | Bug Catcher Al | Caterpie 12<br>Weedle 12 | Yanma 17: Tackle, Foresight, Quick Attack, Double Team<br>Butterfree 18: Confusion, Stun Spore, Supersonic, Tackle | 268 → 1,151 |
 | Bug Catcher Josh | Paras 13 | Pineco 17: Take Down, Protect, Tackle<br>Paras 18: Scratch, Stun Spore, Poisonpowder | 195 → 487 |
-| Silver | Gastly 12<br>Zubat 14<br>Bayleef 16 | Gastly 18: Hypnosis, Lick, Spite, Curse<br>Zubat 19: Leech Life, Bite, Supersonic<br>Magnemite 18: Thundershock, Sonicboom, Supersonic, Tackle<br>Bayleef 21 @ Berry: Razor Leaf, Tackle, Reflect, Poisonpowder | 888 → 1,561 |
-| Silver | Gastly 12<br>Zubat 14<br>Quilava 16 | Gastly 18: Hypnosis, Lick, Spite, Curse<br>Zubat 19: Leech Life, Bite, Supersonic<br>Magnemite 18: Thundershock, Sonicboom, Supersonic, Tackle<br>Quilava 21 @ Berry: Ember, Quick Attack, Smokescreen, Leer | 891 → 1,566 |
-| Silver | Gastly 12<br>Zubat 14<br>Croconaw 16 | Gastly 18: Hypnosis, Lick, Spite, Curse<br>Zubat 19: Leech Life, Bite, Supersonic<br>Magnemite 18: Thundershock, Sonicboom, Supersonic, Tackle<br>Croconaw 21 @ Berry: Water Gun, Bite, Scratch, Leer | 894 → 1,570 |
-| Bugsy | Metapod 14: Tackle, String Shot, Harden<br>Kakuna 14: Poison Sting, String Shot, Harden<br>Scyther 16: Quick Attack, Leer, Fury Cutter | Butterfree 17: Sleep Powder, Stun Spore, Confusion, Tackle<br>Beedrill 18: Fury Attack, Poison Sting, Fury Cutter, Focus Energy<br>Shuckle 18 @ Berry: Rollout, Wrap, Encore, Defense Curl<br>Scyther 20 @ Berry: Fury Cutter, Quick Attack, Headbutt, Leer | 1,069 → 2,302 |
+| Silver | Gastly 12<br>Zubat 14<br>Bayleef 16 | Gastly 18: Hypnosis, Lick, Curse, Spite<br>Zubat 19: Leech Life, Bite, Supersonic, Swift<br>Magnemite 18: Thundershock, Sonicboom, Supersonic, Swift<br>Bayleef 21 @ Berry: Razor Leaf, Headbutt, Reflect, Poisonpowder | 888 → 1,561 |
+| Silver | Gastly 12<br>Zubat 14<br>Quilava 16 | Gastly 18: Hypnosis, Lick, Curse, Spite<br>Zubat 19: Leech Life, Bite, Supersonic, Swift<br>Magnemite 18: Thundershock, Sonicboom, Supersonic, Swift<br>Quilava 21 @ Berry: Ember, Headbutt, Quick Attack, Smokescreen | 891 → 1,566 |
+| Silver | Gastly 12<br>Zubat 14<br>Croconaw 16 | Gastly 18: Hypnosis, Lick, Curse, Spite<br>Zubat 19: Leech Life, Bite, Supersonic, Swift<br>Magnemite 18: Thundershock, Sonicboom, Supersonic, Swift<br>Croconaw 21 @ Berry: Water Gun, Bite, Headbutt, Mud Slap | 894 → 1,570 |
+| Bugsy | Metapod 14: Tackle, String Shot, Harden<br>Kakuna 14: Poison Sting, String Shot, Harden<br>Scyther 16: Quick Attack, Leer, Fury Cutter | Butterfree 16: Sleep Powder, Stun Spore, Confusion, Swift<br>Beedrill 17: Fury Attack, Giga Drain, Cut, Poison Sting<br>Shuckle 17 @ Berry: Rollout, Dig, Wrap, Encore<br>Scyther 20 @ Berry: Fury Cutter, Headbutt, Pursuit, Quick Attack | 1,069 → 2,218 |
 
 ## Phase 1.11.5 — Ilex Forest to Goldenrod City
 
-Experience of these trainers together: 13,564 → 45,251.
+Experience of these trainers together: 13,564 → 45,108.
 
 | Trainer | Before | After | Experience |
 |---|---|---|---:|
@@ -90,38 +90,38 @@ Experience of these trainers together: 13,564 → 45,251.
 | Pokemaniac Donald | Slowpoke 10<br>Slowpoke 10 | Krabby 26: Leer, Vicegrip, Harden, Stomp<br>Slowpoke 28: Confusion, Water Gun, Headbutt, Curse | 422 → 1,234 |
 | Psychic T Mark | Abra 13: Teleport, Flash<br>Abra 13: Teleport, Flash<br>Kadabra 15: Teleport, Kinesis, Confusion | Drowzee 25: Hypnosis, Confusion, Headbutt, Disable<br>Girafarig 25: Growl, Confusion, Stomp, Agility<br>Kadabra 27: Confusion, Disable, Psybeam, Recover | 869 → 2,182 |
 | Schoolboy Alan | Tangela 16 | Natu 26: Night Shade, Peck, Leer<br>Tangela 28 @ Berry: Vine Whip, Poisonpowder, Sleep Powder, Constrict | 568 → 1,402 |
-| Lass Carrie | Snubbull 18: Scary Face, Charm, Bite, Lick | Eevee 26: Tail Whip, Sand Attack, Growl, Quick Attack<br>Granbull 28: Bite, Headbutt, Charm, Lick | 243 → 1,579 |
+| Lass Carrie | Snubbull 18: Scary Face, Charm, Bite, Lick | Eevee 26: Headbutt, Shadow Ball, Quick Attack, Sand Attack<br>Granbull 28: Bite, Headbutt, Charm, Lick | 243 → 1,579 |
 | Lass Bridget | Jigglypuff 15<br>Jigglypuff 15<br>Jigglypuff 15 | Jigglypuff 27: Sing, Rollout, Defense Curl, Headbutt<br>Clefairy 29: Sing, Doubleslap, Encore, Ice Punch | 729 → 860 |
-| Beauty Victoria | Sentret 9<br>Sentret 13<br>Sentret 17 | Aipom 27: Headbutt, Sand Attack, Swift, Tail Whip<br>Furret 29 @ Berry: Quick Attack, Fury Swipes, Dig, Defense Curl | 473 → 1,263 |
-| Beauty Samantha | Meowth 16: Scratch, Growl, Bite, Pay Day<br>Meowth 16: Scratch, Growl, Bite, Slash | Stantler 28: Tackle, Leer, Hypnosis, Stomp<br>Persian 29 @ Berry: Bite, Headbutt, Pay Day, Growl | 470 → 1,909 |
-| Whitney | Clefairy 18: Doubleslap, Mimic, Encore, Metronome<br>Miltank 20: Rollout, Attract, Stomp, Milk Drink | Clefairy 26: Sing, Headbutt, Ice Punch, Encore<br>Dunsparce 27: Glare, Headbutt, Dig, Rage<br>Girafarig 27: Confusion, Stomp, Mud Slap, Agility<br>Tauros 28 @ Berry: Horn Attack, Headbutt, Scary Face, Pursuit<br>Snorlax 28 @ Mint Berry: Headbutt, Curse, Rest, Rollout<br>Miltank 30 @ Gold Berry: Rollout, Attract, Stomp, Milk Drink | 1,117 → 5,147 |
+| Beauty Victoria | Sentret 9<br>Sentret 13<br>Sentret 17 | Aipom 27: Headbutt, Swift, Shadow Ball, Sand Attack<br>Furret 29 @ Berry: Headbutt, Dig, Quick Attack, Defense Curl | 473 → 1,263 |
+| Beauty Samantha | Meowth 16: Scratch, Growl, Bite, Pay Day<br>Meowth 16: Scratch, Growl, Bite, Slash | Stantler 28: Stomp, Hypnosis, Dream Eater, Headbutt<br>Persian 29 @ Berry: Bite, Headbutt, Swift, Pay Day | 470 → 1,909 |
+| Whitney | Clefairy 18: Doubleslap, Mimic, Encore, Metronome<br>Miltank 20: Rollout, Attract, Stomp, Milk Drink | Clefairy 25: Sing, Headbutt, Ice Punch, Fire Punch<br>Dunsparce 26: Glare, Headbutt, Dig, Pursuit<br>Girafarig 26: Psychic M, Stomp, Shadow Ball, Thunderbolt<br>Tauros 27 @ Berry: Strength, Iron Tail, Surf, Pursuit<br>Snorlax 27 @ Mint Berry: Headbutt, Curse, Rest, Shadow Ball<br>Miltank 30 @ Gold Berry: Rollout, Attract, Stomp, Milk Drink | 1,117 → 5,004 |
 
 ## Phase 1.11.6 — Ecruteak City
 
-Experience of these trainers together: 17,525 → 43,902.
+Experience of these trainers together: 17,525 → 43,739.
 
 | Trainer | Before | After | Experience |
 |---|---|---|---:|
 | Twins Ann & Anne | Clefairy 16: Growl, Encore, Doubleslap, Metronome<br>Jigglypuff 16: Sing, Defense Curl, Pound, Disable | Clefairy 33: Sing, Doubleslap, Encore, Ice Punch<br>Wigglytuff 34: Rollout, Headbutt, Sing, Defense Curl | 491 → 1,273 |
 | Twins Ann & Anne | Jigglypuff 16: Sing, Defense Curl, Pound, Disable<br>Clefairy 16: Growl, Encore, Doubleslap, Metronome | Wigglytuff 34: Rollout, Headbutt, Sing, Defense Curl<br>Clefairy 33: Sing, Doubleslap, Encore, Ice Punch | 491 → 1,273 |
 | Psychic T Greg | Drowzee 17: Hypnosis, Disable, Dream Eater | Hypno 33: Hypnosis, Confusion, Headbutt, Dream Eater<br>Kadabra 35: Psybeam, Recover, Disable, Kinesis | 370 → 2,252 |
-| Kimono Girl Naoko | Flareon 17 | Flareon 34 @ Gold Berry: Ember, Bite, Quick Attack, Sand Attack | 720 → 1,441 |
-| Kimono Girl Sayo | Espeon 17 | Espeon 34 @ Gold Berry: Confusion, Swift, Quick Attack, Sand Attack | 717 → 1,434 |
-| Kimono Girl Zuki | Umbreon 17 | Umbreon 34 @ Gold Berry: Pursuit, Confuse Ray, Quick Attack, Sand Attack | 717 → 1,434 |
-| Kimono Girl Kuni | Vaporeon 17 | Vaporeon 34 @ Gold Berry: Water Gun, Bite, Quick Attack, Sand Attack | 714 → 1,428 |
-| Kimono Girl Miki | Jolteon 17 | Jolteon 34 @ Gold Berry: Thundershock, Double Kick, Quick Attack, Sand Attack | 717 → 1,434 |
-| Sage Jeffrey | Haunter 22 | Noctowl 33: Peck, Hypnosis, Reflect, Take Down<br>Hypno 33: Hypnosis, Confusion, Headbutt, Dream Eater<br>Haunter 34 @ Berry: Night Shade, Confuse Ray, Shadow Ball, Curse | 594 → 3,227 |
-| Sage Ping | Gastly 16<br>Gastly 16<br>Gastly 16<br>Gastly 16<br>Gastly 16 | Gastly 33: Night Shade, Hypnosis, Dream Eater, Confuse Ray<br>Golbat 33: Supersonic, Bite, Confuse Ray, Wing Attack<br>Haunter 34: Night Shade, Hypnosis, Dream Eater, Mean Look | 1,625 → 2,797 |
+| Kimono Girl Naoko | Flareon 17 | Flareon 34 @ Gold Berry: Flamethrower, Bite, Shadow Ball, Quick Attack | 720 → 1,441 |
+| Kimono Girl Sayo | Espeon 17 | Espeon 34 @ Gold Berry: Psychic M, Shadow Ball, Swift, Quick Attack | 717 → 1,434 |
+| Kimono Girl Zuki | Umbreon 17 | Umbreon 34 @ Gold Berry: Bite, Confuse Ray, Shadow Ball, Iron Tail | 717 → 1,434 |
+| Kimono Girl Kuni | Vaporeon 17 | Vaporeon 34 @ Gold Berry: Surf, Ice Beam, Bite, Quick Attack | 714 → 1,428 |
+| Kimono Girl Miki | Jolteon 17 | Jolteon 34 @ Gold Berry: Thunderbolt, Double Kick, Shadow Ball, Quick Attack | 717 → 1,434 |
+| Sage Jeffrey | Haunter 22 | Noctowl 33: Fly, Hypnosis, Swift, Reflect<br>Hypno 33: Hypnosis, Dream Eater, Psychic M, Headbutt<br>Haunter 34 @ Berry: Confuse Ray, Shadow Ball, Giga Drain, Curse | 594 → 3,227 |
+| Sage Ping | Gastly 16<br>Gastly 16<br>Gastly 16<br>Gastly 16<br>Gastly 16 | Gastly 33: Night Shade, Hypnosis, Dream Eater, Confuse Ray<br>Golbat 33: Wing Attack, Bite, Confuse Ray, Giga Drain<br>Haunter 34: Hypnosis, Dream Eater, Shadow Ball, Night Shade | 1,625 → 2,797 |
 | Medium Martha | Gastly 18<br>Haunter 20<br>Gastly 20 | Misdreavus 33: Psybeam, Confuse Ray, Shadow Ball, Mean Look<br>Marowak 33: Leer, Focus Energy, Bonemerang, Rage<br>Haunter 35 @ Berry: Shadow Ball, Hypnosis, Dream Eater, Curse | 1,312 → 2,860 |
 | Medium Grace | Haunter 20<br>Haunter 20 | Haunter 33: Night Shade, Hypnosis, Curse, Lick<br>Jynx 34: Lovely Kiss, Ice Punch, Dream Eater, Lick<br>Misdreavus 35 @ Berry: Psybeam, Confuse Ray, Shadow Ball, Thunderbolt | 1,080 → 2,990 |
-| Silver | Haunter 20: Lick, Spite, Mean Look, Curse<br>Magnemite 18: Tackle, Thundershock, Supersonic, Sonicboom<br>Zubat 20: Leech Life, Supersonic, Bite, Confuse Ray<br>Bayleef 22: Growl, Reflect, Razor Leaf, Poisonpowder | Haunter 28: Night Shade, Hypnosis, Curse, Lick<br>Magnemite 28: Thundershock, Sonicboom, Thunder Wave, Supersonic<br>Golbat 30: Wing Attack, Bite, Confuse Ray, Leech Life<br>Sneasel 29: Faint Attack, Quick Attack, Screech, Icy Wind<br>Meganium 32 @ Berry: Razor Leaf, Body Slam, Reflect, Poisonpowder | 1,777 → 4,632 |
-| Silver | Haunter 20: Lick, Spite, Mean Look, Curse<br>Magnemite 18: Tackle, Thundershock, Supersonic, Sonicboom<br>Zubat 20: Leech Life, Supersonic, Bite, Confuse Ray<br>Quilava 22: Leer, Smokescreen, Ember, Quick Attack | Haunter 28: Night Shade, Hypnosis, Curse, Lick<br>Magnemite 28: Thundershock, Sonicboom, Thunder Wave, Supersonic<br>Golbat 30: Wing Attack, Bite, Confuse Ray, Leech Life<br>Sneasel 29: Faint Attack, Quick Attack, Screech, Icy Wind<br>Quilava 32 @ Berry: Flame Wheel, Quick Attack, Smokescreen, Dig | 1,782 → 4,180 |
-| Silver | Haunter 20: Lick, Spite, Mean Look, Curse<br>Magnemite 18: Tackle, Thundershock, Supersonic, Sonicboom<br>Zubat 20: Leech Life, Supersonic, Bite, Confuse Ray<br>Croconaw 22: Leer, Rage, Water Gun, Bite | Haunter 28: Night Shade, Hypnosis, Curse, Lick<br>Magnemite 28: Thundershock, Sonicboom, Thunder Wave, Supersonic<br>Golbat 30: Wing Attack, Bite, Confuse Ray, Leech Life<br>Sneasel 29: Faint Attack, Quick Attack, Screech, Icy Wind<br>Feraligatr 32 @ Berry: Water Gun, Bite, Scary Face, Icy Wind | 1,786 → 4,647 |
-| Morty | Gastly 21: Lick, Spite, Mean Look, Curse<br>Haunter 21: Hypnosis, Mimic, Curse, Night Shade<br>Gengar 25: Hypnosis, Shadow Ball, Mean Look, Dream Eater<br>Haunter 23: Spite, Mean Look, Mimic, Night Shade | Haunter 31: Hypnosis, Dream Eater, Night Shade, Curse<br>Misdreavus 32: Confuse Ray, Psybeam, Shadow Ball, Mean Look<br>Marowak 32: Bonemerang, Headbutt, Rage, Leer<br>Hypno 32: Hypnosis, Dream Eater, Confusion, Headbutt<br>Umbreon 33 @ Berry: Confuse Ray, Pursuit, Headbutt, Sand Attack<br>Gengar 34 @ Gold Berry: Shadow Ball, Hypnosis, Dream Eater, Thunderpunch | 2,632 → 6,600 |
+| Silver | Haunter 20: Lick, Spite, Mean Look, Curse<br>Magnemite 18: Tackle, Thundershock, Supersonic, Sonicboom<br>Zubat 20: Leech Life, Supersonic, Bite, Confuse Ray<br>Bayleef 22: Growl, Reflect, Razor Leaf, Poisonpowder | Haunter 28: Hypnosis, Dream Eater, Night Shade, Curse<br>Magnemite 28: Thunderbolt, Swift, Thunder Wave, Supersonic<br>Golbat 30: Wing Attack, Bite, Confuse Ray, Giga Drain<br>Sneasel 29: Faint Attack, Strength, Ice Punch, Quick Attack<br>Meganium 32 @ Berry: Razor Leaf, Body Slam, Reflect, Poisonpowder | 1,777 → 4,632 |
+| Silver | Haunter 20: Lick, Spite, Mean Look, Curse<br>Magnemite 18: Tackle, Thundershock, Supersonic, Sonicboom<br>Zubat 20: Leech Life, Supersonic, Bite, Confuse Ray<br>Quilava 22: Leer, Smokescreen, Ember, Quick Attack | Haunter 28: Hypnosis, Dream Eater, Night Shade, Curse<br>Magnemite 28: Thunderbolt, Swift, Thunder Wave, Supersonic<br>Golbat 30: Wing Attack, Bite, Confuse Ray, Giga Drain<br>Sneasel 29: Faint Attack, Strength, Ice Punch, Quick Attack<br>Quilava 32 @ Berry: Flame Wheel, Strength, Dig, Smokescreen | 1,782 → 4,180 |
+| Silver | Haunter 20: Lick, Spite, Mean Look, Curse<br>Magnemite 18: Tackle, Thundershock, Supersonic, Sonicboom<br>Zubat 20: Leech Life, Supersonic, Bite, Confuse Ray<br>Croconaw 22: Leer, Rage, Water Gun, Bite | Haunter 28: Hypnosis, Dream Eater, Night Shade, Curse<br>Magnemite 28: Thunderbolt, Swift, Thunder Wave, Supersonic<br>Golbat 30: Wing Attack, Bite, Confuse Ray, Giga Drain<br>Sneasel 29: Faint Attack, Strength, Ice Punch, Quick Attack<br>Feraligatr 32 @ Berry: Surf, Bite, Ice Punch, Strength | 1,786 → 4,647 |
+| Morty | Gastly 21: Lick, Spite, Mean Look, Curse<br>Haunter 21: Hypnosis, Mimic, Curse, Night Shade<br>Gengar 25: Hypnosis, Shadow Ball, Mean Look, Dream Eater<br>Haunter 23: Spite, Mean Look, Mimic, Night Shade | Haunter 30: Hypnosis, Dream Eater, Shadow Ball, Giga Drain<br>Misdreavus 31: Confuse Ray, Shadow Ball, Psychic M, Thunderbolt<br>Marowak 31: Bonemerang, Strength, Fire Punch, Ice Beam<br>Hypno 31: Hypnosis, Dream Eater, Psychic M, Fire Punch<br>Umbreon 32 @ Berry: Confuse Ray, Bite, Shadow Ball, Iron Tail<br>Gengar 34 @ Gold Berry: Shadow Ball, Hypnosis, Dream Eater, Thunderbolt | 2,632 → 6,437 |
 
 ## Phase 1.11.7 — Olivine City and Cianwood City
 
-Experience of these trainers together: 40,094 → 101,557.
+Experience of these trainers together: 40,094 → 102,026.
 
 | Trainer | Before | After | Experience |
 |---|---|---|---:|
@@ -158,10 +158,10 @@ Experience of these trainers together: 40,094 → 101,557.
 | Swimmerf Denise | Seel 22 | Lanturn 39: Surf, Thunderbolt, Confuse Ray, Thunder Wave<br>Dewgong 40 @ Berry: Ice Beam, Surf, Take Down, Rest | 471 → 2,810 |
 | Swimmerf Kara | Staryu 20<br>Starmie 20 | Staryu 38: Surf, Swift, Recover, Thunderbolt<br>Starmie 40 @ Berry: Surf, Psychic M, Confuse Ray, Recover | 1,339 → 2,635 |
 | Swimmerf Wendy | Horsea 21: Bubble, Smokescreen, Leer, Water Gun<br>Horsea 21: Dragon Rage, Smokescreen, Leer, Water Gun | Seadra 39: Surf, Twister, Smokescreen, Icy Wind<br>Octillery 40 @ Berry: Aurora Beam, Psybeam, Surf, Octazooka | 746 → 2,699 |
-| Blackbelt T Yoshi | Hitmonlee 27: Double Kick, Meditate, Jump Kick, Focus Energy | Heracross 40: Take Down, Horn Attack, Counter, Endure<br>Hitmonlee 42 @ Gold Berry: Hi Jump Kick, Headbutt, Double Kick, Meditate | 804 → 2,964 |
-| Blackbelt T Lao | Hitmonchan 27: Comet Punch, Thunderpunch, Ice Punch, Fire Punch | Hitmontop 40: Rolling Kick, Quick Attack, Pursuit, Headbutt<br>Hitmonchan 42 @ Gold Berry: Thunderpunch, Ice Punch, Fire Punch, Mach Punch | 810 → 2,442 |
+| Blackbelt T Yoshi | Hitmonlee 27: Double Kick, Meditate, Jump Kick, Focus Energy | Heracross 40: Strength, Rock Smash, Counter, Horn Attack<br>Hitmonlee 42 @ Gold Berry: Hi Jump Kick, Strength, Swift, Meditate | 804 → 2,964 |
+| Blackbelt T Lao | Hitmonchan 27: Comet Punch, Thunderpunch, Ice Punch, Fire Punch | Hitmontop 40: Rolling Kick, Quick Attack, Pursuit, Headbutt<br>Hitmonchan 42 @ Gold Berry: Mega Punch, Ice Punch, Thunderpunch, Mach Punch | 810 → 2,442 |
 | Blackbelt T Nob | Machop 25: Leer, Focus Energy, Karate Chop, Seismic Toss<br>Machoke 25: Leer, Karate Chop, Seismic Toss, Rock Slide | Machop 40: Cross Chop, Headbutt, Foresight, Rock Smash<br>Sudowoodo 41 @ Berry: Rock Slide, Low Kick, Faint Attack, Headbutt<br>Poliwrath 41: Submission, Surf, Hypnosis, Body Slam | 1,252 → 3,562 |
 | Blackbelt T Lung | Mankey 23<br>Mankey 23<br>Primeape 25 | Machoke 40: Vital Throw, Headbutt, Fire Punch, Foresight<br>Primeape 42 @ Berry: Karate Chop, Headbutt, Thunderpunch, Rage | 1,526 → 2,592 |
-| Mysticalman Eusine | Drowzee 23: Dream Eater, Hypnosis, Disable, Confusion<br>Haunter 23: Lick, Hypnosis, Mean Look, Curse<br>Electrode 25: Screech, Sonicboom, Thunder, Rollout | Hypno 37: Hypnosis, Dream Eater, Confusion, Headbutt<br>Haunter 37: Night Shade, Confuse Ray, Shadow Ball, Curse<br>Electrode 39 @ Berry: Thunderbolt, Screech, Swift, Light Screen | 1,925 → 3,559 |
-| Chuck | Primeape 27: Leer, Rage, Karate Chop, Fury Swipes<br>Poliwrath 30: Hypnosis, Mind Reader, Surf, Dynamicpunch | Hitmonlee 43: Hi Jump Kick, Headbutt, Double Kick, Meditate<br>Hitmonchan 43: Thunderpunch, Ice Punch, Fire Punch, Mach Punch<br>Sudowoodo 44 @ Berry: Rock Slide, Faint Attack, Earthquake, Low Kick<br>Heracross 44: Earthquake, Headbutt, Take Down, Counter<br>Machamp 44: Cross Chop, Earthquake, Ice Punch, Headbutt<br>Poliwrath 46 @ Gold Berry: Dynamicpunch, Surf, Hypnosis, Ice Punch | 2,049 → 9,367 |
-| Jasmine | Magnemite 30: Thunderbolt, Supersonic, Sonicboom, Thunder Wave<br>Magnemite 30: Thunderbolt, Supersonic, Sonicboom, Thunder Wave<br>Steelix 35: Screech, Sunny Day, Rock Throw, Iron Tail | Magneton 40: Thunderbolt, Thunder Wave, Tri Attack, Supersonic<br>Forretress 40: Toxic, Giga Drain, Explosion, Protect<br>Skarmory 41: Steel Wing, Fly, Sand Attack, Mud Slap<br>Ampharos 41: Thunderpunch, Fire Punch, Cotton Spore, Headbutt<br>Scizor 41: Metal Claw, Slash, Pursuit, Quick Attack<br>Steelix 43 @ Gold Berry: Earthquake, Iron Tail, Screech, Sandstorm | 2,612 → 9,133 |
+| Mysticalman Eusine | Drowzee 23: Dream Eater, Hypnosis, Disable, Confusion<br>Haunter 23: Lick, Hypnosis, Mean Look, Curse<br>Electrode 25: Screech, Sonicboom, Thunder, Rollout | Hypno 37: Hypnosis, Dream Eater, Psychic M, Fire Punch<br>Haunter 37: Confuse Ray, Shadow Ball, Thunderbolt, Giga Drain<br>Electrode 39 @ Berry: Thunderbolt, Swift, Screech, Explosion | 1,925 → 3,559 |
+| Chuck | Primeape 27: Leer, Rage, Karate Chop, Fury Swipes<br>Poliwrath 30: Hypnosis, Mind Reader, Surf, Dynamicpunch | Hitmonlee 45 @ Focus Band: Hi Jump Kick, Strength, Swift, Meditate<br>Hitmonchan 45: Mega Punch, Mach Punch, Ice Punch, Thunderpunch<br>Sudowoodo 46 @ Berry: Rock Slide, Earthquake, Faint Attack, Strength<br>Heracross 46: Earthquake, Strength, Reversal, Counter<br>Machamp 46 @ Blackbelt I: Cross Chop, Earthquake, Ice Punch, Strength<br>Poliwrath 48 @ Gold Berry: Dynamicpunch, Surf, Hypnosis, Ice Beam | 2,049 → 9,794 |
+| Jasmine | Magnemite 30: Thunderbolt, Supersonic, Sonicboom, Thunder Wave<br>Magnemite 30: Thunderbolt, Supersonic, Sonicboom, Thunder Wave<br>Steelix 35: Screech, Sunny Day, Rock Throw, Iron Tail | Magneton 40: Thunderbolt, Thunder Wave, Tri Attack, Supersonic<br>Forretress 40: Toxic, Giga Drain, Explosion, Strength<br>Skarmory 41: Steel Wing, Fly, Toxic, Swift<br>Ampharos 41: Thunderbolt, Fire Punch, Iron Tail, Light Screen<br>Scizor 41: Steel Wing, Slash, Pursuit, Quick Attack<br>Steelix 44 @ Gold Berry: Earthquake, Iron Tail, Dragonbreath, Screech | 2,612 → 9,175 |

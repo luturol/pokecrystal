@@ -72,7 +72,7 @@ if mode=='sample':   # 12 battles with each team: a better sample of one leader
   for t in J.TEAMS:
     o={}; J.play('explorer',J.CANON,t,6,share,at=lambda ld,ps:o.setdefault(ld,evolved(ps))); jobs+=[(t,o[name],s) for s in range(12)]
   for t,team,s in jobs[part-1::parts]:
-    if tms: teach(team)
+    if tms: teach(team,name)
     x=bench((name,J.IDS[name][0]),team,s,'matchup',BADGES.get(name,8)); say('sample',t,name,f'explorer {share}%','matchup',team,s,x)
 
 if mode=='trainers':

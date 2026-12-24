@@ -586,13 +586,46 @@ in 10 of 36. The project owner decided to change the default to 50% in Phase
   healing.
 - Chuck is met at level 46 instead of 42, Pryce around 49 and the first Elite
   Four around 58.
-- **TMs help a lot.** The test player uses only moves learned by level. With one
-  copy of each TM the story gives before Olivine City (Dig, Shadow Ball,
-  Headbutt, Rock Smash, Mud-Slap) and the HMs, it won 35 of 36 battles against
-  Chuck, 34 of 36 against Jasmine and 32 of 36 against Morty
-  (`tools/balance/sample.py --tms`). A person who teaches them, heals and
-  switches may therefore win more than the 60–80% of first attempts this series
-  aims at. Real play has to tell whether the leaders need to be harder.
+- **TMs help a lot.** With the TMs the story gives, the test player won 35 of 36
+  battles against Chuck, 34 of 36 against Jasmine and 32 of 36 against Morty.
+  Phase 1.11.7.1 answers this.
+
+
+### Phase 1.11.7.1: TM and HM moves, for a player with TMs
+
+The project owner plays with TMs and wants memorable battles, neither easy nor
+impossible. The reference is now an explorer at 50% who has one copy of each TM
+available at that point (the three elemental punches sold in Goldenrod City
+included) and the HMs. 36 battles each (`tools/balance/sample.py --tms`), so a
+difference of a few battles means nothing:
+
+| Leader | With TMs | Without TMs | With TMs, Party EXP at 25% |
+|---|---:|---:|---:|
+| Falkner (no TMs before him) | 23 (64%) | 23 (64%) | 18 (50%) |
+| Bugsy | 21 (58%) | 18 (50%) | 14 (39%) |
+| Whitney | 30 (83%) | 28 (78%) | 7 (19%) |
+| Morty | 29 (81%) | 25 (69%) | 9 (25%) |
+| Chuck | 28 (78%) | 24 (67%) | 13 (36%) |
+| Jasmine | 31 (86%) | 21 (58%) | 20 (56%) |
+
+- **Whitney, Morty and Jasmine are at or a little above the 60–80% target.**
+  Harder versions were tried and dropped: they left Whitney without a single win
+  at 25%, and the Chikorita team with 2 of 12 against
+  Jasmine, instead of 7.
+- **The team still matters.** The Totodile team won 2 of 12 against Falkner, and
+  the Cyndaquil team wins almost always.
+- **At 25% Whitney and Morty are very hard** for a player who neither heals
+  nor switches, and the Chikorita team never beat Jasmine. The default becomes 50% in Phase 1.11.13.
+- **Silver** was beaten in 12 of 12 battles in Azalea Town and 11 of 12 in the
+  Burned Tower with TMs (10 of 12 in both without), with about half of the HP left
+  in the second. **Eusine** won 1 of 12. The Kimono Girls and the gym trainers
+  changed here lost all their battles, as ordinary trainers should.
+- **Kanto:** the trainers there who use Fury Cutter or Rollout, the moves of the
+  AI change, were fought before and after: 50 of 52 won both times, with 58% of
+  the HP left both times.
+- **A fix in the test player.** When a Pokémon learned a move in the middle of a
+  battle, it could lose its best attack or never leave the menu. The results of
+  the earlier phases above were measured before this fix.
 
 
 ## Save compatibility

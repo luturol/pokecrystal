@@ -27,12 +27,17 @@ for _ in range(60): press(pb,'b',wait=40)
 pb.tick(300); bb=SYM['wPartyMon1']+48
 check('P1-CAP-007 a transformed Mew is caught as Mew',party(pb)[-1:]==['MEW'],f'party={party(pb)} moves={[pb.memory[bb+2+i] for i in range(4)]}')
 # Friend Ball sets friendship to 200
-pb=battle(); set_enemy(pb,'PIDGEY',catch=255,hp=1); throw(pb,'FRIEND_BALL')
-for _ in range(60): press(pb,'b',wait=40)
-pb.tick(300); bb=SYM['wPartyMon1']+48
+# (the ball can miss even at 1 HP: about 1 throw in 25 here, so a miss is thrown again)
+for wait in (0,1,2,3):
+  pb=battle(); pb.tick(1+wait); set_enemy(pb,'PIDGEY',catch=255,hp=1); throw(pb,'FRIEND_BALL')
+  for _ in range(60): press(pb,'b',wait=40)
+  pb.tick(300); bb=SYM['wPartyMon1']+48
+  if len(party(pb))==2: break
 check('Friend Ball sets friendship to 200',pb.memory[bb+27]==200,f'party={party(pb)} friendship={pb.memory[bb+27]}')
 # full party: the catch goes to the PC box
-pb=battle(party_extra=5); box0=pb.memory[1,SYM['sBoxCount']]; set_enemy(pb,'PIDGEY',catch=255,hp=1); throw(pb,'POKE_BALL')
-for _ in range(60): press(pb,'b',wait=40)
-pb.tick(300)
+for wait in (0,1,2,3):
+  pb=battle(party_extra=5); pb.tick(1+wait); box0=pb.memory[1,SYM['sBoxCount']]; set_enemy(pb,'PIDGEY',catch=255,hp=1); throw(pb,'POKE_BALL')
+  for _ in range(60): press(pb,'b',wait=40)
+  pb.tick(300)
+  if pb.memory[1,SYM['sBoxCount']]!=box0: break
 check('catch with a full party goes to the PC box',len(party(pb))==6 and pb.memory[1,SYM["sBoxCount"]]==box0+1,f'party={len(party(pb))} box {box0}->{pb.memory[1,SYM["sBoxCount"]]}')

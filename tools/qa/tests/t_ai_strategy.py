@@ -33,6 +33,10 @@ T=[ # what, class, enemy, moves, state, move, at least, at most
 ('Pryce: Sleep Talk while asleep','PRYCE','LAPRAS',['REST','SLEEP_TALK','ICE_BEAM','SURF'],dict(turn=3,ehp=.6,estatus=SLP),'SLEEP_TALK',.8,1),
 ('Pryce: Rain Dance is not repeated','PRYCE','LAPRAS',['RAIN_DANCE','SURF','ICE_BEAM'],dict(turn=3,set_=dict(wBattleWeather=1,wWeatherCount=3)),'RAIN_DANCE',0,0),
 ('Clair: Smokescreen against a new Pokemon','CLAIR','KINGDRA',['SMOKESCREEN','SURF','HYPER_BEAM','DRAGONBREATH'],dict(turn=0),'SMOKESCREEN',.4,1),
+# Phase 1.11.7.1: Fury Cutter and Rollout only when they are not resisted
+('Bugsy: Scyther drops Fury Cutter against a fast one that resists it','BUGSY','SCYTHER',['FURY_CUTTER','HEADBUTT','PURSUIT','QUICK_ATTACK'],dict(turn=2),'FURY_CUTTER',0,.1),
+('Bugsy: Scyther still builds up Fury Cutter otherwise','BUGSY','SCYTHER',['FURY_CUTTER','HEADBUTT','PURSUIT','QUICK_ATTACK'],dict(turn=2),'FURY_CUTTER',.5,1),
+('Whitney: Miltank still builds up Rollout','WHITNEY','MILTANK',['ROLLOUT','STOMP','MILK_DRINK'],dict(turn=2),'ROLLOUT',.5,1),
 ]
 for name,c,e,mv,st,want,lo,hi in T:
   pl='QUILAVA' if 'fast one' in name else 'SNORLAX'

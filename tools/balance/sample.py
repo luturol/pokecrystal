@@ -4,8 +4,8 @@
     python3 tools/balance/sample.py CHUCK [--share 25] [--tms]
 
 36 battles in the emulator, 12 for each team of the progression model, with
-the ROM already built. --tms teaches the team one copy of each TM the story
-gives before Olivine City, and the HMs. Needs one earlier run of
+the ROM already built. --tms teaches the team one copy of each TM a player
+can have at that point of the story, and the HMs. Needs one earlier run of
 tools/qa/run.py, for its start state.
 """
 import argparse, collections, json, os, shutil, subprocess, sys, tempfile
