@@ -17,6 +17,12 @@ REGIONS = {
  '1.11.3': ('New Bark Town to Violet City', 'FALKNER', ('FALKNER', 'FALKNER1'), 3,
    'YOUNGSTER JOEY1, YOUNGSTER MIKEY, BUG_CATCHER DON, BUG_CATCHER WADE1, SAGE CHOW, SAGE NICO, SAGE EDMOND, SAGE JIN, '
    'SAGE TROY, SAGE NEAL, SAGE LI, BIRD_KEEPER ROD, BIRD_KEEPER ABE'),
+ '1.11.4': ('Route 32 to Azalea Town', 'BUGSY', ('BUGSY', 'BUGSY1'), 4,
+   'FISHER JUSTIN, FISHER RALPH1, FISHER HENRY, YOUNGSTER ALBERT, YOUNGSTER GORDON, CAMPER ROLAND, PICNICKER LIZ1, '
+   'BIRD_KEEPER PETER, HIKER DANIEL, POKEMANIAC LARRY, HIKER RUSSELL, FIREBREATHER RAY, FIREBREATHER BILL, HIKER ANTHONY2, '
+   'GRUNTM GRUNTM_29, GRUNTM GRUNTM_2, GRUNTF GRUNTF_1, GRUNTM GRUNTM_1, TWINS AMYANDMAY1, TWINS AMYANDMAY2, '
+   'BUG_CATCHER BUG_CATCHER_BENNY, BUG_CATCHER AL, BUG_CATCHER JOSH, '
+   'RIVAL1 RIVAL1_2_CHIKORITA, RIVAL1 RIVAL1_2_CYNDAQUIL, RIVAL1 RIVAL1_2_TOTODILE'),
 }
 
 
@@ -88,7 +94,8 @@ def document():
         out += [f'## Phase {p} — {REGIONS[p][0]}', '', f'Experience of these trainers together: {a:,} → {b:,}.', '', '| Trainer | Before | After | Experience |', '|---|---|---|---:|']
         for t in trainers(p):
             o, n = old[key(t)], new[key(t)]
-            out.append(f'| {R.name(t[0])} {R.name(n[0])} | {text(o[1])} | {text(n[1])} | {exp(o[1]):,} → {exp(n[1]):,} |')
+            who = 'Silver' if t[0].startswith('RIVAL') else R.name(n[0]) if t == REGIONS[p][2] else 'Rocket Grunt' if t[0].startswith('GRUNT') else f'{R.name(t[0])} {R.name(n[0])}'
+            out.append(f'| {who} | {text(o[1])} | {text(n[1])} | {exp(o[1]):,} → {exp(n[1]):,} |')
         out.append('')
     return '\n'.join(out)
 

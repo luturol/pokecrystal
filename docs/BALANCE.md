@@ -469,6 +469,34 @@ and after are in [JOHTO_TRAINERS.md](JOHTO_TRAINERS.md).
   level 5. A defeat there does not stop the game.
 
 
+### Phase 1.11.4: Route 32 to Azalea Town
+
+| Measure (explorer at 50%) | 1.10.0 | Now | Target |
+|---|---:|---:|---:|
+| Battles won against Bugsy | 24 of 24 | 33 of 48 (69%) | 50–75% |
+| The same with Party EXP at 25% | 5 of 6 | 4–5 of 12 | at least 1 in 3 |
+| The same with Party EXP at 100% | 6 of 6 | 10 of 12 | easier |
+| Bugsy against one Pokémon alone | 5 of 10 | 1 of 10 (2 of 24 in a longer run) | at most 1 in 10 |
+| Silver in Azalea Town | 3 of 3 | 7 of 9 | 50–75% |
+| Ordinary battles won, Silver included | 100% | 99% | 90–97% |
+| Median HP lost to an ordinary trainer | 3% | 12% | 10–25% |
+| Trainers that cost 25% of the party's HP or more | 0 of 23 | 8 of 26 | about 1 in 4 |
+
+- **Bugsy** leads with sleep and paralysis, and Shuckle's Rollout answers the
+  Fire and Flying types that used to sweep his gym. Every starter's team wins
+  between 3 and 8 of 8 battles.
+- **Silver** has Magnemite from here on, one battle earlier than before.
+- The region gives 2.3 times the experience it gave (9,366 → 21,178, counting
+  the three versions of Silver). The player meets Bugsy at level 24 instead of
+  19 and Whitney at 27 instead of 24. From Chuck on, the difference is one level
+  or none.
+- The *necessary* player, at level 14, loses to Bugsy (0 of 12; before, 4 of 6).
+  Someone who avoids every battle has to train.
+- **Ralph's first Pokégear rematch (one Goldeen) is now weaker than his first
+  battle**, and Liz's is about the same, until Phase 1.11.12 rebuilds the
+  rematches.
+
+
 ## Save compatibility
 
 **Fully backward compatible — validated.** Only trainer party data changed; no

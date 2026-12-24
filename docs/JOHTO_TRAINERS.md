@@ -24,4 +24,38 @@ Experience of these trainers together: 2,147 → 3,567.
 | Sage Li | Bellsprout 7<br>Bellsprout 7<br>Hoothoot 10 | Bellsprout 10: Vine Whip, Growth<br>Natu 11: Peck, Night Shade, Leer<br>Hoothoot 12 @ Berry: Peck, Foresight, Tackle, Growl | 375 → 499 |
 | Bird Keeper Rod | Pidgey 7<br>Pidgey 7 | Pidgey 10<br>Hoothoot 11 | 164 → 253 |
 | Bird Keeper Abe | Spearow 9 | Spearow 12 | 111 → 148 |
-| Falkner Falkner | Pidgey 7: Tackle, Mud Slap<br>Pidgeotto 9: Tackle, Mud Slap, Gust | Hoothoot 11: Peck, Mud Slap, Foresight, Tackle<br>Spearow 12: Peck, Leer, Mud Slap, Growl<br>Pidgeotto 13 @ Berry: Gust, Mud Slap, Sand Attack, Tackle | 299 → 597 |
+| Falkner | Pidgey 7: Tackle, Mud Slap<br>Pidgeotto 9: Tackle, Mud Slap, Gust | Hoothoot 11: Peck, Mud Slap, Foresight, Tackle<br>Spearow 12: Peck, Leer, Mud Slap, Growl<br>Pidgeotto 13 @ Berry: Gust, Mud Slap, Sand Attack, Tackle | 299 → 597 |
+
+## Phase 1.11.4 — Route 32 to Azalea Town
+
+Experience of these trainers together: 9,366 → 21,178.
+
+| Trainer | Before | After | Experience |
+|---|---|---|---:|
+| Fisher Justin | Magikarp 5<br>Magikarp 5<br>Magikarp 15<br>Magikarp 5 | Magikarp 15<br>Remoraid 16 | 126 → 330 |
+| Fisher Ralph | Goldeen 10 | Poliwag 15: Hypnosis, Water Gun, Bubble<br>Goldeen 16 @ Berry: Horn Attack, Supersonic, Peck | 237 → 626 |
+| Fisher Henry | Poliwag 8<br>Poliwag 8 | Poliwag 15: Hypnosis, Water Gun, Bubble<br>Tentacool 16: Supersonic, Constrict, Poison Sting | 264 → 607 |
+| Youngster Albert | Rattata 6<br>Zubat 8 | Rattata 15<br>Zubat 15<br>Mankey 16 | 163 → 608 |
+| Youngster Gordon | Wooper 10 | Wooper 15<br>Marill 16 | 111 → 364 |
+| Camper Roland | Nidoran♂ 9 | Sandshrew 15: Scratch, Sand Attack, Mud Slap<br>Nidorino 16: Horn Attack, Double Kick, Leer | 115 → 701 |
+| Picnicker Liz | Nidoran♀ 9 | Bellsprout 15: Vine Whip, Wrap, Sleep Powder, Growth<br>Nidorina 16: Scratch, Double Kick, Growl | 112 → 670 |
+| Bird Keeper Peter | Pidgey 6<br>Pidgey 6<br>Spearow 8 | Pidgey 14<br>Hoothoot 15<br>Spearow 16 | 239 → 549 |
+| Hiker Daniel | Onix 11 | Onix 17 @ Berry | 253 → 393 |
+| Pokemaniac Larry | Slowpoke 10 | Cubone 15<br>Slowpoke 16 | 211 → 618 |
+| Hiker Russell | Geodude 4<br>Geodude 6<br>Geodude 8 | Geodude 13<br>Machop 14<br>Sandshrew 15 | 329 → 800 |
+| Firebreather Ray | Vulpix 9 | Slugma 15<br>Vulpix 16 | 121 → 466 |
+| Firebreather Bill | Koffing 6<br>Koffing 6 | Koffing 15<br>Growlithe 16 | 290 → 678 |
+| Hiker Anthony | Geodude 11<br>Machop 11 | Geodude 16<br>Machop 16 | 409 → 595 |
+| Rocket Grunt | Rattata 9<br>Rattata 9 | Rattata 15: Hyper Fang, Quick Attack, Tail Whip<br>Zubat 16: Leech Life, Bite, Supersonic | 218 → 367 |
+| Rocket Grunt | Rattata 7<br>Zubat 9<br>Zubat 9 | Zubat 15<br>Grimer 15<br>Rattata 16 | 291 → 655 |
+| Rocket Grunt | Zubat 9<br>Ekans 11 | Drowzee 16: Hypnosis, Headbutt, Disable, Pound<br>Ekans 16: Bite, Wrap, Poison Sting, Leer | 248 → 560 |
+| Rocket Grunt | Koffing 14 | Zubat 16: Leech Life, Bite, Supersonic<br>Koffing 18 @ Berry: Smog, Tackle, Poison Gas, Selfdestruct | 342 → 623 |
+| Twins Amy & May | Spinarak 10<br>Ledyba 10 | Spinarak 18: Night Shade, Poison Sting, Scary Face<br>Ledian 18: Comet Punch, Supersonic, Tackle | 230 → 723 |
+| Twins Amy & May | Ledyba 10<br>Spinarak 10 | Ledian 18: Comet Punch, Supersonic, Tackle<br>Spinarak 18: Night Shade, Poison Sting, Scary Face | 230 → 723 |
+| Bug Catcher Benny | Weedle 7<br>Kakuna 9<br>Beedrill 12 | Venonat 17<br>Beedrill 18 | 622 → 885 |
+| Bug Catcher Al | Caterpie 12<br>Weedle 12 | Yanma 17: Tackle, Foresight, Quick Attack, Double Team<br>Butterfree 18: Confusion, Stun Spore, Supersonic, Tackle | 268 → 1,151 |
+| Bug Catcher Josh | Paras 13 | Pineco 17: Take Down, Protect, Tackle<br>Paras 18: Scratch, Stun Spore, Poisonpowder | 195 → 487 |
+| Silver | Gastly 12<br>Zubat 14<br>Bayleef 16 | Gastly 18: Hypnosis, Lick, Spite, Curse<br>Zubat 19: Leech Life, Bite, Supersonic<br>Magnemite 18: Thundershock, Sonicboom, Supersonic, Tackle<br>Bayleef 21 @ Berry: Razor Leaf, Tackle, Reflect, Poisonpowder | 888 → 1,561 |
+| Silver | Gastly 12<br>Zubat 14<br>Quilava 16 | Gastly 18: Hypnosis, Lick, Spite, Curse<br>Zubat 19: Leech Life, Bite, Supersonic<br>Magnemite 18: Thundershock, Sonicboom, Supersonic, Tackle<br>Quilava 21 @ Berry: Ember, Quick Attack, Smokescreen, Leer | 891 → 1,566 |
+| Silver | Gastly 12<br>Zubat 14<br>Croconaw 16 | Gastly 18: Hypnosis, Lick, Spite, Curse<br>Zubat 19: Leech Life, Bite, Supersonic<br>Magnemite 18: Thundershock, Sonicboom, Supersonic, Tackle<br>Croconaw 21 @ Berry: Water Gun, Bite, Scratch, Leer | 894 → 1,570 |
+| Bugsy | Metapod 14: Tackle, String Shot, Harden<br>Kakuna 14: Poison Sting, String Shot, Harden<br>Scyther 16: Quick Attack, Leer, Fury Cutter | Butterfree 17: Sleep Powder, Stun Spore, Confusion, Tackle<br>Beedrill 18: Fury Attack, Poison Sting, Fury Cutter, Focus Energy<br>Shuckle 18 @ Berry: Rollout, Wrap, Encore, Defense Curl<br>Scyther 20 @ Berry: Fury Cutter, Quick Attack, Headbutt, Leer | 1,069 → 2,302 |

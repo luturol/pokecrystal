@@ -11,6 +11,11 @@ saves from 1.10.0 load, save and reload intact).
 
 ### Changed
 
+- **Trainers from Route 32 to Azalea Town** (Phase 1.11.4): 23 trainers,
+  Team Rocket in Slowpoke Well included, with new teams. **Bugsy** has four
+  Pokémon: Butterfree, Beedrill, Shuckle and Scyther (level 20). **Silver's**
+  battle in Azalea Town has four Pokémon, with Magnemite. For now, Ralph's
+  first Pokégear rematch is weaker than his first battle.
 - **Trainers from New Bark Town to Violet City** (Phase 1.11.3): 13 trainers
   with more varied and stronger teams, such as Ledyba, Spinarak, Natu and
   Hoothoot, instead of rows of level 3 Bellsprout. **Falkner** has three

@@ -26,7 +26,8 @@ for p,(title,leg,ld,size,_) in G.REGIONS.items():
 check('docs/JOHTO_TRAINERS.md is up to date',open(f'{ROOT}/docs/JOHTO_TRAINERS.md').read()==G.document(),'run tools/balance/regions.py')
 
 # leader: (map, x, y in front, badge flag bit, event), gym trainer: (class, id, map, x, y, facing, event)
-GAME={'1.11.3':(('VIOLET_GYM',5,2,0,'EVENT_BEAT_FALKNER'),('BIRD_KEEPER','ROD','VIOLET_GYM',6,6,'right','EVENT_BEAT_BIRD_KEEPER_ROD'))}
+GAME={'1.11.3':(('VIOLET_GYM',5,2,0,'EVENT_BEAT_FALKNER'),('BIRD_KEEPER','ROD','VIOLET_GYM',6,6,'right','EVENT_BEAT_BIRD_KEEPER_ROD')),
+ '1.11.4':(('AZALEA_GYM',5,8,1,'EVENT_BEAT_BUGSY'),('BUG_CATCHER','AL','AZALEA_GYM',8,9,'up','EVENT_BEAT_BUG_CATCHER_AL'))}
 def meet(mapc,x,y,face,ev,strong_):
   p=base(hour=12); set_team(p,[('PIDGEY',90 if strong_ else 3)]); m=p.memory
   if strong_:
