@@ -352,8 +352,20 @@ Conversion and Conversion2. In the Option menu, TYPE TAGS can be set to FOE
   </tr>
 </table>
 
+### Phase 1.10.2: types in the Pokédex
+
+The Pokédex page of every Pokémon you have caught shows its types, with the
+same colored tags. Pokémon you have only seen show none, like their height and
+weight.
+
+<img src="docs/images/fork/pokedex_types.png" alt="Gyarados in the Pokédex with its Water and Flying tags" width="240">
+
 ### Not done yet
 
+- **Planned: narrative expansion (ROM 2.0).** Silver's story, Green, Team
+  Rocket's return to Kanto, Giovanni and New Island. Nothing is implemented
+  yet; see [docs/NARRATIVE_EXPANSION.md](docs/NARRATIVE_EXPANSION.md)
+  (contains spoilers).
 - Zapdos, Articuno, Mewtwo and Mew use generic overworld sprites (bird,
   monster and fairy), since Crystal has no sprites for them.
 - Candidate two-frame overworld sprites have been prepared for

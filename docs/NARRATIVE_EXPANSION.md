@@ -1,0 +1,728 @@
+# ROM 2.0 — Narrative expansion plan
+
+**Status: planned. Nothing in this document is implemented.** It is the backlog
+of phases 2.0 to 2.13 of the
+[roadmap](single_player_changes.md#planned-rom-20--narrative-expansion). Each
+phase starts only when the project owner approves it.
+
+The goal is a richer Generation II adventure: character development, recurring
+encounters, connected quests and a real Kanto storyline, with the original
+game's identity, graphics, mechanics and story kept.
+
+Contents:
+[How to read this plan](#how-to-read-this-plan) ·
+[Approved direction](#approved-product-direction) ·
+[Phases and order](#phases-and-order) ·
+[Technical baseline](#technical-baseline) ·
+[Crystal Map Studio](#crystal-map-studio-workflow) ·
+[Rules for every phase](#rules-for-every-phase) ·
+[Phase backlog](#phase-backlog) ·
+[Open decisions](#open-design-decisions) ·
+[Risks](#technical-risks)
+
+
+## How to read this plan
+
+| Label | Meaning |
+|---|---|
+| **Approved** | Product direction given by the project owner. Changing it needs their decision |
+| **Provisional** | A proposal: phase numbers, places, levels, triggers, flags, mechanisms. Expected to change after Phase 2.0 |
+| **Open** | A decision only the project owner can make, numbered D1, D2… in [Open design decisions](#open-design-decisions) |
+
+Inside each phase, *Objective* and *Functional requirements* are approved
+unless marked otherwise. Everything else is provisional.
+
+
+## Approved product direction
+
+### Characters
+
+- **Silver:** all existing battles rebalanced; recognizable team and starter
+  variants kept; new battles and non-combat encounters in Johto and Kanto; an
+  arc from arrogance and obsession with strength to respect, friendship and
+  responsibility; dialogue that remembers earlier results; adaptive teams
+  explored; an advanced rematch after 16 badges; Golbat's evolution into
+  Crobat as a story milestone; ties to Giovanni and Team Rocket.
+- **The abandoned Pokémon:** Silver rejects a Pokémon he considers weak and
+  offers it to the player, inspired by Paul and Chimchar. He reacts to it
+  later and in the end acknowledges its potential. The game should recognize
+  that individual Pokémon, evolved or not, rather than its species.
+- **Green:** a recurring, independent and experienced trainer in Kanto,
+  inspired by Let's Go Pikachu and Eevee, sometimes an ally, investigating
+  Team Rocket and Mewtwo. Original Generation II sprites. Reference team:
+  Clefable, Kangaskhan, Victreebel, Ninetales, Gengar, Blastoise.
+- **Blue and Red:** Blue appears more often and talks about the first
+  generation. Red's reputation is built by other people; he stays silent and
+  mysterious, and the Mt. Silver encounter stays iconic.
+- **Giovanni:** returns as a major antagonist, with his motives after his
+  defeat, his part in Mewtwo's creation, several encounters and battles, and
+  a confrontation between father and son.
+
+### Storylines
+
+- **Team Rocket in Kanto:** a multi-stage campaign after the Elite Four with
+  missing scientists, stolen equipment, laboratories and hidden headquarters.
+- **New Island:** inspired by the first Pokémon movie, with its surroundings,
+  fortress, laboratory and arena; Mewtwo's origin and independence; Armored
+  Mewtwo and clone Pokémon as visual variants; clone teams; a final
+  encounter with a chance to capture Mewtwo; no legendary lost for good.
+
+### Limits
+
+- Generation II mechanics and look. No Mega Evolution and no modern mechanics
+  that are not needed.
+- Battery saves keep working, and new content is reachable from them where
+  technically possible.
+- No permanently missable Pokémon and no progression locks.
+- Existing story progression and finished features stay.
+- Difficulty comes from strategy, not from required grinding.
+
+### Earlier movie-inspired ideas
+
+The request asks to keep the "previously planned movie-inspired expansions".
+**No record of them was found** in this repository's documents or commit
+messages, or in a search of the other sessions' transcripts. New Island is
+planned below from the current request. The others have a reserved row in the
+roadmap and need their list from the project owner (D1); nothing was invented
+or removed.
+
+
+## Phases and order
+
+Phase numbers follow the existing roadmap, which ends at 1.10.2. No existing
+number changes. Numbers from 2.1 on are provisional.
+
+| Order | Phase | Scope | Needs |
+|---:|---|---|---|
+| 1 | [2.0](#phase-20--narrative-infrastructure-audit) | Narrative infrastructure audit | 1.10.x committed |
+| 2 | [2.1](#phase-21--targeted-infrastructure-and-asset-pilot) | Targeted infrastructure and asset pilot | 2.0 |
+| 3 | [2.2](#phase-22--silver-existing-battles) | Silver: existing battles, results remembered | 2.0; 2.1 if it adds a helper |
+| 4 | [2.3](#phase-23--silver-new-encounters) | Silver: new encounters in Johto and early Kanto | 2.2 |
+| 5 | [2.4](#phase-24--silver-the-abandoned-pokémon) | Silver: the abandoned Pokémon | 2.1, 2.3 |
+| 6 | [2.5](#phase-25--blue-and-red-expanded-lore) | Blue and Red: expanded lore | 2.0 |
+| 7 | [2.6](#phase-26--green-the-mysterious-trainer) | Green: introduction | 2.1, 2.5 |
+| 8 | [2.7](#phase-27--team-rocket-i-the-investigation) | Team Rocket I: the investigation | 2.6 |
+| 9 | [2.8](#phase-28--team-rocket-ii-laboratories-and-headquarters) | Team Rocket II: laboratories and headquarters | 2.7 |
+| 10 | [2.9](#phase-29--giovanni-the-rocket-legacy) | Giovanni, and his confrontation with Silver | 2.3, 2.8 |
+| 11 | [2.10](#phase-210--new-island-i-the-island) | New Island I: the island and its story | 2.9 |
+| 12 | [2.11](#phase-211--new-island-ii-clones-and-mewtwo) | New Island II: clones and Mewtwo | 2.1, 2.10 |
+| 13 | [2.12](#phase-212--silver-endgame-rematch) | Silver: endgame rematch and epilogue | 2.4, 2.9 |
+| 14 | [2.13](#phase-213--integration-and-release) | Integration, balance and release | all |
+
+```
+2.0 ─► 2.1 ─► 2.2 ─► 2.3 ─► 2.4 ───────────────────────┐
+        │             └──────────────┐                 ▼
+        └─► 2.5 ─► 2.6 ─► 2.7 ─► 2.8 ─► 2.9 ─► 2.12 ─► 2.13
+                                         └─► 2.10 ─► 2.11 ─┘
+```
+
+Why this order: Silver's phases use existing maps, sprites and trainer
+classes, so they prove the flag, dialogue and save approach at low risk. New
+art and maps start with one character (Green), then grow. New Island comes
+late because it needs the most maps and the only possible graphics engine
+change. Each phase can be released on its own and leaves no unfinished quest
+visible.
+
+
+## Technical baseline
+
+Read from the source and from `pokecrystal.map` of the current build
+(1.9.0 plus phases 1.10.1 and 1.10.2). Phase 2.0 must measure these again.
+
+### Capacity
+
+| Resource | Now | Consequence |
+|---|---|---|
+| ROM | 445,500 bytes free in 127 banks of a 2 MB ROM; 15 banks have more than 8 KB free | Enough in total, but scattered. New text, scripts and pictures go in their own sections. 2 MB is the limit of the MBC3 cartridge type; growing it is not planned |
+| Map headers | Bank `$25` ("Maps" and "Events") has 54 bytes free, and a header takes 9 | **Only 6 new maps fit today.** Some code or data must leave that bank before Rocket or New Island maps (gap G1) |
+| Trainer parties | About 3.4 KB free in "Enemy Trainers" | A party of six with items and moves takes about 50 bytes. Three starter variants multiply Silver's |
+| Pokémon and trainer pictures | Banks of "Pics 1"–"17" are full. Free: about 5.5 KB in each of the banks of "Pics 18" and "19", 10 KB in "20", 2.4 to 2.7 KB in each of "21" to "23" | Enough for some new pictures; the clone list must be budgeted |
+| Event flags | 2,048 declared, 654 unnamed: 40 single gaps and blocks of 6, 339, 167, 116 and 26 | Enough. Existing flags never move. Before using a block, check that no released version used it |
+| Saved bytes with no name | Runs of 13, 49 and 100 bytes in the saved player data | Possible room for counters or scene variables without moving anything. A new game clears them; check that nothing writes there |
+| Work RAM | 53 bytes free in WRAM0, 11 in WRAMX bank 1 | Prefer flags and existing scratch bytes. No symbol may move |
+| Key items | 22 in the game for 25 slots | At most 3 new key items, unless they can be given back. Quest progress should use flags |
+| Landmarks | 96 of the 126 values usable in caught data | Pokémon store where they were caught: new landmarks must be appended, never inserted |
+| Overworld sprites | IDs up to `$66`; Pokémon start at `$80` | 25 new character sprites at most |
+| Tilesets | 36 | New ones are appended |
+
+The limits in
+[UPSTREAM_BUG_AUDIT.md](UPSTREAM_BUG_AUDIT.md#engine-limits-for-new-content)
+also apply: 5 nested script calls, 15 `object_event`s per map, 23 outdoor
+sprites per map group, 32 sprite graphics loaded at once and 256 metatiles per
+tileset.
+
+### What already exists
+
+| Need | Existing system | Gap? |
+|---|---|---|
+| Conditional dialogue and branches | `checkevent`, `checkflag`, `readvar`, `yesorno`, `ifequal`, scene scripts, map callbacks | No |
+| Quest progress | Event flags; scene variables for maps that have one | No for flags. A new scene variable needs a saved byte; flags with callbacks avoid it |
+| Characters that come and go | `appear`, `disappear`, object event flags, `variablesprite` | No |
+| Choosing a team | `loadtrainer` after any check, as Silver's starter variants and the Elite Four rematch do | No: adaptive teams are more parties and more checks |
+| Losing without a blackout | `BATTLETYPE_CANLOSE`, used by Silver's first battle | No |
+| Remembering a lost battle | Not recorded: after a loss the script stops and the battle is repeated | No engine change needed: see [below](#remembering-results) |
+| Recognizing a gifted Pokémon | Shuckie and Kenya have a fixed trainer ID and name | **G2:** a small new `special`, see [below](#recognizing-the-gifted-pokémon) |
+| Knowing which Pokémon knocked out another | Not recorded | **G3:** a small hook in the battle code |
+| Several looks for one species in one ROM | Only Unown, by letter | **G4:** engine extension, see [below](#visual-variants) |
+| New trainer classes | Tables with one entry per class, 67 now | No engine gap; edited by hand |
+| New place on the Town Map | The Pokégear map assumes the order of landmarks | **G5:** only if New Island gets its own landmark |
+
+Gaps G1 to G5 are the only infrastructure proposed. Phase 2.0 confirms or
+drops each one.
+
+### Remembering results
+
+*Provisional.* Set a "met here" flag just before the battle and the existing
+kind of "beaten" flag after it. A blackout keeps event flags, so finding
+"met" set and "beaten" clear on the next try means the player lost here
+before. A third flag records it. If the player resets instead, the flag is
+gone together with the loss.
+
+- `BATTLETYPE_CANLOSE` also gives the result directly, but heals the party
+  and lets the story go on after a loss. Use it only where that is wanted (D3).
+- Existing saves say that Silver was beaten, never how often he won. Their
+  earlier results are **unknown**, and unknown must have neutral dialogue.
+
+### Recognizing the gifted Pokémon
+
+*Provisional; Phase 2.0 decides (D5).*
+
+| Option | Survives evolution, PC, Day-Care | Cost |
+|---|---|---|
+| **A. Fixed trainer ID and trainer name** (recommended) | Yes: both are saved with every Pokémon, in the party, the boxes and the Day-Care | It counts as a traded Pokémon: 1.5× experience, may disobey above the badge level, and the Name Rater refuses it. Fits the story: it was Silver's |
+| B. The player's own ID plus a special caught location | Yes, though Phase 2.0 must check every use of caught data | Affects the Poké Seer and any other reader of caught data |
+| C. The unused byte of the party structure | **No:** the PC does not store it | Rejected |
+| D. A fixed set of DVs | Yes | Another Pokémon can match, and the fork's shiny odds for gifts would not apply. Rejected |
+| E. Species only | No | Any other member of the species would match. Rejected |
+
+Cases to handle with option A:
+
+- **`givepoke` cannot be used as it is.** Its version with a trainer name
+  always writes Kenya's ID (01001), and **a random ID if the party is full** and the
+  Pokémon goes to the PC. Use a dedicated `special`, as Shuckie does, and ask
+  for a free party slot first.
+- **Silver's name is chosen by the player.** Either copy `wRivalName` or use a
+  fixed name. The ID must differ from Shuckie's (00518) and Kenya's (01001).
+  Another Pokémon with the same ID is possible, so check the name as well.
+- In the PC or the Day-Care, released, traded away: neutral dialogue, and the
+  quest can still end.
+- Its Eggs belong to the player and are not the gifted Pokémon.
+- Declined, or no room: the offer stays open, or returns later.
+- Fainted, or brought but not used in battle: "brought" and "fought" are
+  different checks.
+
+**Knocking out Silver's Pokémon with it.** Check the active Pokémon when an
+enemy faints (`HandleEnemyMonFaint`), only in Silver's battles, and set an
+event flag at once. That needs no new RAM. To define: poison, recoil,
+Perish Song, Destiny Bond and Explosion, and whether the flag counts if the
+battle is lost.
+
+### Visual variants
+
+*Provisional (D9).* Armored Mewtwo and the clones must not replace the normal
+pictures. Two levels:
+
+1. **Another palette** for the same picture, chosen for one battle. Cheap.
+2. **Another picture**, by extending how Unown chooses its own
+   (`GetFrontpicPointer`). Each needs room in a "Pics" section and has the
+   same size as the original.
+
+Recommended: only the enemy side of scripted battles has variants, selected by
+a byte that is not saved and is always cleared when the battle ends. Trainers'
+Pokémon cannot be caught, and Mewtwo is caught without the armor, so nothing
+about looks would be saved. A clone the player can own needs a saved mark: out
+of scope unless D9 says otherwise. Check Transform, Substitute, Minimize, the
+entrance animation, shininess, the Pokédex and the type tags (Phase 1.10.1).
+
+
+## Crystal Map Studio workflow
+
+Crystal Map Studio is the preferred tool for the visual
+content of this expansion. It is a separate project, and **no editor feature is
+implemented here**. It is at CMS 2.10; CMS 3.0 is next.
+
+### Steps for each asset
+
+1. Commit or back up the ROM project (the project owner commits).
+2. Create the asset in the editor's **library**, or as a copy of an existing
+   tileset or character. Original assets are not overwritten.
+3. Check it in the editor, save to the project and review `git diff`.
+4. Write scripts, dialogue, parties and flags by hand.
+5. Build with `make crystal`. The linker is the final check of bank space.
+6. Look at it in the emulator: every direction, frame and time of day, and
+   the entrance animation. Take a screenshot.
+7. Run the regression suite.
+
+### What it covers
+
+| Content | Status |
+|---|---|
+| Maps, resizing, connections, warps, collisions | Supported |
+| Characters, signs and triggers on maps | Supported; their scripts are written by hand |
+| Tilesets, metatiles, palettes | Supported, including new tilesets |
+| Tile animations | Frames supported; timing is code |
+| Overworld character sprites | Supported, with the outdoor sprite lists |
+| Trainer battle pictures | Supported, for existing classes |
+| Pokémon pictures, palettes, entrance animations | Supported |
+| Looks of a Pokémon | Several can be stored, **one is in the game** |
+
+### Cross-project dependencies
+
+Candidates for the Crystal Map Studio backlog. They have not been added there.
+
+| ID | Missing in the editor | Needed by | Until then | Blocks? |
+|---|---|---|---|---|
+| X1 | Runtime visual variants: several looks in one ROM (its Milestone 3, not scheduled) | 2.11 | Draw the looks in the editor, connect them by hand in the ROM (G4) | No |
+| X2 | Creating a trainer class | 2.6, 2.9 | Add the class by hand, then give it its picture in the editor | No |
+| X3 | Checking free space in the map header bank and other banks before saving | 2.7, 2.8, 2.10 | Read `pokecrystal.map`; free the bank first (G1) | No |
+| X4 | Checking how many different sprites fit indoors | 2.8, 2.10 | Count by hand and look in the emulator | No |
+| X5 | Special poses and scene animations for characters, beyond walking, standing and still | 2.9, 2.11 | Extra still sprites and `variablesprite` | No |
+| X6 | Placing "free" library pictures in the game | 2.10, only if a full-screen picture is wanted | Connect by hand | No |
+| X7 | Adding landmarks and editing the Town Map; not in its user guide, to be confirmed | 2.10 | By hand (G5) | No |
+
+Scripts, dialogue, wild encounters and trainer parties are source text in this
+repository and are not requested from the editor.
+
+
+## Rules for every phase
+
+These apply to every phase below and are not repeated there.
+
+### Requirements
+
+- Dialogue uses `<PLAYER>` and `<RIVAL>`: **the player chooses Silver's name**.
+  This includes what Giovanni and Green call him.
+- New text fits the text box and matches the original's tone.
+- New moves in parties are legal in Generation II, as in Phase 1.8.1.
+- New battles follow the curve in [BALANCE.md](BALANCE.md): about level 48 on
+  arrival in Kanto, 57–70 for the gym aces, 68–77 for the Elite Four rematch
+  and 73–81 for Red. New trainers add experience, so the curve is computed
+  again.
+- Defects are diagnosed to the root cause before they are fixed.
+
+### QA
+
+1. A new suite in `tools/qa/tests`, checked on the build before and after.
+2. The full suite, `python3 tools/qa/run.py`, with its RAM layout check.
+3. End-to-end play of each new quest in the emulator, with every branch:
+   accept, decline, win, lose, full party and full Bag, leaving and
+   returning, and saving and reloading in the middle.
+4. Screenshots of every new map, sprite and picture.
+
+### Save compatibility
+
+- Expected class for every phase: **expected to be compatible — validation
+  pending**. It becomes "fully backward compatible — validated" only after
+  a battery save from the previous release loads, saves and reloads.
+- Test saves (copies) at least: before the Elite Four, just after it, in
+  Kanto with some badges, with 16 badges, after Red, and with Mewtwo and Mew
+  caught.
+- New flags start cleared. Each phase says what that means for a save that is
+  already past that point.
+- If a phase needs another save format, stop and ask, as `CLAUDE.md` says.
+
+
+## Phase backlog
+
+### Phase 2.0 — Narrative infrastructure audit
+
+- **Objective:** know what the engine can do and what it costs before any
+  content is built. An audit: no gameplay change.
+- **Functional requirements:** a decision for each of: conditional dialogue
+  and branches; quest progress and flags; adaptive parties and results;
+  the gifted Pokémon; new maps, tilesets, characters, trainer pictures and
+  animations; visual variants; ROM and RAM; saves; Crystal Map Studio.
+- **Encounters and quests:** none. Writes a story bible: timeline, what each
+  character knows and when, and each quest's states.
+- **Technical requirements:** measure the [baseline](#technical-baseline)
+  again; confirm or drop G1 to G5; reserve flag ranges per phase; budget maps,
+  sprites, pictures and text; check that candidate flags and saved bytes are
+  0 in saves from every release since 1.8.0. Experiments stay out of the
+  release code.
+- **Assets:** a list per phase, with sizes.
+- **Crystal Map Studio:** open the project, save one trial change in a copy,
+  build and run it; confirm X1 to X7.
+- **Dependencies:** phases 1.10.x committed.
+- **Acceptance:** each topic is marked "exists", "needs a small helper" or
+  "not feasible", with source references; budgets with numbers; D2, D5 and
+  D9 have a recommendation.
+- **QA:** the regression suite passes with no change.
+- **Saves:** not affected.
+- **Open:** D1, D2.
+
+### Phase 2.1 — Targeted infrastructure and asset pilot
+
+- **Objective:** close only the gaps that 2.0 confirmed, and prove the route
+  from Crystal Map Studio to the emulator. Skipped, or cut, if 2.0 finds less.
+- **Functional requirements:** nothing new for the player.
+- **Encounters and quests:** none.
+- **Technical requirements** (each only if confirmed): G1, free space for map
+  headers; G2, give and recognize the gifted Pokémon; G3, record knockouts.
+  G4 waits for 2.11, but its feasibility test is here because it can change
+  the New Island design.
+- **Assets:** one trial character, one trial tileset copy and one small map,
+  kept out of the release.
+- **Crystal Map Studio:** the full [workflow](#steps-for-each-asset) once.
+- **Dependencies:** 2.0.
+- **Acceptance:** each helper has its own test; the number of new maps that
+  fit covers the budget; the original ROM behavior is unchanged.
+- **QA:** direct calls to the helpers (`callharness.py`); every way in and out
+  of the PC and Day-Care for G2; the full suite.
+- **Saves:** no symbol moves. No migration expected.
+- **Open:** D5.
+
+### Phase 2.2 — Silver: existing battles
+
+- **Objective:** make Silver a rival worth remembering, and start his change
+  in the battles that already exist.
+- **Functional requirements:**
+  - Rebalance all seven battles. Keep Gastly's and Zubat's lines, Magnemite's,
+    Sneasel, Kadabra's, and the starter that beats the player's.
+  - Dialogue that differs after an earlier loss.
+  - Golbat becomes Crobat as a visible moment. Today it happens unseen:
+    Golbat at Mt. Moon, Crobat at Indigo Plateau.
+- **Encounters** (levels of the current game):
+
+  | Place | Ace | Provisional role |
+  |---|---:|---|
+  | Cherrygrove City | 5 | Contempt. The player can lose and go on |
+  | Azalea Town | 16 | Strength is all that counts |
+  | Burned Tower | 22 | First doubt after losing again |
+  | Goldenrod Underground | 32 | Hates Team Rocket and what it stands for |
+  | Victory Road | 38 | Asks why he loses; Lance's words remain |
+  | Mt. Moon | 45 | First respect. Now below the nearby Kanto trainers |
+  | Indigo Plateau, Monday and Wednesday | 50 | Training partner. Crobat |
+
+- **Technical requirements:** results as in
+  [Remembering results](#remembering-results). Adaptive teams, if approved
+  (D4), change items, moves or one member, never levels beyond the curve.
+  Budget: 7 battles × 3 starters, times the number of variants. `RIVAL2` has
+  lower DVs than `RIVAL1` (P2-AI-010b, deferred in 1.5.5): decide here.
+- **Assets:** none new.
+- **Crystal Map Studio:** none.
+- **Dependencies:** 2.0.
+- **Acceptance:** all 21 parties load as written with legal moves; each
+  battle has a dialogue for a first try, an earlier loss and an unknown
+  history; ordinary teams win about as often as BALANCE.md asks of gyms.
+- **QA:** every battle with the three starters, won and lost, in the
+  emulator; blackout and retry; the weekly rematch.
+- **Saves:** battles already won stay won. A save after Mt. Moon meets the new
+  team at Indigo Plateau.
+- **Open:** D3, D4.
+
+### Phase 2.3 — Silver: new encounters
+
+- **Objective:** show the change between the battles, not only in them.
+- **Functional requirements:** at least two scenes without a battle and one
+  new battle in Johto, and the same in early Kanto (provisional numbers).
+  Existing scenes at New Bark Town, Sprout Tower, Olivine City, the Rocket
+  Base and Dragon's Den stay.
+- **Encounters (provisional):** he watches a trainer care for a weak Pokémon;
+  he refuses help, later asks a question; he defends a Pokémon from Rocket
+  remnants; in Kanto he hears his father's name and leaves. Dragon's Den
+  shows him training with patience.
+- **Technical requirements:** callbacks and flags instead of new scene
+  variables. Check the outdoor sprite list of each town. No scene may block
+  the way.
+- **Assets:** existing maps and sprite. At most one new emote or pose.
+- **Crystal Map Studio:** character and trigger placement; X5 for a pose.
+- **Dependencies:** 2.2.
+- **Acceptance:** the main story can be finished without any optional scene;
+  scenes in the wrong order never contradict each other.
+- **QA:** each scene with and without the earlier ones; Johto played from
+  Azalea to the Elite Four without a lock.
+- **Saves:** Johto scenes already passed do not run late with old dialogue.
+  Kanto scenes work without them.
+- **Open:** D4.
+
+### Phase 2.4 — Silver: the abandoned Pokémon
+
+- **Objective:** the heart of Silver's arc: the Pokémon he threw away proves
+  him wrong.
+- **Functional requirements:** dialogue for accepting, declining, bringing it
+  along, using it against him, knocking out one of his Pokémon, evolving it
+  when possible, beating his ace with it, and his final acknowledgement.
+  It is the original gifted Pokémon that counts, in any evolved form.
+- **Quest (provisional):** offered → (declined → offered again) → owned →
+  brought → fought → knocked out one → beat the ace → acknowledged. Steps can
+  be skipped; the best one reached decides the dialogue. The last step stays
+  possible at the repeatable Indigo Plateau battle and in 2.12.
+
+  | Candidate | For | Against |
+  |---|---|---|
+  | Teddiursa | Looks harmless, evolves into a strong Ursaring, one simple step | Already wild in Dark Cave |
+  | Smeargle | The most "useless" to Silver | Does not evolve; Sketch makes balance unpredictable |
+  | Larvitar | The greatest potential | Hardly "weak"; Tyranitar can dominate; evolves late |
+  | Tyrogue | Rejected for its stats, which decide how it evolves | Kiyo already gives one; three results to write for |
+  | Togepi | A baby that needs friendship, the theme of the story | The story already gives a Togepi Egg; weak against his ace |
+
+  Recommendation: **Teddiursa** (D6).
+- **Technical requirements:** G2 and G3, with the
+  [cases listed above](#recognizing-the-gifted-pokémon).
+- **Assets:** none required. Optional small sprite; Pokémon icons work as
+  overworld sprites, always in the red palette.
+- **Crystal Map Studio:** placement only.
+- **Dependencies:** 2.1 and 2.3.
+- **Acceptance:** another Pokémon of the species never triggers the dialogue;
+  the original does after evolution, a nickname given at the gift (if the
+  design allows one), the PC, the Day-Care and a save; no state is a dead end.
+- **QA:** the matrix of species, evolved forms, trainer ID and name, party
+  and PC; every way of knocking out; full party; declining twice.
+- **Saves:** the offer needs a second place for saves past the first one, in
+  Kanto. No new saved structure.
+- **Open:** D5, D6, D7.
+
+### Phase 2.5 — Blue and Red: expanded lore
+
+- **Objective:** make Kanto remember what happened three years ago.
+- **Functional requirements:** Blue in more places, before and after his
+  battle; people who tell what Red did, each from their own view. Red never
+  speaks, and his battle and Mt. Silver do not change.
+- **Encounters (provisional):** Blue at Cinnabar (existing), Pallet Town,
+  Viridian Gym and once with the player during 2.7. Red in the words of his
+  mother, Prof. Oak, Gym Leaders, former Rockets and Blue. The account at
+  Celadon and Saffron leads into Team Rocket's story.
+- **Technical requirements:** text and flags only. Blue's move from Cinnabar
+  to his gym must keep working; scenes never hide him while his badge is
+  still needed.
+- **Assets:** existing sprites. Outdoor sprite lists may need one place.
+- **Crystal Map Studio:** character placement, outdoor lists.
+- **Dependencies:** 2.0. Independent of Silver's phases.
+- **Acceptance:** the Earth Badge can always be won; Red's scene is identical.
+- **QA:** Blue's states before and after Cinnabar, his battle, and 16 badges.
+- **Saves:** works at any point of Kanto, with lines for saves that have
+  already beaten Blue or Red.
+- **Open:** none.
+
+### Phase 2.6 — Green: the mysterious trainer
+
+- **Objective:** a third view of Kanto's past, and the player's way into the
+  Rocket story.
+- **Functional requirements:** first meeting, a second meeting and a battle;
+  independent, playful, experienced; clearly after something. Not a
+  love interest or a helper who solves things.
+- **Encounters (provisional):** seen leaving a place that has just been
+  searched; tests the player in battle; shares the first clue. Returns in 2.7
+  to 2.11 as rival investigator and occasional ally (dialogue and events; the
+  engine has no double battles).
+- **Technical requirements:** one trainer class with name, picture, palette,
+  DVs, AI, music and party; one overworld sprite. Reference team with
+  Generation II moves and no Mega Evolution. Growing versions follow the
+  curve; the last one sits near the Elite Four rematch.
+- **Assets:** walking sprite (16×96), battle picture (56×56, two colors
+  besides black and white). Drawn for this project, not copied from Let's Go.
+- **Crystal Map Studio:** character and trainer picture; X2.
+- **Dependencies:** 2.1 for the asset route, 2.5 for the shared past.
+- **Acceptance:** recognizable at game size in every direction; battle
+  picture and palette correct; losing to her does not block anything.
+- **QA:** sprite on every map group where she appears; battle won and lost.
+- **Saves:** the first meeting is available from any Kanto save.
+- **Open:** D8.
+
+### Phase 2.7 — Team Rocket I: the investigation
+
+- **Objective:** a reason to explore Kanto beyond its badges.
+- **Functional requirements:** missing scientists, stolen equipment,
+  suspicious people in several towns, and clues that connect.
+- **Starting point in the game:** the executive disbands Team Rocket at the
+  Radio Tower and says Giovanni is on "solo training"; a grunt steals the
+  Machine Part; people in Celadon and Saffron remember the old hideout and
+  Silph Co. The new story continues these and contradicts none.
+- **Quest (provisional):** first clue from Green → three investigations in any
+  order (power, people, equipment) → they point to a hidden laboratory (2.8).
+  Candidates: Power Plant, Silph Co., Cinnabar, Lavender. Grunts, scientists
+  and one executive as battles.
+- **Technical requirements:** one flag per clue and a count by checks, so
+  order does not matter. Opens after the Elite Four and the Machine Part.
+  Someone repeats what is known and what to do next.
+- **Assets:** existing Rocket and scientist sprites; one or two small interiors.
+- **Crystal Map Studio:** maps, events; X3.
+- **Dependencies:** 2.6.
+- **Acceptance:** all six orders work; the player can always find the next
+  step; badges and the Machine Part quest are not affected.
+- **QA:** each order, each clue left halfway, and the S.S. Aqua and Magnet
+  Train routes.
+- **Saves:** starts in any save past the Machine Part, also with 16 badges.
+- **Open:** D10.
+
+### Phase 2.8 — Team Rocket II: laboratories and headquarters
+
+- **Objective:** find what Team Rocket is rebuilding, and for whom.
+- **Functional requirements:** a secret laboratory and an underground
+  headquarters, with exploration, environmental storytelling, optional rooms
+  and stronger Rocket trainers.
+- **Quest (provisional):** laboratory → rescued scientist and Mewtwo's
+  research → headquarters → last executive → Giovanni is back (2.9).
+- **Technical requirements:** about 4 to 8 maps, which needs G1. Every puzzle
+  can be reset by leaving. A way out from every room.
+- **Assets:** one laboratory tileset and one headquarters tileset, as copies
+  of existing ones where possible; machines, tanks, documents; optional
+  animated tiles; a scientist or executive variant if needed.
+- **Crystal Map Studio:** maps, tilesets, collisions, warps, animated tiles;
+  X3, X4.
+- **Dependencies:** 2.7, G1.
+- **Acceptance:** every warp works in both directions; a reachability check
+  like the one in `tools/kanto_caves` passes; no soft lock.
+- **QA:** the reachability check, battles, blackout, Dig and Escape Rope
+  inside, saving in each map.
+- **Saves:** saving inside a new map and loading it with the next release must
+  work, so new map numbers are final once released.
+- **Open:** D10.
+
+### Phase 2.9 — Giovanni: the Rocket legacy
+
+- **Objective:** the main antagonist of Kanto, and the end of Silver's
+  conflict with his father.
+- **Functional requirements:** at least two encounters; his motives after his
+  defeat; what he did to create Mewtwo; a hard battle; the confrontation with
+  Silver, in which **Silver chooses responsibility by himself**.
+- **Encounters (provisional):** a voice or a figure in 2.8; the meeting at the
+  headquarters with Silver, and the battle; a last scene after New Island in
+  which he accepts, or refuses, what he lost.
+- **Technical requirements:** a trainer class and overworld sprite (there are
+  none in Crystal). Ground-based team of six at Generation II rules. That he
+  is Silver's father is not said in Crystal; his lines and Silver's reveal it.
+  Silver's lines depend on his path and on the abandoned Pokémon.
+- **Assets:** walking sprite, battle picture; his office.
+- **Crystal Map Studio:** character, picture, office; X2, X5.
+- **Dependencies:** 2.3, 2.8. Uses 2.4 if done, and works without it.
+- **Acceptance:** the scene makes sense with every history of Silver,
+  including unknown; a loss can be retried; the story is clear without
+  optional documents.
+- **QA:** scene matrix of Silver's results and the gifted Pokémon's states;
+  battle won and lost.
+- **Saves:** if Silver's Mt. Moon battle has not happened, Silver's scene
+  waits or has its own version.
+- **Open:** D11.
+
+### Phase 2.10 — New Island I: the island
+
+- **Objective:** a place worth the journey, which tells Mewtwo's origin.
+- **Functional requirements:** the sea around it, the island, the fortress,
+  the laboratory and the arena. Mewtwo's independence from Giovanni.
+- **Quest (provisional):** invitation or coordinates from 2.9 → crossing →
+  fortress and laboratory with its records → the arena stays closed until
+  2.11. In a release without 2.11, the ending of this phase must be complete.
+- **Continuity:** the Cinnabar journal (Mew's quest) already tells that Mew
+  gave birth to Mewtwo. New Island adds to it. Mew's quest needs Mewtwo to be
+  caught in Cerulean Cave and must keep working.
+- **Technical requirements:** about 5 to 8 maps, G1. The crossing must be
+  repeatable. If it has its own landmark, append it after the S.S. Aqua and
+  adapt the Pokégear (G5); otherwise reuse one. A Fly point is not planned.
+- **Assets:** fortress and laboratory tilesets, sea and storm, cloning tanks;
+  optional animated tiles.
+- **Crystal Map Studio:** maps, tilesets, connections; X3, X4, X6, X7.
+- **Dependencies:** 2.9.
+- **Acceptance:** the island can be entered and left at any time; saving there
+  is safe; the map and radio of the Pokégear work.
+- **QA:** reachability, Fly, Dig, Escape Rope and Teleport, Surf at the edges,
+  day and night, caught location of a Pokémon caught there.
+- **Saves:** new landmark and map numbers are final once released.
+- **Open:** D12.
+
+### Phase 2.11 — New Island II: clones and Mewtwo
+
+- **Objective:** the climax: Mewtwo decides what it is, apart from Giovanni.
+- **Functional requirements:** Armored Mewtwo and clone Pokémon with their
+  own looks, only in this event; battles against clone teams led by Mewtwo; a
+  hard last encounter and a chance to capture it; parts for Silver, Green,
+  Giovanni and Team Rocket.
+- **Quest (provisional):** clone battles → Armored Mewtwo, which cannot be
+  caught → the armor breaks → the final encounter, catchable → epilogue.
+- **Mewtwo already in the game:** Cerulean Cave has one at level 70, and many
+  saves have caught it. The options are in D12. In every one, the cave's
+  Mewtwo is **not removed** and Mew's quest is kept.
+- **Technical requirements:** G4, or palettes only. Clone teams are trainer
+  battles, so the clones cannot be caught. A battle against a Pokémon that
+  cannot be caught needs its own rule for Poké Balls. The final encounter
+  uses the fork's rule: it leaves only when caught, after a knockout or
+  fleeing it can be tried again.
+- **Assets:** Armored Mewtwo front; clone fronts or palettes (start with the
+  three Kanto starters' final forms and up to three more); a Mewtwo overworld
+  sprite, for which [a candidate exists](../artwork/mewtwo/v1/mewtwo.png).
+- **Crystal Map Studio:** Pokémon looks, palettes and animations; X1, X5.
+- **Dependencies:** 2.1 (test of G4), 2.10.
+- **Acceptance:** normal Mewtwo and the normal species look the same
+  everywhere else; no variant stays after any end of the battle; Mewtwo can
+  always be tried again.
+- **QA:** every end of the battle (caught, knocked out, fled, lost); pictures
+  after Transform, Substitute and switching; Pokédex; type tags; Mew's quest
+  before and after.
+- **Saves:** tested with Mewtwo caught, not caught, and Mew caught.
+- **Open:** D9, D12.
+
+### Phase 2.12 — Silver: endgame rematch
+
+- **Objective:** the last battle between equals, and the end of his arc.
+- **Functional requirements:** an advanced, repeatable battle after 16 badges;
+  respect and friendship; acknowledgement of the abandoned Pokémon if it is
+  still pending.
+- **Encounters (provisional):** at the Indigo Plateau, or another place he
+  chooses. Aces about 75 to 78, between the Elite Four rematch and Red.
+- **Technical requirements:** the badge check of Phase 1.8.3; full team with
+  items, Crobat, and the starter variant.
+- **Assets:** optional new battle picture for an older Silver.
+- **Crystal Map Studio:** only for that picture.
+- **Dependencies:** 2.4, 2.9.
+- **Acceptance:** 16 badges alone open the battle; dialogue follows the
+  storylines finished so far, and does not reveal those that are not.
+- **QA:** 15 and 16 badges; the three starters; the matrix of storylines.
+- **Saves:** available at once in saves with 16 badges.
+- **Open:** D4.
+
+### Phase 2.13 — Integration and release
+
+- **Objective:** one story from Cherrygrove to New Island, ready to release.
+- **Functional requirements:** no new content. Consistent dialogue, credits
+  for artwork, and a player guide without spoilers in the README.
+- **Encounters and quests:** all, in the recommended order and in the most
+  different one that the game allows.
+- **Technical requirements:** new measurement of all capacities; new curve in
+  BALANCE.md; trial assets removed. Released flags keep their numbers, even if
+  they are no longer used.
+- **Assets:** corrections only.
+- **Crystal Map Studio:** the project opens with no new problems.
+- **Dependencies:** all phases included in the release.
+- **Acceptance:** a complete playthrough and an upgraded save finish every
+  quest; all 251 Pokémon can still be obtained.
+- **QA:** full and slow suites; saves of every earlier release; IPS patch
+  checked.
+- **Saves:** the final class is stated in the release notes.
+- **Open:** D2.
+
+
+## Open design decisions
+
+| ID | Question | Recommendation | Needed before |
+|---|---|---|---|
+| D1 | Which other movie-inspired expansions were planned? No record was found | The owner gives the list; each gets its own row later | The end of 2.0 |
+| D2 | One 2.0.0 release at the end, or a release for each storyline? | Several, since every phase is complete by itself. Version numbers decided then | 2.2 release |
+| D3 | After losing to Silver: blackout and retry, or go on? | Keep today's behavior: go on only at Cherrygrove | 2.2 |
+| D4 | How far do Silver's teams adapt? | Items, moves or one member, in Kanto and the endgame only. Never weaker as a punishment or much stronger after player wins | 2.2 |
+| D5 | How is the gifted Pokémon recognized, and may it count as traded? | Trainer ID and name (option A) | 2.1 |
+| D6 | Which species? | Teddiursa | 2.4 |
+| D7 | When is it offered, and again for later saves? | Between Azalea and Goldenrod; again in Kanto | 2.4 |
+| D8 | Green's name in the game, her look, and what she knows about Red and Blue | "GREEN"; the player learns it late | 2.6 |
+| D9 | Clones: new pictures or palettes? Can the player own one? | New picture for Armored Mewtwo, palettes and markings for the clones, none to own | 2.11, tested in 2.1 |
+| D10 | Where are the laboratory and headquarters, and do they need badges? | No badge needed beyond the Machine Part; places chosen with the 2.0 story bible | 2.7 |
+| D11 | What happens to Giovanni? | He leaves without a redemption; Silver does not forgive him yet | 2.9 |
+| D12 | Is New Island's Mewtwo the one in Cerulean Cave, or another? | If it was not caught, the same one. If it was, the island offers a second encounter, once. To be settled with Mew's quest in mind | 2.10 |
+
+
+## Technical risks
+
+| ID | Risk | Effect | Response |
+|---|---|---|---|
+| R1 | Only 6 map headers fit in bank `$25` | Rocket and New Island maps do not build | G1 in 2.1, before map work |
+| R2 | Bank space is scattered, and picture banks are nearly full | Build fails late | Budgets in 2.0; own sections; check the map file at every phase |
+| R3 | Flags or bytes that look unused are set in some saves | Quests start in a wrong state | Check in saves of every release since 1.8.0 |
+| R4 | A new landmark in the middle of the list | Pokémon already caught show a wrong place | Append only |
+| R5 | Maps or flags renumbered after a release | A save made there breaks | Final once released |
+| R6 | The gifted Pokémon is mistaken for another, or lost | Silver's story breaks | Name and ID, neutral dialogue, no dead end |
+| R7 | A visual variant leaks into normal battles | Wrong pictures or colors | Clear at every end of battle; tests |
+| R8 | Many histories multiply dialogue and tests | Contradictions, late bugs | Few states per quest; "unknown" is neutral; test matrix |
+| R9 | More trainers give more experience | The curve of 1.8.4 and 1.9.3 shifts | Compute the model again in each battle phase |
+| R10 | New scenes on required paths | Progression locks | Optional scenes never block; end-to-end play |
+| R11 | Sprite limits, outdoors and indoors | Characters drawn wrong | Crystal Map Studio's lists outdoors, count indoors |
+| R12 | A second Mewtwo conflicts with Mew's quest or existing saves | A quest closes or a legendary is lost | D12 before 2.10; tests with each state |
+| R13 | The scope is large | Unfinished story | Phases complete by themselves; stop after any one |

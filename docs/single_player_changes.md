@@ -33,6 +33,37 @@ keeping the original Generation II feel.
 | 1.9.2 | Party EXP option (OFF/25/50/60/100%) and redesigned Exp. Share (100% to its holder) | Done |
 | 1.9.3 | Progression with the party share analyzed and regression tested; Party EXP default 25% ([BALANCE.md](BALANCE.md)) | Done |
 | 1.10.1 | Type tags in the battle HUD, with an option (FOE, BOTH, OFF) | Done |
+| 1.10.2 | Types on the Pokédex page of caught Pokémon | Done |
+
+### Planned: ROM 2.0 — Narrative expansion
+
+Planned, not started. Each phase needs the project owner's approval. The
+backlog, technical findings, asset workflow, open decisions and risks are in
+[NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md). Numbers from 2.1 on are
+provisional; no earlier phase number changes.
+
+| Phase | Scope | Status |
+|---|---|---|
+| 2.0 | Narrative infrastructure audit (no gameplay change) | Planned, next |
+| 2.1 | Targeted infrastructure and asset pilot, only for gaps found in 2.0 | Planned |
+| 2.2 | Silver: existing battles rebalanced, results remembered | Planned |
+| 2.3 | Silver: new encounters in Johto and early Kanto | Planned |
+| 2.4 | Silver: the abandoned Pokémon | Planned |
+| 2.5 | Blue and Red: expanded lore | Planned |
+| 2.6 | Green: the mysterious trainer | Planned |
+| 2.7 | Team Rocket I: the investigation | Planned |
+| 2.8 | Team Rocket II: laboratories and headquarters | Planned |
+| 2.9 | Giovanni, and his confrontation with Silver | Planned |
+| 2.10 | New Island I: the island and Mewtwo's origin | Planned |
+| 2.11 | New Island II: clones, Armored Mewtwo and the final encounter | Planned |
+| 2.12 | Silver: endgame rematch after 16 badges | Planned |
+| 2.13 | Integration, balance and release | Planned |
+| — | Other movie-inspired expansions | Reserved: no earlier record found, list needed from the project owner |
+
+Work deferred from earlier phases stays deferred: the save shutoff fix
+(1.5.1), Battle Tower Spikes (1.5.3) and the visual fixes of 1.5.6. The
+`RIVAL2` DVs (1.5.5) are decided in Phase 2.2, and the prepared Mewtwo
+overworld sprite is a candidate for Phase 2.11.
 
 
 ## Phase 1 — Obtainable species
@@ -854,6 +885,29 @@ tested. The move menu option for copying an enemy move (Generation I's
 Mimic) is never opened by the game; Mimic copies the last move directly.
 
 **Save compatibility: fully backward compatible — validated.**
+
+
+## Phase 1.10.2 — Types in the Pokédex
+
+The entry page shows the types of a caught Pokémon above its name (row 1,
+columns 9–12), on both pages of the description and on the page shown after a
+capture. Pokémon that were only seen show none. The TYPE TAGS option does not
+apply here.
+
+- **Code:** `DisplayDexEntry` places the tag (`PlaceDexTypeTag`), and the
+  Pokédex color layout gives it tiles, palette 2 and attributes
+  (`LoadDexTypeTag`), in
+  [engine/battle/type_tags.asm](../engine/battle/type_tags.asm).
+- **Types** come from the base data, so they match the ones used in battle.
+- **Overworld sprites:** the tag's tiles in VRAM bank 1 hold walking frames,
+  which the game does not reload when the Pokédex closes, or after a Game
+  Corner prize shows its page. They are kept at
+  `$9600`–`$963f` (bank 1) while the page can be open, and put back.
+- **Printer:** the printed page does not include the types. Only the canceled
+  print was tested, since the emulator has no printer.
+
+**Save compatibility: fully backward compatible — validated.** Nothing new is
+saved.
 
 
 ## Known limitations

@@ -10,6 +10,7 @@ These pages are for documenting pieces of the [pokecrystal](https://github.com/p
 ## Fork changes
 
 - [single_player_changes.md](single_player_changes.md)
+- [NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md) (planned, not implemented)
 
 
 ## Map event scripts

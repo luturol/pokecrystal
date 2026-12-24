@@ -290,6 +290,7 @@ _CGB_Pokedex:
 	ld bc, 1 palettes
 	ld a, BANK(wOBPals1)
 	call FarCopyWRAM
+	farcall LoadDexTypeTag
 	call ApplyAttrmap
 	call ApplyPals
 	ld a, TRUE

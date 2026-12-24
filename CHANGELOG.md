@@ -16,6 +16,9 @@ saves from 1.9.0 load, save and reload intact).
   Conversion2. TYPE TAGS in the Option menu picks FOE (default), BOTH or OFF.
   See
   [docs/single_player_changes.md](docs/single_player_changes.md#phase-1101--type-tags-in-battle).
+- **Types in the Pokédex** (Phase 1.10.2): the entry page of every caught
+  Pokémon shows its types, with the same tags. See
+  [docs/single_player_changes.md](docs/single_player_changes.md#phase-1102--types-in-the-pokédex).
 
 ### Changed
 
@@ -29,6 +32,9 @@ saves from 1.9.0 load, save and reload intact).
 
 - `t_type_tags1`–`4` check the tags pixel by pixel, and the video memory
   behind them in every frame, in wild and trainer battles, and the option.
+- `t_dex_types1`–`5` check the types of all 251 Pokémon in the Pokédex, the
+  AREA and PRNT screens, the page shown after a capture, and that overworld
+  sprites survive closing the Pokédex.
 
 ## 1.9.0
 

@@ -48,6 +48,21 @@ EnemyTypeTag:
 PlayerTypeTag:
 	type_tag 10, 8, PLAYER_TYPE_TAG_TILE, PAL_BATTLE_BG_PLAYER_TYPE, PAL_BATTLE_BG_PLAYER_HP, wBattleMonType
 
+DEF DEX_TYPE_TAG_PALETTE EQU 2 ; not used by SCGB_POKEDEX
+DEF DEX_TYPE_TAG_TYPES   EQU $ff ; in TYPETAG_TYPES_BANK: the base types of wCurPartySpecies
+
+DexTypeTag:
+; Phase 1.10.2: on the Pokedex entry page.
+	dwcoord 9, 1
+	dw 1 * TILEMAP_WIDTH + 9
+	db ENEMY_TYPE_TAG_TILE
+	db DEX_TYPE_TAG_PALETTE | BG_BANK1
+	db 0
+	dw 0
+	db DEX_TYPE_TAG_TYPES
+	dw vTiles4 tile (ENEMY_TYPE_TAG_TILE - $80)
+	dw wBGPals1 palette DEX_TYPE_TAG_PALETTE
+
 DrawEnemyTypeTag::
 	ld a, [wTypeTagsOption]
 	cp TYPE_TAGS_OFF
@@ -95,7 +110,15 @@ HidePlayerTypeTag::
 HideTypeTag:
 	push de
 	call CheckInBattle
-	jr z, .done
+	jr z, HideTypeTagCells.done
+	jr HideTypeTagCells
+
+HideDexTypeTag::
+; Before the Pokedex leaves the entry page.
+	push bc
+	push de
+	ld bc, DexTypeTag
+HideTypeTagCells:
 	call GetTypeTagCoordAndTile
 	ld e, a
 	ld d, TYPE_TAG_WIDTH
@@ -142,7 +165,7 @@ LoadTypeTagPalettes::
 	ld bc, EnemyTypeTag
 	call LoadTypeTagPalette
 	ld bc, PlayerTypeTag
-	jr LoadTypeTagPalette
+	jp LoadTypeTagPalette
 
 RestoreTypeTags::
 ; For the battle color layout, which rewrites wAttrmap. The grayscale layout
@@ -157,6 +180,114 @@ RestoreTypeTags::
 	cp [hl]
 	call z, LoadTypeTagGFX
 	jp ApplyTypeTagCells
+
+PlaceDexTypeTag::
+; Put the tag of wTempSpecies on the Pokedex entry page. It stays black until
+; LoadDexTypeTag gives it its tiles and colors. Preserves bc and de.
+	push bc
+	push de
+	ld a, [wTempSpecies]
+	call GetBaseTypes
+	ld bc, DexTypeTag
+	call GetTypeTagCoordAndTile
+rept TYPE_TAG_WIDTH - 1
+	ld [hli], a
+	inc a
+endr
+	ld b, a
+	ld a, d
+	cp e
+	jr z, .done
+	ld [hl], b
+.done
+	pop de
+	pop bc
+	ret
+
+SaveDexTypeTagTiles::
+; The tiles of the Pokedex tag hold overworld sprites, which are not reloaded
+; when the Pokedex is closed. Keep them past the end of the tileset meanwhile.
+	ld de, vTiles4 tile (ENEMY_TYPE_TAG_TILE - $80)
+	ld hl, vTiles5 tile $60
+	jr CopyDexTypeTagTiles
+
+RestoreDexTypeTagTiles::
+	ld de, vTiles5 tile $60
+	ld hl, vTiles4 tile (ENEMY_TYPE_TAG_TILE - $80)
+CopyDexTypeTagTiles:
+	ld c, TYPE_TAG_WIDTH tiles
+.loop
+	di
+.wait
+	ldh a, [rSTAT]
+	and STAT_BUSY
+	jr nz, .wait
+	ld a, BANK(vTiles4)
+	ldh [rVBK], a
+	ld a, [de]
+	ld [hli], a
+	xor a ; BANK(vTiles1)
+	ldh [rVBK], a
+	ei
+	inc de
+	dec c
+	jr nz, .loop
+	ret
+
+LoadDexTypeTag::
+; For the Pokedex layout: if the entry page has a tag, load its tiles and
+; palette, and set its attributes in wAttrmap.
+	ld bc, DexTypeTag
+	call GetTypeTagCoordAndTile
+	cp [hl]
+	ret nz
+	call LoadTypeTagGFX
+	call GetTypeTagTypes
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rWBK], a
+	ld hl, wBGPals1 palette DEX_TYPE_TAG_PALETTE
+	xor a ; black, like the page
+	ld [hli], a
+	ld [hli], a
+	ld a, d
+	call LoadTypeTagPalette.load_type
+	ld a, e
+	call LoadTypeTagPalette.load_type
+	xor a
+	ld [hli], a
+	ld [hl], a
+	pop af
+	ldh [rWBK], a
+	hlcoord 9, 1, wAttrmap
+	ld a, DEX_TYPE_TAG_PALETTE | BG_BANK1
+	ld [hli], a
+	ld [hli], a
+	ld [hli], a
+	ld b, a
+	ld a, d
+	cp e
+	ret z
+	ld [hl], b
+	ret
+
+GetBaseTypes:
+; Return the base types of species a in d and e, as indexes of the tag data.
+	dec a
+	ld hl, BaseData + BASE_TYPES
+	ld bc, BASE_DATA_SIZE
+	call AddNTimes
+	ld a, BANK(BaseData)
+	call GetFarByte
+	call GetTypeTagTypes.index
+	ld d, a
+	inc hl
+	ld a, BANK(BaseData)
+	call GetFarByte
+	call GetTypeTagTypes.index
+	ld e, a
+	ret
 
 CheckInBattle:
 ; Return z if not in battle.
@@ -196,6 +327,8 @@ GetTypeTagTypes:
 ; Return the types of the tag at bc in d and e, as indexes of the tag data.
 	ld l, TYPETAG_TYPES_BANK
 	call GetTypeTagByte
+	cp DEX_TYPE_TAG_TYPES
+	jr z, .dex
 	ld d, a
 	ld l, TYPETAG_TYPES
 	call GetTypeTagWord
@@ -209,6 +342,13 @@ GetTypeTagTypes:
 	call GetFarWRAMByte
 	call .index
 	ld e, a
+	ret
+
+.dex
+	push bc
+	ld a, [wCurPartySpecies]
+	call GetBaseTypes
+	pop bc
 	ret
 
 .index

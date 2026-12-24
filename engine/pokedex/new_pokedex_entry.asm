@@ -15,6 +15,7 @@ NewPokedexEntry:
 	ldh [hSCX], a
 	xor a
 	ld [wPokedexStatus], a
+	farcall SaveDexTypeTagTiles
 	farcall _NewPokedexEntry
 	call WaitPressAorB_BlinkCursor
 	ld a, 1 ; page 2
@@ -28,7 +29,9 @@ NewPokedexEntry:
 	ldh a, [hSCX]
 	add -POKEDEX_SCX
 	ldh [hSCX], a
+	farcall HideDexTypeTag
 	call .ReturnFromDexRegistration
+	farcall RestoreDexTypeTagTiles
 	pop af
 	ldh [hMapAnims], a
 	ret

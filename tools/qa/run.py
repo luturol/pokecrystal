@@ -69,6 +69,8 @@ SUITES = {
     't_saves':          ('t_saves.py', [], 'Saves: baseline upgrade, corruption, power cut'),
     't_compat_shiny':   ('t_compat_shiny.py', [], 'Saves: DVs, Eggs and roamers after an upgrade'),
 }
+for i in range(1, 6):
+    SUITES[f't_dex_types{i}'] = ('t_dex_types.py', [str(i)], 'Phase 1.10.2 types in the Pokedex: ' + ('other screens' if i == 5 else f'Pokemon, part {i} of 4'))
 # Slow suites run only with --slow or when named with --only.
 SLOW = {'t_balance'}
 SUITES['t_balance'] = ('t_balance.py', ['', '1'], 'Phase 1.8.4 gameplay balance: real battles with legitimate teams (slow)')

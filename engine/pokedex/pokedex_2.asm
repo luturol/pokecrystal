@@ -106,6 +106,10 @@ DisplayDexEntry:
 	pop hl
 	pop bc
 	ret z
+; Show the types (Phase 1.10.2)
+	push hl
+	farcall PlaceDexTypeTag
+	pop hl
 ; Get the height of the Pokemon.
 	ld a, [wCurPartySpecies]
 	ld [wCurSpecies], a

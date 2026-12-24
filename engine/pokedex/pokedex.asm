@@ -40,6 +40,7 @@ Pokedex:
 
 	xor a
 	ldh [hMapAnims], a
+	farcall SaveDexTypeTagTiles
 	call InitPokedex
 	call DelayFrame
 
@@ -57,6 +58,7 @@ Pokedex:
 	call PlaySFX
 	call WaitSFX
 	call ClearSprites
+	farcall RestoreDexTypeTagTiles
 	ld a, [wCurDexMode]
 	ld [wLastDexMode], a
 
@@ -371,6 +373,7 @@ Pokedex_UpdateDexEntryScreen:
 	jp hl
 
 .return_to_prev_screen
+	farcall HideDexTypeTag
 	ld a, [wLastVolume]
 	and a
 	jr z, .max_volume
