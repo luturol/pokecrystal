@@ -497,6 +497,39 @@ and after are in [JOHTO_TRAINERS.md](JOHTO_TRAINERS.md).
   rematches.
 
 
+### Phase 1.11.5: Ilex Forest to Goldenrod City
+
+| Measure (explorer at 50%) | 1.10.0 | Now | Target |
+|---|---:|---:|---:|
+| Battles won against Whitney | 24 of 24 | 109 of 144 (76%, three runs) | 50–75% |
+| The same with Party EXP at 25% | 6 of 6 | 11 of 36 | at least 1 in 3 |
+| The same with Party EXP at 100% | 6 of 6 | 36 of 36 | easier |
+| Whitney against one Pokémon alone | 7 of 14 | 0 of 14 | at most 1 in 10 |
+| HP left when Whitney is beaten | 82% | 45–48%, about two fainted | — |
+| Turns against Whitney | 7 | 22 | — |
+| Ordinary battles won | 100% | 100% | 90–97% |
+| Median HP lost to an ordinary trainer | 0% | 10% | 10–25% |
+
+- **Whitney** uses sleep (Clefairy) and paralysis (Dunsparce) first, then
+  strong attackers, a Snorlax that raises its stats with Curse and sleeps to
+  recover, and Miltank with Rollout, Attract and Milk Drink. Meganium at level
+  36, above the party's average, is the only Pokémon that beat her alone in a
+  longer run (5 of 8).
+- **The team matters.** The Cyndaquil and Chikorita teams win most battles; the
+  Totodile team, with Growlithe and Nidorino caught late and still at levels
+  26–28, won 5 of 16.
+- **The player is stronger from here on.** The region gives 3.3 times the
+  experience it gave. Whitney is met at level 33 instead of 24, and Morty at
+  35 instead of 28. The gap closes by itself, since higher levels need more
+  experience: 4 levels at Chuck and 2 at the first Elite Four. The next
+  regions start from these levels.
+- Ordinary trainers wear the party down but never won. With five Pokémon, one
+  trainer is a small share of the party's HP.
+- **Pokégear rematches:** the first one of Todd, Gina, Arnie, Irwin, Jack,
+  Beverly, Liz and Alan is now below their first battle. Phase 1.11.12 rebuilds
+  them.
+
+
 ## Save compatibility
 
 **Fully backward compatible — validated.** Only trainer party data changed; no

@@ -27,7 +27,8 @@ check('docs/JOHTO_TRAINERS.md is up to date',open(f'{ROOT}/docs/JOHTO_TRAINERS.m
 
 # leader: (map, x, y in front, badge flag bit, event), gym trainer: (class, id, map, x, y, facing, event)
 GAME={'1.11.3':(('VIOLET_GYM',5,2,0,'EVENT_BEAT_FALKNER'),('BIRD_KEEPER','ROD','VIOLET_GYM',6,6,'right','EVENT_BEAT_BIRD_KEEPER_ROD')),
- '1.11.4':(('AZALEA_GYM',5,8,1,'EVENT_BEAT_BUGSY'),('BUG_CATCHER','AL','AZALEA_GYM',8,9,'up','EVENT_BEAT_BUG_CATCHER_AL'))}
+ '1.11.4':(('AZALEA_GYM',5,8,1,'EVENT_BEAT_BUGSY'),('BUG_CATCHER','AL','AZALEA_GYM',8,9,'up','EVENT_BEAT_BUG_CATCHER_AL')),
+ '1.11.5':(('GOLDENROD_GYM',8,4,2,'EVENT_BEAT_WHITNEY'),('LASS','CARRIE','GOLDENROD_GYM',10,13,'left','EVENT_BEAT_LASS_CARRIE'))}
 def meet(mapc,x,y,face,ev,strong_):
   p=base(hour=12); set_team(p,[('PIDGEY',90 if strong_ else 3)]); m=p.memory
   if strong_:
@@ -48,6 +49,15 @@ def meet(mapc,x,y,face,ev,strong_):
 for p_,(l,g) in GAME.items():
   ld=G.REGIONS[p_][2]; want=[(a,b) for a,b,_,_ in new[G.key(ld)][1]]
   p,seen=meet(l[0],l[1],l[2],'up',l[4],True)
+  if ld[0]=='WHITNEY':   # she cries: walk away until Bridget speaks, then talk to her again
+    cried=not r(p,'wJohtoBadges')>>l[3]&1
+    press(p,'down',hold=16,wait=20)
+    for _ in range(30): press(p,'a',wait=30)
+    for _ in range(2): press(p,'up',hold=16,wait=30)
+    for _ in range(80):
+      if r(p,'wJohtoBadges')>>l[3]&1 and not r(p,'wScriptMode'): break
+      press(p,'a',wait=40)
+    check('WHITNEY: no badge while she cries',cried)
   check(f'{ld[0]}: the new party appears and a win gives the badge',seen==want and getevent(p,l[4]) and r(p,'wJohtoBadges')>>l[3]&1,f'{seen}')
   p,seen=meet(l[0],l[1],l[2],'up',l[4],False)
   check(f'{ld[0]}: a defeat gives no badge and leaves the leader to challenge again',seen==want and not getevent(p,l[4]) and not r(p,'wJohtoBadges')>>l[3]&1,f'{seen}')

@@ -59,3 +59,39 @@ Experience of these trainers together: 9,366 → 21,178.
 | Silver | Gastly 12<br>Zubat 14<br>Quilava 16 | Gastly 18: Hypnosis, Lick, Spite, Curse<br>Zubat 19: Leech Life, Bite, Supersonic<br>Magnemite 18: Thundershock, Sonicboom, Supersonic, Tackle<br>Quilava 21 @ Berry: Ember, Quick Attack, Smokescreen, Leer | 891 → 1,566 |
 | Silver | Gastly 12<br>Zubat 14<br>Croconaw 16 | Gastly 18: Hypnosis, Lick, Spite, Curse<br>Zubat 19: Leech Life, Bite, Supersonic<br>Magnemite 18: Thundershock, Sonicboom, Supersonic, Tackle<br>Croconaw 21 @ Berry: Water Gun, Bite, Scratch, Leer | 894 → 1,570 |
 | Bugsy | Metapod 14: Tackle, String Shot, Harden<br>Kakuna 14: Poison Sting, String Shot, Harden<br>Scyther 16: Quick Attack, Leer, Fury Cutter | Butterfree 17: Sleep Powder, Stun Spore, Confusion, Tackle<br>Beedrill 18: Fury Attack, Poison Sting, Fury Cutter, Focus Energy<br>Shuckle 18 @ Berry: Rollout, Wrap, Encore, Defense Curl<br>Scyther 20 @ Berry: Fury Cutter, Quick Attack, Headbutt, Leer | 1,069 → 2,302 |
+
+## Phase 1.11.5 — Ilex Forest to Goldenrod City
+
+Experience of these trainers together: 13,564 → 45,251.
+
+| Trainer | Before | After | Experience |
+|---|---|---|---:|
+| Bug Catcher Wayne | Ledyba 8<br>Paras 10 | Ledian 23: Tackle, Supersonic, Comet Punch<br>Parasect 24: Leech Life, Stun Spore, Scratch | 241 → 1,317 |
+| Camper Todd | Psyduck 14 | Geodude 23: Magnitude, Rock Throw, Tackle, Defense Curl<br>Psyduck 24: Confusion, Scratch, Disable, Headbutt | 240 → 834 |
+| Youngster Samuel | Rattata 7<br>Sandshrew 10<br>Spearow 8<br>Spearow 8 | Sandslash 22<br>Fearow 23<br>Raticate 24 | 481 → 2,161 |
+| Youngster Ian | Mankey 10<br>Diglett 12 | Mankey 24: Leer, Low Kick, Karate Chop, Fury Swipes<br>Dugtrio 26: Magnitude, Dig, Scratch, Growl | 364 → 1,231 |
+| Picnicker Gina | Hoppip 9<br>Hoppip 9<br>Bulbasaur 12 | Skiploom 23: Tackle, Stun Spore, Leech Seed, Synthesis<br>Ivysaur 25 @ Berry: Razor Leaf, Sleep Powder, Leech Seed, Tackle | 447 → 1,423 |
+| Pokefanm Brandon | Snubbull 13 @ Berry | Aipom 23: Tail Whip, Sand Attack, Baton Pass, Fury Swipes<br>Phanpy 24: Headbutt, Flail, Growl, Defense Curl<br>Granbull 25 @ Berry: Bite, Headbutt, Charm, Lick | 175 → 2,051 |
+| Camper Ivan | Diglett 10<br>Zubat 10<br>Diglett 14 | Diglett 22<br>Machop 23<br>Golbat 23 | 530 → 1,655 |
+| Camper Elliot | Sandshrew 13<br>Marill 15 | Sandslash 23<br>Azumarill 24 | 444 → 1,588 |
+| Picnicker Brooke | Pikachu 16: Thundershock, Growl, Quick Attack, Double Team | Clefairy 23: Sing, Doubleslap, Encore, Minimize<br>Pikachu 24 @ Berry: Thundershock, Thunder Wave, Quick Attack, Slam | 280 → 755 |
+| Picnicker Kim | Vulpix 15 | Gloom 23: Absorb, Sleep Powder, Poisonpowder<br>Vulpix 24: Ember, Confuse Ray, Quick Attack | 202 → 973 |
+| Bird Keeper Bryan | Pidgey 12<br>Pidgeotto 14 | Noctowl 23: Growl, Foresight, Peck, Hypnosis<br>Doduo 23: Growl, Pursuit, Fury Attack, Tri Attack<br>Pidgeotto 24: Gust, Quick Attack, Sand Attack, Mud Slap | 480 → 1,850 |
+| Firebreather Walt | Magmar 11<br>Magmar 13 | Koffing 23<br>Growlithe 23<br>Magby 25 | 858 → 1,634 |
+| Bug Catcher Arnie | Venonat 15 | Ariados 24: String Shot, Scary Face, Constrict, Night Shade<br>Venonat 25: Confusion, Supersonic, Poisonpowder, Leech Life | 240 → 1,088 |
+| Juggler Irwin | Voltorb 2<br>Voltorb 6<br>Voltorb 10<br>Voltorb 14 | Voltorb 23: Tackle, Screech, Sonicboom, Selfdestruct<br>Mr  Mime 24: Confusion, Substitute, Meditate, Doubleslap<br>Haunter 25: Night Shade, Hypnosis, Lick, Curse | 704 → 1,881 |
+| Schoolboy Jack | Oddish 12<br>Voltorb 15 | Gloom 25: Acid, Stun Spore, Poisonpowder, Absorb<br>Voltorb 26: Sonicboom, Tackle, Screech, Selfdestruct | 529 → 1,279 |
+| Pokefanf Beverly | Snubbull 14 @ Berry | Teddiursa 25: Leer, Lick, Fury Swipes, Faint Attack<br>Granbull 26 @ Berry: Bite, Headbutt, Charm, Lick | 189 → 1,654 |
+| Pokefanm William | Raichu 14 @ Berry | Raichu 27 @ Berry: Thunderbolt, Thunder Wave, Quick Attack, Slam | 366 → 705 |
+| Lass Krise | Oddish 12<br>Cubone 15 | Weepinbell 26: Acid, Sleep Powder, Stun Spore, Vine Whip<br>Cubone 27 @ Berry: Bonemerang, Headbutt, Leer, Growl | 478 → 1,342 |
+| Super Nerd Eric | Grimer 11<br>Grimer 11 | Grimer 26: Harden, Disable, Sludge, Minimize<br>Koffing 27: Sludge, Smokescreen, Selfdestruct, Tackle | 422 → 1,159 |
+| Super Nerd Teru | Magnemite 7<br>Voltorb 11<br>Magnemite 7<br>Magnemite 9 | Porygon 24: Psybeam, Tackle, Agility, Recover<br>Magnemite 25: Thundershock, Supersonic, Sonicboom, Thunder Wave<br>Elekid 26: Thunderpunch, Quick Attack, Swift, Light Screen | 678 → 1,731 |
+| Pokemaniac Issac | Lickitung 12: Lick, Supersonic, Cut | Nidorino 25: Tackle, Horn Attack, Double Kick, Poison Sting<br>Lickitung 27 @ Berry: Stomp, Lick, Supersonic, Cut | 325 → 1,364 |
+| Pokemaniac Donald | Slowpoke 10<br>Slowpoke 10 | Krabby 26: Leer, Vicegrip, Harden, Stomp<br>Slowpoke 28: Confusion, Water Gun, Headbutt, Curse | 422 → 1,234 |
+| Psychic T Mark | Abra 13: Teleport, Flash<br>Abra 13: Teleport, Flash<br>Kadabra 15: Teleport, Kinesis, Confusion | Drowzee 25: Hypnosis, Confusion, Headbutt, Disable<br>Girafarig 25: Growl, Confusion, Stomp, Agility<br>Kadabra 27: Confusion, Disable, Psybeam, Recover | 869 → 2,182 |
+| Schoolboy Alan | Tangela 16 | Natu 26: Night Shade, Peck, Leer<br>Tangela 28 @ Berry: Vine Whip, Poisonpowder, Sleep Powder, Constrict | 568 → 1,402 |
+| Lass Carrie | Snubbull 18: Scary Face, Charm, Bite, Lick | Eevee 26: Tail Whip, Sand Attack, Growl, Quick Attack<br>Granbull 28: Bite, Headbutt, Charm, Lick | 243 → 1,579 |
+| Lass Bridget | Jigglypuff 15<br>Jigglypuff 15<br>Jigglypuff 15 | Jigglypuff 27: Sing, Rollout, Defense Curl, Headbutt<br>Clefairy 29: Sing, Doubleslap, Encore, Ice Punch | 729 → 860 |
+| Beauty Victoria | Sentret 9<br>Sentret 13<br>Sentret 17 | Aipom 27: Headbutt, Sand Attack, Swift, Tail Whip<br>Furret 29 @ Berry: Quick Attack, Fury Swipes, Dig, Defense Curl | 473 → 1,263 |
+| Beauty Samantha | Meowth 16: Scratch, Growl, Bite, Pay Day<br>Meowth 16: Scratch, Growl, Bite, Slash | Stantler 28: Tackle, Leer, Hypnosis, Stomp<br>Persian 29 @ Berry: Bite, Headbutt, Pay Day, Growl | 470 → 1,909 |
+| Whitney | Clefairy 18: Doubleslap, Mimic, Encore, Metronome<br>Miltank 20: Rollout, Attract, Stomp, Milk Drink | Clefairy 26: Sing, Headbutt, Ice Punch, Encore<br>Dunsparce 27: Glare, Headbutt, Dig, Rage<br>Girafarig 27: Confusion, Stomp, Mud Slap, Agility<br>Tauros 28 @ Berry: Horn Attack, Headbutt, Scary Face, Pursuit<br>Snorlax 28 @ Mint Berry: Headbutt, Curse, Rest, Rollout<br>Miltank 30 @ Gold Berry: Rollout, Attract, Stomp, Milk Drink | 1,117 → 5,147 |

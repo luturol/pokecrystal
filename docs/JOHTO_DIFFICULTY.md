@@ -1,6 +1,6 @@
 # Johto difficulty overhaul — plan (series 1.11)
 
-**Status: phases 1.11.1 to 1.11.4 done. The trainers up to Azalea Town have
+**Status: phases 1.11.1 to 1.11.5 done. The trainers up to Goldenrod City have
 new teams.** It is the backlog
 of phases 1.11.1 to 1.11.14 of the
 [roadmap](single_player_changes.md#planned-111--johto-difficulty-overhaul).
@@ -240,8 +240,8 @@ Results: [capacity](#capacity-and-saves) and [trainer AI](#trainer-ai).
 
 ### Phases 1.11.3 to 1.11.10 — The regions
 
-Done: **1.11.3** (New Bark Town to Violet City) and **1.11.4** (Route 32 to
-Azalea Town). Teams in
+Done: **1.11.3** (New Bark Town to Violet City), **1.11.4** (Route 32 to
+Azalea Town) and **1.11.5** (Ilex Forest to Goldenrod City). Teams in
 [JOHTO_TRAINERS.md](JOHTO_TRAINERS.md), results in
 [BALANCE.md](BALANCE.md#series-111-results-by-region).
 
@@ -269,8 +269,8 @@ which writes JOHTO_TRAINERS.md and is read by the tests.
 
 ### Phase 1.11.12 — Pokégear rematches
 
-- **Scope:** better teams for each existing tier (Ralph's first
-  rematch is now weaker than his first battle), compared with four
+- **Scope:** better teams for each existing tier (in the
+  finished regions, many first rematches are now weaker than the first battle), compared with four
   badges, eight badges and the first League, and a new tier for 16 badges.
 - **Acceptance:** every tier can be reached, also in saves already at the last
   one; first encounters do not get harder.
