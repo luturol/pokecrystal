@@ -1,7 +1,7 @@
 # Johto difficulty overhaul — plan (series 1.11)
 
-**Status: phases 1.11.1 to 1.11.6 done. The trainers up to Ecruteak City have
-new teams.** It is the backlog
+**Status: phases 1.11.1 to 1.11.7 done. The trainers up to Olivine City and
+Cianwood City have new teams.** It is the backlog
 of phases 1.11.1 to 1.11.14 of the
 [roadmap](single_player_changes.md#planned-111--johto-difficulty-overhaul).
 The roadmap and its order by region are approved. The series comes
@@ -241,8 +241,8 @@ Results: [capacity](#capacity-and-saves) and [trainer AI](#trainer-ai).
 ### Phases 1.11.3 to 1.11.10 — The regions
 
 Done: **1.11.3** (New Bark Town to Violet City), **1.11.4** (Route 32 to
-Azalea Town), **1.11.5** (Ilex Forest to Goldenrod City) and **1.11.6** (Ecruteak
-City). Teams in
+Azalea Town), **1.11.5** (Ilex Forest to Goldenrod City), **1.11.6** (Ecruteak
+City) and **1.11.7** (Olivine City and Cianwood City). Teams in
 [JOHTO_TRAINERS.md](JOHTO_TRAINERS.md), results in
 [BALANCE.md](BALANCE.md#series-111-results-by-region).
 
@@ -279,7 +279,8 @@ which writes JOHTO_TRAINERS.md and is read by the tests.
 ### Phase 1.11.13 — Kanto and endgame revalidation
 
 - **Scope:** Silver at Mt. Moon and Indigo Plateau, with the `RIVAL2` DVs
-  deferred in 1.5.5; a check of the Kanto trainers and gyms, the Elite Four
+  deferred in 1.5.5; the Party EXP default from 25% to 50% (J10); a check of the
+  Kanto trainers and gyms, the Elite Four
   rematch and Red.
 - **Acceptance:** the finished Kanto phases change only where a test shows a
   problem.
@@ -308,7 +309,7 @@ target.
 
 ## Decisions
 
-Approved by the project owner on 2026-12-24.
+Approved by the project owner on 2026-12-24, and J10 during Phase 1.11.6.
 
 | ID | Subject | Decision |
 |---|---|---|
@@ -321,12 +322,7 @@ Approved by the project owner on 2026-12-24.
 | J7 | Release | 1.10 is released first, as the baseline |
 | J8 | Silver | His existing battles are rebalanced in the regions of 1.11; his story stays in 2.x |
 | J9 | Party data | Headroom for 2.x and possible expansions, without unnecessary engine complexity |
-
-Open:
-
-| ID | Question | Recommendation |
-|---|---|---|
-| J10 | Does the default of Party EXP go from 25% to 50%? Since Phase 1.11.6 the leaders are hard to beat at 25% ([numbers](BALANCE.md#phase-1116-ecruteak-city)) | Yes, together with the check of Kanto in 1.11.13. Values chosen in the menu stay |
+| J10 | Party EXP default | From 25% to 50%, the reference of this series, in Phase 1.11.13 with the check of Kanto. Values chosen in the menu stay |
 
 
 ## Risks

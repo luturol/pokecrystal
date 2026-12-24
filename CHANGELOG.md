@@ -11,6 +11,11 @@ saves from 1.10.0 load, save and reload intact).
 
 ### Changed
 
+- **Trainers of Olivine City, Cianwood City and the way between them** (Phase
+  1.11.7): 38 trainers with new teams, Eusine included. **Chuck** has six
+  Pokémon: Hitmonlee, Hitmonchan, Sudowoodo, Heracross, Machamp and Poliwrath
+  (level 46). **Jasmine** has six: Magneton, Forretress, Skarmory, Ampharos,
+  Scizor and Steelix (level 43).
 - **Trainers in Ecruteak City** (Phase 1.11.6): 12 trainers, the Kimono Girls
   included, with new teams. **Morty** has six Pokémon: Haunter, Misdreavus,
   Marowak, Hypno, Umbreon and Gengar (level 34). **Silver's** battle in the

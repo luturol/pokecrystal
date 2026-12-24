@@ -46,8 +46,8 @@ def power(m,sp):
   special=d['type'] in ('FIRE','WATER','GRASS','ELECTRIC','PSYCHIC_TYPE','ICE','DRAGON','DARK')
   return p*d['acc']/100*(1.5 if d['type'] in R_.BASE[sp]['types'] else 1)*STATS[sp][4 if special else 1]/100*(.5 if m in ('HYPER_BEAM',) else 1)
 def moves(sp,L):
-  """The best four attacks learned by level: strongest of each type first."""
-  known,s,top=set(),sp,L
+  """The best four attacks learned by level (and TAUGHT): strongest of each type first."""
+  known,s,top=set(TAUGHT.get(sp,())),sp,L
   while s:
     known|={m for l,m in R_.LEARN[s] if l<=top}; pre=R_.PRE.get(s)
     for e in R_.EVOS.get(pre,[]):   # an earlier form learns moves only until it evolves
@@ -61,6 +61,21 @@ def moves(sp,L):
   out=(out+[m for m in atk if m not in out])[:4]
   out+=sorted(m for m in known if m not in out)[:4-len(out)]
   return out
+# TMs the story gives, or that lie on the way, before Olivine City (one copy of
+# each) and the HMs, which every Pokemon that can learn them may know.
+STORY_TMS=['DIG','SHADOW_BALL','HEADBUTT','ROCK_SMASH','MUD_SLAP']; STORY_HMS=['SURF','STRENGTH','CUT']
+TAUGHT={}
+def teach(team):
+  """Give each story TM to the Pokemon of the team that gains the most from it."""
+  TAUGHT.clear(); types=sorted({b for _,b in EFF})
+  cover=lambda sp,L:sum(max([power(m,sp)*EFF.get((R_.MOVES[m]['type'],t),1) for m in moves(sp,L)] or [0]) for t in types)
+  for sp,_ in team: TAUGHT[sp]=[h for h in STORY_HMS if h in R_.BASE[sp]['tm']]
+  for tm in STORY_TMS:
+    gain=[]
+    for sp,L in team:
+      if tm not in R_.BASE[sp]['tm']: continue
+      old=cover(sp,L); TAUGHT[sp].append(tm); gain.append((cover(sp,L)-old,sp)); TAUGHT[sp].pop()
+    if gain and max(gain)[0]>0: TAUGHT[max(gain)[1]].append(tm)
 def set_team(p,team,item=0):
   m=p.memory; give_test_mon(p)
   for s,(sp,L,*x) in enumerate(team):

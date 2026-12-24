@@ -17,8 +17,8 @@ check('only the trainers of finished phases changed',diff<=keys and set(old)<=se
 check('trainers keep their names and numbers',all(new[k][0]==old[k][0] for k in old))
 bad={t:x for p in G.REGIONS for t in G.trainers(p) for x in [G.problems(t)] if x}
 check('every party follows the rules',not bad,f'{len(keys)} parties; {bad}')
-for p,(title,leg,ld,size,_) in G.REGIONS.items():
-  if ld: check(f'{p}: {ld[0]} has {size} Pokemon',len(new[G.key(ld)][1])==size)
+for p,(title,lds,_) in G.REGIONS.items():
+  for c,i,size in lds: check(f'{p}: {c} has {size} Pokemon',len(new[G.key((c,i))][1])==size)
   gaps={}
   J.play('complete',J.CANON,'Cyndaquil',6,50,each=lambda l,t,mc,ps:gaps.__setitem__(t,J.ace(t)-J.avg([x for _,x in ps])))
   g={t:round(gaps[t]) for t in G.trainers(p) if t in gaps}
@@ -26,21 +26,27 @@ for p,(title,leg,ld,size,_) in G.REGIONS.items():
 check('docs/JOHTO_TRAINERS.md is up to date',open(f'{ROOT}/docs/JOHTO_TRAINERS.md').read()==G.document(),'run tools/balance/regions.py')
 
 # leader: (map, x, y in front, badge flag bit, event), gym trainer: (class, id, map, x, y, facing, event)
-GAME={'1.11.3':(('VIOLET_GYM',5,2,0,'EVENT_BEAT_FALKNER'),('BIRD_KEEPER','ROD','VIOLET_GYM',6,6,'right','EVENT_BEAT_BIRD_KEEPER_ROD')),
- '1.11.4':(('AZALEA_GYM',5,8,1,'EVENT_BEAT_BUGSY'),('BUG_CATCHER','AL','AZALEA_GYM',8,9,'up','EVENT_BEAT_BUG_CATCHER_AL')),
- '1.11.5':(('GOLDENROD_GYM',8,4,2,'EVENT_BEAT_WHITNEY'),('LASS','CARRIE','GOLDENROD_GYM',10,13,'left','EVENT_BEAT_LASS_CARRIE')),
- '1.11.6':(('ECRUTEAK_GYM',5,2,3,'EVENT_BEAT_MORTY'),('SAGE','PING','ECRUTEAK_GYM',4,13,'left','EVENT_BEAT_SAGE_PING'))}
+GAME={'FALKNER1':(('VIOLET_GYM',5,2,0,'EVENT_BEAT_FALKNER'),('BIRD_KEEPER','ROD','VIOLET_GYM',6,6,'right','EVENT_BEAT_BIRD_KEEPER_ROD')),
+ 'BUGSY1':(('AZALEA_GYM',5,8,1,'EVENT_BEAT_BUGSY'),('BUG_CATCHER','AL','AZALEA_GYM',8,9,'up','EVENT_BEAT_BUG_CATCHER_AL')),
+ 'WHITNEY1':(('GOLDENROD_GYM',8,4,2,'EVENT_BEAT_WHITNEY'),('LASS','CARRIE','GOLDENROD_GYM',10,13,'left','EVENT_BEAT_LASS_CARRIE')),
+ 'MORTY1':(('ECRUTEAK_GYM',5,2,3,'EVENT_BEAT_MORTY'),('SAGE','PING','ECRUTEAK_GYM',4,13,'left','EVENT_BEAT_SAGE_PING')),
+ 'CHUCK1':(('CIANWOOD_GYM',4,2,5,'EVENT_BEAT_CHUCK'),('BLACKBELT_T','YOSHI','CIANWOOD_GYM',3,12,'left','EVENT_BEAT_BLACKBELT_YOSHI')),
+ 'JASMINE1':(('OLIVINE_GYM',5,4,4,'EVENT_BEAT_JASMINE'),('SAILOR','HARRY','ROUTE_38',25,5,'left','EVENT_BEAT_SAILOR_HARRY'))}
 def meet(mapc,x,y,face,ev,strong_):
   p=base(hour=12); set_team(p,[('PIDGEY',90 if strong_ else 3)]); m=p.memory
   if strong_:
     for o in range(34,48,2): m[SYM['wPartyMon1']+o]=3; m[SYM['wPartyMon1']+o+1]=0xe7
+  setevent(p,'EVENT_OLIVINE_GYM_JASMINE',False)   # Jasmine is back from the lighthouse
   w(p,'wEcruteakGymSceneID',1)   # Morty is back from the Burned Tower
-  w(p,'wRepelEffect',250); warp(p,mapc,x,y); press(p,face); press(p,'a',wait=60); seen=None; lost=False
+  w(p,'wRepelEffect',250); warp(p,mapc,x,y); press(p,face); press(p,'a',wait=60); seen=None; lost=False; out=0
   for i in range(3000):   # sleep can make a battle long
     t=screen_text(p)
     if r(p,'wBattleMode') and r(p,'wOTPartyCount') and not seen and 'FIGHT' in t:
       seen=[(m[SYM['wOTPartyMon1']+48*k+31],MON.get(m[SYM['wOTPartyMon1']+48*k])) for k in range(r(p,'wOTPartyCount'))]
-    if seen and not r(p,'wBattleMode'):
+    # animations switch the RAM bank and can make one reading wrong: the battle
+    # is over when several in a row say so
+    out=out+1 if seen and not r(p,'wBattleMode') and 'FIGHT' not in t else 0
+    if out>=4:
       if getevent(p,ev): break
       lost=lost or 'whited' in t or not strong_
     if lost and not r(p,'wScriptMode') and not r(p,'wBattleMode') and i>200: break
@@ -49,7 +55,7 @@ def meet(mapc,x,y,face,ev,strong_):
   for _ in range(40): press(p,'b',wait=20)
   return p,seen
 for p_,(l,g) in GAME.items():
-  ld=G.REGIONS[p_][2]; want=[(a,b) for a,b,_,_ in new[G.key(ld)][1]]
+  ld=next(t for q in G.REGIONS for t in G.leaders(q) if t[1]==p_); want=[(a,b) for a,b,_,_ in new[G.key(ld)][1]]
   p,seen=meet(l[0],l[1],l[2],'up',l[4],True)
   if ld[0]=='WHITNEY':   # she cries: walk away until Bridget speaks, then talk to her again
     cried=not r(p,'wJohtoBadges')>>l[3]&1

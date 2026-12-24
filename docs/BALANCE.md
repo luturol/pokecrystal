@@ -250,6 +250,7 @@ data changed in this phase.
 | `t_johto_play` (normal suite) | Checks the model against the game's experience and repeats the reported playthrough | 1 min |
 | `t_johto_<leader>1`–`4`, `t_johto_trainers1`–`20` (slow suites) | Real battles against every leader, the first League and every Johto trainer | 8 min in all |
 | `python3 tools/balance/bench_report.py` | Tables of the last benchmark run | — |
+| `python3 tools/balance/sample.py CHUCK` | 36 battles against one leader; `--share 25`, `--tms` (Phase 1.11.7) | 1 min |
 
 The model walks the real maps ([world.py](../tools/balance/world.py)): it finds
 the trainers that cannot be avoided and counts the steps in grass, caves and
@@ -551,13 +552,47 @@ and after are in [JOHTO_TRAINERS.md](JOHTO_TRAINERS.md).
   and Chuck around 42.
 - The *necessary* player, at level 23, cannot beat Morty (0 of 12, as in 1.10.0).
 
-**Open question: the default of Party EXP.** From Goldenrod City on, the
-explorer at 25% is 3 to 4 levels below the one at 50%, and that decides the
-battles: other teams tested for Morty gave 83–94% at 50% and still only 11–25%
-at 25%. The series is balanced for 50%, the approved reference, while the game
-starts at 25%, chosen in Phase 1.9.3 for the old trainers. At 25% the test
-player beat Bugsy in 14 of 36 battles and Whitney in 10 of 36. Whether the
-default changes is for the project owner to decide.
+**The default of Party EXP.** From Goldenrod City on, the explorer at 25% is 3
+to 4 levels below the one at 50%, and that decides the battles: other teams
+tested for Morty gave 83–94% at 50% and still only 11–25% at 25%. The series is
+balanced for 50%, while the game starts at 25%, chosen in Phase 1.9.3 for the
+old trainers. At 25% the test player beat Bugsy in 14 of 36 battles and Whitney
+in 10 of 36. The project owner decided to change the default to 50% in Phase
+1.11.13, together with a new check of Kanto.
+
+
+### Phase 1.11.7: Olivine City and Cianwood City
+
+| Measure (explorer at 50%) | 1.10.0 | Now | Target |
+|---|---:|---:|---:|
+| Battles won against Chuck | 24 of 24 | 65 of 84 (77%) | 50–75% |
+| Battles won against Jasmine | 24 of 24 | 63 of 84 (75%) | 50–75% |
+| Chuck and Jasmine with Party EXP at 25% | 6 of 6 each | 27 and 28 of 48 | at least 1 in 3 |
+| One Pokémon alone, Chuck and Jasmine | 8 and 2 of 17 | 1 of 17 each | at most 1 in 10 |
+| Ordinary battles won | 100% | 99.7% | 90–97% |
+| Median HP lost to one ordinary trainer | 0% | 6% | 10–25% |
+| The nine trainers of the lighthouse, together | — | 90% of the party's HP | — |
+| The fourteen swimmers of Routes 40 and 41, together | — | 125% of the party's HP | — |
+
+- **Chuck** hits hard and answers his weaknesses: Hitmonchan's punches,
+  Sudowoodo and Machamp against Flying types, Faint Attack against Psychic ones.
+- **Jasmine** resists almost everything, with Earthquake against Fire types,
+  Skarmory out of reach of Ground ones, and an Ampharos like the one of the
+  lighthouse. A first version with Lanturn was dropped: the Chikorita team
+  never beat it.
+- **38 trainers in a row** would have given too much experience at the size of
+  the earlier regions, and a player far above Kanto. Most have one or two
+  Pokémon with better moves, and six have three. One alone costs little; the lighthouse and the sea in one go need
+  healing.
+- Chuck is met at level 46 instead of 42, Pryce around 49 and the first Elite
+  Four around 58.
+- **TMs help a lot.** The test player uses only moves learned by level. With one
+  copy of each TM the story gives before Olivine City (Dig, Shadow Ball,
+  Headbutt, Rock Smash, Mud-Slap) and the HMs, it won 35 of 36 battles against
+  Chuck, 34 of 36 against Jasmine and 32 of 36 against Morty
+  (`tools/balance/sample.py --tms`). A person who teaches them, heals and
+  switches may therefore win more than the 60–80% of first attempts this series
+  aims at. Real play has to tell whether the leaders need to be harder.
 
 
 ## Save compatibility

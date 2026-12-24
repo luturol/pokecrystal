@@ -12,30 +12,38 @@ import johto as J
 R = J.R
 BEFORE = 'v1.10.0'  # the release before the overhaul
 
-# phase: (title, leg of the progression model, leader or None, size of the leader's party, trainers)
+# phase: (title, [(leader, id, size of the party)], trainers)
 REGIONS = {
- '1.11.3': ('New Bark Town to Violet City', 'FALKNER', ('FALKNER', 'FALKNER1'), 3,
+ '1.11.3': ('New Bark Town to Violet City', [('FALKNER', 'FALKNER1', 3)],
    'YOUNGSTER JOEY1, YOUNGSTER MIKEY, BUG_CATCHER DON, BUG_CATCHER WADE1, SAGE CHOW, SAGE NICO, SAGE EDMOND, SAGE JIN, '
    'SAGE TROY, SAGE NEAL, SAGE LI, BIRD_KEEPER ROD, BIRD_KEEPER ABE'),
- '1.11.4': ('Route 32 to Azalea Town', 'BUGSY', ('BUGSY', 'BUGSY1'), 4,
+ '1.11.4': ('Route 32 to Azalea Town', [('BUGSY', 'BUGSY1', 4)],
    'FISHER JUSTIN, FISHER RALPH1, FISHER HENRY, YOUNGSTER ALBERT, YOUNGSTER GORDON, CAMPER ROLAND, PICNICKER LIZ1, '
    'BIRD_KEEPER PETER, HIKER DANIEL, POKEMANIAC LARRY, HIKER RUSSELL, FIREBREATHER RAY, FIREBREATHER BILL, HIKER ANTHONY2, '
    'GRUNTM GRUNTM_29, GRUNTM GRUNTM_2, GRUNTF GRUNTF_1, GRUNTM GRUNTM_1, TWINS AMYANDMAY1, TWINS AMYANDMAY2, '
    'BUG_CATCHER BUG_CATCHER_BENNY, BUG_CATCHER AL, BUG_CATCHER JOSH, '
    'RIVAL1 RIVAL1_2_CHIKORITA, RIVAL1 RIVAL1_2_CYNDAQUIL, RIVAL1 RIVAL1_2_TOTODILE'),
- '1.11.5': ('Ilex Forest to Goldenrod City', 'WHITNEY', ('WHITNEY', 'WHITNEY1'), 6,
+ '1.11.5': ('Ilex Forest to Goldenrod City', [('WHITNEY', 'WHITNEY1', 6)],
    'BUG_CATCHER WAYNE, CAMPER TODD1, YOUNGSTER SAMUEL, YOUNGSTER IAN, PICNICKER GINA1, POKEFANM BRANDON, CAMPER IVAN, '
    'CAMPER ELLIOT, PICNICKER BROOKE, PICNICKER KIM, BIRD_KEEPER BRYAN, FIREBREATHER WALT, BUG_CATCHER ARNIE1, JUGGLER IRWIN1, '
    'SCHOOLBOY JACK1, POKEFANF BEVERLY1, POKEFANM WILLIAM, LASS KRISE, SUPER_NERD ERIC, SUPER_NERD TERU, POKEMANIAC ISSAC, '
    'POKEMANIAC DONALD, PSYCHIC_T MARK, SCHOOLBOY ALAN1, LASS CARRIE, LASS BRIDGET, BEAUTY VICTORIA, BEAUTY SAMANTHA'),
- '1.11.6': ('Ecruteak City', 'MORTY', ('MORTY', 'MORTY1'), 6,
+ '1.11.6': ('Ecruteak City', [('MORTY', 'MORTY1', 6)],
    'TWINS ANNANDANNE1, TWINS ANNANDANNE2, PSYCHIC_T GREG, KIMONO_GIRL NAOKO, KIMONO_GIRL SAYO, KIMONO_GIRL ZUKI, KIMONO_GIRL KUNI, '
    'KIMONO_GIRL MIKI, SAGE JEFFREY, SAGE PING, MEDIUM MARTHA, MEDIUM GRACE, '
    'RIVAL1 RIVAL1_3_CHIKORITA, RIVAL1 RIVAL1_3_CYNDAQUIL, RIVAL1 RIVAL1_3_TOTODILE'),
+ '1.11.7': ('Olivine City and Cianwood City', [('CHUCK', 'CHUCK1', 6), ('JASMINE', 'JASMINE1', 6)],
+   'SCHOOLBOY CHAD1, LASS DANA1, BIRD_KEEPER TOBY, BEAUTY VALERIE, SAILOR HARRY, BEAUTY OLIVIA, SAILOR EUGENE, POKEFANM DEREK1, '
+   'POKEFANF RUTH, PSYCHIC_T NORMAN, SAILOR HUEY1, GENTLEMAN ALFRED, SAILOR TERRELL, GENTLEMAN PRESTON, BIRD_KEEPER THEO, '
+   'SAILOR KENT, LASS CONNIE1, SAILOR ERNEST, BIRD_KEEPER DENIS, SWIMMERM SIMON, SWIMMERM RANDALL, SWIMMERF ELAINE, '
+   'SWIMMERF PAULA, SWIMMERM CHARLIE, SWIMMERM GEORGE, SWIMMERM BERKE, SWIMMERM KIRK, SWIMMERM MATHEW, SWIMMERF KAYLEE, '
+   'SWIMMERF SUSIE, SWIMMERF DENISE, SWIMMERF KARA, SWIMMERF WENDY, BLACKBELT_T YOSHI, BLACKBELT_T LAO, BLACKBELT_T NOB, '
+   'BLACKBELT_T LUNG, MYSTICALMAN EUSINE'),
 }
 
 
-def trainers(phase): return [tuple(x.split()) for x in REGIONS[phase][4].split(', ')] + ([REGIONS[phase][2]] if REGIONS[phase][2] else [])
+def leaders(phase): return [(c, i) for c, i, _ in REGIONS[phase][1]]
+def trainers(phase): return [tuple(x.split()) for x in REGIONS[phase][2].split(', ')] + leaders(phase)
 def key(t): return t[0], J.IDS[t[0]].index(t[1]) + 1
 def all_keys(): return {key(t) for p in REGIONS for t in trainers(p)}
 
@@ -104,7 +112,7 @@ def document():
         out += [f'## Phase {p} — {REGIONS[p][0]}', '', f'Experience of these trainers together: {a:,} → {b:,}.', '', '| Trainer | Before | After | Experience |', '|---|---|---|---:|']
         for t in trainers(p):
             o, n = old[key(t)], new[key(t)]
-            who = 'Silver' if t[0].startswith('RIVAL') else R.name(n[0]) if t == REGIONS[p][2] else 'Rocket Grunt' if t[0].startswith('GRUNT') else f'{R.name(t[0])} {R.name(n[0])}'
+            who = 'Silver' if t[0].startswith('RIVAL') else R.name(n[0]) if t in leaders(p) else 'Rocket Grunt' if t[0].startswith('GRUNT') else f'{R.name(t[0])} {R.name(n[0])}'
             out.append(f'| {who} | {text(o[1])} | {text(n[1])} | {exp(o[1]):,} → {exp(n[1]):,} |')
         out.append('')
     return '\n'.join(out)

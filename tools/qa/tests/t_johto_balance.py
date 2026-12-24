@@ -3,6 +3,7 @@
 # Usage: t_johto_balance.py <harness> playthrough
 #        t_johto_balance.py <harness> leader NAME PART/PARTS
 #        t_johto_balance.py <harness> trainers PART/PARTS
+#        t_johto_balance.py <harness> sample NAME SHARE TMS PART/PARTS   (see tools/balance/sample.py)
 # "playthrough" checks the model against the game: it repeats the reported
 # playthrough (Pidgey from level 8 through Sprout Tower, then Falkner) with
 # the game's own experience. The other two are slow: they print one RESULT
@@ -65,6 +66,14 @@ if mode=='leader':
     for cfg,pol,team,s in jobs[part-1::parts]:
       x=bench(tid,team,s,pol,b); say('leader',leg,name,cfg,pol,team,s,x); n+=1; bad+=x['win'] is None
     check(f'{name} {part}/{parts}: every battle ran to an end',not bad,f'{n} battles')
+
+if mode=='sample':   # 12 battles with each team: a better sample of one leader
+  name,share,tms=sys.argv[3],int(sys.argv[4]),sys.argv[5]=='1'; part,parts=map(int,sys.argv[6].split('/')); jobs=[]
+  for t in J.TEAMS:
+    o={}; J.play('explorer',J.CANON,t,6,share,at=lambda ld,ps:o.setdefault(ld,evolved(ps))); jobs+=[(t,o[name],s) for s in range(12)]
+  for t,team,s in jobs[part-1::parts]:
+    if tms: teach(team)
+    x=bench((name,J.IDS[name][0]),team,s,'matchup',BADGES.get(name,8)); say('sample',t,name,f'explorer {share}%','matchup',team,s,x)
 
 if mode=='trainers':
   part,parts=map(int,sys.argv[3].split('/')); bad=n=0

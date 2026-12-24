@@ -51,8 +51,8 @@ targets and decisions are in [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md).
 | 1.11.4 | Route 32 to Azalea Town: Bugsy, 4 | Done |
 | 1.11.5 | Ilex Forest to Goldenrod City: Whitney, 6 | Done |
 | 1.11.6 | Ecruteak City: Morty, 6 | Done |
-| 1.11.7 | Olivine City and Cianwood City: Chuck and Jasmine, 6 each | Planned, next |
-| 1.11.8 | Mahogany Town and the Rocket Base: Pryce, 6 | Planned |
+| 1.11.7 | Olivine City and Cianwood City: Chuck and Jasmine, 6 each | Done |
+| 1.11.8 | Mahogany Town and the Rocket Base: Pryce, 6 | Planned, next |
 | 1.11.9 | Radio Tower to Blackthorn City: Clair, 6 | Planned |
 | 1.11.10 | Victory Road and the first Elite Four | Planned |
 | 1.11.11 | Three trainers for Jasmine's gym | Planned |
