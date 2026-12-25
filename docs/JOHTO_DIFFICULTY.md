@@ -1,6 +1,6 @@
 # Johto difficulty overhaul — plan (series 1.11)
 
-**Status: phases 1.11.1 to 1.11.13 done. Every Johto trainer up to
+**Status: phases 1.11.1 to 1.11.13.1 done. Every Johto trainer up to
 the first Elite Four has been reviewed.** It is the backlog
 of phases 1.11.1 to 1.11.14 of the
 [roadmap](single_player_changes.md#planned-111--johto-difficulty-overhaul).
@@ -313,13 +313,13 @@ which writes JOHTO_TRAINERS.md and is read by the tests.
   | Goldenrod City | 29 | 1–2 |
   | Ecruteak City | 34 | 2 |
   | Olivine City | 37 | 2 |
-  | Cianwood City | 43 | 2 |
-  | Mahogany Town, Lake of Rage | 46–47 | 2–3 |
-  | Rocket Base | 50 | 2–3 |
-  | Radio Tower, Blackthorn City | 55–56 | 2–3 |
-  | Elite Four | 62 | 2–4 |
-  | Power restored to Kanto | 65 | 3–4 |
-  | 16 badges | 76 (70 until Phase 1.11.13) | 4–5 |
+  | Cianwood City | 44 | 2 |
+  | Mahogany Town, Lake of Rage | 47–48 | 2–3 |
+  | Rocket Base | 52 | 2–3 |
+  | Radio Tower, Blackthorn City | 57–58 | 2–3 |
+  | Elite Four | 66 | 2–4 |
+  | Power restored to Kanto | 70 | 3–4 |
+  | 16 badges | 84 | 4–5 |
 
 ### Phase 1.11.13 — Kanto and endgame revalidation (done)
 
@@ -336,9 +336,19 @@ which writes JOHTO_TRAINERS.md and is read by the tests.
   Party EXP starts at 50%. Results in
   [BALANCE.md](BALANCE.md#phase-11113-kanto-and-the-endgame).
 
+### Phase 1.11.13.1 — Full parties and evolved Pokémon (done)
+
+- **Scope:** asked for by the project owner after 1.11.13. Kanto's trainers have
+  the party sizes of 1.10.0 again (3.3 Pokémon on average), at the new levels;
+  trainers and leaders have no Pokémon in an earlier form than its level calls
+  for (J12, J13).
+- **Result:** in [BALANCE.md](BALANCE.md#phase-111131-full-parties-and-evolved-pokémon).
+  `regions.py` reports a Pokémon that should have evolved, with a list of the
+  exceptions and their reasons.
+
 ### Phase 1.11.14 — Campaign validation and release
 
-- **Scope:** checkpoints of the whole campaign for each profile, a playtest by
+- **Scope:** a code review and QA of everything changed since 1.10.0; checkpoints of the whole campaign for each profile, a playtest by
   the project owner, documentation and the release.
 - **Acceptance:** no spike, no required grinding and no progression lock.
 
@@ -376,6 +386,9 @@ after Phase 1.11.7.
 | J9 | Party data | Headroom for 2.x and possible expansions, without unnecessary engine complexity |
 | J10 | Party EXP default | From 25% to 50%, the reference of this series, in Phase 1.11.13 with the check of Kanto. Values chosen in the menu stay, except 25%, which the menu stored as the default since 1.9.3 and cannot be told apart from it |
 | J11 | TMs | The owner plays with TMs, so leaders are calibrated against a team that has them. Leaders and notable trainers use TM and HM moves too, chosen so that the AI uses them well |
+
+| J12 | Kanto's parties | As many Pokémon as in 1.10.0, at high levels. The reference player for Kanto changes team and takes turns with nine Pokémon |
+| J13 | Forms | Evolved by the level of the evolution; with a stone, an item or friendship from level 36 (Golbat from 48). Exceptions only for a reason (dialogue, a joke, Silver's Golbat until 2.2) |
 
 
 ## Risks

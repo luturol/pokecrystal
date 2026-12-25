@@ -60,30 +60,31 @@ def gym_exp(maps): return sum(exp(party(*k)) for m in maps for k in trainers(m))
 
 
 STEPS = [  # label, cumulative experience sources, opponents met at that point
-    ('Arrival in Vermilion', [], 'early routes 62-66'),
+    ('Arrival in Vermilion', [], 'early routes 66-70'),
     ('After the early routes', [('routes', ['early'])], 'early gyms (Surge, Misty, Erika, Sabrina)'),
     ('After the early gyms', [('routes', ['early']), ('gyms', ['VermilionGym', 'CeruleanGym', 'CeladonGym', 'SaffronGym'])],
-     'intermediate routes 66-70'),
+     'intermediate routes 74-78'),
     ('After the intermediate routes', [('routes', ['early', 'intermediate']), ('gyms', ['VermilionGym', 'CeruleanGym', 'CeladonGym', 'SaffronGym'])],
      'Janine'),
     ('After Janine and the advanced routes', [('routes', ['early', 'intermediate', 'advanced']),
      ('gyms', ['VermilionGym', 'CeruleanGym', 'CeladonGym', 'SaffronGym', 'FuchsiaGym'])], 'Brock, Blaine'),
     ('After seven gyms', [('routes', ['early', 'intermediate', 'advanced']),
      ('gyms', ['VermilionGym', 'CeruleanGym', 'CeladonGym', 'SaffronGym', 'FuchsiaGym', 'PewterGym', 'SeafoamGym'])], 'Blue'),
-    ('After all 16 badges', [('routes', ['early', 'intermediate', 'advanced']), ('gyms', list(G.GYMS))], 'Elite Four rematch 74-83, Red 84-88'),
+    ('After all 16 badges', [('routes', ['early', 'intermediate', 'advanced']), ('gyms', list(G.GYMS))], 'Elite Four rematch 82-91, Red 91-95'),
 ]
 
 
-def main(start=65, team=6, share=50):
+def main(start=68, team=9, share=50):
     print(f'Player team: {team} Pokemon starting at level {start}, party share {share}%\n')
     print('| Point | Trainer experience so far | Level (medium fast) | Level (medium slow) | Level (slow) | Next opponents | Their aces |')
     print('|---|---:|---:|---:|---:|---|---|')
-    aces = {'early routes 62-66': '62-66', 'early gyms (Surge, Misty, Erika, Sabrina)': ', '.join(str(G.GYMS[m][2]) for m in ['VermilionGym', 'CeruleanGym', 'CeladonGym', 'SaffronGym']),
-            'intermediate routes 66-70': '66-70', 'Janine': str(G.GYMS['FuchsiaGym'][2]), 'Brock, Blaine': f"{G.GYMS['PewterGym'][2]}, {G.GYMS['SeafoamGym'][2]}",
-            'Blue': str(G.GYMS['ViridianGym'][2]), 'Elite Four rematch 74-83, Red 84-88': '78-83, 88'}
+    aces = {'early routes 66-70': '66-70', 'early gyms (Surge, Misty, Erika, Sabrina)': ', '.join(str(G.GYMS[m][2]) for m in ['VermilionGym', 'CeruleanGym', 'CeladonGym', 'SaffronGym']),
+            'intermediate routes 74-78': '74-78', 'Janine': str(G.GYMS['FuchsiaGym'][2]), 'Brock, Blaine': f"{G.GYMS['PewterGym'][2]}, {G.GYMS['SeafoamGym'][2]}",
+            'Blue': str(G.GYMS['ViridianGym'][2]), 'Elite Four rematch 82-91, Red 91-95': '86-91, 95'}
     for label, src, nxt in STEPS:
         e = sum(route_exp(v) if k == 'routes' else gym_exp(v) for k, v in src)
-        each = e * (100 + share * (team - 1)) // (100 * team)
+        party_ = min(team, 6)   # a larger team takes turns in a party of six
+        each = e * (100 + share * (party_ - 1)) // (100 * team)
         lv = [level_of(g, exp_at(g, start) + each) for g in ('GROWTH_MEDIUM_FAST', 'GROWTH_MEDIUM_SLOW', 'GROWTH_SLOW')]
         print(f'| {label} | {e:,} | {lv[0]} | {lv[1]} | {lv[2]} | {nxt} | {aces[nxt]} |')
     one = sum(exp(party(c, 2)) for c in ('WILL', 'KOGA', 'BRUNO', 'KAREN', 'CHAMPION'))

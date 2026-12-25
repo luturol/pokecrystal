@@ -59,7 +59,30 @@ targets and decisions are in [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md).
 | 1.11.11 | Three trainers for Jasmine's gym | Done |
 | 1.11.12 | Pokégear rematches, with a tier for 16 badges | Done |
 | 1.11.13 | Kanto and endgame revalidation; Party EXP default 50% | Done |
-| 1.11.14 | Campaign validation and release | Planned, next |
+| 1.11.13.1 | Full parties in Kanto again, and Pokémon evolved to match their level in both regions | Done |
+| 1.11.14 | Code review, QA of the whole series, campaign validation and release | Planned, next |
+
+### Planned: 1.12 — Gym Leaders who know who you are
+
+Requested by the project owner on 2026-12-25. Text and flags only: no new map,
+sprite or battle. After the release of 1.11.
+
+| Phase | Scope | Status |
+|---|---|---|
+| 1.12.1 | **Kanto Gym Leaders react to the player's record.** Some of them, not all, speak of the Elite Four or of the badges before the battle, and say they will hold nothing back | Planned |
+| 1.12.2 | The same for some regular trainers of Kanto and for Johto leaders met again, if 1.12.1 reads well | Idea |
+
+- **Today:** only Blue ("JOHTO CHAMP") and Misty ("a lot of JOHTO GYM BADGES")
+  mention what the player has done.
+- **Not repetitive:** each leader who reacts has a different reason and voice.
+  Draft: Lt. Surge salutes whoever beat Lance; Sabrina saw the League battle in a
+  vision; Brock wants to test the Champion's team against rock; Blaine asks a
+  quiz about the badge count; Blue reacts to the player holding the other 15.
+  Erika, Janine and Misty keep their current words.
+- **Badge count:** gyms can be taken in any order, so a line about badges reads
+  the count (`VAR_BADGES`), with a version for few and one for many.
+- **Requirements:** 18 characters per line; the text fits the map's bank; every
+  order of the gyms works, as do saves that already have the badge.
 
 ### Planned: ROM 2.0 — Narrative expansion
 

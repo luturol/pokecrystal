@@ -13,9 +13,9 @@ sys.path.insert(0,os.path.join(ROOT,'tools','balance'))
 import regions as G, johto as J, world as W
 def check(n,ok,d=''): print(('PASS' if ok else 'FAIL'),n,'|',d,flush=True)
 # player level the model expects (explorer, 50%) when each condition can first be true
-LEVEL=dict(ENGINE_FLYPOINT_GOLDENROD=29,ENGINE_FLYPOINT_ECRUTEAK=34,ENGINE_FLYPOINT_OLIVINE=38,ENGINE_FLYPOINT_CIANWOOD=45,ENGINE_FLYPOINT_MAHOGANY=47,
- ENGINE_FLYPOINT_LAKE_OF_RAGE=48,EVENT_CLEARED_ROCKET_HIDEOUT=51,EVENT_CLEARED_RADIO_TOWER=57,ENGINE_FLYPOINT_BLACKTHORN=57,EVENT_BEAT_ELITE_FOUR=65,
- EVENT_RESTORED_POWER_TO_KANTO=67,NUM_BADGES=80)
+LEVEL=dict(ENGINE_FLYPOINT_GOLDENROD=29,ENGINE_FLYPOINT_ECRUTEAK=34,ENGINE_FLYPOINT_OLIVINE=38,ENGINE_FLYPOINT_CIANWOOD=45,ENGINE_FLYPOINT_MAHOGANY=49,
+ ENGINE_FLYPOINT_LAKE_OF_RAGE=50,EVENT_CLEARED_ROCKET_HIDEOUT=53,EVENT_CLEARED_RADIO_TOWER=59,ENGINE_FLYPOINT_BLACKTHORN=59,EVENT_BEAT_ELITE_FOUR=68,
+ EVENT_RESTORED_POWER_TO_KANTO=72,NUM_BADGES=87)
 cur=G.current(); R=[]
 for f in sorted(glob.glob(f'{ROOT}/maps/*.asm')):
   s=open(f).read()
@@ -49,6 +49,9 @@ if sys.argv[2]=='data':
 from capture_lib import *
 import bench as B
 part,parts=map(int,sys.argv[2].split('/'))
+def r(p,sym,off=0):
+  """Read from WRAM bank 1: battle animations switch the bank for many frames."""
+  a=SYM[sym]+off; return p.memory[1,a] if 0xd000<=a<0xe000 else p.memory[a]
 def spot(t):
   """A free tile next to the trainer, and the key that faces it."""
   m=W.Map(t['map']); x,y=t['at']; busy={(int(a),int(b)) for a,b in re.findall(r'object_event\s+(\d+),\s*(\d+)',m.src)}|{(int(a),int(b)) for a,b in re.findall(r'(?:warp|coord)_event\s+(\d+),\s*(\d+)',m.src)}
@@ -73,7 +76,7 @@ def run(t,count,badges):
     calm=calm+1 if seen and not r(p,'wBattleMode') and not r(p,'wScriptMode') else 0
     if calm>=6: break
     press(p,'b' if calm else 'a',wait=20)
-  c=r(p,t['var']); f=m[a]>>i%8&1; p.stop(save=False); return seen,c,f,gift
+  c=r(p,t['var']); f=(m[1,a] if a>=0xd000 else m[a])>>i%8&1; p.stop(save=False); return seen,c,f,gift
 for t in R[part-1::parts]:
   N=len(t['load'])-1; team=lambda k:[(l,s) for l,s,*_ in key(*t['load'][f'LoadFight{k}'][:2])]
   a=run(t,N-1,16); b=run(t,N,16); c=run(t,N,15)

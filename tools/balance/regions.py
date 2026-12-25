@@ -121,6 +121,26 @@ def known(sp, level):
     return R.legal_moves(sp, level)
 
 
+RECOVERY = {'RECOVER', 'SOFTBOILED', 'MILK_DRINK', 'MOONLIGHT', 'SYNTHESIS', 'MORNING_SUN'}
+FULL_AI = {c for c, body in zip(list(J.IDS)[1:], re.findall(r'(?<=\n)\tdw (AI_[^\n]*|NO_AI)', open(os.path.join(R.ROOT, 'data/trainers/attributes.asm')).read())) if 'AI_SMART' in body}
+# Pokemon left in an earlier form on purpose
+YOUNG = {('FISHER', 'RAYMOND'): 'his row of Magikarp', ('BUG_CATCHER', 'WADE1'): 'Kakuna could not attack',
+         ('LASS', 'MARTA'): 'she talks about Scyther', ('SAILOR', 'FERRIS'): 'he talks about Onix', ('RED', 'RED1'): 'his Pikachu',
+         ('PICNICKER', 'TIFFANY3'): 'her Clefairy is part of her calls', ('PICNICKER', 'TIFFANY1'): 'the same', ('PICNICKER', 'TIFFANY2'): 'the same'}
+
+
+def later_form(sp, level, t):
+    """The form this Pokemon should have at this level (Phase 1.11.13.1), if it has not evolved.
+
+    By level when it has one; with a stone, an item or friendship from level 36 (Golbat from 48).
+    Silver keeps Golbat until Indigo Plateau: its evolution belongs to Phase 2.2."""
+    ev = R.EVOS.get(sp, [])
+    if t in YOUNG or sp == 'GOLBAT' and t[0].startswith('RIVAL'): return None
+    lv = [e for e in ev if e[0] == 'EVOLVE_LEVEL']
+    if lv: return lv[0][2] if level >= int(lv[0][1]) else None
+    return ev[0][2] if ev and level >= (48 if sp == 'GOLBAT' else 36) else None
+
+
 def problems(t):
     """Rule violations of one trainer's current party."""
     name, mons = current()[key(t)]; out = []
@@ -129,6 +149,7 @@ def problems(t):
         if mv is not None:
             if not mv: out.append(f'{sp} has no move')
             if len(set(mv)) < len(mv): out.append(f'{sp} repeats a move')
+            if t[0] not in FULL_AI and set(mv) & RECOVERY: out.append(f'{sp} has a recovery move, which this class uses at any HP')
             # the Elite Four had Rock Slide, a TM only in Generation I, from the start
             kept = {m for _, s, _, x in before().get(key(t), ('', []))[1] if s == sp for m in x or []}
             bad = [m for m in mv if m not in known(sp, lv) and m not in kept]
@@ -136,6 +157,8 @@ def problems(t):
         natural = mv if mv is not None else [m for l, m in R.LEARN[sp] if l <= lv]
         if 'THIEF' in natural: out.append(f'{sp} has Thief, which takes the player\'s item for good')
         if sp != 'DITTO' and not any(R.MOVES[m]['power'] > 0 for m in natural): out.append(f'{sp} {lv} cannot attack')
+        up = later_form(sp, lv, t)
+        if up: out.append(f'{sp} {lv} should be {up}')
         pre = R.PRE.get(sp)
         if any(e[0] == 'EVOLVE_LEVEL' and e[2] == sp and lv < int(e[1]) for e in R.EVOS.get(pre, [])) and t not in EARLY: out.append(f'{sp} {lv} is evolved too early')
     if len(mons) > 1 and len({m[1] for m in mons}) < len(mons) and t not in THEMED: out.append('repeated species')

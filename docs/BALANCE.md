@@ -813,6 +813,57 @@ the Johto model, four times each, with TMs, no items and no switching.
   Keith and Dirk, met at night, and Jaime.
 
 
+### Phase 1.11.13.1: full parties and evolved Pokémon
+
+Replaces the party sizes and levels of Phase 1.11.13. The project owner prefers
+fuller parties and changes Pokémon along the way, so for Kanto the reference is a
+player who takes turns with **nine** Pokémon.
+
+**Johto.** Evolving 100 trainers' Pokémon gives more experience: the explorer is
+two or three levels higher from Chuck on. Leaders and trainers went up with them.
+
+| Leader | Ace | Player | Won, with TMs |
+|---|---:|---:|---:|
+| Chuck | 50 | 48 | 23 of 36 |
+| Jasmine | 45 | 49 | 29 of 36 |
+| Pryce | 54 | 54 | 26 of 36 |
+| Clair | 60 | 61 | 21 of 36 |
+| Will | 65 | 66 | 29 of 36 |
+| Koga | 68 | 66 | 21 of 36 |
+| Bruno | 68 | 67 | 32 of 36 |
+| Karen | 68 | 67 | 28 of 36 |
+| Lance | 69 | 68 | 24 of 36 |
+
+**Kanto.** Trainers give 935,569 experience in all.
+
+| Point | Taking turns with 9 | Always the same 6 | 12 | Next opponents |
+|---|---:|---:|---:|---|
+| Arrival in Vermilion | 68 | 68 | 68 | early routes 66–70 |
+| After the early routes | 73 | 75 | 72 | Surge 72, Misty 71, Erika 75, Sabrina 73 |
+| After those four gyms | 77 | 81 | 75 | intermediate routes 74–78 |
+| After the intermediate routes | 82 | 88 | 79 | Janine 82 |
+| After the advanced routes, 80–84 | 86 | 93 | 82 | Brock 87, Blaine 87 |
+| After 16 badges | 87 | 95 | 83 | Blue 89, Elite Four rematch 86–91, Red 95 |
+
+| Opponent | Won of 20 | | Opponent | Won of 20 |
+|---|---:|---|---|---:|
+| Lt. Surge | 18 | | Silver, Mt. Moon (73) | 14 |
+| Misty | 13 | | Silver, Indigo Plateau (86) | 17 |
+| Erika | 20 | | Will, rematch | 17 |
+| Sabrina | 16 | | Koga, rematch | 20 |
+| Janine | 19 | | Bruno, rematch | 18 |
+| Brock | 19 | | Karen, rematch | 14 |
+| Blaine | 18 | | Lance, rematch | 17 |
+| Blue | 14 | | Red | 11 |
+
+- **Always the same six Pokémon makes the end of Kanto easy:** that team is six
+  to eight levels higher than the opponents were set for.
+- The trainers of the routes, gyms and ship took 12–23% of the party's HP each,
+  against 6% with one Pokémon, and lost all 122 battles.
+- **Recovery moves** (Softboiled, Recover…) left the classes without the full AI,
+  which use them at any HP and make battles drag. `regions.py` now reports them.
+
+
 ## Save compatibility
 
 **Fully backward compatible — validated.** Only trainer party data changed; no

@@ -3,7 +3,7 @@
 #    (Red, the Elite Four, the rival and Johto untouched); leaders have six
 #    Pokemon with the ace at the target level (above every Kanto route reachable
 #    before that gym, Phase 1.8.4; was: above every Kanto route
-#    trainer), of the gym's type (Blue excepted); gym trainers sit 3-6 levels
+#    trainer), of the gym's type (Blue excepted); gym trainers sit 3-8 levels
 #    below their leader; every move is legal and every Pokemon evolved.
 # 2. ROM: ReadTrainerParty loads each rebalanced party exactly as written.
 # 3. Real battles: a gym trainer and a leader (Pewter Gym) are fought to the
@@ -72,7 +72,7 @@ for mapname,role,typ,ace,cls,n,tid in targets:
   else:
     newmons=b['mons'][:max(0,len(b['mons'])-len(old[(cls,n)]['mons']))]
     offtype=[x['species'] for x in newmons if typ and typ not in RB_.BASE[x['species']]['types']]
-    ok=ok and ace-10<=min(lv) and max(lv)<=ace-3 and len(lv)<=2 and not offtype
+    ok=ok and ace-10<=min(lv) and max(lv)<=ace-3 and len(old[(cls,n)]['mons'])<=len(lv)<=max(4,len(old[(cls,n)]['mons'])) and not offtype
     detail=f'levels={lv} added off-type={offtype}'
   check(f'{mapname} {cls} {b["name"]}: {role} party is valid',ok,f'{detail} items={items} illegal={bad_moves} unevolved={unevolved}')
 

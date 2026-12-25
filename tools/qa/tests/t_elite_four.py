@@ -27,7 +27,7 @@ def blocks(src):
     out[(m.group(1),int(m.group(2)))]=dict(name=m.group(3),mons=mons,text=m.group(0))
   return out
 cur=blocks(open(f'{ROOT}/data/trainers/parties.asm').read())
-LEAGUE=[('WILL',(74,78)),('KOGA',(78,83)),('BRUNO',(76,80)),('KAREN',(79,83)),('CHAMPION',(79,83))]
+LEAGUE=[('WILL',(82,86)),('KOGA',(83,88)),('BRUNO',(84,88)),('KAREN',(86,90)),('CHAMPION',(87,91))]
 ROCK_SLIDE_OK={'STEELIX','MACHAMP','AERODACTYL'}   # Rock Slide as in the original League teams (Gen I TM)
 
 # ---- 1. data

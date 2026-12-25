@@ -27,22 +27,21 @@ BASE_REV = '8a248b202'  # last commit before Phase 1.8.1
 # long walk or the Cycling Road; the sea routes need Surf, and the west
 # (Routes 1-3) is reached last, through Pallet Town or Diglett's Cave.
 ROUTES = OrderedDict([
-    ('Route6',      ('early', 62, 63)), ('Route11', ('early', 62, 64)),
-    ('Route24',     ('early', 64, 64)), ('Route25', ('early', 63, 65)),
-    ('Route9',      ('early', 64, 65)), ('Route10South', ('early', 64, 65)),
-    ('Route4',      ('early', 65, 66)), ('Route8', ('early', 65, 66)),
-    ('Route12',     ('intermediate', 66, 68)), ('Route13', ('intermediate', 67, 68)),
-    ('Route14',     ('intermediate', 67, 69)), ('Route15', ('intermediate', 68, 69)),
-    ('Route18',     ('intermediate', 68, 69)), ('Route17', ('intermediate', 69, 70)),
-    ('Route19',     ('advanced', 70, 71)), ('Route20', ('advanced', 70, 72)),
-    ('Route21',     ('advanced', 71, 72)), ('Route1', ('advanced', 72, 73)),
-    ('Route2',      ('advanced', 72, 74)), ('Route3', ('advanced', 73, 74)),
+    ('Route6',      ('early', 66, 67)), ('Route11', ('early', 66, 68)),
+    ('Route24',     ('early', 68, 68)), ('Route25', ('early', 67, 69)),
+    ('Route9',      ('early', 68, 69)), ('Route10South', ('early', 68, 69)),
+    ('Route4',      ('early', 69, 70)), ('Route8', ('early', 69, 70)),
+    ('Route12',     ('intermediate', 74, 76)), ('Route13', ('intermediate', 75, 76)),
+    ('Route14',     ('intermediate', 75, 77)), ('Route15', ('intermediate', 76, 77)),
+    ('Route18',     ('intermediate', 76, 77)), ('Route17', ('intermediate', 77, 78)),
+    ('Route19',     ('advanced', 80, 81)), ('Route20', ('advanced', 80, 82)),
+    ('Route21',     ('advanced', 81, 82)), ('Route1', ('advanced', 82, 83)),
+    ('Route2',      ('advanced', 82, 84)), ('Route3', ('advanced', 83, 84)),
 ])
-# Phase 1.11.13: the player arrives at level 65 instead of 48, and parties of
-# three to six took a team that beat them all from there to 87. The levels went
-# up and every trainer has one Pokemon, the last one of each route two.
-MAX_PARTY = {'early': 2, 'intermediate': 2, 'advanced': 2}
-TIER_MIN = {'early': 61, 'intermediate': 65, 'advanced': 69}
+# Phase 1.11.13.1: the parties have the sizes of Phase 1.8.1 again (one Pokemon
+# more than in the original game, up to these limits), at the player's level.
+MAX_PARTY = {'early': 4, 'intermediate': 5, 'advanced': 6}
+TIER_MIN = {'early': 63, 'intermediate': 71, 'advanced': 77}
 TYPE_ITEM = {'NORMAL': 'PINK_BOW', 'FIGHTING': 'BLACKBELT_I', 'FLYING': 'SHARP_BEAK', 'POISON': 'POISON_BARB',
              'GROUND': 'SOFT_SAND', 'ROCK': 'HARD_STONE', 'BUG': 'SILVERPOWDER', 'GHOST': 'SPELL_TAG',
              'STEEL': 'METAL_COAT', 'FIRE': 'CHARCOAL', 'WATER': 'MYSTIC_WATER', 'GRASS': 'MIRACLE_SEED',
@@ -51,11 +50,11 @@ TYPE_ITEM = {'NORMAL': 'PINK_BOW', 'FIGHTING': 'BLACKBELT_I', 'FLYING': 'SHARP_B
 BERRIES = ['GOLD_BERRY', 'MIRACLEBERRY']
 # status moves worth a slot, best first
 STATUS = ['SPORE', 'SLEEP_POWDER', 'HYPNOSIS', 'LOVELY_KISS', 'THUNDER_WAVE', 'STUN_SPORE', 'GLARE',
-          'CONFUSE_RAY', 'SWORDS_DANCE', 'BELLY_DRUM', 'RECOVER', 'SOFTBOILED', 'MILK_DRINK', 'MOONLIGHT',
-          'MORNING_SUN', 'SYNTHESIS', 'LEECH_SEED', 'AGILITY', 'AMNESIA', 'REFLECT', 'LIGHT_SCREEN',
-          'SING', 'TOXIC', 'CURSE']
+          'CONFUSE_RAY']
+# Phase 1.11.13.1: without the stat moves, Toxic and Sing, on which the trainer
+# AI spends turns, without recovery, which classes without the full AI use at any HP, and without Hyper Beam and DynamicPunch.
 # damaging moves the generator never picks (inconsistent or self-destructive)
-NEVER = {'SELFDESTRUCT', 'EXPLOSION', 'DREAM_EATER', 'FISSURE', 'HORN_DRILL', 'GUILLOTINE', 'SHEER_COLD',
+NEVER = {'HYPER_BEAM', 'DYNAMICPUNCH', 'ZAP_CANNON', 'SELFDESTRUCT', 'EXPLOSION', 'DREAM_EATER', 'FISSURE', 'HORN_DRILL', 'GUILLOTINE', 'SHEER_COLD',
          'RETURN', 'FRUSTRATION', 'HIDDEN_POWER', 'PRESENT', 'SONICBOOM', 'DRAGON_RAGE', 'SUPER_FANG',
          'FALSE_SWIPE', 'SNORE', 'BIDE', 'COUNTER', 'MIRROR_COAT', 'FUTURE_SIGHT', 'PURSUIT', 'RAGE',
          'STRUGGLE', 'SPIT_UP', 'BEAT_UP', 'FURY_CUTTER', 'ROLLOUT', 'TRIPLE_KICK', 'SKY_ATTACK',
@@ -246,16 +245,17 @@ def plan():
             m, name, before = find_block(cls, tid)
             ace = lo + round((hi - lo) * i / max(1, len(ts) - 1))
             n0 = len(before)
-            n = max(n0, 2); keep = MAX_PARTY[tier] if i == len(ts) - 1 else 1
+            n = min(MAX_PARTY[tier], n0 + 1) if n0 < MAX_PARTY[tier] else n0
             who = f'{cls}/{name}'
             species = [evolve(x['species'], ace, who) for x in before]
             pool = [evolve(s, ace, who + s) for s in class_pool(cls)]
             pool = [s for s in dict.fromkeys(pool) if s not in species]
             have_types = {t for s in species for t in BASE[s]['types']}
             pool.sort(key=lambda s: (-len(set(BASE[s]['types']) - have_types), pick(who + s, list(range(97)))))
+            for k in range(len(species) - 1):             # another of the class instead of a repeated species
+                if species[k] in species[k + 1:] and pool: species[k] = pool.pop(0)
             while len(species) < n and pool:
                 species.insert(0, pool.pop(0))
-            species = species[-keep:]
             after = []
             for k, sp in enumerate(species):
                 lv = ace - (len(species) - 1 - k) if k < len(species) - 1 else ace

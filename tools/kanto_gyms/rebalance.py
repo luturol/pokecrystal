@@ -6,12 +6,12 @@
 
 Leaders' aces follow when each gym can be reached (Phases 1.8.4 and 1.11.13,
 see docs/BALANCE.md): the gyms open on arrival in Kanto (Vermilion, Cerulean,
-Celadon, Saffron) 67-72, Fuchsia 76, Pewter and Cinnabar 78 and Viridian
-(7 badges) 79.
+Celadon, Saffron) 71-75, Fuchsia 82, Pewter and Cinnabar 87 and Viridian
+(7 badges) 89.
 Each ace sits above every route trainer reachable before that gym, so the
 gyms can still be fought in any order. Each leader keeps a
 six-Pokemon team of their type (Blue keeps his mixed team); gym trainers sit
-3-6 levels below their leader, with one Pokemon, or two for the last of a gym.
+3-8 levels below their leader and gain at most one Pokemon of the gym's type.
 Red, the Elite Four and the rival are not touched. Species, moves and items
 use the legal-moveset logic of tools/kanto_trainers/rebalance.py, and the
 "before" parties are read from git at its BASE_REV, so running this again
@@ -29,21 +29,21 @@ AUDIT = os.path.join(R.ROOT, 'docs', 'KANTO_GYMS.md')
 ROUTE_TIER_BEFORE = {'VermilionGym': 'early', 'CeruleanGym': 'early', 'CeladonGym': 'early', 'SaffronGym': 'early',
                      'FuchsiaGym': 'intermediate', 'PewterGym': 'advanced', 'SeafoamGym': 'advanced', 'ViridianGym': 'advanced'}
 GYMS = OrderedDict([
-    ('VermilionGym', ('ELECTRIC', ('LT_SURGE', 'LT_SURGE1'), 69,
+    ('VermilionGym', ('ELECTRIC', ('LT_SURGE', 'LT_SURGE1'), 72,
                       ['ELECTRODE', 'LANTURN', 'AMPHAROS', 'JOLTEON', 'ELECTABUZZ', 'RAICHU'])),
-    ('CeruleanGym',  ('WATER', ('MISTY', 'MISTY1'), 67,
+    ('CeruleanGym',  ('WATER', ('MISTY', 'MISTY1'), 71,
                       ['GOLDUCK', 'QUAGSIRE', 'VAPOREON', 'LAPRAS', 'KINGDRA', 'STARMIE'])),
-    ('CeladonGym',   ('GRASS', ('ERIKA', 'ERIKA1'), 72,
+    ('CeladonGym',   ('GRASS', ('ERIKA', 'ERIKA1'), 75,
                       ['JUMPLUFF', 'PARASECT', 'VICTREEBEL', 'EXEGGUTOR', 'VENUSAUR', 'VILEPLUME'])),
-    ('SaffronGym',   ('PSYCHIC_TYPE', ('SABRINA', 'SABRINA1'), 68,
+    ('SaffronGym',   ('PSYCHIC_TYPE', ('SABRINA', 'SABRINA1'), 73,
                       ['HYPNO', 'GIRAFARIG', 'MR__MIME', 'SLOWBRO', 'ESPEON', 'ALAKAZAM'])),
-    ('FuchsiaGym',   ('POISON', ('JANINE', 'JANINE1'), 76,
+    ('FuchsiaGym',   ('POISON', ('JANINE', 'JANINE1'), 82,
                       ['TENTACRUEL', 'VENOMOTH', 'NIDOKING', 'WEEZING', 'MUK', 'CROBAT'])),
-    ('PewterGym',    ('ROCK', ('BROCK', 'BROCK1'), 78,
+    ('PewterGym',    ('ROCK', ('BROCK', 'BROCK1'), 87,
                       ['GOLEM', 'OMASTAR', 'AERODACTYL', 'KABUTOPS', 'TYRANITAR', 'RHYDON'])),
-    ('SeafoamGym',   ('FIRE', ('BLAINE', 'BLAINE1'), 78,
+    ('SeafoamGym',   ('FIRE', ('BLAINE', 'BLAINE1'), 87,
                       ['NINETALES', 'HOUNDOOM', 'CHARIZARD', 'RAPIDASH', 'MAGMAR', 'ARCANINE'])),
-    ('ViridianGym',  (None, ('BLUE', 'BLUE1'), 79,
+    ('ViridianGym',  (None, ('BLUE', 'BLUE1'), 89,
                       ['PIDGEOT', 'ALAKAZAM', 'RHYDON', 'GYARADOS', 'EXEGGUTOR', 'ARCANINE'])),
 ])
 # Leaders' moves chosen by hand (Phase 1.11.13): coverage of what beats their
@@ -69,7 +69,7 @@ LEADER_MOVES = {
                  GYARADOS='SURF THUNDERBOLT ICE_BEAM BITE', EXEGGUTOR='PSYCHIC_M GIGA_DRAIN SLUDGE_BOMB SLEEP_POWDER', ARCANINE='FLAMETHROWER EXTREMESPEED IRON_TAIL DRAGONBREATH'),
 }
 LEADER_SPREAD = [5, 4, 3, 2, 1, 0]   # levels below the ace, first to last
-TRAINER_MAX = 2                      # the last trainer of each gym; the others have one Pokemon (Phase 1.11.13)
+TRAINER_MAX = 4                      # gym trainers' party size cap (never shrinks)
 
 
 def gym_trainers(mapname):
@@ -111,11 +111,10 @@ def plan():
             who = f'{cls}/{name}'
             tace = ace - 5 + round(2 * i / max(1, len(ts) - 1))   # ace-5 .. ace-3
             species = [R.evolve(x['species'], tace, who) for x in before]
-            n = max(len(species), 2); keep = TRAINER_MAX if i == len(ts) - 1 else 1
+            n = max(len(species), min(TRAINER_MAX, len(species) + 1))
             pool = [s for s in team if s not in species]
             while len(species) < n and pool:
                 species.insert(0, pool.pop(R.pick(who, list(range(len(pool))))))
-            species = species[-keep:]
             after = []
             for k, sp in enumerate(species):
                 lv = max(tace - (len(species) - 1 - k), tace - 3)

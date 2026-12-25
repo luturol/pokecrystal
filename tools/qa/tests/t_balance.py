@@ -151,15 +151,15 @@ def battle_e4(member,teamkey,L,seed):
 
 SCEN=json.loads(os.environ.get('QA_BALANCE','null') or 'null') or [
   # (label, kind, opponent, team, player level)
-  ('Lt. Surge, gym taken first', 'leader','LT_SURGE','A',67), ('Lt. Surge, gym taken first', 'leader','LT_SURGE','B',67),
-  ('Misty, early', 'leader','MISTY','A',67), ('Misty, early', 'leader','MISTY','B',67),
-  ('Erika, early', 'leader','ERIKA','A',69), ('Erika, early', 'leader','ERIKA','B',69),
-  ('Sabrina, early', 'leader','SABRINA','A',69), ('Sabrina, early', 'leader','SABRINA','B',69),
-  ('Janine, after the intermediate routes','leader','JANINE','A',74), ('Janine, after the intermediate routes','leader','JANINE','B',74),
-  ('Blaine, late', 'leader','BLAINE','A',77), ('Brock, late', 'leader','BROCK','B',76),
-  ('Blue, last gym', 'leader','BLUE','A',78), ('Blue, last gym', 'leader','BLUE','B',78),
-  ('Will rematch', 'e4','WILLS_ROOM','A',80), ('Karen rematch','e4','KARENS_ROOM','B',81),
-  ('Lance rematch', 'e4','LANCES_ROOM','A',81), ('Lance rematch','e4','LANCES_ROOM','B',81)]
+  ('Lt. Surge, gym taken first', 'leader','LT_SURGE','A',72), ('Lt. Surge, gym taken first', 'leader','LT_SURGE','B',72),
+  ('Misty, early', 'leader','MISTY','A',72), ('Misty, early', 'leader','MISTY','B',72),
+  ('Erika, early', 'leader','ERIKA','A',75), ('Erika, early', 'leader','ERIKA','B',75),
+  ('Sabrina, early', 'leader','SABRINA','A',74), ('Sabrina, early', 'leader','SABRINA','B',74),
+  ('Janine, after the intermediate routes','leader','JANINE','A',82), ('Janine, after the intermediate routes','leader','JANINE','B',82),
+  ('Blaine, late', 'leader','BLAINE','A',87), ('Brock, late', 'leader','BROCK','B',86),
+  ('Blue, last gym', 'leader','BLUE','A',87), ('Blue, last gym', 'leader','BLUE','B',87),
+  ('Will rematch', 'e4','WILLS_ROOM','A',87), ('Karen rematch','e4','KARENS_ROOM','B',89),
+  ('Lance rematch', 'e4','LANCES_ROOM','A',89), ('Lance rematch','e4','LANCES_ROOM','B',89)]
 only=sys.argv[2].split(',') if len(sys.argv)>2 and sys.argv[2] else None
 seeds=int(sys.argv[3]) if len(sys.argv)>3 else 2
 ran=0

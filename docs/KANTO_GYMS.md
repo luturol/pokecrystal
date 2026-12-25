@@ -8,67 +8,67 @@ defeating the whole party alone (trainer bonus included, no Lucky Egg). Red is u
 
 | Trainer | Before | After | Experience before → after |
 |---|---|---|---:|
-| Lt Surge | Raichu 44, Electrode 40, Magneton 40, Electrode 40, Electabuzz 46 | Electrode 64 @ Gold Berry: Thunderbolt, Swift, Screech, Explosion<br>Lanturn 65 @ Miracleberry: Surf, Ice Beam, Thunderbolt, Confuse Ray<br>Ampharos 66 @ Gold Berry: Thunderbolt, Fire Punch, Iron Tail, Thunder Wave<br>Jolteon 67 @ Miracleberry: Thunderbolt, Shadow Ball, Iron Tail, Double Kick<br>Electabuzz 68 @ Gold Berry: Thunderbolt, Ice Punch, Psychic M, Fire Punch<br>Raichu 69 @ Magnet: Thunderbolt, Thunder Wave, Strength, Iron Tail | 6,636 → 13,873 |
-| Gentleman Gregory | Pikachu 37, Flaaffy 33 | Ampharos 64 @ Magnet: Thunderbolt, Fire Punch, Iron Tail, Thunder Wave | 1,475 → 2,659 |
-| Guitarist Vincent | Magnemite 27, Voltorb 33, Magnemite 32, Magnemite 32 | Magneton 65 @ Magnet: Thunderbolt, Tri Attack, Thunder Wave, Thunder | 2,459 → 2,242 |
-| Juggler Horton | Electrode 33, Electrode 33, Electrode 33, Electrode 33 | Electrode 65 @ Gold Berry: Thunderbolt, Headbutt, Light Screen, Thunder<br>Electrode 66 @ Magnet: Thunderbolt, Headbutt, Light Screen, Thunder | 4,240 → 4,209 |
+| Lt Surge | Raichu 44, Electrode 40, Magneton 40, Electrode 40, Electabuzz 46 | Electrode 67 @ Gold Berry: Thunderbolt, Swift, Screech, Explosion<br>Lanturn 68 @ Miracleberry: Surf, Ice Beam, Thunderbolt, Confuse Ray<br>Ampharos 69 @ Gold Berry: Thunderbolt, Fire Punch, Iron Tail, Thunder Wave<br>Jolteon 70 @ Miracleberry: Thunderbolt, Shadow Ball, Iron Tail, Double Kick<br>Electabuzz 71 @ Gold Berry: Thunderbolt, Ice Punch, Psychic M, Fire Punch<br>Raichu 72 @ Magnet: Thunderbolt, Thunder Wave, Strength, Iron Tail | 6,636 → 14,501 |
+| Gentleman Gregory | Pikachu 37, Flaaffy 33 | Electrode 65 @ Gold Berry: Thunderbolt, Headbutt, Thunder, Swift<br>Raichu 66 @ Miracleberry: Thunderbolt, Iron Tail, Thunder Wave, Strength<br>Ampharos 67 @ Magnet: Thunderbolt, Fire Punch, Iron Tail, Thunder Wave | 1,475 → 6,597 |
+| Guitarist Vincent | Magnemite 27, Voltorb 33, Magnemite 32, Magnemite 32 | Magneton 65 @ Gold Berry: Thunderbolt, Tri Attack, Thunder Wave, Thunder<br>Electrode 66 @ Miracleberry: Thunderbolt, Headbutt, Thunder, Swift<br>Magneton 67 @ Gold Berry: Thunderbolt, Tri Attack, Thunder Wave, Thunder<br>Magneton 68 @ Magnet: Thunderbolt, Tri Attack, Thunder Wave, Thunder | 2,459 → 9,020 |
+| Juggler Horton | Electrode 33, Electrode 33, Electrode 33, Electrode 33 | Electrode 66 @ Gold Berry: Thunderbolt, Headbutt, Thunder, Swift<br>Electrode 67 @ Miracleberry: Thunderbolt, Headbutt, Thunder, Swift<br>Electrode 68 @ Gold Berry: Thunderbolt, Headbutt, Thunder, Swift<br>Electrode 69 @ Magnet: Thunderbolt, Headbutt, Thunder, Swift | 4,240 → 8,675 |
 
 ## Cerulean Gym
 
 | Trainer | Before | After | Experience before → after |
 |---|---|---|---:|
-| Misty | Golduck 42, Quagsire 42, Lapras 44, Starmie 47 | Golduck 62 @ Gold Berry: Surf, Ice Beam, Iron Tail, Headbutt<br>Quagsire 63 @ Miracleberry: Surf, Earthquake, Ice Beam, Sludge Bomb<br>Vaporeon 64 @ Gold Berry: Surf, Ice Beam, Shadow Ball, Acid Armor<br>Lapras 65 @ Miracleberry: Surf, Ice Beam, Thunderbolt, Confuse Ray<br>Kingdra 66 @ Gold Berry: Surf, Ice Beam, Dragonbreath, Smokescreen<br>Starmie 67 @ Mystic Water: Surf, Psychic M, Thunderbolt, Recover | 6,946 → 15,794 |
-| Swimmerf Diana | Golduck 37 | Golduck 62 @ Mystic Water: Hydro Pump, Ice Beam, Iron Tail, Toxic | 1,378 → 2,311 |
-| Swimmerf Briana | Seaking 35, Seaking 35 | Seaking 63 @ Mystic Water: Surf, Ice Beam, Agility, Hyper Beam | 2,550 → 2,295 |
-| Swimmerm Parker | Horsea 32, Horsea 32, Seadra 35 | Kingdra 63 @ Gold Berry: Hydro Pump, Dragonbreath, Ice Beam, Agility<br>Kingdra 64 @ Mystic Water: Hydro Pump, Dragonbreath, Ice Beam, Agility | 2,298 → 5,632 |
+| Misty | Golduck 42, Quagsire 42, Lapras 44, Starmie 47 | Golduck 66 @ Gold Berry: Surf, Ice Beam, Iron Tail, Headbutt<br>Quagsire 67 @ Miracleberry: Surf, Earthquake, Ice Beam, Sludge Bomb<br>Vaporeon 68 @ Gold Berry: Surf, Ice Beam, Shadow Ball, Acid Armor<br>Lapras 69 @ Miracleberry: Surf, Ice Beam, Thunderbolt, Confuse Ray<br>Kingdra 70 @ Gold Berry: Surf, Ice Beam, Dragonbreath, Smokescreen<br>Starmie 71 @ Mystic Water: Surf, Psychic M, Thunderbolt, Recover | 6,946 → 16,772 |
+| Swimmerf Diana | Golduck 37 | Lapras 65 @ Gold Berry: Hydro Pump, Ice Beam, Thunderbolt, Confuse Ray<br>Golduck 66 @ Mystic Water: Hydro Pump, Ice Beam, Iron Tail, Strength | 1,378 → 5,509 |
+| Swimmerf Briana | Seaking 35, Seaking 35 | Lapras 65 @ Gold Berry: Hydro Pump, Ice Beam, Thunderbolt, Confuse Ray<br>Seaking 66 @ Miracleberry: Surf, Ice Beam, Horn Attack, Peck<br>Seaking 67 @ Mystic Water: Surf, Ice Beam, Horn Attack, Peck | 2,550 → 7,892 |
+| Swimmerm Parker | Horsea 32, Horsea 32, Seadra 35 | Starmie 65 @ Gold Berry: Hydro Pump, Psychic M, Ice Beam, Confuse Ray<br>Kingdra 66 @ Miracleberry: Hydro Pump, Dragonbreath, Ice Beam, Headbutt<br>Kingdra 67 @ Gold Berry: Hydro Pump, Dragonbreath, Ice Beam, Headbutt<br>Kingdra 68 @ Mystic Water: Hydro Pump, Dragonbreath, Ice Beam, Headbutt | 2,298 → 11,795 |
 
 ## Celadon Gym
 
 | Trainer | Before | After | Experience before → after |
 |---|---|---|---:|
-| Erika | Tangela 42, Jumpluff 41, Victreebel 46, Bellossom 46 | Jumpluff 67 @ Gold Berry: Sleep Powder, Giga Drain, Leech Seed, Headbutt<br>Parasect 68 @ Miracleberry: Spore, Giga Drain, Sludge Bomb, Dig<br>Victreebel 69 @ Gold Berry: Razor Leaf, Sludge Bomb, Sleep Powder, Giga Drain<br>Exeggutor 70 @ Miracleberry: Psychic M, Giga Drain, Sludge Bomb, Sleep Powder<br>Venusaur 71 @ Gold Berry: Razor Leaf, Sleep Powder, Headbutt, Giga Drain<br>Vileplume 72 @ Miracle Seed: Giga Drain, Sludge Bomb, Stun Spore, Moonlight | 6,734 → 16,394 |
-| Lass Michelle | Skiploom 32, Hoppip 33, Jumpluff 34 | Jumpluff 67 @ Miracle Seed: Giga Drain, Headbutt, Sleep Powder, Hyper Beam | 2,734 → 2,526 |
-| Picnicker Tanya | Exeggutor 37 | Exeggutor 67 @ Miracle Seed: Giga Drain, Psychic M, Sludge Bomb, Sleep Powder | 1,680 → 3,043 |
-| Beauty Julia | Paras 32, Exeggcute 32, Parasect 35 | Parasect 68 @ Miracle Seed: Giga Drain, Sludge Bomb, Dig, Spore | 2,112 → 1,864 |
-| Twins Jo & Zoe | Victreebel 35, Vileplume 35 | Vileplume 69 @ Miracle Seed: Petal Dance, Sludge Bomb, Sleep Powder, Hyper Beam | 2,812 → 2,719 |
-| Twins Jo & Zoe | Vileplume 35, Victreebel 35 | Vileplume 68 @ Gold Berry: Petal Dance, Sludge Bomb, Sleep Powder, Hyper Beam<br>Victreebel 69 @ Miracle Seed: Giga Drain, Sludge Bomb, Sleep Powder, Hyper Beam | 2,812 → 5,503 |
+| Erika | Tangela 42, Jumpluff 41, Victreebel 46, Bellossom 46 | Jumpluff 70 @ Gold Berry: Sleep Powder, Giga Drain, Leech Seed, Headbutt<br>Parasect 71 @ Miracleberry: Spore, Giga Drain, Sludge Bomb, Dig<br>Victreebel 72 @ Gold Berry: Razor Leaf, Sludge Bomb, Sleep Powder, Giga Drain<br>Exeggutor 73 @ Miracleberry: Psychic M, Giga Drain, Sludge Bomb, Sleep Powder<br>Venusaur 74 @ Gold Berry: Razor Leaf, Sleep Powder, Headbutt, Giga Drain<br>Vileplume 75 @ Miracle Seed: Giga Drain, Sludge Bomb, Stun Spore, Moonlight | 6,734 → 17,101 |
+| Lass Michelle | Skiploom 32, Hoppip 33, Jumpluff 34 | Victreebel 67 @ Gold Berry: Giga Drain, Sludge Bomb, Sleep Powder, Slam<br>Jumpluff 68 @ Miracleberry: Giga Drain, Headbutt, Sleep Powder, Mega Drain<br>Jumpluff 69 @ Gold Berry: Giga Drain, Headbutt, Sleep Powder, Mega Drain<br>Jumpluff 70 @ Miracle Seed: Giga Drain, Headbutt, Sleep Powder, Mega Drain | 2,734 → 10,546 |
+| Picnicker Tanya | Exeggutor 37 | Vileplume 69 @ Gold Berry: Petal Dance, Sludge Bomb, Sleep Powder, Cut<br>Exeggutor 70 @ Miracle Seed: Giga Drain, Psychic M, Sludge Bomb, Sleep Powder | 1,680 → 5,899 |
+| Beauty Julia | Paras 32, Exeggcute 32, Parasect 35 | Vileplume 68 @ Gold Berry: Petal Dance, Sludge Bomb, Sleep Powder, Cut<br>Parasect 69 @ Miracleberry: Giga Drain, Sludge Bomb, Dig, Spore<br>Exeggutor 70 @ Gold Berry: Giga Drain, Psychic M, Sludge Bomb, Sleep Powder<br>Parasect 71 @ Miracle Seed: Giga Drain, Sludge Bomb, Dig, Spore | 2,112 → 9,698 |
+| Twins Jo & Zoe | Victreebel 35, Vileplume 35 | Parasect 70 @ Gold Berry: Giga Drain, Sludge Bomb, Dig, Spore<br>Victreebel 71 @ Miracleberry: Giga Drain, Sludge Bomb, Sleep Powder, Slam<br>Vileplume 72 @ Miracle Seed: Petal Dance, Sludge Bomb, Sleep Powder, Cut | 2,812 → 7,663 |
+| Twins Jo & Zoe | Vileplume 35, Victreebel 35 | Parasect 70 @ Gold Berry: Giga Drain, Sludge Bomb, Dig, Spore<br>Vileplume 71 @ Miracleberry: Petal Dance, Sludge Bomb, Sleep Powder, Cut<br>Victreebel 72 @ Miracle Seed: Giga Drain, Sludge Bomb, Sleep Powder, Slam | 2,812 → 7,665 |
 
 ## Saffron Gym
 
 | Trainer | Before | After | Experience before → after |
 |---|---|---|---:|
-| Sabrina | Espeon 46, Mr  Mime 46, Alakazam 48 | Hypno 63 @ Gold Berry: Hypnosis, Dream Eater, Psychic M, Fire Punch<br>Girafarig 64 @ Miracleberry: Psychic M, Shadow Ball, Thunderbolt, Earthquake<br>Mr  Mime 65 @ Gold Berry: Psychic M, Thunderbolt, Fire Punch, Shadow Ball<br>Slowbro 66 @ Miracleberry: Surf, Psychic M, Flamethrower, Amnesia<br>Espeon 67 @ Gold Berry: Psychic M, Shadow Ball, Bite, Morning Sun<br>Alakazam 68 @ Twistedspoon: Psychic M, Thunderpunch, Ice Punch, Recover | 5,192 → 14,018 |
-| Medium Rebecca | Drowzee 35, Hypno 35 | Hypno 63 @ Twistedspoon: Psychic M, Shadow Ball, Fire Punch, Hypnosis | 2,002 → 2,227 |
-| Psychic T Franklin | Kadabra 37 | Alakazam 64 @ Twistedspoon: Psychic M, Fire Punch, Ice Punch, Recover | 1,149 → 2,550 |
-| Medium Doris | Slowpoke 34, Slowbro 36 | Slowbro 64 @ Mystic Water: Surf, Psychic M, Fire Blast, Amnesia | 1,984 → 2,248 |
-| Psychic T Jared | Mr  Mime 32, Exeggcute 32, Exeggcute 35 | Exeggutor 64 @ Gold Berry: Giga Drain, Psychic M, Sludge Bomb, Sleep Powder<br>Exeggutor 65 @ Miracle Seed: Giga Drain, Psychic M, Sludge Bomb, Sleep Powder | 2,338 → 5,859 |
+| Sabrina | Espeon 46, Mr  Mime 46, Alakazam 48 | Hypno 68 @ Gold Berry: Hypnosis, Dream Eater, Psychic M, Fire Punch<br>Girafarig 69 @ Miracleberry: Psychic M, Shadow Ball, Thunderbolt, Earthquake<br>Mr  Mime 70 @ Gold Berry: Psychic M, Thunderbolt, Fire Punch, Shadow Ball<br>Slowbro 71 @ Miracleberry: Surf, Psychic M, Flamethrower, Amnesia<br>Espeon 72 @ Gold Berry: Psychic M, Shadow Ball, Bite, Morning Sun<br>Alakazam 73 @ Twistedspoon: Psychic M, Thunderpunch, Ice Punch, Recover | 5,192 → 15,086 |
+| Medium Rebecca | Drowzee 35, Hypno 35 | Alakazam 66 @ Gold Berry: Psychic M, Fire Punch, Ice Punch, Thunderpunch<br>Hypno 67 @ Miracleberry: Psychic M, Shadow Ball, Fire Punch, Hypnosis<br>Hypno 68 @ Twistedspoon: Psychic M, Shadow Ball, Fire Punch, Hypnosis | 2,002 → 7,400 |
+| Psychic T Franklin | Kadabra 37 | Mr  Mime 68 @ Gold Berry: Psychic M, Thunderbolt, Fire Punch, Ice Punch<br>Alakazam 69 @ Twistedspoon: Psychic M, Fire Punch, Ice Punch, Thunderpunch | 1,149 → 4,730 |
+| Medium Doris | Slowpoke 34, Slowbro 36 | Hypno 67 @ Gold Berry: Psychic M, Shadow Ball, Fire Punch, Hypnosis<br>Slowbro 68 @ Miracleberry: Surf, Psychic M, Fire Blast, Ice Beam<br>Slowbro 69 @ Mystic Water: Surf, Psychic M, Fire Blast, Ice Beam | 1,984 → 7,181 |
+| Psychic T Jared | Mr  Mime 32, Exeggcute 32, Exeggcute 35 | Alakazam 67 @ Gold Berry: Psychic M, Fire Punch, Ice Punch, Thunderpunch<br>Mr  Mime 68 @ Miracleberry: Psychic M, Thunderbolt, Fire Punch, Ice Punch<br>Exeggutor 69 @ Gold Berry: Giga Drain, Psychic M, Sludge Bomb, Sleep Powder<br>Exeggutor 70 @ Miracle Seed: Giga Drain, Psychic M, Sludge Bomb, Sleep Powder | 2,338 → 10,964 |
 
 ## Fuchsia Gym
 
 | Trainer | Before | After | Experience before → after |
 |---|---|---|---:|
-| Janine | Crobat 36, Weezing 36, Weezing 36, Ariados 33, Venomoth 39 | Tentacruel 71 @ Gold Berry: Surf, Sludge Bomb, Ice Beam, Giga Drain<br>Venomoth 72 @ Miracleberry: Sleep Powder, Psychic M, Sludge Bomb, Giga Drain<br>Nidoking 73 @ Gold Berry: Earthquake, Ice Beam, Thunderbolt, Fire Blast<br>Weezing 74 @ Miracleberry: Sludge Bomb, Fire Blast, Thunderbolt, Explosion<br>Muk 75 @ Gold Berry: Sludge Bomb, Fire Blast, Thunderbolt, Minimize<br>Crobat 76 @ Sharp Beak: Wing Attack, Confuse Ray, Bite, Giga Drain | 6,337 → 16,881 |
-| Lass Alice | Gloom 30, Arbok 34, Gloom 30 | Vileplume 71 @ Miracle Seed: Petal Dance, Sludge Bomb, Sleep Powder, Hyper Beam | 2,765 → 2,799 |
-| Lass Linda | Bulbasaur 30, Ivysaur 32, Venusaur 34 | Venusaur 72 @ Miracle Seed: Giga Drain, Headbutt, Sleep Powder, Razor Leaf | 2,892 → 3,208 |
-| Picnicker Cindy | Nidoqueen 36 | Nidoqueen 72 @ Soft Sand: Earthquake, Fire Blast, Ice Beam, Toxic | 1,495 → 2,992 |
-| Camper Barry | Nidoking 36 | Weezing 72 @ Gold Berry: Sludge Bomb, Fire Blast, Thunderbolt, Toxic<br>Nidoking 73 @ Soft Sand: Earthquake, Fire Blast, Ice Beam, Toxic | 1,503 → 5,717 |
+| Janine | Crobat 36, Weezing 36, Weezing 36, Ariados 33, Venomoth 39 | Tentacruel 77 @ Gold Berry: Surf, Sludge Bomb, Ice Beam, Giga Drain<br>Venomoth 78 @ Miracleberry: Sleep Powder, Psychic M, Sludge Bomb, Giga Drain<br>Nidoking 79 @ Gold Berry: Earthquake, Ice Beam, Thunderbolt, Fire Blast<br>Weezing 80 @ Miracleberry: Sludge Bomb, Fire Blast, Thunderbolt, Explosion<br>Muk 81 @ Gold Berry: Sludge Bomb, Fire Blast, Thunderbolt, Minimize<br>Crobat 82 @ Sharp Beak: Wing Attack, Confuse Ray, Bite, Giga Drain | 6,337 → 18,259 |
+| Lass Alice | Gloom 30, Arbok 34, Gloom 30 | Nidoking 74 @ Gold Berry: Earthquake, Fire Blast, Ice Beam, Surf<br>Vileplume 75 @ Miracleberry: Petal Dance, Sludge Bomb, Sleep Powder, Cut<br>Arbok 76 @ Gold Berry: Sludge Bomb, Earthquake, Bite, Glare<br>Vileplume 77 @ Miracle Seed: Petal Dance, Sludge Bomb, Sleep Powder, Cut | 2,765 → 11,477 |
+| Lass Linda | Bulbasaur 30, Ivysaur 32, Venusaur 34 | Nidoking 75 @ Gold Berry: Earthquake, Fire Blast, Ice Beam, Surf<br>Venusaur 76 @ Miracleberry: Giga Drain, Headbutt, Sleep Powder, Razor Leaf<br>Venusaur 77 @ Gold Berry: Giga Drain, Headbutt, Sleep Powder, Razor Leaf<br>Venusaur 78 @ Miracle Seed: Giga Drain, Headbutt, Sleep Powder, Razor Leaf | 2,892 → 13,427 |
+| Picnicker Cindy | Nidoqueen 36 | Muk 77 @ Gold Berry: Sludge Bomb, Fire Blast, Thunderbolt, Ice Punch<br>Nidoqueen 78 @ Soft Sand: Earthquake, Fire Blast, Ice Beam, Surf | 1,495 → 5,831 |
+| Camper Barry | Nidoking 36 | Weezing 78 @ Gold Berry: Sludge Bomb, Fire Blast, Thunderbolt, Sludge<br>Nidoking 79 @ Soft Sand: Earthquake, Fire Blast, Ice Beam, Surf | 1,503 → 6,190 |
 
 ## Pewter Gym
 
 | Trainer | Before | After | Experience before → after |
 |---|---|---|---:|
-| Brock | Graveler 41, Rhyhorn 41, Omastar 42, Onix 44, Kabutops 42 | Golem 73 @ Gold Berry: Earthquake, Fire Blast, Strength, Explosion<br>Omastar 74 @ Miracleberry: Surf, Ice Beam, Ancientpower, Bite<br>Aerodactyl 75 @ Gold Berry: Wing Attack, Earthquake, Fire Blast, Ancientpower<br>Kabutops 76 @ Miracleberry: Surf, Slash, Ancientpower, Giga Drain<br>Tyranitar 77 @ Gold Berry: Crunch, Earthquake, Fire Blast, Rock Slide<br>Rhydon 78 @ Soft Sand: Earthquake, Surf, Iron Tail, Fire Blast | 6,978 → 19,446 |
-| Camper Jerry | Sandslash 37 | Aerodactyl 72 @ Gold Berry: Ancientpower, Wing Attack, Earthquake, Agility<br>Sandslash 73 @ Soft Sand: Earthquake, Iron Tail, Dynamicpunch, Toxic | 1,291 → 5,663 |
+| Brock | Graveler 41, Rhyhorn 41, Omastar 42, Onix 44, Kabutops 42 | Golem 82 @ Gold Berry: Earthquake, Fire Blast, Strength, Explosion<br>Omastar 83 @ Miracleberry: Surf, Ice Beam, Ancientpower, Bite<br>Aerodactyl 84 @ Gold Berry: Wing Attack, Earthquake, Fire Blast, Ancientpower<br>Kabutops 85 @ Miracleberry: Surf, Slash, Ancientpower, Giga Drain<br>Tyranitar 86 @ Gold Berry: Crunch, Earthquake, Fire Blast, Rock Slide<br>Rhydon 87 @ Soft Sand: Earthquake, Surf, Iron Tail, Fire Blast | 6,978 → 21,762 |
+| Camper Jerry | Sandslash 37 | Aerodactyl 81 @ Gold Berry: Ancientpower, Wing Attack, Earthquake, Iron Tail<br>Sandslash 82 @ Soft Sand: Earthquake, Iron Tail, Strength, Headbutt | 1,291 → 6,368 |
 
 ## Seafoam Gym
 
 | Trainer | Before | After | Experience before → after |
 |---|---|---|---:|
-| Blaine | Magcargo 45, Magmar 45, Rapidash 50 | Ninetales 73 @ Gold Berry: Confuse Ray, Flamethrower, Dig, Quick Attack<br>Houndoom 74 @ Miracleberry: Sunny Day, Flamethrower, Crunch, Solarbeam<br>Charizard 75 @ Gold Berry: Flamethrower, Wing Attack, Earthquake, Dragonbreath<br>Rapidash 76 @ Miracleberry: Flamethrower, Stomp, Iron Tail, Sunny Day<br>Magmar 77 @ Gold Berry: Flamethrower, Thunderpunch, Psychic M, Confuse Ray<br>Arcanine 78 @ Charcoal: Flamethrower, Extremespeed, Iron Tail, Dragonbreath | 5,150 → 18,816 |
+| Blaine | Magcargo 45, Magmar 45, Rapidash 50 | Ninetales 82 @ Gold Berry: Confuse Ray, Flamethrower, Dig, Quick Attack<br>Houndoom 83 @ Miracleberry: Sunny Day, Flamethrower, Crunch, Solarbeam<br>Charizard 84 @ Gold Berry: Flamethrower, Wing Attack, Earthquake, Dragonbreath<br>Rapidash 85 @ Miracleberry: Flamethrower, Stomp, Iron Tail, Sunny Day<br>Magmar 86 @ Gold Berry: Flamethrower, Thunderpunch, Psychic M, Confuse Ray<br>Arcanine 87 @ Charcoal: Flamethrower, Extremespeed, Iron Tail, Dragonbreath | 5,150 → 21,058 |
 
 ## Viridian Gym
 
 | Trainer | Before | After | Experience before → after |
 |---|---|---|---:|
-| Blue | Pidgeot 56, Alakazam 54, Rhydon 56, Gyarados 58, Exeggutor 58, Arcanine 58 | Pidgeot 74 @ Gold Berry: Fly, Steel Wing, Swift, Quick Attack<br>Alakazam 75 @ Miracleberry: Psychic M, Thunderpunch, Ice Punch, Recover<br>Rhydon 76 @ Gold Berry: Earthquake, Surf, Iron Tail, Fire Blast<br>Gyarados 77 @ Miracleberry: Surf, Thunderbolt, Ice Beam, Bite<br>Exeggutor 78 @ Gold Berry: Psychic M, Giga Drain, Sludge Bomb, Sleep Powder<br>Arcanine 79 @ Charcoal: Flamethrower, Extremespeed, Iron Tail, Dragonbreath | 14,602 → 19,714 |
+| Blue | Pidgeot 56, Alakazam 54, Rhydon 56, Gyarados 58, Exeggutor 58, Arcanine 58 | Pidgeot 84 @ Gold Berry: Fly, Steel Wing, Swift, Quick Attack<br>Alakazam 85 @ Miracleberry: Psychic M, Thunderpunch, Ice Punch, Recover<br>Rhydon 86 @ Gold Berry: Earthquake, Surf, Iron Tail, Fire Blast<br>Gyarados 87 @ Miracleberry: Surf, Thunderbolt, Ice Beam, Bite<br>Exeggutor 88 @ Gold Berry: Psychic M, Giga Drain, Sludge Bomb, Sleep Powder<br>Arcanine 89 @ Charcoal: Flamethrower, Extremespeed, Iron Tail, Dragonbreath | 14,602 → 22,289 |
 
