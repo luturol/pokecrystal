@@ -53,8 +53,8 @@ targets and decisions are in [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md).
 | 1.11.6 | Ecruteak City: Morty, 6 | Done |
 | 1.11.7 | Olivine City and Cianwood City: Chuck and Jasmine, 6 each | Done |
 | 1.11.7.1 | TM and HM moves for the finished leaders, Silver and notable trainers, calibrated for a player with TMs | Done |
-| 1.11.8 | Mahogany Town and the Rocket Base: Pryce, 6 | Planned, next |
-| 1.11.9 | Radio Tower to Blackthorn City: Clair, 6 | Planned |
+| 1.11.8 | Mahogany Town and the Rocket Base: Pryce, 6 | Done |
+| 1.11.9 | Radio Tower to Blackthorn City: Clair, 6 | Planned, next |
 | 1.11.10 | Victory Road and the first Elite Four | Planned |
 | 1.11.11 | Three trainers for Jasmine's gym | Planned |
 | 1.11.12 | Pokégear rematches, with a tier for 16 badges | Planned |

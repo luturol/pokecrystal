@@ -11,6 +11,10 @@ saves from 1.10.0 load, save and reload intact).
 
 ### Changed
 
+- **Trainers of Mahogany Town, the Lake of Rage and the Rocket Base** (Phase
+  1.11.8): 33 trainers with new teams, from Route 42 to Mahogany Gym, with TM
+  and HM moves. **Pryce** has six Pokémon: Dewgong, Cloyster, Jynx, Slowking,
+  Lapras and Piloswine (level 52). The two Rocket Executives have four each.
 - **Better moves for leaders and notable trainers** (Phase 1.11.7.1): the six
   finished Gym Leaders, Silver, the Kimono Girls, Eusine and several gym
   trainers use TM and HM moves, such as Whitney's Girafarig with Psychic and

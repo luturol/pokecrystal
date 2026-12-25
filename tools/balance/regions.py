@@ -39,6 +39,13 @@ REGIONS = {
    'SWIMMERF PAULA, SWIMMERM CHARLIE, SWIMMERM GEORGE, SWIMMERM BERKE, SWIMMERM KIRK, SWIMMERM MATHEW, SWIMMERF KAYLEE, '
    'SWIMMERF SUSIE, SWIMMERF DENISE, SWIMMERF KARA, SWIMMERF WENDY, BLACKBELT_T YOSHI, BLACKBELT_T LAO, BLACKBELT_T NOB, '
    'BLACKBELT_T LUNG, MYSTICALMAN EUSINE'),
+ '1.11.8': ('Mahogany Town and the Rocket Base', [('PRYCE', 'PRYCE1', 6)],
+   'FISHER TULLY1, POKEMANIAC SHANE, HIKER BENJAMIN, POKEMANIAC MILLER, SUPER_NERD MARKUS, '
+   'CAMPER SPENCER, POKEMANIAC BEN, POKEMANIAC BRENT1, POKEMANIAC RON, FISHER MARVIN, PICNICKER TIFFANY3, FISHER ANDRE, '
+   'FISHER RAYMOND, COOLTRAINERM AARON, COOLTRAINERF LOIS, GRUNTM GRUNTM_20, GRUNTM GRUNTM_21, SCIENTIST JED, GRUNTM GRUNTM_16, '
+   'GRUNTM GRUNTM_17, GRUNTM GRUNTM_18, GRUNTM GRUNTM_19, EXECUTIVEF EXECUTIVEF_2, GRUNTF GRUNTF_5, GRUNTM GRUNTM_28, '
+   'SCIENTIST ROSS, SCIENTIST MITCH, EXECUTIVEM EXECUTIVEM_4, SKIER ROXANNE, SKIER CLARISSA, BOARDER RONALD, BOARDER BRAD, '
+   'BOARDER DOUGLAS'),
 }
 
 
@@ -82,7 +89,7 @@ def problems(t):
             if bad: out.append(f'{sp} {lv} cannot know {bad}')
         natural = mv if mv is not None else [m for l, m in R.LEARN[sp] if l <= lv]
         if 'THIEF' in natural: out.append(f'{sp} has Thief, which takes the player\'s item for good')
-        if not any(R.MOVES[m]['power'] > 0 for m in natural): out.append(f'{sp} {lv} cannot attack')
+        if sp != 'DITTO' and not any(R.MOVES[m]['power'] > 0 for m in natural): out.append(f'{sp} {lv} cannot attack')
         pre = R.PRE.get(sp)
         if any(e[0] == 'EVOLVE_LEVEL' and e[2] == sp and lv < int(e[1]) for e in R.EVOS.get(pre, [])) and t not in EARLY: out.append(f'{sp} {lv} is evolved too early')
     if len(mons) > 1 and len({m[1] for m in mons}) < len(mons) and t not in THEMED: out.append('repeated species')
@@ -91,7 +98,7 @@ def problems(t):
 
 EARLY = {('FALKNER', 'FALKNER1'),  # Pidgeotto was his ace at level 9 in the original game
          ('MORTY', 'MORTY1')}      # and Gengar, Morty's at level 25
-THEMED = set()                     # trainers whose repeated species are on purpose
+THEMED = {('FISHER', 'RAYMOND')}   # trainers whose repeated species are on purpose: a row of Magikarp
 
 
 def text(mons):

@@ -1,7 +1,7 @@
 # Johto difficulty overhaul — plan (series 1.11)
 
-**Status: phases 1.11.1 to 1.11.7 done. The trainers up to Olivine City and
-Cianwood City have new teams.** It is the backlog
+**Status: phases 1.11.1 to 1.11.8 done. The trainers up to Mahogany Town
+and the Rocket Base have new teams.** It is the backlog
 of phases 1.11.1 to 1.11.14 of the
 [roadmap](single_player_changes.md#planned-111--johto-difficulty-overhaul).
 The roadmap and its order by region are approved. The series comes
@@ -259,7 +259,8 @@ Results: [capacity](#capacity-and-saves) and [trainer AI](#trainer-ai).
 Done: **1.11.3** (New Bark Town to Violet City), **1.11.4** (Route 32 to
 Azalea Town), **1.11.5** (Ilex Forest to Goldenrod City), **1.11.6** (Ecruteak
 City) and **1.11.7** (Olivine City and Cianwood City), all reviewed in
-**1.11.7.1** (TM and HM moves for leaders and notable trainers). Teams in
+**1.11.7.1** (TM and HM moves for leaders and notable trainers), and **1.11.8**
+(Mahogany Town and the Rocket Base). Teams in
 [JOHTO_TRAINERS.md](JOHTO_TRAINERS.md), results in
 [BALANCE.md](BALANCE.md#series-111-results-by-region).
 
@@ -269,7 +270,8 @@ which writes JOHTO_TRAINERS.md and is read by the tests.
 - **Scope:** route, optional and dungeon trainers, gym trainers and leader,
   Team Rocket, and Silver's existing battle in that region with its three
   starter variants. Trainers reached later, such as those behind Surf, are
-  balanced for when they are reached.
+  balanced for when they are reached. Hugh and Kiyo, deep in Mt. Mortar, are
+  left to 1.11.10 for that reason.
 - **Silver:** Azalea Town (1.11.4), Burned Tower (1.11.6), Goldenrod
   Underground (1.11.9), Victory Road (1.11.10); Cherrygrove City is reviewed
   in 1.11.3. His Pokémon stay recognizable. No new scene or dialogue.

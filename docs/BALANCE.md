@@ -628,6 +628,38 @@ difference of a few battles means nothing:
   the earlier phases above were measured before this fix.
 
 
+### Phase 1.11.8: Mahogany Town and the Rocket Base
+
+| Measure (explorer at 50%, with TMs unless noted) | Now | Target |
+|---|---:|---:|
+| Battles won against Pryce | 71 of 108 (66%, three runs) | 60–80% |
+| The same without TMs | 19 of 36 (53%) | — |
+| The same with Party EXP at 25% | 10 of 36 (28%) | about 1 in 3 |
+| Pryce against one Pokémon alone | 0 of 18 | at most 1 in 10 |
+| Pryce before Chuck and Jasmine (level 45) | 4 of 18 | — |
+| Ordinary battles won | 96 of 96 | 90–97% |
+| Median HP lost to one ordinary trainer | 4% | 10–25% |
+| The Rocket Base together | 91% of the party's HP | — |
+
+- **Pryce** starts with Dewgong and its Rest and Sleep Talk, puts Pokémon to
+  sleep with Jynx, and answers Fire, Electric, Rock and Fighting types with
+  Piloswine's Earthquake, Slowking and Lapras. His ace has Icy Wind, the TM he
+  gives. Every team of the model can win: the Cyndaquil one almost always, the
+  Totodile one 4 or 5 times in 12.
+- **He is now a leader for after Chuck and Jasmine.** The game lets the player
+  reach him first, around level 45, and then he is very hard.
+- **Most trainers have one Pokémon**, close to the player's level and with good
+  moves. A first version with two or three each gave over 95,000 experience (34,717
+  in 1.10.0) and took the player to level 61 at the first Elite Four; this one
+  gives 80,944. The first Elite Four is still met around level 61, against
+  58 before this phase. Phases 1.11.9 and 1.11.10 have to keep that in check, and
+  Phase 1.11.13 checks Kanto, whose first leaders are at levels 57–59.
+- The two Executives, with four Pokémon, and Cooltrainer Aaron, with three, are
+  the hard battles of the region outside the gym. In one go, the base needs healing.
+- Tully's, Brent's and Tiffany's first Pokégear rematches are now weaker than
+  their first battles, until Phase 1.11.12.
+
+
 ## Save compatibility
 
 **Fully backward compatible — validated.** Only trainer party data changed; no
