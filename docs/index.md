@@ -10,7 +10,7 @@ These pages are for documenting pieces of the [pokecrystal](https://github.com/p
 ## Fork changes
 
 - [single_player_changes.md](single_player_changes.md)
-- [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md) (in progress) and [JOHTO_TRAINERS.md](JOHTO_TRAINERS.md)
+- [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md) and [JOHTO_TRAINERS.md](JOHTO_TRAINERS.md)
 - [NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md) (planned, not implemented)
 
 

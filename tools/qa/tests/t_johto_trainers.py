@@ -17,6 +17,14 @@ diff={k for k in new if old.get(k)!=new[k]}; keys=G.all_keys()
 import curve as C_
 keys|={k for m in [*C_.R.ROUTES,*C_.G.GYMS] for k in C_.trainers(m)}
 check('only the trainers of finished phases changed',diff<=keys and set(old)<=set(new),f'{len(diff)} changed; others: {sorted(diff-keys)[:5]}')
+# Every trainer of the maps was reviewed: a battle started by a script is as easy to
+# miss as the three that Phase 1.11.14 found at their old levels.
+SAME={('RIVAL1','RIVAL1_1_CHIKORITA'),('RIVAL1','RIVAL1_1_CYNDAQUIL'),('RIVAL1','RIVAL1_1_TOTODILE'),   # one starter each, at level 5
+ ('SUPER_NERD','STAN'),   # not placed on the map
+ ('CAL','CAL2')}          # only a stand-in: his party comes from the Mystery Gift
+used={(c,i) for f in os.listdir(f'{ROOT}/maps') if f.endswith('.asm') for c,i in re.findall(r'^\s*(?:trainer|loadtrainer) (\w+), (\w+)',open(f'{ROOT}/maps/{f}').read(),re.M) if i in J.IDS.get(c,[])}
+left={t for t in used if old.get(G.key(t))==new[G.key(t)]}
+check('no trainer of the maps was left at the level of 1.10.0',left==SAME,f'{len(used)} trainers; left: {sorted(left-SAME)}')
 check('trainers keep their names and numbers',all(new[k][0]==old[k][0] for k in old))
 bad={t:x for p in G.REGIONS for t in G.trainers(p) for x in [G.problems(t)] if x}
 check('every party follows the rules',not bad,f'{len(keys)} parties; {bad}')

@@ -1,9 +1,9 @@
 # Johto difficulty overhaul — plan (series 1.11)
 
-**Status: phases 1.11.1 to 1.11.13.1 done. Every Johto trainer up to
+**Status: all phases done, released as 1.11.0. Every Johto trainer up to
 the first Elite Four has been reviewed.** It is the backlog
 of phases 1.11.1 to 1.11.14 of the
-[roadmap](single_player_changes.md#planned-111--johto-difficulty-overhaul).
+[roadmap](single_player_changes.md#111--johto-difficulty-overhaul).
 The roadmap and its order by region are approved. The series comes
 before the narrative phases that add battles
 ([NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md)).
@@ -346,11 +346,15 @@ which writes JOHTO_TRAINERS.md and is read by the tests.
   `regions.py` reports a Pokémon that should have evolved, with a list of the
   exceptions and their reasons.
 
-### Phase 1.11.14 — Campaign validation and release
+### Phase 1.11.14 — Campaign validation and release (done)
 
 - **Scope:** a code review and QA of everything changed since 1.10.0; checkpoints of the whole campaign for each profile, a playtest by
   the project owner, documentation and the release.
 - **Acceptance:** no spike, no required grinding and no progression lock.
+- **Result:** met for the explorer at 50%, the reference (J1); players who skip
+  battles or lower Party EXP need training. See
+  [BALANCE.md](BALANCE.md#phase-11114-the-whole-campaign). The owner's playtest is
+  still open.
 
 
 ## Initial targets
@@ -386,7 +390,6 @@ after Phase 1.11.7.
 | J9 | Party data | Headroom for 2.x and possible expansions, without unnecessary engine complexity |
 | J10 | Party EXP default | From 25% to 50%, the reference of this series, in Phase 1.11.13 with the check of Kanto. Values chosen in the menu stay, except 25%, which the menu stored as the default since 1.9.3 and cannot be told apart from it |
 | J11 | TMs | The owner plays with TMs, so leaders are calibrated against a team that has them. Leaders and notable trainers use TM and HM moves too, chosen so that the AI uses them well |
-
 | J12 | Kanto's parties | As many Pokémon as in 1.10.0, at high levels. The reference player for Kanto changes team and takes turns with nine Pokémon |
 | J13 | Forms | Evolved by the level of the evolution; with a stone, an item or friendship from level 36 (Golbat from 48). Exceptions only for a reason (dialogue, a joke, Silver's Golbat until 2.2) |
 

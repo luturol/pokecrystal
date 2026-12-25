@@ -35,9 +35,9 @@ keeping the original Generation II feel.
 | 1.10.1 | Type tags in the battle HUD, with an option (FOE, BOTH, OFF) | Done |
 | 1.10.2 | Types on the Pokédex page of caught Pokémon | Done |
 
-### Planned: 1.11 — Johto difficulty overhaul
+### 1.11 — Johto difficulty overhaul
 
-Approved, and before the narrative phases that add battles. Phase 1.11.1
+Released as 1.11.0. Phase 1.11.1
 measured the [baseline](BALANCE.md#phase-1111-johto-progression-baseline)
 without changing the game. Each region
 covers its trainers, gym, Team Rocket and Silver's existing battle. Findings,
@@ -60,7 +60,7 @@ targets and decisions are in [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md).
 | 1.11.12 | Pokégear rematches, with a tier for 16 badges | Done |
 | 1.11.13 | Kanto and endgame revalidation; Party EXP default 50% | Done |
 | 1.11.13.1 | Full parties in Kanto again, and Pokémon evolved to match their level in both regions | Done |
-| 1.11.14 | Code review, QA of the whole series, campaign validation and release | Planned, next |
+| 1.11.14 | Code review, QA of the whole series, campaign validation and release | Done |
 
 ### Planned: 1.12 — Gym Leaders who know who you are
 

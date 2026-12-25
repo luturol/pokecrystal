@@ -37,7 +37,7 @@ code is 0 only if every suite passes.
 |---|---|
 | `--list` | List the suites. |
 | `--only t_shiny1 t_ai` | Run some suites only. |
-| `--slow` | Also run the slow suites, the battle benchmarks (`t_balance`, `t_johto_*`). |
+| `--slow` | Also run the slow suites, the battle benchmarks (`t_balance`, `t_johto_*`) and every trainer fought once (`t_all_trainers`). About 15 minutes on a 15-core Mac. |
 | `--no-build` | Test the `pokecrystal.gbc` already built. |
 | `--baseline v1.8.0` | Release whose battery saves must keep working. `none` skips the save upgrade suites. |
 | `--samples 5000` | Pokémon generated per shiny context (default 20,000). |

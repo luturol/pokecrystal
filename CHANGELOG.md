@@ -4,117 +4,98 @@ Versions follow the roadmap phases in
 [docs/single_player_changes.md](docs/single_player_changes.md). Every
 version keeps battery saves (`.sav`) from the earlier ones working.
 
-## Unreleased
+## 1.11.0
 
-**Save compatibility: fully backward compatible — validated** (battery
-saves from 1.10.0 load, save and reload intact).
+The difficulty overhaul. Every trainer of Johto and Kanto was rebuilt so that
+Gym Leaders are real battles for a player who explores, uses TMs and changes
+Pokémon along the way, without grinding.
 
-### Added
+**Save compatibility: fully backward compatible — validated** (battery saves
+from 1.8.0, 1.9.0 and 1.10.0 load, save and reload intact). Trainers already
+beaten stay beaten. One setting changes: see Party EXP below.
 
-- **Pokégear rematches for 16 badges** (Phase 1.11.12): the 24 trainers who ask
-  for rematches have one more team, at levels 82–84, once all 16 badges are won.
-- **Three trainers in Olivine Gym** (Phase 1.11.11): Sailor Ferris, Lass Marta
-  and Super Nerd Roswell, at levels 44–45, on the way to Jasmine. Her gym had
-  none. Saves that already have the badge can fight them too.
+### New
+
+- **Three trainers in Olivine Gym:** Sailor Ferris, Lass Marta and Super Nerd
+  Roswell stand on the way to Jasmine. Saves that already have the badge can
+  fight them too.
+- **Pokégear rematches for 16 badges:** the 24 trainers who ask for rematches have
+  one more team, at levels 82–84, once all 16 badges are won.
 
 ### Changed
 
-- **Full parties in Kanto and evolved Pokémon** (Phase 1.11.13.1): Kanto's
-  trainers have as many Pokémon as in 1.10.0 again, at levels 65–84, and no longer
-  repeat a species where their class offers another. In both regions, Pokémon
-  that had passed the level of their evolution are now evolved. Levels follow,
-  since the player gains more: Johto from Chuck on, the first Elite Four (62–69),
-  the Kanto leaders (71–89), Silver, the Elite Four rematch (82–91), Red (91–95)
-  and the Pokégear teams. The levels given for each phase below are those of that
-  phase.
-- **Party EXP starts at ×0.5** (Phase 1.11.13) instead of ×0.25, also in
-  existing saves that kept the default. **A save where ×0.25 was chosen in the
-  Option menu also moves to ×0.5**, because the game stored both the same way;
-  choose ×0.25 again to keep it. OFF, ×0.5, ×0.6 and ×1 stay as chosen.
-- **Kanto and the endgame** (Phase 1.11.13): the trainers of Kanto's routes
-  (levels 62–74), the gyms (leaders 67–79), the S.S. Aqua (61–64), Silver at Mt.
-  Moon (69) and Indigo Plateau (78), the Elite Four rematch (74–83) and Red
-  (84–88) follow the player's new level. Route and gym trainers have one or two
-  Pokémon instead of three to six, so the experience no longer takes the player
-  far above them. Leaders and Red have better moves, and Silver's Pokémon in
-  Kanto have the same quality as in Johto. The rematch teams for 16 badges went
-  up to level 76.
-- **Pokégear rematches** (Phase 1.11.12): 76 teams rebuilt. Each rematch is now
-  stronger than the one before and close to the level of a player at that point
-  of the story, with TM moves and up to four Pokémon.
-- **First Elite Four and the way to it** (Phase 1.11.10): **Will**, **Koga**,
-  **Bruno** and **Karen** have new teams of five (levels 59–64) and **Lance** six
-  (60–65), with TM moves and held items. **Silver's** battle in Victory Road has
-  levels 61–63. The trainers of Routes 26 and 27, the Wise Trio, and Hugh and
-  Kiyo in Mt. Mortar have new teams too. The rematch teams of the Elite Four,
-  for players with 16 badges, did not change.
-- **Trainers from the Radio Tower to Blackthorn City** (Phase 1.11.9): 65
-  parties with new teams and TM moves: Team Rocket in Goldenrod City, Routes 44
-  to 46, Blackthorn Gym, the Dragon's Den, and the parts of Route 34, Union Cave
-  and the Ruins of Alph reached with Surf. **Clair** has six Pokémon: Dragonair,
-  Gyarados, Rhydon, Ampharos, Dragonite and Kingdra (level 57). **Silver's**
-  battle in the Goldenrod Underground has levels 53–56, with Magneton and his
-  starter fully evolved.
-- **Trainers of Mahogany Town, the Lake of Rage and the Rocket Base** (Phase
-  1.11.8): 33 trainers with new teams, from Route 42 to Mahogany Gym, with TM
-  and HM moves. **Pryce** has six Pokémon: Dewgong, Cloyster, Jynx, Slowking,
-  Lapras and Piloswine (level 52). The two Rocket Executives have four each.
-- **Better moves for leaders and notable trainers** (Phase 1.11.7.1): the six
-  finished Gym Leaders, Silver, the Kimono Girls, Eusine and several gym
-  trainers use TM and HM moves, such as Whitney's Girafarig with Psychic and
-  Thunderbolt, Gengar with Thunderbolt and Poliwrath with Ice Beam. The leaders
-  are now balanced for a player who uses TMs. Chuck's team is 2 levels higher
-  and Steelix is level 44.
-- **Trainer AI** (Phase 1.11.7.1): trainers no longer insist on Fury Cutter and
-  Rollout against Pokémon that resist them.
-- **Trainers of Olivine City, Cianwood City and the way between them** (Phase
-  1.11.7): 38 trainers with new teams, Eusine included. **Chuck** has six
-  Pokémon: Hitmonlee, Hitmonchan, Sudowoodo, Heracross, Machamp and Poliwrath
-  (level 48). **Jasmine** has six: Magneton, Forretress, Skarmory, Ampharos,
-  Scizor and Steelix (level 44).
-- **Trainers in Ecruteak City** (Phase 1.11.6): 12 trainers, the Kimono Girls
-  included, with new teams. **Morty** has six Pokémon: Haunter, Misdreavus,
-  Marowak, Hypno, Umbreon and Gengar (level 34). **Silver's** battle in the
-  Burned Tower has five Pokémon, with Sneasel.
-- **Trainers from Ilex Forest to Goldenrod City** (Phase 1.11.5): 28 trainers
-  with new teams. **Whitney** has six Pokémon: Clefairy, Dunsparce, Girafarig,
-  Tauros, Snorlax and Miltank (level 30).
-- **Trainers from Route 32 to Azalea Town** (Phase 1.11.4): 23 trainers,
-  Team Rocket in Slowpoke Well included, with new teams. **Bugsy** has four
-  Pokémon: Butterfree, Beedrill, Shuckle and Scyther (level 20). **Silver's**
-  battle in Azalea Town has four Pokémon, with Magnemite.
-- **Trainers from New Bark Town to Violet City** (Phase 1.11.3): 13 trainers
-  with more varied and stronger teams, such as Ledyba, Spinarak, Natu and
-  Hoothoot, instead of rows of level 3 Bellsprout. **Falkner** has three
-  Pokémon: Hoothoot, Spearow and Pidgeotto (level 13), with Mud-Slap against
-  Rock and Electric types. Trainers already beaten in a save stay beaten. See
-  [docs/JOHTO_TRAINERS.md](docs/JOHTO_TRAINERS.md).
-- **Trainer AI** (Phase 1.11.2): Youngsters, Lasses, Bug Catchers, Campers,
-  Picnickers, Hikers, Sailors, Burglars, Firebreathers and Teachers now use
-  type advantage, and Twins, who had no AI, no longer use moves without
-  effect. Kanto's trainers of these classes are slightly harder.
+- **Gym Leaders and the Elite Four** have fuller teams, with moves from TMs and
+  HMs, held items and answers to the types that used to sweep them:
+
+| Leader | Team | Levels |
+|---|---|---|
+| Falkner | Hoothoot, Spearow, Pidgeotto | 11–13 |
+| Bugsy | Butterfree, Beedrill, Shuckle, Scyther | 16–20 |
+| Whitney | Clefairy, Dunsparce, Girafarig, Tauros, Snorlax, Miltank | 25–30 |
+| Morty | Haunter, Misdreavus, Marowak, Hypno, Umbreon, Gengar | 30–34 |
+| Chuck | Hitmonlee, Hitmonchan, Sudowoodo, Heracross, Machamp, Poliwrath | 47–50 |
+| Jasmine | Magneton, Forretress, Skarmory, Ampharos, Scizor, Steelix | 41–45 |
+| Pryce | Dewgong, Cloyster, Jynx, Slowking, Lapras, Piloswine | 51–54 |
+| Clair | Dragonair, Gyarados, Rhydon, Ampharos, Dragonite, Kingdra | 54–60 |
+| Will | Jynx, Exeggutor, Slowbro, Hypno, Xatu | 63–65 |
+| Koga | Tentacruel, Venomoth, Weezing, Muk, Crobat | 66–68 |
+| Bruno | Hitmonlee, Hitmonchan, Heracross, Steelix, Machamp | 66–68 |
+| Karen | Umbreon, Vileplume, Murkrow, Gengar, Houndoom | 65–68 |
+| Lance | Gyarados, Dragonite, Dragonite, Aerodactyl, Charizard, Dragonite | 64–69 |
+
+- **Kanto** starts where Johto now ends. Its routes have trainers at levels 65–84:
+
+| Leader | Team | Levels |
+|---|---|---|
+| Lt. Surge | Electrode, Lanturn, Ampharos, Jolteon, Electabuzz, Raichu | 67–72 |
+| Misty | Golduck, Quagsire, Vaporeon, Lapras, Kingdra, Starmie | 66–71 |
+| Erika | Jumpluff, Parasect, Victreebel, Exeggutor, Venusaur, Vileplume | 70–75 |
+| Sabrina | Hypno, Girafarig, Mr. Mime, Slowbro, Espeon, Alakazam | 68–73 |
+| Janine | Tentacruel, Venomoth, Nidoking, Weezing, Muk, Crobat | 77–82 |
+| Brock | Golem, Omastar, Aerodactyl, Kabutops, Tyranitar, Rhydon | 82–87 |
+| Blaine | Ninetales, Houndoom, Charizard, Rapidash, Magmar, Arcanine | 82–87 |
+| Blue | Pidgeot, Alakazam, Rhydon, Gyarados, Exeggutor, Arcanine | 84–89 |
+
+- **Silver** has stronger teams in every battle after the first one, and his
+  Pokémon in Kanto have the same quality as in Johto.
+- **The endgame:** the Elite Four rematch is at levels 82–91 and Red at 91–95, with
+  better moves and items. The Trainer House opponent went from level 50 to 84.
+- **Regular trainers**, Team Rocket and the S.S. Aqua included, have more varied
+  teams near the player's level. Pokémon that had passed the level of their
+  evolution are now evolved. Teams before and after are in
+  [docs/JOHTO_TRAINERS.md](docs/JOHTO_TRAINERS.md),
+  [docs/KANTO_TRAINERS.md](docs/KANTO_TRAINERS.md) and
+  [docs/KANTO_GYMS.md](docs/KANTO_GYMS.md).
+- **Pokégear rematches** are each stronger than the one before and fit the moment
+  of the story that unlocks them.
+- **Party EXP starts at ×0.5** instead of ×0.25, also in existing saves that kept
+  the default. **A save where ×0.25 was chosen in the Option menu also moves to
+  ×0.5**, because the game stored both the same way; choose ×0.25 again to keep it.
+  OFF, ×0.5, ×0.6 and ×1 stay as chosen.
+- **Trainer AI:** eleven simple classes, such as Youngsters and Hikers, now use type
+  advantage; Twins no longer use moves without effect; and no trainer insists on
+  Fury Cutter or Rollout against a Pokémon that resists them.
+
+### Good to know
+
+- The balance assumes Party EXP at ×0.5 and a player who explores. At ×0.25 or OFF,
+  and for someone who avoids every optional battle, Gym Leaders need training.
+- Keeping the same six Pokémon through all of Kanto makes its end easy.
+- Mahogany's gym can be reached before Chuck's and Jasmine's, but it is meant for
+  after them.
 
 ### Internal
 
-- **Room for trainer parties** (Phase 1.11.2): the parties are in two banks of
-  their own, with 17.6 KB free instead of 300 bytes. Every party loads as
-  before. See [docs/JOHTO_DIFFICULTY.md](docs/JOHTO_DIFFICULTY.md#capacity-and-saves).
+- Trainer parties are in two banks of their own, with about 14 KB free.
 
 ### QA
 
-- **Johto progression baseline** (Phase 1.11.1): a progression model of the
-  Johto campaign (`tools/balance/johto.py`) and battle benchmarks against every
-  leader, the first League and every Johto trainer (`t_johto_*`). See
-  [docs/BALANCE.md](docs/BALANCE.md#phase-1111-johto-progression-baseline).
-- `t_rematches` checks every rematch script and team, and fights the last two
-  teams of the 24 trainers in the game (Phase 1.11.12).
-- `t_olivine_gym` walks through Olivine Gym and loads 1.10.0 saves made inside it
-  (Phase 1.11.11).
-- `t_johto_trainers` checks the changed Johto trainers: rules, levels, and the
-  leaders met in their gyms (Phase 1.11.3).
-- `t_trainer_data` loads all 546 parties, names and phone callers;
-  `t_ai_strategy` tests the AI of 50 trainer classes and the strategies planned
-  for the Gym Leaders (Phase 1.11.2).
+- `t_johto_trainers`, `t_olivine_gym`, `t_rematches`, `t_ai_strategy` and
+  `t_trainer_data` are new, and check the rules of every party, every leader in
+  the gym, every rematch, and every party as the game reads it.
+- Slow suites: a progression model of the campaign with battle benchmarks
+  (`t_johto_*`), and `t_all_trainers`, which fights all 504 trainers of the maps.
+- `t_cap2` and `t_roam` no longer fail by bad luck.
 
 ## 1.10.0
 

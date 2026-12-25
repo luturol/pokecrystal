@@ -375,11 +375,27 @@ weight.
 
 <img src="docs/images/fork/pokedex_types.png" alt="Gyarados in the Pokédex with its Water and Flying tags" width="240">
 
+### Phase 1.11: difficulty overhaul
+
+Every trainer of Johto and Kanto has a new team, for a player who explores, uses
+TMs and changes Pokémon along the way:
+
+- **Gym Leaders** from Whitney on have six Pokémon, with moves from TMs and HMs,
+  held items and answers to their weaknesses. The Elite Four has five each.
+- **Kanto** starts where Johto ends, and Red is the hardest battle of the game.
+- **Silver**, Team Rocket, regular trainers and Pokégear rematches keep up with the
+  player, and there is one more rematch tier for 16 badges.
+- **Jasmine's gym** has trainers.
+
+No battle needs grinding for a player who fights the trainers on the way, with
+Party EXP at its default. The method and the results of thousands of emulator
+battles are in [docs/JOHTO_DIFFICULTY.md](docs/JOHTO_DIFFICULTY.md) and
+[docs/BALANCE.md](docs/BALANCE.md).
+
 ### Not done yet
 
-- **Planned: Johto difficulty overhaul (1.11).** Better trainer teams, larger
-  gym leader parties and stronger rematches, region by region; see
-  [docs/JOHTO_DIFFICULTY.md](docs/JOHTO_DIFFICULTY.md).
+- **Planned: Gym Leaders who know who you are (1.12).** Some Kanto leaders will
+  speak of the Elite Four or of your badges.
 - **Planned: narrative expansion (ROM 2.0).** Silver's story, Green, Team
   Rocket's return to Kanto, Giovanni and New Island. Nothing is implemented
   yet; see [docs/NARRATIVE_EXPANSION.md](docs/NARRATIVE_EXPANSION.md)

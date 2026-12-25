@@ -864,6 +864,42 @@ two or three levels higher from Chuck on. Leaders and trainers went up with them
   which use them at any HP and make battles drag. `regions.py` now reports them.
 
 
+### Phase 1.11.14: the whole campaign
+
+The slow suites on the release ROM: 161 suites, none failed. This test player uses
+no TMs, items or switches, so it is weaker than the one of the tables above.
+
+| Opponent | Player at 50% | Explorer 50% | Necessary 50% | Explorer 0% | Explorer 25% | Explorer 100% |
+|---|---:|---:|---:|---:|---:|---:|
+| Falkner | 16 | 9/12 | 0/6 | 2/6 | 3/6 | 6/6 |
+| Bugsy | 24 | 8/12 | 1/6 | 1/6 | 2/6 | 6/6 |
+| Whitney | 33 | 9/12 | 0/6 | 0/6 | 0/6 | 6/6 |
+| Morty | 37 | 5/12 | 0/6 | 0/6 | 1/6 | 6/6 |
+| Chuck | 48 | 5/12 | 0/6 | 0/6 | 2/6 | 6/6 |
+| Jasmine | 49 | 8/12 | 0/6 | 0/6 | 2/6 | 6/6 |
+| Pryce | 54 | 8/12 | 0/6 | 0/6 | 1/6 | 6/6 |
+| Clair | 61 | 4/12 | 0/6 | 0/6 | 0/6 | 6/6 |
+| Will | 66 | 11/12 | 0/6 | 0/6 | 0/6 | 6/6 |
+| Koga | 66 | 8/12 | 0/6 | 0/6 | 1/6 | 6/6 |
+| Bruno | 66 | 10/12 | 0/6 | 0/6 | 2/6 | 6/6 |
+| Karen | 67 | 7/12 | 0/6 | 0/6 | 2/6 | 6/6 |
+| Lance | 68 | 4/12 | 0/6 | 0/6 | 0/6 | 6/6 |
+
+- **No spike for the explorer.** Clair and Lance are the hardest, as intended.
+- **Skipping battles, or Party EXP at 0% or 25%, needs training.** The series is
+  balanced for the explorer at 50%, so this profile does not meet the "no required
+  grinding" goal.
+- **At 100% every leader falls.** It is the setting for an easy game.
+- Trainers before the League: 679 of 690 battles won, with 6–24% of the party's
+  HP lost to each.
+- **Every trainer was fought:** 504 trainers of the maps, each to the end, with no
+  crash and no endless battle.
+- **The review found three trainers left at their old levels**, because a script
+  starts their battles: the Rocket of Route 24 (30), Kevin on Route 25 (38) and the
+  Trainer House opponent (50). They were raised, and `t_johto_trainers` now fails
+  if any trainer of the maps still has its 1.10.0 party.
+
+
 ## Save compatibility
 
 **Fully backward compatible — validated.** Only trainer party data changed; no

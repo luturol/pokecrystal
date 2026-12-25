@@ -88,6 +88,9 @@ for g in ('FALKNER', 'BUGSY', 'WHITNEY', 'MORTY', 'CHUCK', 'JASMINE', 'PRYCE', '
 for i in range(1, 21):
     n = f't_johto_trainers{i}'; SLOW.add(n)
     SUITES[n] = ('t_johto_balance.py', ['trainers', f'{i}/20'], f'Phase 1.11.1 benchmark: Johto trainers, part {i} of 20 (slow)')
+for i in range(1, 27):
+    n = f't_all_trainers{i}'; SLOW.add(n)
+    SUITES[n] = ('t_all_trainers.py', [f'{i}/26'], f'Phase 1.11.14 every trainer of the maps fought once, part {i} of 26 (slow)')
 for i, g in enumerate(SHINY_GROUPS, 1):
     SUITES[f't_shiny{i}'] = ('t_shiny.py', [g, 'N', str(i)], 'Phase 1.8 shiny rates')
 
