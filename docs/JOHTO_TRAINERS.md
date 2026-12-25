@@ -206,3 +206,76 @@ Experience of these trainers together: 34,717 → 80,944.
 | Boarder Brad | Swinub 26<br>Swinub 26 | Swinub 48: Earthquake, Ice Beam, Take Down, Endure<br>Piloswine 49: Earthquake, Ice Beam, Strength, Mist | 866 → 2,481 |
 | Boarder Douglas | Shellder 24<br>Cloyster 25<br>Shellder 24 | Shellder 48: Surf, Ice Beam, Supersonic, Clamp<br>Cloyster 49: Surf, Ice Beam, Spikes, Supersonic | 2,083 → 3,128 |
 | Pryce | Seel 27: Headbutt, Icy Wind, Aurora Beam, Rest<br>Dewgong 29: Headbutt, Icy Wind, Aurora Beam, Rest<br>Piloswine 31: Icy Wind, Fury Attack, Mist, Blizzard | Dewgong 49: Surf, Ice Beam, Rest, Sleep Talk<br>Cloyster 49: Surf, Ice Beam, Spikes, Supersonic<br>Jynx 49: Lovely Kiss, Dream Eater, Ice Punch, Psychic M<br>Slowking 49 @ Berry: Surf, Psychic M, Flamethrower, Shadow Ball<br>Lapras 49 @ Berry: Ice Beam, Thunderbolt, Surf, Confuse Ray<br>Piloswine 52 @ Gold Berry: Earthquake, Ice Beam, Strength, Icy Wind | 2,732 → 11,220 |
+
+## Phase 1.11.9 — Radio Tower to Blackthorn City
+
+Experience of these trainers together: 110,377 → 152,143.
+
+| Trainer | Before | After | Experience |
+|---|---|---|---:|
+| Rocket Grunt | Raticate 24<br>Raticate 24 | Raticate 53: Hyper Fang, Shadow Ball, Dig, Quick Attack | 1,190 → 1,317 |
+| Rocket Grunt | Grimer 23<br>Grimer 23<br>Muk 25 | Grimer 53 @ Berry: Sludge Bomb, Thunderpunch, Fire Punch, Screech | 1,724 → 1,021 |
+| Rocket Grunt | Rattata 21<br>Rattata 21<br>Rattata 23<br>Rattata 23<br>Rattata 23 | Rattata 51: Hyper Fang, Dig, Quick Attack, Shadow Ball<br>Rattata 51: Hyper Fang, Defense Curl, Quick Attack, Iron Tail<br>Rattata 52: Hyper Fang, Iron Tail, Quick Attack, Shadow Ball | 1,352 → 1,878 |
+| Rocket Grunt | Zubat 26<br>Zubat 26 | Golbat 53: Wing Attack, Bite, Giga Drain, Confuse Ray | 600 → 1,941 |
+| Rocket Grunt | Arbok 26 | Arbok 53: Sludge Bomb, Earthquake, Glare, Bite | 819 → 1,669 |
+| Rocket Grunt | Koffing 23<br>Grimer 23<br>Zubat 23<br>Rattata 23 | Koffing 53 @ Berry: Sludge Bomb, Thunderbolt, Fire Blast, Selfdestruct | 1,548 → 1,294 |
+| Rocket Grunt | Weezing 26 | Weezing 53: Sludge Bomb, Thunderbolt, Fire Blast, Explosion | 963 → 1,963 |
+| Rocket Grunt | Raticate 24<br>Koffing 26 | Houndour 53: Flamethrower, Crunch, Shadow Ball, Roar | 1,229 → 1,294 |
+| Scientist Marc | Magnemite 27<br>Magnemite 27<br>Magnemite 27 | Magneton 54 @ Berry: Thunderbolt, Tri Attack, Thunder Wave, Swift | 1,542 → 1,863 |
+| Executivem Executive | Koffing 30: Tackle, Selfdestruct, Sludge, Smokescreen<br>Koffing 30: Tackle, Selfdestruct, Sludge, Smokescreen<br>Koffing 30: Tackle, Selfdestruct, Sludge, Smokescreen<br>Weezing 32: Tackle, Explosion, Sludge, Smokescreen<br>Koffing 30: Tackle, Selfdestruct, Sludge, Smokescreen<br>Koffing 30: Tackle, Smog, Sludge, Smokescreen | Koffing 53: Sludge Bomb, Thunderbolt, Smokescreen, Selfdestruct<br>Weezing 55 @ Gold Berry: Sludge Bomb, Fire Blast, Thunderbolt, Explosion | 4,845 → 3,332 |
+| Burglar Duncan | Koffing 23<br>Magmar 25<br>Koffing 23 | Magmar 54: Flamethrower, Thunderpunch, Psychic M, Confuse Ray | 2,016 → 1,932 |
+| Burglar Eddie | Growlithe 26: Roar, Ember, Leer, Take Down<br>Koffing 24: Tackle, Smog, Sludge, Smokescreen | Growlithe 54 @ Berry: Flamethrower, Take Down, Dig, Bite | 1,092 → 1,053 |
+| Rocket Grunt | Rattata 27 | Raticate 54: Hyper Fang, Iron Tail, Dig, Thunderbolt | 328 → 1,341 |
+| Rocket Grunt | Muk 23<br>Koffing 23<br>Rattata 25 | Murkrow 53: Fly, Faint Attack, Shadow Ball, Icy Wind | 1,637 → 1,215 |
+| Rocket Grunt | Koffing 24<br>Muk 24 | Grimer 54 @ Berry: Sludge Bomb, Fire Punch, Thunderpunch, Minimize | 1,392 → 1,041 |
+| Rocket Grunt | Gloom 25<br>Gloom 25 | Venomoth 54: Psychic M, Sludge Bomb, Sleep Powder, Giga Drain | 1,412 → 1,596 |
+| Silver | Golbat 30: Leech Life, Bite, Confuse Ray, Wing Attack<br>Magnemite 28: Tackle, Thundershock, Sonicboom, Thunder Wave<br>Haunter 30: Lick, Mean Look, Curse, Shadow Ball<br>Sneasel 32: Leer, Quick Attack, Screech, Faint Attack<br>Meganium 32: Reflect, Razor Leaf, Poisonpowder, Body Slam | Golbat 53: Wing Attack, Bite, Confuse Ray, Giga Drain<br>Magneton 53 @ Berry: Thunderbolt, Tri Attack, Thunder Wave, Swift<br>Haunter 53: Shadow Ball, Hypnosis, Dream Eater, Thunderbolt<br>Sneasel 54: Faint Attack, Ice Punch, Slash, Quick Attack<br>Meganium 56 @ Gold Berry: Razor Leaf, Body Slam, Earthquake, Reflect | 4,771 → 9,223 |
+| Silver | Golbat 30: Leech Life, Bite, Confuse Ray, Wing Attack<br>Magnemite 28: Tackle, Thundershock, Sonicboom, Thunder Wave<br>Haunter 30: Lick, Mean Look, Curse, Shadow Ball<br>Sneasel 32: Leer, Quick Attack, Screech, Faint Attack<br>Quilava 32: Smokescreen, Ember, Quick Attack, Flame Wheel | Golbat 53: Wing Attack, Bite, Confuse Ray, Giga Drain<br>Magneton 53 @ Berry: Thunderbolt, Tri Attack, Thunder Wave, Swift<br>Haunter 53: Shadow Ball, Hypnosis, Dream Eater, Thunderbolt<br>Sneasel 54: Faint Attack, Ice Punch, Slash, Quick Attack<br>Typhlosion 56 @ Gold Berry: Flamethrower, Earthquake, Thunderpunch, Quick Attack | 4,319 → 9,235 |
+| Silver | Golbat 30: Leech Life, Bite, Confuse Ray, Wing Attack<br>Magnemite 28: Tackle, Thundershock, Sonicboom, Thunder Wave<br>Haunter 30: Lick, Mean Look, Curse, Shadow Ball<br>Sneasel 32: Leer, Quick Attack, Screech, Faint Attack<br>Feraligatr 32: Rage, Water Gun, Bite, Scary Face | Golbat 53: Wing Attack, Bite, Confuse Ray, Giga Drain<br>Magneton 53 @ Berry: Thunderbolt, Tri Attack, Thunder Wave, Swift<br>Haunter 53: Shadow Ball, Hypnosis, Dream Eater, Thunderbolt<br>Sneasel 54: Faint Attack, Ice Punch, Slash, Quick Attack<br>Feraligatr 56 @ Gold Berry: Surf, Ice Beam, Earthquake, Bite | 4,786 → 9,247 |
+| Rocket Grunt | Koffing 25<br>Koffing 25 | Drowzee 54: Hypnosis, Dream Eater, Psychic M, Shadow Ball | 1,220 → 1,179 |
+| Rocket Grunt | Raticate 24<br>Golbat 24 | Ariados 54: Sludge Bomb, Giga Drain, Psychic M, Scary Face | 1,474 → 1,549 |
+| Rocket Grunt | Grimer 26<br>Weezing 23 | Sneasel 54: Faint Attack, Ice Beam, Slash, Quick Attack | 1,353 → 1,527 |
+| Rocket Grunt | Zubat 22<br>Golbat 24<br>Grimer 22 | Houndour 54 @ Berry: Flamethrower, Crunch, Shadow Ball, Sunny Day | 1,555 → 1,318 |
+| Executivem Executive | Golbat 36: Leech Life, Bite, Confuse Ray, Wing Attack | Golbat 56 @ Gold Berry: Wing Attack, Confuse Ray, Bite, Giga Drain | 1,318 → 2,052 |
+| Rocket Grunt | Ekans 21<br>Oddish 23<br>Ekans 21<br>Gloom 24 | Gloom 54 @ Berry: Giga Drain, Sludge Bomb, Sleep Powder, Stun Spore | 1,620 → 1,527 |
+| Scientist Rich | Porygon 30: Conversion, Conversion2, Recover, Tri Attack | Porygon 55 @ Gold Berry: Psychic M, Tri Attack, Ice Beam, Recover | 835 → 1,531 |
+| Executivef Executive | Arbok 32: Wrap, Poison Sting, Bite, Glare<br>Vileplume 32: Absorb, Sweet Scent, Sleep Powder, Acid<br>Murkrow 32: Peck, Pursuit, Haze, Night Shade | Arbok 55: Sludge Bomb, Earthquake, Glare, Bite<br>Vileplume 55: Giga Drain, Sludge Bomb, Sleep Powder, Stun Spore<br>Murkrow 56 @ Gold Berry: Fly, Faint Attack, Shadow Ball, Icy Wind | 3,002 → 5,183 |
+| Executivem Executive | Houndour 33: Ember, Roar, Bite, Faint Attack<br>Koffing 33: Tackle, Sludge, Smokescreen, Haze<br>Houndoom 35: Ember, Smog, Bite, Faint Attack | Electrode 55: Thunderbolt, Swift, Screech, Explosion<br>Muk 55 @ Berry: Sludge Bomb, Fire Blast, Thunderbolt, Screech<br>Weezing 55: Sludge Bomb, Thunderbolt, Fire Blast, Explosion<br>Houndoom 57 @ Gold Berry: Flamethrower, Crunch, Shadow Ball, Sunny Day | 3,140 → 8,145 |
+| Bird Keeper Vance | Pidgeotto 25<br>Pidgeotto 25 | Farfetch D 55 @ Berry: Fly, Slash, Steel Wing, Swords Dance | 1,208 → 1,107 |
+| Psychic T Phil | Natu 24: Leer, Night Shade, Future Sight, Confuse Ray<br>Kadabra 26: Disable, Psybeam, Recover, Future Sight | Kadabra 54 @ Berry: Psychic M, Thunderpunch, Shadow Ball, Recover | 1,182 → 1,677 |
+| Fisher Wilton | Goldeen 23<br>Goldeen 23<br>Seaking 25 | Goldeen 54 @ Gold Berry: Surf, Ice Beam, Horn Attack, Supersonic | 2,002 → 1,284 |
+| Fisher Edgar | Remoraid 25: Lock On, Psybeam, Aurora Beam, Bubblebeam<br>Remoraid 25: Lock On, Psybeam, Aurora Beam, Bubblebeam | Remoraid 54 @ Berry: Surf, Ice Beam, Psybeam, Flamethrower | 834 → 901 |
+| Cooltrainerf Cybil | Butterfree 25: Confusion, Sleep Powder, Whirlwind, Gust<br>Bellossom 25: Absorb, Stun Spore, Acid, Solarbeam | Butterfree 56 @ Gold Berry: Psychic M, Giga Drain, Sleep Powder, Stun Spore | 1,841 → 1,920 |
+| Pokemaniac Zach | Rhyhorn 27 | Rhyhorn 55 @ Gold Berry: Earthquake, Strength, Thunderbolt, Iron Tail | 780 → 1,590 |
+| Cooltrainerm Allen | Charmeleon 27: Ember, Smokescreen, Rage, Scary Face | Charmeleon 56 @ Gold Berry: Flamethrower, Slash, Dig, Dragonbreath | 820 → 1,704 |
+| Cooltrainerm Paul | Dratini 34<br>Dratini 34<br>Dratini 34 | Dratini 54: Thunder Wave, Flamethrower, Ice Beam, Dragonbreath<br>Dratini 54: Thunder Wave, Thunderbolt, Surf, Dragonbreath | 1,461 → 1,548 |
+| Cooltrainerm Mike | Dragonair 37 | Dragonair 56 @ Gold Berry: Thunder Wave, Dragonbreath, Flamethrower, Ice Beam | 1,141 → 1,728 |
+| Cooltrainerf Lola | Dratini 34<br>Dragonair 36 | Dragonair 55 @ Berry: Thunder Wave, Surf, Dragonbreath, Thunderbolt | 1,597 → 1,696 |
+| Cooltrainerm Cody | Horsea 34<br>Seadra 36 | Seadra 56 @ Berry: Surf, Ice Beam, Dragonbreath, Smokescreen | 1,799 → 1,860 |
+| Cooltrainerf Fran | Seadra 37 | Horsea 56 @ Gold Berry: Surf, Ice Beam, Dragonbreath, Smokescreen | 1,228 → 996 |
+| Cooltrainerm Darin | Dragonair 37: Wrap, Surf, Dragon Rage, Slam | Dragonair 57 @ Gold Berry: Dragonbreath, Surf, Thunderbolt, Thunder Wave | 1,141 → 1,758 |
+| Cooltrainerf Cara | Horsea 33: Smokescreen, Leer, Whirlpool, Twister<br>Horsea 33: Smokescreen, Leer, Whirlpool, Twister<br>Seadra 35: Swift, Leer, Waterfall, Twister | Seadra 57 @ Gold Berry: Surf, Dragonbreath, Ice Beam, Smokescreen | 2,334 → 1,893 |
+| Twins Lea & Pia | Dratini 35: Thunder Wave, Twister, Flamethrower, Headbutt<br>Dratini 35: Thunder Wave, Twister, Ice Beam, Headbutt | Dratini 56: Thunder Wave, Dragonbreath, Flamethrower, Surf<br>Dratini 56: Thunder Wave, Dragonbreath, Ice Beam, Thunderbolt | 1,004 → 1,608 |
+| Blackbelt T Kenji | Machoke 28 | Machoke 55: Cross Chop, Earthquake, Strength, Fire Blast | 876 → 1,720 |
+| Hiker Erik | Machop 24<br>Graveler 27<br>Machop 27 | Graveler 55: Earthquake, Strength, Fire Blast, Explosion | 1,733 → 1,578 |
+| Hiker Michael | Geodude 25<br>Graveler 25<br>Golem 25 | Sudowoodo 55 @ Berry: Rock Slide, Earthquake, Faint Attack, Strength | 2,125 → 1,590 |
+| Hiker Parry | Onix 29 | Onix 56: Earthquake, Strength, Iron Tail, Sandstorm | 670 → 1,296 |
+| Hiker Timothy | Diglett 27: Magnitude, Dig, Sand Attack, Slash<br>Dugtrio 27: Magnitude, Dig, Sand Attack, Slash | Diglett 55 @ Berry: Earthquake, Slash, Sludge Bomb, Sand Attack | 1,353 → 954 |
+| Cooltrainerm Ryan | Pidgeot 25: Sand Attack, Quick Attack, Whirlwind, Wing Attack<br>Electabuzz 27: Thunderpunch, Light Screen, Swift, Screech | Electabuzz 56 @ Gold Berry: Thunderbolt, Ice Punch, Psychic M, Light Screen | 1,822 → 1,872 |
+| Cooltrainerf Kelly | Marill 27<br>Wartortle 24<br>Wartortle 24 | Azumarill 56 @ Gold Berry: Surf, Ice Beam, Double Edge, Rain Dance | 1,804 → 1,836 |
+| Camper Quentin | Fearow 30<br>Primeape 30<br>Tauros 30 | Tauros 56 @ Berry: Earthquake, Strength, Iron Tail, Surf | 3,354 → 2,532 |
+| Camper Ted | Mankey 17 | Primeape 56 @ Berry: Cross Chop, Thunderpunch, Ice Punch, Strength | 268 → 1,788 |
+| Picnicker Erin | Ponyta 16<br>Ponyta 16 | Ponyta 56 @ Berry: Flamethrower, Stomp, Iron Tail, Sunny Day | 1,040 → 1,824 |
+| Hiker Bailey | Geodude 13<br>Geodude 13<br>Geodude 13<br>Geodude 13<br>Geodude 13 | Geodude 55: Earthquake, Strength, Fire Blast, Rock Throw<br>Geodude 55: Earthquake, Strength, Fire Punch, Selfdestruct | 1,190 → 2,024 |
+| Cooltrainerf Irene | Goldeen 22<br>Seaking 24 | Goldeen 55 @ Gold Berry: Surf, Ice Beam, Horn Attack, Supersonic | 1,395 → 1,308 |
+| Cooltrainerf Jenn | Staryu 24<br>Starmie 26 | Staryu 55 @ Gold Berry: Surf, Psychic M, Thunderbolt, Recover | 1,696 → 1,248 |
+| Cooltrainerf Kate | Shellder 26<br>Cloyster 28 | Shellder 56 @ Gold Berry: Surf, Ice Beam, Supersonic, Protect | 1,758 → 1,164 |
+| Pokemaniac Andrew | Marowak 24<br>Marowak 24 | Marowak 55: Earthquake, Strength, Fire Blast, Ice Beam | 1,274 → 1,461 |
+| Pokemaniac Calvin | Kangaskhan 26 | Kangaskhan 55: Strength, Earthquake, Shadow Ball, Surf | 975 → 2,062 |
+| Hiker Phillip | Geodude 23<br>Geodude 23<br>Graveler 23 | Graveler 54 @ Berry: Earthquake, Strength, Fire Blast, Explosion | 1,506 → 1,549 |
+| Hiker Leonard | Geodude 23<br>Machop 25 | Machop 54 @ Berry: Cross Chop, Earthquake, Fire Blast, Strength | 894 → 1,017 |
+| Cooltrainerm Nick | Charmander 26: Ember, Smokescreen, Rage, Scary Face<br>Squirtle 26: Withdraw, Water Gun, Bite, Curse<br>Bulbasaur 26: Leech Seed, Poisonpowder, Sleep Powder, Razor Leaf | Charmander 53: Flamethrower, Slash, Dig, Fire Punch<br>Squirtle 53: Surf, Ice Beam, Dig, Bite<br>Bulbasaur 54: Razor Leaf, Giga Drain, Sleep Powder, Headbutt | 1,083 → 2,225 |
+| Cooltrainerf Gwen | Eevee 26<br>Flareon 22<br>Vaporeon 22<br>Jolteon 22 | Eevee 54: Shadow Ball, Headbutt, Bite, Quick Attack<br>Jolteon 55 @ Berry: Thunderbolt, Shadow Ball, Double Kick, Quick Attack | 3,296 → 3,383 |
+| Cooltrainerf Emma | Poliwhirl 28 | Poliwhirl 55 @ Gold Berry: Surf, Ice Beam, Psychic M, Hypnosis | 786 → 1,543 |
+| Psychic T Nathan | Girafarig 26 | Girafarig 55: Psychic M, Thunderbolt, Shadow Ball, Strength | 829 → 1,755 |
+| Clair | Dragonair 37: Thunder Wave, Surf, Slam, Dragonbreath<br>Dragonair 37: Thunder Wave, Thunderbolt, Slam, Dragonbreath<br>Dragonair 37: Thunder Wave, Ice Beam, Slam, Dragonbreath<br>Kingdra 40: Smokescreen, Surf, Hyper Beam, Dragonbreath | Dragonair 53: Thunder Wave, Dragonbreath, Ice Beam, Surf<br>Gyarados 53: Surf, Thunderbolt, Bite, Dragonbreath<br>Rhydon 53: Earthquake, Strength, Fire Blast, Iron Tail<br>Ampharos 53: Thunderbolt, Fire Punch, Thunder Wave, Iron Tail<br>Dragonite 55: Dragonbreath, Ice Beam, Thunderbolt, Wing Attack<br>Kingdra 57 @ Gold Berry: Surf, Ice Beam, Dragonbreath, Smokescreen | 5,196 → 13,678 |

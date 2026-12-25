@@ -660,6 +660,38 @@ difference of a few battles means nothing:
   their first battles, until Phase 1.11.12.
 
 
+### Phase 1.11.9: Radio Tower to Blackthorn City
+
+| Measure (explorer at 50%, with TMs unless noted) | Now | Target |
+|---|---:|---:|
+| Battles won against Clair | 23 of 36 (64%) | 60–80% |
+| The same without TMs | 14 of 36 (39%) | — |
+| The same with Party EXP at 25% | 9 of 36 (25%) | about 1 in 3 |
+| Clair against one Pokémon alone | 0 of 18 | at most 1 in 10 |
+| Silver in the Goldenrod Underground | 10 of 12; 8 of 12 without TMs | can be lost |
+| The Rocket boss of the Radio Tower | 9 of 12 | can be lost |
+| Other battles won | 207 of 207 | 90–97% |
+| Median HP lost to one ordinary trainer | 4% | 10–25% |
+| Rocket battles of the takeover together, without Silver | 235% of the party's HP | — |
+
+- **Clair** leads with a Dragonair that paralyzes, and Kingdra has Smokescreen
+  and good coverage. Two versions were dropped: with Gyarados, Aerodactyl,
+  Charizard and Dragonite, one Ampharos beat four of her six Pokémon, while the
+  Totodile and Chikorita teams won 1 of 24. Rhydon now stops Electric types, and
+  Ampharos replaces a fourth Flying type.
+- **The team still matters:** the Cyndaquil team, with Ampharos and Alakazam, won
+  12 of 12, the Totodile one 7 and the Chikorita one 4. Without TMs the Totodile
+  team did not win.
+- **Experience.** The trainers the explorer meets give 102,480, against 82,094 in
+  1.10.0 (+25%, against more than double in the earlier regions). Most have one
+  Pokémon, often one that has not evolved, with strong moves. Clair is met around
+  level 58 and the first Elite Four around 62, one level more than before this
+  phase for each.
+- Silver keeps Golbat; its evolution belongs to Phase 2.2.
+- The first Pokégear rematches of Vance, Wilton, Parry and Erin are now weaker
+  than their first battles, until Phase 1.11.12.
+
+
 ## Save compatibility
 
 **Fully backward compatible — validated.** Only trainer party data changed; no

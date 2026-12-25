@@ -32,7 +32,8 @@ GAME={'FALKNER1':(('VIOLET_GYM',5,2,0,'EVENT_BEAT_FALKNER'),('BIRD_KEEPER','ROD'
  'MORTY1':(('ECRUTEAK_GYM',5,2,3,'EVENT_BEAT_MORTY'),('SAGE','PING','ECRUTEAK_GYM',4,13,'left','EVENT_BEAT_SAGE_PING')),
  'CHUCK1':(('CIANWOOD_GYM',4,2,5,'EVENT_BEAT_CHUCK'),('BLACKBELT_T','YOSHI','CIANWOOD_GYM',3,12,'left','EVENT_BEAT_BLACKBELT_YOSHI')),
  'JASMINE1':(('OLIVINE_GYM',5,4,4,'EVENT_BEAT_JASMINE'),('SAILOR','HARRY','ROUTE_38',25,5,'left','EVENT_BEAT_SAILOR_HARRY')),
- 'PRYCE1':(('MAHOGANY_GYM',5,4,6,'EVENT_BEAT_PRYCE'),('BOARDER','BRAD','MAHOGANY_GYM',5,10,'up','EVENT_BEAT_BOARDER_BRAD'))}
+ 'PRYCE1':(('MAHOGANY_GYM',5,4,6,'EVENT_BEAT_PRYCE'),('BOARDER','BRAD','MAHOGANY_GYM',5,10,'up','EVENT_BEAT_BOARDER_BRAD')),
+ 'CLAIR1':(('BLACKTHORN_GYM_1F',5,4,7,'EVENT_BEAT_CLAIR'),('COOLTRAINERM','PAUL','BLACKTHORN_GYM_1F',1,15,'up','EVENT_BEAT_COOLTRAINERM_PAUL'))}
 def meet(mapc,x,y,face,ev,strong_):
   p=base(hour=12); set_team(p,[('PIDGEY',90 if strong_ else 3)]); m=p.memory
   if strong_:
@@ -67,7 +68,8 @@ for p_,(l,g) in GAME.items():
       if r(p,'wJohtoBadges')>>l[3]&1 and not r(p,'wScriptMode'): break
       press(p,'a',wait=40)
     check('WHITNEY: no badge while she cries',cried)
-  check(f'{ld[0]}: the new party appears and a win gives the badge',seen==want and getevent(p,l[4]) and r(p,'wJohtoBadges')>>l[3]&1,f'{seen}')
+  late=ld[0]=='CLAIR'   # she gives the badge only after the Dragon's Den
+  check(f'{ld[0]}: the new party appears and a win '+('sets the event, with the badge still to come' if late else 'gives the badge'),seen==want and getevent(p,l[4]) and bool(r(p,'wJohtoBadges')>>l[3]&1)!=late,f'{seen}')
   p,seen=meet(l[0],l[1],l[2],'up',l[4],False)
   check(f'{ld[0]}: a defeat gives no badge and leaves the leader to challenge again',seen==want and not getevent(p,l[4]) and not r(p,'wJohtoBadges')>>l[3]&1,f'{seen}')
   p,seen=meet(*g[2:6],g[6],True); want=[(a,b) for a,b,_,_ in new[G.key(g[:2])][1]]

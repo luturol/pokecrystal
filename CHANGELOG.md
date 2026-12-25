@@ -11,6 +11,13 @@ saves from 1.10.0 load, save and reload intact).
 
 ### Changed
 
+- **Trainers from the Radio Tower to Blackthorn City** (Phase 1.11.9): 65
+  parties with new teams and TM moves: Team Rocket in Goldenrod City, Routes 44
+  to 46, Blackthorn Gym, the Dragon's Den, and the parts of Route 34, Union Cave
+  and the Ruins of Alph reached with Surf. **Clair** has six Pokémon: Dragonair,
+  Gyarados, Rhydon, Ampharos, Dragonite and Kingdra (level 57). **Silver's**
+  battle in the Goldenrod Underground has levels 53–56, with Magneton and his
+  starter fully evolved.
 - **Trainers of Mahogany Town, the Lake of Rage and the Rocket Base** (Phase
   1.11.8): 33 trainers with new teams, from Route 42 to Mahogany Gym, with TM
   and HM moves. **Pryce** has six Pokémon: Dewgong, Cloyster, Jynx, Slowking,
