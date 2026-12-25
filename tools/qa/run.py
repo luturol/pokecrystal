@@ -77,6 +77,7 @@ SUITES['t_balance'] = ('t_balance.py', ['', '1'], 'Phase 1.8.4 gameplay balance:
 SUITES['t_trainer_data'] = ('t_trainer_data.py', [], 'Phase 1.11.2 every trainer party, name and phone caller is read')
 SUITES['t_ai_strategy'] = ('t_ai_strategy.py', [], 'Phase 1.11.2 trainer AI: type advantage, strategies of the Gym Leaders')
 SUITES['t_johto_trainers'] = ('t_johto_trainers.py', [], 'Series 1.11 rebalanced Johto trainers: rules, levels, leaders in game')
+SUITES['t_olivine_gym'] = ('t_olivine_gym.py', [], "Phase 1.11.11 trainers of Jasmine's gym, saves made inside it")
 SUITES['t_johto_play'] = ('t_johto_balance.py', ['playthrough'], 'Phase 1.11.1 progression model against the game, reported playthrough')
 for g in ('FALKNER', 'BUGSY', 'WHITNEY', 'MORTY', 'CHUCK', 'JASMINE', 'PRYCE', 'CLAIR', 'WILL', 'KOGA', 'BRUNO', 'KAREN', 'CHAMPION'):
     for i in range(1, 5):

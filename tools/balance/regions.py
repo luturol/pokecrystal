@@ -64,6 +64,7 @@ REGIONS = {
    'COOLTRAINERM JAKE, COOLTRAINERM GAVEN3, COOLTRAINERF JOYCE, COOLTRAINERF BETH1, PSYCHIC_T RICHARD, FISHER SCOTT, '
    'SUPER_NERD HUGH, BLACKBELT_T KIYO, SAGE GAKU, SAGE MASA, SAGE KOJI, '
    'RIVAL1 RIVAL1_5_CHIKORITA, RIVAL1 RIVAL1_5_CYNDAQUIL, RIVAL1 RIVAL1_5_TOTODILE'),
+ '1.11.11': ("Jasmine's gym", [], 'SAILOR FERRIS, LASS MARTA, SUPER_NERD ROSWELL'),
 }
 
 
@@ -104,7 +105,7 @@ def problems(t):
             if not mv: out.append(f'{sp} has no move')
             if len(set(mv)) < len(mv): out.append(f'{sp} repeats a move')
             # the Elite Four had Rock Slide, a TM only in Generation I, from the start
-            kept = {m for _, s, _, x in before()[key(t)][1] if s == sp for m in x or []}
+            kept = {m for _, s, _, x in before().get(key(t), ('', []))[1] if s == sp for m in x or []}
             bad = [m for m in mv if m not in known(sp, lv) and m not in kept]
             if bad: out.append(f'{sp} {lv} cannot know {bad}')
         natural = mv if mv is not None else [m for l, m in R.LEARN[sp] if l <= lv]
@@ -138,12 +139,13 @@ def document():
            'Pokémon without listed moves know the last four they learn by level. Experience is what one Pokémon',
            'gets for beating the whole party alone.', '']
     for p in REGIONS:
-        a, b = sum(exp(old[key(t)][1]) for t in trainers(p)), sum(exp(new[key(t)][1]) for t in trainers(p))
+        a, b = sum(exp(old[key(t)][1]) for t in trainers(p) if key(t) in old), sum(exp(new[key(t)][1]) for t in trainers(p))
         out += [f'## Phase {p} — {REGIONS[p][0]}', '', f'Experience of these trainers together: {a:,} → {b:,}.', '', '| Trainer | Before | After | Experience |', '|---|---|---|---:|']
         for t in trainers(p):
-            o, n = old[key(t)], new[key(t)]
+            o, n = old.get(key(t), ('', [])), new[key(t)]   # trainers added by the phase have no party before
             who = 'Silver' if t[0].startswith('RIVAL') else R.name(n[0]) if t in leaders(p) else 'Rocket Grunt' if t[0].startswith('GRUNT') else f'{R.name(t[0])} {R.name(n[0])}'
-            out.append(f'| {who} | {text(o[1])} | {text(n[1])} | {exp(o[1]):,} → {exp(n[1]):,} |')
+            was = text(o[1]) or 'New trainer'
+            out.append(f'| {who} | {was} | {text(n[1])} | {exp(o[1]):,} → {exp(n[1]):,} |')
         out.append('')
     return '\n'.join(out)
 

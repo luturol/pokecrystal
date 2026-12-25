@@ -728,6 +728,17 @@ the battles before each member counts.
   their first battles, until Phase 1.11.12.
 
 
+### Phase 1.11.11: Jasmine's gym
+
+- The explorer with TMs won all 36 battles against the three new trainers, losing
+  5% to 9% of the party's HP in each.
+- They give 5,128 experience together. The player meets Jasmine at level 47–48,
+  as before, and Clair and the first Elite Four at the same levels. Jasmine lost
+  31 of 36 battles, the same number as in Phase 1.11.7.1.
+- Irene, Jenn and the twins of the Dragon's Den went up one level, to stay within
+  five levels of the player.
+
+
 ## Save compatibility
 
 **Fully backward compatible — validated.** Only trainer party data changed; no

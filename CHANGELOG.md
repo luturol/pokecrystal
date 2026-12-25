@@ -9,6 +9,12 @@ version keeps battery saves (`.sav`) from the earlier ones working.
 **Save compatibility: fully backward compatible — validated** (battery
 saves from 1.10.0 load, save and reload intact).
 
+### Added
+
+- **Three trainers in Olivine Gym** (Phase 1.11.11): Sailor Ferris, Lass Marta
+  and Super Nerd Roswell, at levels 44–45, on the way to Jasmine. Her gym had
+  none. Saves that already have the badge can fight them too.
+
 ### Changed
 
 - **First Elite Four and the way to it** (Phase 1.11.10): **Will**, **Koga**,
@@ -77,6 +83,8 @@ saves from 1.10.0 load, save and reload intact).
   Johto campaign (`tools/balance/johto.py`) and battle benchmarks against every
   leader, the first League and every Johto trainer (`t_johto_*`). See
   [docs/BALANCE.md](docs/BALANCE.md#phase-1111-johto-progression-baseline).
+- `t_olivine_gym` walks through Olivine Gym and loads 1.10.0 saves made inside it
+  (Phase 1.11.11).
 - `t_johto_trainers` checks the changed Johto trainers: rules, levels, and the
   leaders met in their gyms (Phase 1.11.3).
 - `t_trainer_data` loads all 546 parties, names and phone callers;

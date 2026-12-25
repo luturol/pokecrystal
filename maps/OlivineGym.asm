@@ -1,6 +1,9 @@
 	object_const_def
 	const OLIVINEGYM_JASMINE
 	const OLIVINEGYM_GYM_GUIDE
+	const OLIVINEGYM_SAILOR
+	const OLIVINEGYM_LASS
+	const OLIVINEGYM_SUPER_NERD
 
 OlivineGym_MapScripts:
 	def_scene_scripts
@@ -30,6 +33,9 @@ OlivineGymJasmineScript:
 .FightDone:
 	checkevent EVENT_GOT_TM23_IRON_TAIL
 	iftrue .GotIronTail
+	setevent EVENT_BEAT_SAILOR_FERRIS
+	setevent EVENT_BEAT_LASS_MARTA
+	setevent EVENT_BEAT_SUPER_NERD_ROSWELL
 	writetext Jasmine_BadgeSpeech
 	promptbutton
 	verbosegiveitem TM_IRON_TAIL
@@ -57,6 +63,40 @@ OlivineGymActivateRockets:
 
 .RadioTowerRockets:
 	jumpstd RadioTowerRocketsScript
+
+; Phase 1.11.11: three trainers. The gym had none.
+TrainerSailorFerris:
+	trainer SAILOR, FERRIS, EVENT_BEAT_SAILOR_FERRIS, SailorFerrisSeenText, SailorFerrisBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext SailorFerrisAfterText
+	waitbutton
+	closetext
+	end
+
+TrainerLassMarta:
+	trainer LASS, MARTA, EVENT_BEAT_LASS_MARTA, LassMartaSeenText, LassMartaBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext LassMartaAfterText
+	waitbutton
+	closetext
+	end
+
+TrainerSuperNerdRoswell:
+	trainer SUPER_NERD, ROSWELL, EVENT_BEAT_SUPER_NERD_ROSWELL, SuperNerdRoswellSeenText, SuperNerdRoswellBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext SuperNerdRoswellAfterText
+	waitbutton
+	closetext
+	end
 
 OlivineGymGuideScript:
 	faceplayer
@@ -162,6 +202,69 @@ Jasmine_GoodLuck:
 	cont "but good luck…"
 	done
 
+SailorFerrisSeenText:
+	text "I weld ship hulls"
+	line "down at the PORT."
+
+	para "Steel has never"
+	line "let me down!"
+	done
+
+SailorFerrisBeatenText:
+	text "You bent my steel"
+	line "like a noodle!"
+	done
+
+SailorFerrisAfterText:
+	text "My ONIX dreams of"
+	line "being a STEELIX."
+
+	para "All it needs is a"
+	line "METAL COAT."
+	done
+
+LassMartaSeenText:
+	text "JASMINE is always"
+	line "so gentle."
+
+	para "But don't think"
+	line "her GYM is soft!"
+	done
+
+LassMartaBeatenText:
+	text "Ouch!"
+	line "That left a dent!"
+	done
+
+LassMartaAfterText:
+	text "JASMINE sat up at"
+	line "night with AMPHY."
+
+	para "I want to be that"
+	line "kind to SCYTHER."
+	done
+
+SuperNerdRoswellSeenText:
+	text "Steel stands up to"
+	line "so many types!"
+
+	para "It's a perfect"
+	line "equation!"
+	done
+
+SuperNerdRoswellBeatenText:
+	text "I forgot to carry"
+	line "the one!"
+	done
+
+SuperNerdRoswellAfterText:
+	text "Fire, fighting and"
+	line "ground moves."
+
+	para "That's what my"
+	line "equation left out."
+	done
+
 OlivineGymGuideText:
 	text "JASMINE uses the"
 	line "newly discovered"
@@ -211,3 +314,6 @@ OlivineGym_MapEvents:
 	def_object_events
 	object_event  5,  3, SPRITE_JASMINE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OlivineGymJasmineScript, EVENT_OLIVINE_GYM_JASMINE
 	object_event  7, 13, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OlivineGymGuideScript, -1
+	object_event  3, 11, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSailorFerris, -1
+	object_event  7,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerLassMarta, -1
+	object_event  3,  7, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSuperNerdRoswell, -1

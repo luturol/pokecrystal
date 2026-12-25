@@ -209,7 +209,7 @@ Experience of these trainers together: 34,717 → 80,944.
 
 ## Phase 1.11.9 — Radio Tower to Blackthorn City
 
-Experience of these trainers together: 110,377 → 152,143.
+Experience of these trainers together: 110,377 → 152,217.
 
 | Trainer | Before | After | Experience |
 |---|---|---|---:|
@@ -255,7 +255,7 @@ Experience of these trainers together: 110,377 → 152,143.
 | Cooltrainerf Fran | Seadra 37 | Horsea 56 @ Gold Berry: Surf, Ice Beam, Dragonbreath, Smokescreen | 1,228 → 996 |
 | Cooltrainerm Darin | Dragonair 37: Wrap, Surf, Dragon Rage, Slam | Dragonair 57 @ Gold Berry: Dragonbreath, Surf, Thunderbolt, Thunder Wave | 1,141 → 1,758 |
 | Cooltrainerf Cara | Horsea 33: Smokescreen, Leer, Whirlpool, Twister<br>Horsea 33: Smokescreen, Leer, Whirlpool, Twister<br>Seadra 35: Swift, Leer, Waterfall, Twister | Seadra 57 @ Gold Berry: Surf, Dragonbreath, Ice Beam, Smokescreen | 2,334 → 1,893 |
-| Twins Lea & Pia | Dratini 35: Thunder Wave, Twister, Flamethrower, Headbutt<br>Dratini 35: Thunder Wave, Twister, Ice Beam, Headbutt | Dratini 56: Thunder Wave, Dragonbreath, Flamethrower, Surf<br>Dratini 56: Thunder Wave, Dragonbreath, Ice Beam, Thunderbolt | 1,004 → 1,608 |
+| Twins Lea & Pia | Dratini 35: Thunder Wave, Twister, Flamethrower, Headbutt<br>Dratini 35: Thunder Wave, Twister, Ice Beam, Headbutt | Dratini 57: Thunder Wave, Dragonbreath, Flamethrower, Surf<br>Dratini 57: Thunder Wave, Dragonbreath, Ice Beam, Thunderbolt | 1,004 → 1,634 |
 | Blackbelt T Kenji | Machoke 28 | Machoke 55: Cross Chop, Earthquake, Strength, Fire Blast | 876 → 1,720 |
 | Hiker Erik | Machop 24<br>Graveler 27<br>Machop 27 | Graveler 55: Earthquake, Strength, Fire Blast, Explosion | 1,733 → 1,578 |
 | Hiker Michael | Geodude 25<br>Graveler 25<br>Golem 25 | Sudowoodo 55 @ Berry: Rock Slide, Earthquake, Faint Attack, Strength | 2,125 → 1,590 |
@@ -267,8 +267,8 @@ Experience of these trainers together: 110,377 → 152,143.
 | Camper Ted | Mankey 17 | Primeape 56 @ Berry: Cross Chop, Thunderpunch, Ice Punch, Strength | 268 → 1,788 |
 | Picnicker Erin | Ponyta 16<br>Ponyta 16 | Ponyta 56 @ Berry: Flamethrower, Stomp, Iron Tail, Sunny Day | 1,040 → 1,824 |
 | Hiker Bailey | Geodude 13<br>Geodude 13<br>Geodude 13<br>Geodude 13<br>Geodude 13 | Geodude 55: Earthquake, Strength, Fire Blast, Rock Throw<br>Geodude 55: Earthquake, Strength, Fire Punch, Selfdestruct | 1,190 → 2,024 |
-| Cooltrainerf Irene | Goldeen 22<br>Seaking 24 | Goldeen 55 @ Gold Berry: Surf, Ice Beam, Horn Attack, Supersonic | 1,395 → 1,308 |
-| Cooltrainerf Jenn | Staryu 24<br>Starmie 26 | Staryu 55 @ Gold Berry: Surf, Psychic M, Thunderbolt, Recover | 1,696 → 1,248 |
+| Cooltrainerf Irene | Goldeen 22<br>Seaking 24 | Goldeen 56 @ Gold Berry: Surf, Ice Beam, Horn Attack, Supersonic | 1,395 → 1,332 |
+| Cooltrainerf Jenn | Staryu 24<br>Starmie 26 | Staryu 56 @ Gold Berry: Surf, Psychic M, Thunderbolt, Recover | 1,696 → 1,272 |
 | Cooltrainerf Kate | Shellder 26<br>Cloyster 28 | Shellder 56 @ Gold Berry: Surf, Ice Beam, Supersonic, Protect | 1,758 → 1,164 |
 | Pokemaniac Andrew | Marowak 24<br>Marowak 24 | Marowak 55: Earthquake, Strength, Fire Blast, Ice Beam | 1,274 → 1,461 |
 | Pokemaniac Calvin | Kangaskhan 26 | Kangaskhan 55: Strength, Earthquake, Shadow Ball, Surf | 975 → 2,062 |
@@ -311,3 +311,13 @@ Experience of these trainers together: 102,852 → 145,436.
 | Bruno | Hitmontop 42: Pursuit, Quick Attack, Dig, Detect<br>Hitmonlee 42: Swagger, Double Kick, Hi Jump Kick, Foresight<br>Hitmonchan 42: Thunderpunch, Ice Punch, Fire Punch, Mach Punch<br>Onix 43: Bind, Earthquake, Sandstorm, Rock Slide<br>Machamp 46: Rock Slide, Foresight, Vital Throw, Cross Chop | Hitmonlee 62 @ Focus Band: Hi Jump Kick, Mega Kick, Swift, Meditate<br>Hitmonchan 62 @ Kings Rock: Mega Punch, Ice Punch, Thunderpunch, Mach Punch<br>Heracross 63 @ Quick Claw: Megahorn, Earthquake, Strength, Reversal<br>Steelix 63 @ Gold Berry: Earthquake, Iron Tail, Strength, Sandstorm<br>Machamp 64 @ Gold Berry: Cross Chop, Earthquake, Rock Slide, Strength | 6,649 → 11,698 |
 | Karen | Umbreon 42: Sand Attack, Confuse Ray, Faint Attack, Mean Look<br>Vileplume 42: Stun Spore, Acid, Moonlight, Petal Dance<br>Gengar 45: Lick, Spite, Curse, Destiny Bond<br>Murkrow 44: Quick Attack, Whirlwind, Pursuit, Faint Attack<br>Houndoom 47: Roar, Pursuit, Flamethrower, Crunch | Umbreon 61 @ Berry: Confuse Ray, Faint Attack, Shadow Ball, Iron Tail<br>Vileplume 61: Giga Drain, Sludge Bomb, Sleep Powder, Stun Spore<br>Murkrow 61: Fly, Faint Attack, Shadow Ball, Icy Wind<br>Gengar 62 @ Berry: Shadow Ball, Hypnosis, Dream Eater, Thunderbolt<br>Houndoom 64 @ Gold Berry: Flamethrower, Crunch, Shadow Ball, Sunny Day | 8,321 → 11,696 |
 | Lance | Gyarados 44: Flail, Rain Dance, Surf, Hyper Beam<br>Dragonite 47: Thunder Wave, Twister, Thunder, Hyper Beam<br>Dragonite 47: Thunder Wave, Twister, Blizzard, Hyper Beam<br>Aerodactyl 46: Wing Attack, Ancientpower, Rock Slide, Hyper Beam<br>Charizard 46: Flamethrower, Wing Attack, Slash, Hyper Beam<br>Dragonite 50: Fire Blast, Safeguard, Outrage, Hyper Beam | Gyarados 60: Surf, Thunderbolt, Bite, Dragonbreath<br>Dragonite 60: Thunder Wave, Thunderbolt, Dragonbreath, Wing Attack<br>Dragonite 60: Ice Beam, Surf, Dragonbreath, Wing Attack<br>Aerodactyl 60: Rock Slide, Wing Attack, Earthquake, Fire Blast<br>Charizard 60: Flamethrower, Wing Attack, Earthquake, Dragonbreath<br>Dragonite 65 @ Gold Berry: Outrage, Fire Blast, Ice Beam, Hyper Beam | 12,789 → 16,673 |
+
+## Phase 1.11.11 — Jasmine's gym
+
+Experience of these trainers together: 0 → 5,128.
+
+| Trainer | Before | After | Experience |
+|---|---|---|---:|
+| Sailor Ferris | New trainer | Onix 45 @ Gold Berry: Earthquake, Iron Tail, Strength, Sandstorm | 0 → 1,041 |
+| Lass Marta | New trainer | Scyther 45 @ Gold Berry: Steel Wing, Slash, Wing Attack, Quick Attack | 0 → 1,803 |
+| Super Nerd Roswell | New trainer | Magnemite 44: Thunderbolt, Thunder Wave, Swift, Supersonic<br>Electrode 45 @ Berry: Thunderbolt, Swift, Screech, Explosion | 0 → 2,284 |

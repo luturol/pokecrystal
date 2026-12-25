@@ -214,7 +214,6 @@ INCLUDE "maps/VictoryRoadGate.asm"
 SECTION "Map Scripts 12", ROMX
 
 INCLUDE "maps/OlivinePokecenter1F.asm"
-INCLUDE "maps/OlivineGym.asm"
 INCLUDE "maps/OlivineTimsHouse.asm"
 INCLUDE "maps/OlivineHouseBeta.asm"
 INCLUDE "maps/OlivinePunishmentSpeechHouse.asm"
@@ -482,6 +481,8 @@ INCLUDE "maps/Route28SteelWingHouse.asm"
 
 SECTION "Map Scripts 25", ROMX
 
+; Phase 1.11.11: Olivine Gym came from "Map Scripts 12", which was full
+INCLUDE "maps/OlivineGym.asm"
 INCLUDE "maps/SilverCaveOutside.asm"
 INCLUDE "maps/Route10North.asm"
 

@@ -56,8 +56,8 @@ targets and decisions are in [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md).
 | 1.11.8 | Mahogany Town and the Rocket Base: Pryce, 6 | Done |
 | 1.11.9 | Radio Tower to Blackthorn City: Clair, 6 | Done |
 | 1.11.10 | Victory Road and the first Elite Four | Done |
-| 1.11.11 | Three trainers for Jasmine's gym | Planned, next |
-| 1.11.12 | Pokégear rematches, with a tier for 16 badges | Planned |
+| 1.11.11 | Three trainers for Jasmine's gym | Done |
+| 1.11.12 | Pokégear rematches, with a tier for 16 badges | Planned, next |
 | 1.11.13 | Kanto and endgame revalidation | Planned |
 | 1.11.14 | Campaign validation and release | Planned |
 

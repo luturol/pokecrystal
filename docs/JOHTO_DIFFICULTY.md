@@ -1,6 +1,6 @@
 # Johto difficulty overhaul — plan (series 1.11)
 
-**Status: phases 1.11.1 to 1.11.10 done. Every Johto trainer up to
+**Status: phases 1.11.1 to 1.11.11 done. Every Johto trainer up to
 the first Elite Four has been reviewed.** It is the backlog
 of phases 1.11.1 to 1.11.14 of the
 [roadmap](single_player_changes.md#planned-111--johto-difficulty-overhaul).
@@ -190,8 +190,8 @@ their strongest attack. The problems were:
   so an existing save shows only the changes ahead of it.
 - **Rematches:** the Pokégear teams already unlock by story progress. A tier
   for 16 badges needs scripts and parties, not engine work.
-- **Jasmine's gym** uses 2 of 15 `object_event`s. New trainers need unused
-  event flags.
+- **Jasmine's gym** uses 5 of 15 `object_event`s since Phase 1.11.11, which took
+  three of the 26 event flags left at the end of the table.
 
 
 ## Phases
@@ -281,12 +281,18 @@ which writes JOHTO_TRAINERS.md and is read by the tests.
 - **Acceptance:** the battles meet the targets of 1.11.1, no profile has to
   grind, and the model is computed again with the new parties.
 
-### Phase 1.11.11 — Trainers for Jasmine's gym
+### Phase 1.11.11 — Trainers for Jasmine's gym (done)
 
 - **Scope:** a separate content change: three trainers with dialogue, flags and
   existing sprites.
 - **Acceptance:** the gym works before and after the badge, and in saves that
   already have it.
+- **Result:** Sailor Ferris (Onix), Lass Marta (Scyther) and Super Nerd Roswell
+  (Magnemite and Electrode) stand along the way to Jasmine. Their words hint at
+  the Metal Coat evolutions and at what beats steel. As in the other gyms,
+  beating Jasmine marks those not fought yet as beaten; saves that already have
+  the badge can still fight them. The gym's scripts moved to another bank,
+  because theirs was full. Tested by `t_olivine_gym`.
 
 ### Phase 1.11.12 — Pokégear rematches
 

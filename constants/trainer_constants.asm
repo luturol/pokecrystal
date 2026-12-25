@@ -196,6 +196,7 @@ DEF KRIS EQU __trainer_class__
 	const DANA3
 	const DANA4
 	const DANA5
+	const MARTA
 
 	trainerclass JANINE ; 1a
 	const JANINE1
@@ -439,6 +440,7 @@ DEF KRIS EQU __trainer_class__
 	const HUEY2
 	const HUEY3
 	const HUEY4
+	const FERRIS
 
 	trainerclass SUPER_NERD ; 29
 	const STAN
@@ -455,6 +457,7 @@ DEF KRIS EQU __trainer_class__
 	const NORTON ; unused
 	const HUGH
 	const MARKUS
+	const ROSWELL
 
 	trainerclass RIVAL2 ; 2a
 	const RIVAL2_1_CHIKORITA
