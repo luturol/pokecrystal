@@ -79,10 +79,14 @@ TrainerPokemaniacBrent:
 	scall .Rematch
 	winlosstext PokemaniacBrentBeatenText, 0
 	readmem wBrentFightCount
+	ifequal 4, .Fight4
 	ifequal 3, .Fight3
 	ifequal 2, .Fight2
 	ifequal 1, .Fight1
 	ifequal 0, .LoadFight0
+.Fight4: ; Phase 1.11.12: a team for all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .LoadFight4
 .Fight3:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight3
@@ -116,10 +120,18 @@ TrainerPokemaniacBrent:
 	clearflag ENGINE_BRENT_READY_FOR_REMATCH
 	end
 
+.LoadFight4:
+	loadtrainer POKEMANIAC, BRENT5
+	startbattle
+	reloadmapafterbattle
+	sjump .LastFightDone
+
 .LoadFight3:
 	loadtrainer POKEMANIAC, BRENT4
 	startbattle
 	reloadmapafterbattle
+	loadmem wBrentFightCount, 4
+.LastFightDone:
 	clearflag ENGINE_BRENT_READY_FOR_REMATCH
 	end
 
@@ -210,10 +222,14 @@ TrainerPicnickerTiffany:
 	scall .Rematch
 	winlosstext PicnickerTiffanyBeatenText, 0
 	readmem wTiffanyFightCount
+	ifequal 4, .Fight4
 	ifequal 3, .Fight3
 	ifequal 2, .Fight2
 	ifequal 1, .Fight1
 	ifequal 0, .LoadFight0
+.Fight4: ; Phase 1.11.12: a team for all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .LoadFight4
 .Fight3:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight3
@@ -247,10 +263,18 @@ TrainerPicnickerTiffany:
 	clearflag ENGINE_TIFFANY_READY_FOR_REMATCH
 	end
 
+.LoadFight4:
+	loadtrainer PICNICKER, TIFFANY5
+	startbattle
+	reloadmapafterbattle
+	sjump .LastFightDone
+
 .LoadFight3:
 	loadtrainer PICNICKER, TIFFANY4
 	startbattle
 	reloadmapafterbattle
+	loadmem wTiffanyFightCount, 4
+.LastFightDone:
 	clearflag ENGINE_TIFFANY_READY_FOR_REMATCH
 	end
 

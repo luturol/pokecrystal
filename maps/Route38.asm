@@ -69,11 +69,15 @@ TrainerLassDana1:
 	scall .Rematch
 	winlosstext LassDana1BeatenText, 0
 	readmem wDanaFightCount
+	ifequal 5, .Fight5
 	ifequal 4, .Fight4
 	ifequal 3, .Fight3
 	ifequal 2, .Fight2
 	ifequal 1, .Fight1
 	ifequal 0, .LoadFight0
+.Fight5: ; Phase 1.11.12: a team for all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .LoadFight5
 .Fight4:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight4
@@ -118,10 +122,18 @@ TrainerLassDana1:
 	clearflag ENGINE_DANA_READY_FOR_REMATCH
 	end
 
+.LoadFight5:
+	loadtrainer LASS, DANA6
+	startbattle
+	reloadmapafterbattle
+	sjump .LastFightDone
+
 .LoadFight4:
 	loadtrainer LASS, DANA5
 	startbattle
 	reloadmapafterbattle
+	loadmem wDanaFightCount, 5
+.LastFightDone:
 	clearflag ENGINE_DANA_READY_FOR_REMATCH
 	end
 
@@ -205,11 +217,15 @@ TrainerSchoolboyChad1:
 	scall .Rematch
 	winlosstext SchoolboyChad1BeatenText, 0
 	readmem wChadFightCount
+	ifequal 5, .Fight5
 	ifequal 4, .Fight4
 	ifequal 3, .Fight3
 	ifequal 2, .Fight2
 	ifequal 1, .Fight1
 	ifequal 0, .LoadFight0
+.Fight5: ; Phase 1.11.12: a team for all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .LoadFight5
 .Fight4:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight4
@@ -254,10 +270,18 @@ TrainerSchoolboyChad1:
 	clearflag ENGINE_CHAD_READY_FOR_REMATCH
 	end
 
+.LoadFight5:
+	loadtrainer SCHOOLBOY, CHAD6
+	startbattle
+	reloadmapafterbattle
+	sjump .LastFightDone
+
 .LoadFight4:
 	loadtrainer SCHOOLBOY, CHAD5
 	startbattle
 	reloadmapafterbattle
+	loadmem wChadFightCount, 5
+.LastFightDone:
 	clearflag ENGINE_CHAD_READY_FOR_REMATCH
 	end
 

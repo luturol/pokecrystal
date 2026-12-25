@@ -57,9 +57,13 @@ TrainerCooltrainermGaven3:
 	scall .Rematch
 	winlosstext CooltrainermGaven3BeatenText, 0
 	readmem wGavenFightCount
+	ifequal 3, .Fight3
 	ifequal 2, .Fight2
 	ifequal 1, .Fight1
 	ifequal 0, .LoadFight0
+.Fight3: ; Phase 1.11.12: a team for all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .LoadFight3
 .Fight2:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight2
@@ -82,10 +86,18 @@ TrainerCooltrainermGaven3:
 	clearflag ENGINE_GAVEN_READY_FOR_REMATCH
 	end
 
+.LoadFight3:
+	loadtrainer COOLTRAINERM, GAVEN4
+	startbattle
+	reloadmapafterbattle
+	sjump .LastFightDone
+
 .LoadFight2:
 	loadtrainer COOLTRAINERM, GAVEN2
 	startbattle
 	reloadmapafterbattle
+	loadmem wGavenFightCount, 3
+.LastFightDone:
 	clearflag ENGINE_GAVEN_READY_FOR_REMATCH
 	end
 
@@ -161,9 +173,13 @@ TrainerCooltrainerfBeth1:
 	scall .Rematch
 	winlosstext CooltrainerfBeth1BeatenText, 0
 	readmem wBethFightCount
+	ifequal 3, .Fight3
 	ifequal 2, .Fight2
 	ifequal 1, .Fight1
 	ifequal 0, .LoadFight0
+.Fight3: ; Phase 1.11.12: a team for all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .LoadFight3
 .Fight2:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight2
@@ -186,10 +202,18 @@ TrainerCooltrainerfBeth1:
 	clearflag ENGINE_BETH_READY_FOR_REMATCH
 	end
 
+.LoadFight3:
+	loadtrainer COOLTRAINERF, BETH4
+	startbattle
+	reloadmapafterbattle
+	sjump .LastFightDone
+
 .LoadFight2:
 	loadtrainer COOLTRAINERF, BETH3
 	startbattle
 	reloadmapafterbattle
+	loadmem wBethFightCount, 3
+.LastFightDone:
 	clearflag ENGINE_BETH_READY_FOR_REMATCH
 	end
 

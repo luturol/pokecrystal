@@ -130,6 +130,7 @@ DEF KRIS EQU __trainer_class__
 	const JASON
 	const JOEY4
 	const JOEY5
+	const JOEY6
 
 	trainerclass SCHOOLBOY ; 17
 	const JACK1
@@ -156,6 +157,9 @@ DEF KRIS EQU __trainer_class__
 	const ALAN5
 	const CHAD4
 	const CHAD5
+	const JACK6
+	const ALAN6
+	const CHAD6
 
 	trainerclass BIRD_KEEPER ; 18
 	const ROD
@@ -177,6 +181,8 @@ DEF KRIS EQU __trainer_class__
 	const JOSE3
 	const VANCE2
 	const VANCE3
+	const JOSE4
+	const VANCE4
 
 	trainerclass LASS ; 19
 	const CARRIE
@@ -197,6 +203,7 @@ DEF KRIS EQU __trainer_class__
 	const DANA4
 	const DANA5
 	const MARTA
+	const DANA6
 
 	trainerclass JANINE ; 1a
 	const JANINE1
@@ -222,6 +229,7 @@ DEF KRIS EQU __trainer_class__
 	const STEVE ; unused
 	const ALLEN
 	const DARIN
+	const GAVEN4
 
 	trainerclass COOLTRAINERF ; 1c
 	const GWEN
@@ -245,6 +253,8 @@ DEF KRIS EQU __trainer_class__
 	const REENA2
 	const REENA3
 	const CARA
+	const BETH4
+	const REENA4
 
 	trainerclass BEAUTY ; 1d
 	const VICTORIA
@@ -281,6 +291,7 @@ DEF KRIS EQU __trainer_class__
 	const ZACH
 	const BRENT4
 	const MILLER
+	const BRENT5
 
 	trainerclass GRUNTM ; 1f
 	const GRUNTM_1
@@ -354,6 +365,8 @@ DEF KRIS EQU __trainer_class__
 	const ARNIE4
 	const ARNIE5
 	const WAYNE
+	const WADE6
+	const ARNIE6
 
 	trainerclass FISHER ; 25
 	const JUSTIN
@@ -381,6 +394,9 @@ DEF KRIS EQU __trainer_class__
 	const RALPH4
 	const RALPH5
 	const TULLY4
+	const RALPH6
+	const TULLY5
+	const WILTON4
 
 	trainerclass SWIMMERM ; 26
 	const HAROLD
@@ -441,6 +457,7 @@ DEF KRIS EQU __trainer_class__
 	const HUEY3
 	const HUEY4
 	const FERRIS
+	const HUEY5
 
 	trainerclass SUPER_NERD ; 29
 	const STAN
@@ -494,6 +511,8 @@ DEF KRIS EQU __trainer_class__
 	const PARRY3
 	const ANTHONY4
 	const ANTHONY5
+	const ANTHONY6
+	const PARRY4
 
 	trainerclass BIKER ; 2d
 	const BIKER_BENNY ; unused
@@ -590,6 +609,10 @@ DEF KRIS EQU __trainer_class__
 	const GINA4
 	const GINA5
 	const TIFFANY4
+	const LIZ6
+	const GINA6
+	const TIFFANY5
+	const ERIN4
 
 	trainerclass CAMPER ; 36
 	const ROLAND
@@ -614,6 +637,7 @@ DEF KRIS EQU __trainer_class__
 	const TODD4
 	const TODD5
 	const QUENTIN
+	const TODD6
 
 	trainerclass EXECUTIVEF ; 37
 	const EXECUTIVEF_1

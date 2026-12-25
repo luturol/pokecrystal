@@ -57,11 +57,15 @@ TrainerBugCatcherWade1:
 	scall .RematchSTD
 	winlosstext BugCatcherWade1BeatenText, 0
 	readmem wWadeFightCount
+	ifequal 5, .Fight5
 	ifequal 4, .Fight4
 	ifequal 3, .Fight3
 	ifequal 2, .Fight2
 	ifequal 1, .Fight1
 	ifequal 0, .LoadFight0
+.Fight5: ; Phase 1.11.12: a team for all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .LoadFight5
 .Fight4:
 	checkevent EVENT_BEAT_ELITE_FOUR
 	iftrue .LoadFight4
@@ -106,10 +110,18 @@ TrainerBugCatcherWade1:
 	clearflag ENGINE_WADE_READY_FOR_REMATCH
 	end
 
+.LoadFight5:
+	loadtrainer BUG_CATCHER, WADE6
+	startbattle
+	reloadmapafterbattle
+	sjump .LastFightDone
+
 .LoadFight4:
 	loadtrainer BUG_CATCHER, WADE5
 	startbattle
 	reloadmapafterbattle
+	loadmem wWadeFightCount, 5
+.LastFightDone:
 	clearflag ENGINE_WADE_READY_FOR_REMATCH
 	end
 

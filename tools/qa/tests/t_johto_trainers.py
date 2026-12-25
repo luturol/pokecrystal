@@ -22,6 +22,7 @@ for p,(title,lds,_) in G.REGIONS.items():
   gaps={}
   J.play('complete',J.CANON,'Cyndaquil',6,50,each=lambda l,t,mc,ps:gaps.__setitem__(t,J.ace(t)-J.avg([x for _,x in ps])))
   g={t:round(gaps[t]) for t in G.trainers(p) if t in gaps}
+  if not g: continue   # the rematches: see t_rematches
   check(f'{p}: trainers are at most 5 levels below the explorer at 50%, and at most 2 above',g and all(-5<=v<=2 for v in g.values()),f'{ {t[1]:v for t,v in g.items()} }')
 check('docs/JOHTO_TRAINERS.md is up to date',open(f'{ROOT}/docs/JOHTO_TRAINERS.md').read()==G.document(),'run tools/balance/regions.py')
 

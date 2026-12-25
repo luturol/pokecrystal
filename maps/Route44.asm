@@ -49,9 +49,13 @@ TrainerBirdKeeperVance1:
 	scall Route44RematchM
 	winlosstext BirdKeeperVance1BeatenText, 0
 	readmem wVanceFightCount
+	ifequal 3, .Fight3
 	ifequal 2, .Fight2
 	ifequal 1, .Fight1
 	ifequal 0, .LoadFight0
+.Fight3: ; Phase 1.11.12: a team for all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .LoadFight3
 .Fight2:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight2
@@ -74,10 +78,18 @@ TrainerBirdKeeperVance1:
 	clearflag ENGINE_VANCE_READY_FOR_REMATCH
 	end
 
+.LoadFight3:
+	loadtrainer BIRD_KEEPER, VANCE4
+	startbattle
+	reloadmapafterbattle
+	sjump .LastFightDone
+
 .LoadFight2:
 	loadtrainer BIRD_KEEPER, VANCE3
 	startbattle
 	reloadmapafterbattle
+	loadmem wVanceFightCount, 3
+.LastFightDone:
 	clearflag ENGINE_VANCE_READY_FOR_REMATCH
 	checkevent EVENT_VANCE_CARBOS
 	iftrue .Carbos
@@ -193,9 +205,13 @@ TrainerFisherWilton1:
 	scall Route44RematchM
 	winlosstext FisherWilton1BeatenText, 0
 	readmem wWiltonFightCount
+	ifequal 3, .Fight3
 	ifequal 2, .Fight2
 	ifequal 1, .Fight1
 	ifequal 0, .LoadFight0
+.Fight3: ; Phase 1.11.12: a team for all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .LoadFight3
 .Fight2:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight2
@@ -218,10 +234,18 @@ TrainerFisherWilton1:
 	clearflag ENGINE_WILTON_READY_FOR_REMATCH
 	end
 
+.LoadFight3:
+	loadtrainer FISHER, WILTON4
+	startbattle
+	reloadmapafterbattle
+	sjump .LastFightDone
+
 .LoadFight2:
 	loadtrainer FISHER, WILTON3
 	startbattle
 	reloadmapafterbattle
+	loadmem wWiltonFightCount, 3
+.LastFightDone:
 	clearflag ENGINE_WILTON_READY_FOR_REMATCH
 	end
 

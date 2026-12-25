@@ -739,6 +739,27 @@ the battles before each member counts.
   five levels of the player.
 
 
+### Phase 1.11.12: Pokégear rematches
+
+Every team fought once by each of the three teams with TMs, at the level of the
+moment that unlocks it (300 battles, no healing before or during).
+
+| Unlocked by | Player | Battles won | HP lost |
+|---|---:|---:|---:|
+| Goldenrod City to Cianwood City | 30–46 | 30 of 30 | 5–18% |
+| Mahogany Town to the Rocket Base | 49–52 | 24 of 24 | 9–11% |
+| Radio Tower, Blackthorn City | 57 | 39 of 39 | 8–12% |
+| Elite Four | 65 | 72 of 72 | 13% |
+| Power restored to Kanto | 67 | 62 of 63 | 25% |
+| 16 badges | 72 | 70 of 72 | 30% |
+
+- The player's levels after the first Elite Four are an estimate until Phase
+  1.11.13 measures Kanto again.
+- The hardest are Reena, Beth and Gaven, who have five Pokémon with 16 badges.
+- The notes above about rematches weaker than first battles no longer apply.
+- Rematches are optional and not in the progression model.
+
+
 ## Save compatibility
 
 **Fully backward compatible — validated.** Only trainer party data changed; no

@@ -92,9 +92,13 @@ TrainerBirdKeeperJose2:
 	scall .Rematch
 	winlosstext BirdKeeperJose2BeatenText, 0
 	readmem wJoseFightCount
+	ifequal 3, .Fight3
 	ifequal 2, .Fight2
 	ifequal 1, .Fight1
 	ifequal 0, .LoadFight0
+.Fight3: ; Phase 1.11.12: a team for all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .LoadFight3
 .Fight2:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight2
@@ -117,10 +121,18 @@ TrainerBirdKeeperJose2:
 	clearflag ENGINE_JOSE_READY_FOR_REMATCH
 	end
 
+.LoadFight3:
+	loadtrainer BIRD_KEEPER, JOSE4
+	startbattle
+	reloadmapafterbattle
+	sjump .LastFightDone
+
 .LoadFight2:
 	loadtrainer BIRD_KEEPER, JOSE3
 	startbattle
 	reloadmapafterbattle
+	loadmem wJoseFightCount, 3
+.LastFightDone:
 	clearflag ENGINE_JOSE_READY_FOR_REMATCH
 	end
 
@@ -225,9 +237,13 @@ TrainerCooltrainerfReena:
 	scall .Rematch
 	winlosstext CooltrainerfReenaBeatenText, 0
 	readmem wReenaFightCount
+	ifequal 3, .Fight3
 	ifequal 2, .Fight2
 	ifequal 1, .Fight1
 	ifequal 0, .LoadFight0
+.Fight3: ; Phase 1.11.12: a team for all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .LoadFight3
 .Fight2:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight2
@@ -250,10 +266,18 @@ TrainerCooltrainerfReena:
 	clearflag ENGINE_REENA_READY_FOR_REMATCH
 	end
 
+.LoadFight3:
+	loadtrainer COOLTRAINERF, REENA4
+	startbattle
+	reloadmapafterbattle
+	sjump .LastFightDone
+
 .LoadFight2:
 	loadtrainer COOLTRAINERF, REENA3
 	startbattle
 	reloadmapafterbattle
+	loadmem wReenaFightCount, 3
+.LastFightDone:
 	clearflag ENGINE_REENA_READY_FOR_REMATCH
 	end
 

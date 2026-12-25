@@ -199,11 +199,15 @@ TrainerSchoolboyAlan1:
 	scall .Rematch
 	winlosstext SchoolboyAlan1BeatenText, 0
 	readmem wAlanFightCount
+	ifequal 5, .Fight5
 	ifequal 4, .Fight4
 	ifequal 3, .Fight3
 	ifequal 2, .Fight2
 	ifequal 1, .Fight1
 	ifequal 0, .LoadFight0
+.Fight5: ; Phase 1.11.12: a team for all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .LoadFight5
 .Fight4:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight4
@@ -248,10 +252,18 @@ TrainerSchoolboyAlan1:
 	clearflag ENGINE_ALAN_READY_FOR_REMATCH
 	end
 
+.LoadFight5:
+	loadtrainer SCHOOLBOY, ALAN6
+	startbattle
+	reloadmapafterbattle
+	sjump .LastFightDone
+
 .LoadFight4:
 	loadtrainer SCHOOLBOY, ALAN5
 	startbattle
 	reloadmapafterbattle
+	loadmem wAlanFightCount, 5
+.LastFightDone:
 	clearflag ENGINE_ALAN_READY_FOR_REMATCH
 	end
 

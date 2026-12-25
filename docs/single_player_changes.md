@@ -57,8 +57,8 @@ targets and decisions are in [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md).
 | 1.11.9 | Radio Tower to Blackthorn City: Clair, 6 | Done |
 | 1.11.10 | Victory Road and the first Elite Four | Done |
 | 1.11.11 | Three trainers for Jasmine's gym | Done |
-| 1.11.12 | Pokégear rematches, with a tier for 16 badges | Planned, next |
-| 1.11.13 | Kanto and endgame revalidation | Planned |
+| 1.11.12 | Pokégear rematches, with a tier for 16 badges | Done |
+| 1.11.13 | Kanto and endgame revalidation | Planned, next |
 | 1.11.14 | Campaign validation and release | Planned |
 
 ### Planned: ROM 2.0 — Narrative expansion

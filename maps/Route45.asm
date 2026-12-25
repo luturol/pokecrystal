@@ -177,9 +177,13 @@ TrainerHikerParry:
 	scall Route45RematchM
 	winlosstext HikerParry3BeatenText, 0
 	readmem wParryFightCount
+	ifequal 3, .Fight3
 	ifequal 2, .Fight2
 	ifequal 1, .Fight1
 	ifequal 0, .LoadFight0
+.Fight3: ; Phase 1.11.12: a team for all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .LoadFight3
 .Fight2:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight2
@@ -202,10 +206,18 @@ TrainerHikerParry:
 	clearflag ENGINE_PARRY_READY_FOR_REMATCH
 	end
 
+.LoadFight3:
+	loadtrainer HIKER, PARRY4
+	startbattle
+	reloadmapafterbattle
+	sjump .LastFightDone
+
 .LoadFight2:
 	loadtrainer HIKER, PARRY2
 	startbattle
 	reloadmapafterbattle
+	loadmem wParryFightCount, 3
+.LastFightDone:
 	clearflag ENGINE_PARRY_READY_FOR_REMATCH
 	checkevent EVENT_PARRY_IRON
 	iftrue .HasIron

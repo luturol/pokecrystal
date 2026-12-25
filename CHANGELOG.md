@@ -11,12 +11,17 @@ saves from 1.10.0 load, save and reload intact).
 
 ### Added
 
+- **Pokégear rematches for 16 badges** (Phase 1.11.12): the 24 trainers who ask
+  for rematches have one more team, at levels 68–70, once all 16 badges are won.
 - **Three trainers in Olivine Gym** (Phase 1.11.11): Sailor Ferris, Lass Marta
   and Super Nerd Roswell, at levels 44–45, on the way to Jasmine. Her gym had
   none. Saves that already have the badge can fight them too.
 
 ### Changed
 
+- **Pokégear rematches** (Phase 1.11.12): 76 teams rebuilt. Each rematch is now
+  stronger than the one before and close to the level of a player at that point
+  of the story, with TM moves and up to four Pokémon.
 - **First Elite Four and the way to it** (Phase 1.11.10): **Will**, **Koga**,
   **Bruno** and **Karen** have new teams of five (levels 59–64) and **Lance** six
   (60–65), with TM moves and held items. **Silver's** battle in Victory Road has
@@ -57,9 +62,7 @@ saves from 1.10.0 load, save and reload intact).
 - **Trainers from Route 32 to Azalea Town** (Phase 1.11.4): 23 trainers,
   Team Rocket in Slowpoke Well included, with new teams. **Bugsy** has four
   Pokémon: Butterfree, Beedrill, Shuckle and Scyther (level 20). **Silver's**
-  battle in Azalea Town has four Pokémon, with Magnemite. For now, some
-  first Pokégear rematches of the changed trainers are weaker than their first
-  battle.
+  battle in Azalea Town has four Pokémon, with Magnemite.
 - **Trainers from New Bark Town to Violet City** (Phase 1.11.3): 13 trainers
   with more varied and stronger teams, such as Ledyba, Spinarak, Natu and
   Hoothoot, instead of rows of level 3 Bellsprout. **Falkner** has three
@@ -83,6 +86,8 @@ saves from 1.10.0 load, save and reload intact).
   Johto campaign (`tools/balance/johto.py`) and battle benchmarks against every
   leader, the first League and every Johto trainer (`t_johto_*`). See
   [docs/BALANCE.md](docs/BALANCE.md#phase-1111-johto-progression-baseline).
+- `t_rematches` checks every rematch script and team, and fights the last two
+  teams of the 24 trainers in the game (Phase 1.11.12).
 - `t_olivine_gym` walks through Olivine Gym and loads 1.10.0 saves made inside it
   (Phase 1.11.11).
 - `t_johto_trainers` checks the changed Johto trainers: rules, levels, and the

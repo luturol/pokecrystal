@@ -78,6 +78,8 @@ SUITES['t_trainer_data'] = ('t_trainer_data.py', [], 'Phase 1.11.2 every trainer
 SUITES['t_ai_strategy'] = ('t_ai_strategy.py', [], 'Phase 1.11.2 trainer AI: type advantage, strategies of the Gym Leaders')
 SUITES['t_johto_trainers'] = ('t_johto_trainers.py', [], 'Series 1.11 rebalanced Johto trainers: rules, levels, leaders in game')
 SUITES['t_olivine_gym'] = ('t_olivine_gym.py', [], "Phase 1.11.11 trainers of Jasmine's gym, saves made inside it")
+SUITES['t_rematches'] = ('t_rematches.py', ['data'], 'Phase 1.11.12 Pokegear rematches: scripts, teams and levels')
+for i in range(1, 5): SUITES[f't_rematches{i}'] = ('t_rematches.py', [f'{i}/4'], f'Phase 1.11.12 Pokegear rematches in the game, part {i} of 4')
 SUITES['t_johto_play'] = ('t_johto_balance.py', ['playthrough'], 'Phase 1.11.1 progression model against the game, reported playthrough')
 for g in ('FALKNER', 'BUGSY', 'WHITNEY', 'MORTY', 'CHUCK', 'JASMINE', 'PRYCE', 'CLAIR', 'WILL', 'KOGA', 'BRUNO', 'KAREN', 'CHAMPION'):
     for i in range(1, 5):

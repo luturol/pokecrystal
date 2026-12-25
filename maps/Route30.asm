@@ -69,11 +69,15 @@ TrainerYoungsterJoey:
 	scall .RematchStd
 	winlosstext YoungsterJoey1BeatenText, 0
 	readmem wJoeyFightCount
+	ifequal 5, .Fight5
 	ifequal 4, .Fight4
 	ifequal 3, .Fight3
 	ifequal 2, .Fight2
 	ifequal 1, .Fight1
 	ifequal 0, .LoadFight0
+.Fight5: ; Phase 1.11.12: a team for all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .LoadFight5
 .Fight4:
 	checkevent EVENT_BEAT_ELITE_FOUR
 	iftrue .LoadFight4
@@ -118,10 +122,18 @@ TrainerYoungsterJoey:
 	clearflag ENGINE_JOEY_READY_FOR_REMATCH
 	end
 
+.LoadFight5:
+	loadtrainer YOUNGSTER, JOEY6
+	startbattle
+	reloadmapafterbattle
+	sjump .LastFightDone
+
 .LoadFight4:
 	loadtrainer YOUNGSTER, JOEY5
 	startbattle
 	reloadmapafterbattle
+	loadmem wJoeyFightCount, 5
+.LastFightDone:
 	clearflag ENGINE_JOEY_READY_FOR_REMATCH
 	checkevent EVENT_JOEY_HP_UP
 	iftrue .GiveHPUp

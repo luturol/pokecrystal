@@ -1,6 +1,6 @@
 # Johto difficulty overhaul — plan (series 1.11)
 
-**Status: phases 1.11.1 to 1.11.11 done. Every Johto trainer up to
+**Status: phases 1.11.1 to 1.11.12 done. Every Johto trainer up to
 the first Elite Four has been reviewed.** It is the backlog
 of phases 1.11.1 to 1.11.14 of the
 [roadmap](single_player_changes.md#planned-111--johto-difficulty-overhaul).
@@ -294,13 +294,32 @@ which writes JOHTO_TRAINERS.md and is read by the tests.
   the badge can still fight them. The gym's scripts moved to another bank,
   because theirs was full. Tested by `t_olivine_gym`.
 
-### Phase 1.11.12 — Pokégear rematches
+### Phase 1.11.12 — Pokégear rematches (done)
 
 - **Scope:** better teams for each existing tier (in the
   finished regions, many first rematches are now weaker than the first battle), compared with four
   badges, eight badges and the first League, and a new tier for 16 badges.
 - **Acceptance:** every tier can be reached, also in saves already at the last
   one; first encounters do not get harder.
+- **Result:** 24 trainers, 76 rebuilt teams and 24 new ones. The story still
+  decides which team comes next, and the first rematch still repeats the first
+  battle. A save already at the last team fights it once more and then gets the
+  one for 16 badges; the counter uses a value no earlier release wrote, and an
+  earlier release reads it as the last team. Gifts of the last team come after
+  either one.
+
+  | Unlocked by | Strongest Pokémon | Party |
+  |---|---:|---:|
+  | Goldenrod City | 29 | 1–2 |
+  | Ecruteak City | 34 | 2 |
+  | Olivine City | 37 | 2 |
+  | Cianwood City | 43 | 2 |
+  | Mahogany Town, Lake of Rage | 46–47 | 2–3 |
+  | Rocket Base | 50 | 2–3 |
+  | Radio Tower, Blackthorn City | 55–56 | 2–3 |
+  | Elite Four | 62 | 2–4 |
+  | Power restored to Kanto | 65 | 3–4 |
+  | 16 badges | 70 | 4–5 |
 
 ### Phase 1.11.13 — Kanto and endgame revalidation
 

@@ -198,11 +198,15 @@ TrainerFisherRalph1:
 	scall .RematchStd
 	winlosstext FisherRalph1BeatenText, 0
 	readmem wRalphFightCount
+	ifequal 5, .Fight5
 	ifequal 4, .Fight4
 	ifequal 3, .Fight3
 	ifequal 2, .Fight2
 	ifequal 1, .Fight1
 	ifequal 0, .LoadFight0
+.Fight5: ; Phase 1.11.12: a team for all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .LoadFight5
 .Fight4:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight4
@@ -247,10 +251,18 @@ TrainerFisherRalph1:
 	clearflag ENGINE_RALPH_READY_FOR_REMATCH
 	end
 
+.LoadFight5:
+	loadtrainer FISHER, RALPH6
+	startbattle
+	reloadmapafterbattle
+	sjump .LastFightDone
+
 .LoadFight4:
 	loadtrainer FISHER, RALPH5
 	startbattle
 	reloadmapafterbattle
+	loadmem wRalphFightCount, 5
+.LastFightDone:
 	clearflag ENGINE_RALPH_READY_FOR_REMATCH
 	end
 
@@ -332,11 +344,15 @@ TrainerPicnickerLiz1:
 	scall .RematchStd
 	winlosstext PicnickerLiz1BeatenText, 0
 	readmem wLizFightCount
+	ifequal 5, .Fight5
 	ifequal 4, .Fight4
 	ifequal 3, .Fight3
 	ifequal 2, .Fight2
 	ifequal 1, .Fight1
 	ifequal 0, .LoadFight0
+.Fight5: ; Phase 1.11.12: a team for all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .LoadFight5
 .Fight4:
 	checkevent EVENT_BEAT_ELITE_FOUR
 	iftrue .LoadFight4
@@ -381,10 +397,18 @@ TrainerPicnickerLiz1:
 	clearflag ENGINE_LIZ_READY_FOR_REMATCH
 	end
 
+.LoadFight5:
+	loadtrainer PICNICKER, LIZ6
+	startbattle
+	reloadmapafterbattle
+	sjump .LastFightDone
+
 .LoadFight4:
 	loadtrainer PICNICKER, LIZ5
 	startbattle
 	reloadmapafterbattle
+	loadmem wLizFightCount, 5
+.LastFightDone:
 	clearflag ENGINE_LIZ_READY_FOR_REMATCH
 	end
 
