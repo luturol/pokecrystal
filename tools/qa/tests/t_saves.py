@@ -16,7 +16,7 @@ def load_with_new(ram_bytes,label):
   pb=open_rom(rom); txt=boot_continue(pb); return pb,txt,rom
 pb,txt,rom=load_with_new(saved_ram,'compat')
 check('baseline save loads in the current ROM',summary(pb)==expected,summary(pb))
-if 'wPartyExpShareOption' in SYM:   # Phase 1.9.2: saves made before the option use the default (x0.25 since Phase 1.9.3)
+if 'wPartyExpShareOption' in SYM:   # Phase 1.9.2: saves made before the option use the default (x0.5 since Phase 1.11.13)
   check('baseline save has the default Party EXP setting',r(pb,'wPartyExpShareOption')==0,r(pb,'wPartyExpShareOption'))
 warp(pb,'NEW_BARK_TOWN',10,8); do_save(pb); pb.stop(save=True)
 pb=open_rom(rom); boot_continue(pb)

@@ -12,7 +12,7 @@ from capture_lib import *
 sys.path.insert(0,os.path.join(ROOT,'tools','kanto_trainers'))
 import rebalance as RB_   # for the route list and the game data parsers only
 ROUTES=RB_.ROUTES; MAXP=RB_.MAX_PARTY
-TIER_RANGE={'early':(45,52),'intermediate':(50,57),'advanced':(55,63)}
+TIER_RANGE={'early':(61,66),'intermediate':(65,70),'advanced':(69,74)}   # Phase 1.11.13
 
 def blocks(src):
   out={}
@@ -49,8 +49,7 @@ if base_src and os.path.exists(base_src):
   sys.path.insert(0,os.path.join(ROOT,'tools','balance')); import regions as REG_  # Johto trainers changed on purpose by series 1.11
   changed-=REG_.all_keys()
   check('only Kanto route trainers changed (Johto, Elite Four, Red, rival untouched; gyms: t_kanto_gyms)',changed<=tkeys and set(old)<=set(cur),f'other changes={sorted(changed-tkeys)[:5]}')
-  grew=[k for k in tkeys if len(cur[k]['mons'])>len(old[k]['mons'])]
-  check('some parties grew, none shrank, and not every party has six',grew and all(len(cur[k]['mons'])>=len(old[k]['mons']) for k in tkeys) and sum(len(cur[k]['mons'])==6 for k in tkeys)<len(tkeys)//4,f'{len(grew)} grew; sizes={sorted(len(cur[k]["mons"]) for k in tkeys)}')
+  sizes=[len(cur[k]['mons']) for k in tkeys]; check('parties are short: one Pokemon, or two for the last trainer of a route (Phase 1.11.13)',set(sizes)<={1,2} and sizes.count(2)<=len(ROUTES),f'{sizes.count(2)} of {len(sizes)} with two')
 else:
   print('SKIP no baseline source to compare with');
 for mapname,tier,cls,n,tid in targets:
@@ -58,9 +57,9 @@ for mapname,tier,cls,n,tid in targets:
   bad_moves=[(x['species'],m) for x in b['mons'] for m in x['moves'] if m!='NO_MOVE' and m not in RB_.legal_moves(x['species'],x['level'])]
   unevolved=[x['species'] for x in b['mons'] if any(e[0]=='EVOLVE_LEVEL' and x['level']>=int(e[1]) for e in RB_.EVOS.get(x['species'],[]))]
   items=[x['item'] for x in b['mons'] if x['item']!='NO_ITEM']
-  ok=(lo<=min(lv) and max(lv)<=hi and len(b['mons'])<=max(MAXP[tier],len(old[(cls,n)]['mons']) if base_src else 6) and not bad_moves and not unevolved
+  ok=(lo<=min(lv) and max(lv)<=hi and len(b['mons'])<=MAXP[tier] and not bad_moves and not unevolved
       and all(len([m for m in x['moves'] if m!='NO_MOVE'])>=min(2,len(RB_.legal_moves(x['species'],x['level']))) for x in b['mons'])
-      and (tier=='early' or items))
+      and items)
   check(f'{mapname} {cls} {b["name"]}: {tier} party is valid',ok,f'levels={lv} size={len(b["mons"])} items={items} illegal={bad_moves} unevolved={unevolved}')
 
 # ---- 2. ROM: ReadTrainerParty for each rebalanced trainer

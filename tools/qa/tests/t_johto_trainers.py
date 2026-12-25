@@ -13,6 +13,9 @@ import regions as G
 def check(n,ok,d=''): print(('PASS' if ok else 'FAIL'),n,'|',d,flush=True)
 old,new=G.before(),G.current()
 diff={k for k in new if old.get(k)!=new[k]}; keys=G.all_keys()
+# the Kanto route and gym trainers, raised in Phase 1.11.13: t_kanto_trainers, t_kanto_gyms
+import curve as C_
+keys|={k for m in [*C_.R.ROUTES,*C_.G.GYMS] for k in C_.trainers(m)}
 check('only the trainers of finished phases changed',diff<=keys and set(old)<=set(new),f'{len(diff)} changed; others: {sorted(diff-keys)[:5]}')
 check('trainers keep their names and numbers',all(new[k][0]==old[k][0] for k in old))
 bad={t:x for p in G.REGIONS for t in G.trainers(p) for x in [G.problems(t)] if x}

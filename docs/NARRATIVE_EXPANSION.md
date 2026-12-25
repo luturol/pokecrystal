@@ -415,7 +415,7 @@ These apply to every phase below and are not repeated there.
   [Remembering results](#remembering-results). Adaptive teams, if approved
   (D4), change items, moves or one member, never levels beyond the curve.
   Budget: 7 battles × 3 starters, times the number of variants. The lower
-  DVs of `RIVAL2` (P2-AI-010b, deferred in 1.5.5) are decided in 1.11.13.
+  DVs of `RIVAL2` (P2-AI-010b, deferred in 1.5.5) were raised to those of `RIVAL1` in 1.11.13.
 - **Assets:** none new.
 - **Crystal Map Studio:** none.
 - **Dependencies:** 1.11.13, 2.0.

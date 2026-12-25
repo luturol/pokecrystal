@@ -3,7 +3,7 @@
 #    (Red, the Elite Four, the rival and Johto untouched); leaders have six
 #    Pokemon with the ace at the target level (above every Kanto route reachable
 #    before that gym, Phase 1.8.4; was: above every Kanto route
-#    trainer), of the gym's type (Blue excepted); gym trainers sit 3-8 levels
+#    trainer), of the gym's type (Blue excepted); gym trainers sit 3-6 levels
 #    below their leader; every move is legal and every Pokemon evolved.
 # 2. ROM: ReadTrainerParty loads each rebalanced party exactly as written.
 # 3. Real battles: a gym trainer and a leader (Pewter Gym) are fought to the
@@ -50,9 +50,7 @@ for mapname in RB_.ROUTES:
 changed={k for k in cur if k in old and cur[k]['text']!=old[k]['text']}
 sys.path.insert(0,os.path.join(ROOT,'tools','balance')); import regions as REG_  # Johto trainers changed on purpose by series 1.11
 changed-=REG_.all_keys()
-check('only Kanto gym and route trainers changed (Red, Elite Four, rival, Johto untouched)',changed<=tkeys|route_keys and set(old)<=set(cur) and tkeys<=changed,f'other={sorted(changed-tkeys-route_keys)[:5]} unchanged gyms={sorted(tkeys-changed)[:5]}')
-red=[k for k in cur if k[0]=='RED']
-check('Red is unchanged',red and all(cur[k]['text']==old[k]['text'] for k in red),red)
+check('only Kanto gym and route trainers changed (the others belong to series 1.11)',changed<=tkeys|route_keys and set(old)<=set(cur) and tkeys<=changed,f'other={sorted(changed-tkeys-route_keys)[:5]} unchanged gyms={sorted(tkeys-changed)[:5]}')
 ORDER=['early','intermediate','advanced']
 def route_max_before(mapname):
   # strongest route trainer reachable before this gym (Phase 1.8.4 tiers)
@@ -72,9 +70,9 @@ for mapname,role,typ,ace,cls,n,tid in targets:
     ok=ok and len(lv)==6 and lv[-1]==ace==max(lv) and ace>rmax and min(lv)>=ace-5 and not offtype
     detail=f'levels={lv} routes reachable before: up to {rmax} off-type={offtype}'
   else:
-    newmons=b['mons'][:len(b['mons'])-len(old[(cls,n)]['mons'])]
+    newmons=b['mons'][:max(0,len(b['mons'])-len(old[(cls,n)]['mons']))]
     offtype=[x['species'] for x in newmons if typ and typ not in RB_.BASE[x['species']]['types']]
-    ok=ok and ace-10<=min(lv) and max(lv)<=ace-3 and len(old[(cls,n)]['mons'])<=len(lv)<=max(4,len(old[(cls,n)]['mons'])) and not offtype
+    ok=ok and ace-10<=min(lv) and max(lv)<=ace-3 and len(lv)<=2 and not offtype
     detail=f'levels={lv} added off-type={offtype}'
   check(f'{mapname} {cls} {b["name"]}: {role} party is valid',ok,f'{detail} items={items} illegal={bad_moves} unevolved={unevolved}')
 
@@ -123,7 +121,7 @@ def battle(mapc,x,y,face,cls,tid,flag_name):
   seen=[MON.get(p.memory[SYM['wOTPartySpecies']+i]) for i in range(r(p,'wOTPartyCount'))]
   exp0=p.memory[b+8]<<16|p.memory[b+9]<<8|p.memory[b+10]
   res=None; calm=0
-  for _ in range(700):   # attack whenever the FIGHT menu is up, otherwise advance the text
+  for _ in range(1600):   # attack whenever the FIGHT menu is up, otherwise advance the text
     if r(p,'wBattleMode'):   # a six-Pokemon leader outlasts even 999 stats through Toxic: keep the test Pokemon healthy
       for k in range(2): p.memory[SYM['wBattleMonHP']+k]=p.memory[SYM['wBattleMonMaxHP']+k]
       p.memory[SYM['wBattleMonStatus']]=0; p.memory[SYM['wPlayerToxicCount']]=0

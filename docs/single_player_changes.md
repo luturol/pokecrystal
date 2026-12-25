@@ -21,7 +21,7 @@ keeping the original Generation II feel.
 | 1.5.2 | P1: capture and Poké Ball fixes | Done |
 | 1.5.3 | P1: battle engine and held item fixes | Done; Battle Tower Spikes deferred |
 | 1.5.4 | P1: evolution, friendship and progression fixes | Done |
-| 1.5.5 | P2: trainer AI fixes | Done; RIVAL2 DVs deferred |
+| 1.5.5 | P2: trainer AI fixes | Done; RIVAL2 DVs changed in 1.11.13 |
 | 1.5.6 | P2: visual and audio fixes | Done; bird sprite and two PNG fixes deferred |
 | 1.5.7 | P2: final regression audit | Done |
 | 1.8 | Shiny Pokémon: 10% wild, 14% starters, gifts, legendaries and Eggs ([SHINY_SYSTEM.md](SHINY_SYSTEM.md)) | Done |
@@ -58,8 +58,8 @@ targets and decisions are in [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md).
 | 1.11.10 | Victory Road and the first Elite Four | Done |
 | 1.11.11 | Three trainers for Jasmine's gym | Done |
 | 1.11.12 | Pokégear rematches, with a tier for 16 badges | Done |
-| 1.11.13 | Kanto and endgame revalidation | Planned, next |
-| 1.11.14 | Campaign validation and release | Planned |
+| 1.11.13 | Kanto and endgame revalidation; Party EXP default 50% | Done |
+| 1.11.14 | Campaign validation and release | Planned, next |
 
 ### Planned: ROM 2.0 — Narrative expansion
 
@@ -89,8 +89,7 @@ provisional; no earlier phase number changes. Phases 2.0 (audit) and 2.5
 
 Work deferred from earlier phases stays deferred: the save shutoff fix
 (1.5.1), Battle Tower Spikes (1.5.3) and the visual fixes of 1.5.6. The
-`RIVAL2` DVs (1.5.5) are decided in Phase 1.11.13, and the prepared Mewtwo
-overworld sprite is a candidate for Phase 2.11.
+prepared Mewtwo overworld sprite is a candidate for Phase 2.11.
 
 
 ## Phase 1 — Obtainable species

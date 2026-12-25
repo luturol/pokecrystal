@@ -492,7 +492,7 @@ UpdateFrame:
 Options_PartyExp:
 ; Phase 1.9.2 (see docs/PARTY_EXP_SHARE.md): the share of experience for
 ; party Pokemon that did not take part. Left/right cycle through
-; OFF, x0.25 (default since Phase 1.9.3), x0.5, x0.6 and x1.
+; OFF, x0.25, x0.5 (default since Phase 1.11.13), x0.6 and x1.
 	ld hl, wPartyExpShareOption
 	ld a, [hl]
 	and PARTY_EXP_OPTION_MASK
@@ -508,7 +508,7 @@ Options_PartyExp:
 	ld a, b
 	cp NUM_PARTY_EXP_OPTIONS
 	jr c, .find
-	ld b, 1 ; any other value (25% from Phase 1.9.2, unused values) is 25%
+	ld b, 2 ; any other value (50% chosen before Phase 1.11.13, unused values) is 50%
 .found
 	ldh a, [hJoyPressed]
 	bit B_PAD_LEFT, a

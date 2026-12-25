@@ -414,7 +414,7 @@ did not have.
 | P2-AI-008 | Cautious AI stops checking moves after one roll | Present | Implemented — validated | With two residual moves, the second one is now also checked (pattern 20/21 appears) | Compatible |
 | P2-AI-009 | Switching decisions | Present through P2-AI-005 | Implemented — validated | `engine/battle/ai/switch.asm` passes the move or Pokémon type in `a`, which `CheckTypeMatchup` now uses | Compatible |
 | P2-AI-010a | Wild Pokémon can always Teleport | Present | Implemented — validated | Level 5 against level 100: fled 40/40 → 31/40 (expected ~76%) | Compatible |
-| P2-AI-010b | `RIVAL2` has lower DVs than `RIVAL1` | Present | Deferred | Changing it makes the last rival battles harder, outside this phase's scope | — |
+| P2-AI-010b | `RIVAL2` has lower DVs than `RIVAL1` | Present | Implemented — validated (Phase 1.11.13) | 9/8/8/8 → 13/13/13/13, with Silver's Kanto teams rebuilt for the player's level | Compatible |
 
 ### Notes
 

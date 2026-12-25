@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 1.8.1: rebalance the regular trainers of Kanto's routes.
+"""Phases 1.8.1 and 1.11.13: rebalance the regular trainers of Kanto's routes.
 
     python3 tools/kanto_trainers/rebalance.py          # rewrite their parties
     python3 tools/kanto_trainers/rebalance.py --check  # only print the plan
@@ -27,19 +27,22 @@ BASE_REV = '8a248b202'  # last commit before Phase 1.8.1
 # long walk or the Cycling Road; the sea routes need Surf, and the west
 # (Routes 1-3) is reached last, through Pallet Town or Diglett's Cave.
 ROUTES = OrderedDict([
-    ('Route6',      ('early', 45, 47)), ('Route11', ('early', 46, 48)),
-    ('Route24',     ('early', 47, 48)), ('Route25', ('early', 47, 50)),
-    ('Route9',      ('early', 48, 51)), ('Route10South', ('early', 48, 50)),
-    ('Route4',      ('early', 49, 51)), ('Route8', ('early', 49, 52)),
-    ('Route12',     ('intermediate', 50, 53)), ('Route13', ('intermediate', 51, 54)),
-    ('Route14',     ('intermediate', 52, 55)), ('Route15', ('intermediate', 53, 56)),
-    ('Route18',     ('intermediate', 53, 55)), ('Route17', ('intermediate', 54, 57)),
-    ('Route19',     ('advanced', 55, 58)), ('Route20', ('advanced', 56, 59)),
-    ('Route21',     ('advanced', 57, 60)), ('Route1', ('advanced', 57, 60)),
-    ('Route2',      ('advanced', 58, 61)), ('Route3', ('advanced', 60, 63)),
+    ('Route6',      ('early', 62, 63)), ('Route11', ('early', 62, 64)),
+    ('Route24',     ('early', 64, 64)), ('Route25', ('early', 63, 65)),
+    ('Route9',      ('early', 64, 65)), ('Route10South', ('early', 64, 65)),
+    ('Route4',      ('early', 65, 66)), ('Route8', ('early', 65, 66)),
+    ('Route12',     ('intermediate', 66, 68)), ('Route13', ('intermediate', 67, 68)),
+    ('Route14',     ('intermediate', 67, 69)), ('Route15', ('intermediate', 68, 69)),
+    ('Route18',     ('intermediate', 68, 69)), ('Route17', ('intermediate', 69, 70)),
+    ('Route19',     ('advanced', 70, 71)), ('Route20', ('advanced', 70, 72)),
+    ('Route21',     ('advanced', 71, 72)), ('Route1', ('advanced', 72, 73)),
+    ('Route2',      ('advanced', 72, 74)), ('Route3', ('advanced', 73, 74)),
 ])
-MAX_PARTY = {'early': 4, 'intermediate': 5, 'advanced': 6}
-TIER_MIN = {'early': 45, 'intermediate': 50, 'advanced': 55}
+# Phase 1.11.13: the player arrives at level 65 instead of 48, and parties of
+# three to six took a team that beat them all from there to 87. The levels went
+# up and every trainer has one Pokemon, the last one of each route two.
+MAX_PARTY = {'early': 2, 'intermediate': 2, 'advanced': 2}
+TIER_MIN = {'early': 61, 'intermediate': 65, 'advanced': 69}
 TYPE_ITEM = {'NORMAL': 'PINK_BOW', 'FIGHTING': 'BLACKBELT_I', 'FLYING': 'SHARP_BEAK', 'POISON': 'POISON_BARB',
              'GROUND': 'SOFT_SAND', 'ROCK': 'HARD_STONE', 'BUG': 'SILVERPOWDER', 'GHOST': 'SPELL_TAG',
              'STEEL': 'METAL_COAT', 'FIRE': 'CHARCOAL', 'WATER': 'MYSTIC_WATER', 'GRASS': 'MIRACLE_SEED',
@@ -243,7 +246,7 @@ def plan():
             m, name, before = find_block(cls, tid)
             ace = lo + round((hi - lo) * i / max(1, len(ts) - 1))
             n0 = len(before)
-            n = min(MAX_PARTY[tier], n0 + 1) if n0 < MAX_PARTY[tier] else n0
+            n = max(n0, 2); keep = MAX_PARTY[tier] if i == len(ts) - 1 else 1
             who = f'{cls}/{name}'
             species = [evolve(x['species'], ace, who) for x in before]
             pool = [evolve(s, ace, who + s) for s in class_pool(cls)]
@@ -252,17 +255,17 @@ def plan():
             pool.sort(key=lambda s: (-len(set(BASE[s]['types']) - have_types), pick(who + s, list(range(97)))))
             while len(species) < n and pool:
                 species.insert(0, pool.pop(0))
+            species = species[-keep:]
             after = []
             for k, sp in enumerate(species):
                 lv = ace - (len(species) - 1 - k) if k < len(species) - 1 else ace
                 lv = max(lv, ace - 3, TIER_MIN[tier])
                 sp = evolve(sp, lv, who)
                 after.append(dict(level=lv, species=sp, moves=moveset(sp, lv), item='NO_ITEM'))
-            if tier != 'early':
-                acem = after[-1]
-                dmg = [x for x in acem['moves'] if x != 'NO_MOVE' and MOVES[x]['power'] > 0]
-                t = MOVES[dmg[0]]['type'] if dmg else BASE[acem['species']]['types'][0]
-                acem['item'] = TYPE_ITEM.get(t, 'GOLD_BERRY') if dmg else 'GOLD_BERRY'
+            acem = after[-1]
+            dmg = [x for x in acem['moves'] if x != 'NO_MOVE' and MOVES[x]['power'] > 0]
+            t = MOVES[dmg[0]]['type'] if dmg else BASE[acem['species']]['types'][0]
+            acem['item'] = TYPE_ITEM.get(t, 'GOLD_BERRY') if len(after) == 1 and dmg else 'GOLD_BERRY'
             if tier == 'advanced':
                 for k, x in enumerate(after[:-1]):
                     x['item'] = BERRIES[k % 2]
@@ -286,7 +289,7 @@ def name(sp): return sp.replace('_', ' ').title().replace('Nidoran F', 'Nidoran‚
 def audit(ps):
     tiers = OrderedDict()
     for t in ps: tiers.setdefault(t['tier'], []).append(t)
-    o = ['# Kanto trainers (Phase 1.8.1)', '',
+    o = ['# Kanto trainers (Phases 1.8.1 and 1.11.13)', '',
          'Generated by [tools/kanto_trainers/rebalance.py](../tools/kanto_trainers/rebalance.py); do not edit by hand.',
          'Experience is what one Pok√©mon gets for defeating the whole party alone (trainer bonus included, no Lucky Egg).', '']
     for tier, ts in tiers.items():

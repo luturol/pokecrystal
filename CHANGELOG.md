@@ -12,13 +12,25 @@ saves from 1.10.0 load, save and reload intact).
 ### Added
 
 - **Pokégear rematches for 16 badges** (Phase 1.11.12): the 24 trainers who ask
-  for rematches have one more team, at levels 68–70, once all 16 badges are won.
+  for rematches have one more team, at levels 74–76, once all 16 badges are won.
 - **Three trainers in Olivine Gym** (Phase 1.11.11): Sailor Ferris, Lass Marta
   and Super Nerd Roswell, at levels 44–45, on the way to Jasmine. Her gym had
   none. Saves that already have the badge can fight them too.
 
 ### Changed
 
+- **Party EXP starts at ×0.5** (Phase 1.11.13) instead of ×0.25, also in
+  existing saves that kept the default. **A save where ×0.25 was chosen in the
+  Option menu also moves to ×0.5**, because the game stored both the same way;
+  choose ×0.25 again to keep it. OFF, ×0.5, ×0.6 and ×1 stay as chosen.
+- **Kanto and the endgame** (Phase 1.11.13): the trainers of Kanto's routes
+  (levels 62–74), the gyms (leaders 67–79), the S.S. Aqua (61–64), Silver at Mt.
+  Moon (69) and Indigo Plateau (78), the Elite Four rematch (74–83) and Red
+  (84–88) follow the player's new level. Route and gym trainers have one or two
+  Pokémon instead of three to six, so the experience no longer takes the player
+  far above them. Leaders and Red have better moves, and Silver's Pokémon in
+  Kanto have the same quality as in Johto. The rematch teams for 16 badges went
+  up to level 76.
 - **Pokégear rematches** (Phase 1.11.12): 76 teams rebuilt. Each rematch is now
   stronger than the one before and close to the level of a player at that point
   of the story, with TM moves and up to four Pokémon.

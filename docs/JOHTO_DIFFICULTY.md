@@ -1,6 +1,6 @@
 # Johto difficulty overhaul — plan (series 1.11)
 
-**Status: phases 1.11.1 to 1.11.12 done. Every Johto trainer up to
+**Status: phases 1.11.1 to 1.11.13 done. Every Johto trainer up to
 the first Elite Four has been reviewed.** It is the backlog
 of phases 1.11.1 to 1.11.14 of the
 [roadmap](single_player_changes.md#planned-111--johto-difficulty-overhaul).
@@ -319,9 +319,9 @@ which writes JOHTO_TRAINERS.md and is read by the tests.
   | Radio Tower, Blackthorn City | 55–56 | 2–3 |
   | Elite Four | 62 | 2–4 |
   | Power restored to Kanto | 65 | 3–4 |
-  | 16 badges | 70 | 4–5 |
+  | 16 badges | 76 (70 until Phase 1.11.13) | 4–5 |
 
-### Phase 1.11.13 — Kanto and endgame revalidation
+### Phase 1.11.13 — Kanto and endgame revalidation (done)
 
 - **Scope:** Silver at Mt. Moon and Indigo Plateau, with the `RIVAL2` DVs
   deferred in 1.5.5; the Party EXP default from 25% to 50% (J10); a check of the
@@ -329,6 +329,12 @@ which writes JOHTO_TRAINERS.md and is read by the tests.
   rematch and Red.
 - **Acceptance:** the finished Kanto phases change only where a test shows a
   problem.
+- **Result:** the model showed one everywhere: a player who arrives at level 65
+  and beats every trainer left Kanto at 87, over opponents of 45–70. Levels went
+  up and parties were shortened together, for routes, gyms, the S.S. Aqua,
+  Silver, the Elite Four rematch and Red. `RIVAL2` has the DVs of `RIVAL1`, and
+  Party EXP starts at 50%. Results in
+  [BALANCE.md](BALANCE.md#phase-11113-kanto-and-the-endgame).
 
 ### Phase 1.11.14 — Campaign validation and release
 
@@ -368,7 +374,7 @@ after Phase 1.11.7.
 | J7 | Release | 1.10 is released first, as the baseline |
 | J8 | Silver | His existing battles are rebalanced in the regions of 1.11; his story stays in 2.x |
 | J9 | Party data | Headroom for 2.x and possible expansions, without unnecessary engine complexity |
-| J10 | Party EXP default | From 25% to 50%, the reference of this series, in Phase 1.11.13 with the check of Kanto. Values chosen in the menu stay |
+| J10 | Party EXP default | From 25% to 50%, the reference of this series, in Phase 1.11.13 with the check of Kanto. Values chosen in the menu stay, except 25%, which the menu stored as the default since 1.9.3 and cannot be told apart from it |
 | J11 | TMs | The owner plays with TMs, so leaders are calibrated against a team that has them. Leaders and notable trainers use TM and HM moves too, chosen so that the AI uses them well |
 
 

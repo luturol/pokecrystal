@@ -274,14 +274,14 @@ DEF NUM_LINK_BATTLE_RECORDS EQU 5
 
 ; Phases 1.9.1-1.9.3: party-wide experience (docs/PARTY_EXP_SHARE.md). The
 ; Party EXP option (wPartyExpShareOption) picks the share that party Pokemon
-; which did not take part get. 0 is the default: 60% until Phase 1.9.3, 25%
-; since (docs/BALANCE.md). Values chosen in a Phase 1.9.2 save keep their
-; meaning: 2 is still 25%, and 60% got a new value.
+; which did not take part get. 0 is the default: 60% in Phase 1.9.2, 25% from
+; 1.9.3 to 1.11.12, 50% since Phase 1.11.13 (docs/BALANCE.md). The other values
+; keep their meaning in every save.
 	const_def
-	const PARTY_EXP_25      ; 0 (default, also for saves made before the option)
+	const PARTY_EXP_50      ; 0 (default, also for saves made before the option)
 	const PARTY_EXP_OFF     ; 1
-	const PARTY_EXP_25_1_9_2 ; 2 (25% as saved by Phase 1.9.2)
-	const PARTY_EXP_50      ; 3
+	const PARTY_EXP_25      ; 2
+	const PARTY_EXP_50_CHOSEN ; 3 (50% as chosen in the menu before Phase 1.11.13)
 	const PARTY_EXP_100     ; 4
 	const PARTY_EXP_60      ; 5
 DEF NUM_PARTY_EXP_VALUES EQU const_value

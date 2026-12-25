@@ -751,13 +751,66 @@ moment that unlocks it (300 battles, no healing before or during).
 | Radio Tower, Blackthorn City | 57 | 39 of 39 | 8–12% |
 | Elite Four | 65 | 72 of 72 | 13% |
 | Power restored to Kanto | 67 | 62 of 63 | 25% |
-| 16 badges | 72 | 70 of 72 | 30% |
+| 16 badges (teams of level 70) | 72 | 70 of 72 | 30% |
 
 - The player's levels after the first Elite Four are an estimate until Phase
   1.11.13 measures Kanto again.
 - The hardest are Reena, Beth and Gaven, who have five Pokémon with 16 badges.
 - The notes above about rematches weaker than first battles no longer apply.
 - Rematches are optional and not in the progression model.
+- Phase 1.11.13 raised the teams for 16 badges by six levels, since the player
+  ends Kanto around level 80.
+
+
+### Phase 1.11.13: Kanto and the endgame
+
+**The problem.** The explorer leaves the first Elite Four around level 65, not 48.
+With the old parties, beating every trainer of Kanto took a team of six from
+there to 87 at 50%, over opponents of 45 to 70. More levels alone would have made
+it worse, because they give more experience.
+
+**The change.** Higher levels and shorter parties: 72 route trainers and 20 gym
+trainers with one Pokémon, two for the last one of each route and gym. The
+experience of Kanto went from 683,177 to 434,076.
+
+| Point (`python3 tools/balance/curve.py`) | Player | Next opponents |
+|---|---:|---|
+| Arrival in Vermilion | 65 | early routes 62–66 |
+| After the early routes | 68 | Surge 69, Misty 67, Erika 72, Sabrina 68 |
+| After those four gyms | 72–73 | intermediate routes 66–70 |
+| After the intermediate routes | 75 | Janine 76 |
+| After the advanced routes, 70–74 | 78 | Brock 78, Blaine 78 |
+| After seven gyms | 80 | Blue 79 |
+| After 16 badges | 80 | Elite Four rematch 78–83, Red 88 |
+
+This assumes that every trainer is fought, so a casual player is a few levels
+lower. The S.S. Aqua's trainers, not counted, can add up to three.
+
+**Battles.** 20 against each: five teams, the two of Phase 1.8.4 and the three of
+the Johto model, four times each, with TMs, no items and no switching.
+
+| Opponent | Player | Won | | Opponent | Player | Won |
+|---|---:|---:|---|---|---:|---:|
+| Lt. Surge | 67 | 18 | | Silver, Mt. Moon | 69 | 13 |
+| Misty | 67 | 13 | | Silver, Indigo Plateau | 77 | 13 |
+| Erika | 69 | 20 | | Will, rematch | 80 | 17 |
+| Sabrina | 69 | 16 | | Koga, rematch | 80 | 19 |
+| Janine | 74 | 19 | | Bruno, rematch | 80 | 18 |
+| Brock | 76 | 18 | | Karen, rematch | 81 | 16 |
+| Blaine | 77 | 15 | | Lance, rematch | 81 | 14 |
+| Blue | 78 | 12 | | Red | 83 | 9 |
+
+- **First gym right after the ship**, at level 65: Lt. Surge 17, Misty 10, Erika 18
+  and Sabrina 8 of 20.
+- **Erika stays easy**: five common types beat Grass, and moves cannot fix it.
+- All 122 trainers of the routes, gyms and ship tested once lost, taking 6% of the
+  party's HP on average.
+- **At 25%** the model gives about 57 on arrival and 70 at the end, so Kanto is
+  very hard for whoever chooses that setting.
+- **Red** is the hardest battle of the game. He has the same six Pokémon, now with
+  better moves and items.
+- The phase also covers three trainers that the Johto model does not see: Officers
+  Keith and Dirk, met at night, and Jaime.
 
 
 ## Save compatibility

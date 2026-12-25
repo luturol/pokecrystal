@@ -4,14 +4,14 @@
     python3 tools/kanto_gyms/rebalance.py          # rewrite their parties
     python3 tools/kanto_gyms/rebalance.py --check  # only print the plan
 
-Leaders' aces follow when each gym can be reached (Phase 1.8.4, see
-docs/BALANCE.md): the gyms open on arrival in Kanto (Vermilion, Cerulean,
-Celadon, Saffron) 57-61 (Misty 57, see docs/BALANCE.md); Fuchsia 67, Pewter and Cinnabar 68-69 and Viridian
-(7 badges) 70, as in Phase 1.8.2.
+Leaders' aces follow when each gym can be reached (Phases 1.8.4 and 1.11.13,
+see docs/BALANCE.md): the gyms open on arrival in Kanto (Vermilion, Cerulean,
+Celadon, Saffron) 67-72, Fuchsia 76, Pewter and Cinnabar 78 and Viridian
+(7 badges) 79.
 Each ace sits above every route trainer reachable before that gym, so the
 gyms can still be fought in any order. Each leader keeps a
 six-Pokemon team of their type (Blue keeps his mixed team); gym trainers sit
-3-8 levels below their leader and gain at most one Pokemon of the gym's type.
+3-6 levels below their leader, with one Pokemon, or two for the last of a gym.
 Red, the Elite Four and the rival are not touched. Species, moves and items
 use the legal-moveset logic of tools/kanto_trainers/rebalance.py, and the
 "before" parties are read from git at its BASE_REV, so running this again
@@ -26,29 +26,50 @@ R = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(R)
 
 AUDIT = os.path.join(R.ROOT, 'docs', 'KANTO_GYMS.md')
 # gym map -> (type, leader, leader ace level, leader team in order, ace last)
-# Before Phase 1.8.4 every ace was 65-70; see docs/BALANCE.md for the evidence.
 ROUTE_TIER_BEFORE = {'VermilionGym': 'early', 'CeruleanGym': 'early', 'CeladonGym': 'early', 'SaffronGym': 'early',
                      'FuchsiaGym': 'intermediate', 'PewterGym': 'advanced', 'SeafoamGym': 'advanced', 'ViridianGym': 'advanced'}
 GYMS = OrderedDict([
-    ('VermilionGym', ('ELECTRIC', ('LT_SURGE', 'LT_SURGE1'), 59,
-                      ['ELECTRODE', 'MAGNETON', 'AMPHAROS', 'JOLTEON', 'RAICHU', 'ELECTABUZZ'])),
-    ('CeruleanGym',  ('WATER', ('MISTY', 'MISTY1'), 57,
+    ('VermilionGym', ('ELECTRIC', ('LT_SURGE', 'LT_SURGE1'), 69,
+                      ['ELECTRODE', 'LANTURN', 'AMPHAROS', 'JOLTEON', 'ELECTABUZZ', 'RAICHU'])),
+    ('CeruleanGym',  ('WATER', ('MISTY', 'MISTY1'), 67,
                       ['GOLDUCK', 'QUAGSIRE', 'VAPOREON', 'LAPRAS', 'KINGDRA', 'STARMIE'])),
-    ('CeladonGym',   ('GRASS', ('ERIKA', 'ERIKA1'), 60,
-                      ['TANGELA', 'JUMPLUFF', 'EXEGGUTOR', 'VILEPLUME', 'VICTREEBEL', 'BELLOSSOM'])),
-    ('SaffronGym',   ('PSYCHIC_TYPE', ('SABRINA', 'SABRINA1'), 61,
+    ('CeladonGym',   ('GRASS', ('ERIKA', 'ERIKA1'), 72,
+                      ['JUMPLUFF', 'PARASECT', 'VICTREEBEL', 'EXEGGUTOR', 'VENUSAUR', 'VILEPLUME'])),
+    ('SaffronGym',   ('PSYCHIC_TYPE', ('SABRINA', 'SABRINA1'), 68,
                       ['HYPNO', 'GIRAFARIG', 'MR__MIME', 'SLOWBRO', 'ESPEON', 'ALAKAZAM'])),
-    ('FuchsiaGym',   ('POISON', ('JANINE', 'JANINE1'), 67,
-                      ['ARIADOS', 'VENOMOTH', 'NIDOKING', 'WEEZING', 'MUK', 'CROBAT'])),
-    ('PewterGym',    ('ROCK', ('BROCK', 'BROCK1'), 68,
-                      ['OMASTAR', 'KABUTOPS', 'AERODACTYL', 'TYRANITAR', 'GOLEM', 'RHYDON'])),
-    ('SeafoamGym',   ('FIRE', ('BLAINE', 'BLAINE1'), 69,
-                      ['MAGCARGO', 'NINETALES', 'HOUNDOOM', 'RAPIDASH', 'MAGMAR', 'ARCANINE'])),
-    ('ViridianGym',  (None, ('BLUE', 'BLUE1'), 70,
+    ('FuchsiaGym',   ('POISON', ('JANINE', 'JANINE1'), 76,
+                      ['TENTACRUEL', 'VENOMOTH', 'NIDOKING', 'WEEZING', 'MUK', 'CROBAT'])),
+    ('PewterGym',    ('ROCK', ('BROCK', 'BROCK1'), 78,
+                      ['GOLEM', 'OMASTAR', 'AERODACTYL', 'KABUTOPS', 'TYRANITAR', 'RHYDON'])),
+    ('SeafoamGym',   ('FIRE', ('BLAINE', 'BLAINE1'), 78,
+                      ['NINETALES', 'HOUNDOOM', 'CHARIZARD', 'RAPIDASH', 'MAGMAR', 'ARCANINE'])),
+    ('ViridianGym',  (None, ('BLUE', 'BLUE1'), 79,
                       ['PIDGEOT', 'ALAKAZAM', 'RHYDON', 'GYARADOS', 'EXEGGUTOR', 'ARCANINE'])),
 ])
+# Leaders' moves chosen by hand (Phase 1.11.13): coverage of what beats their
+# type, and moves the trainer AI uses well (docs/JOHTO_DIFFICULTY.md). Pokemon
+# not listed keep the generator's moves.
+LEADER_MOVES = {
+    'LT_SURGE': dict(ELECTRODE='THUNDERBOLT SWIFT SCREECH EXPLOSION', LANTURN='SURF ICE_BEAM THUNDERBOLT CONFUSE_RAY',
+                     AMPHAROS='THUNDERBOLT FIRE_PUNCH IRON_TAIL THUNDER_WAVE', JOLTEON='THUNDERBOLT SHADOW_BALL IRON_TAIL DOUBLE_KICK',
+                     ELECTABUZZ='THUNDERBOLT ICE_PUNCH PSYCHIC_M FIRE_PUNCH', RAICHU='THUNDERBOLT THUNDER_WAVE STRENGTH IRON_TAIL'),
+    'MISTY': dict(GOLDUCK='SURF ICE_BEAM IRON_TAIL HEADBUTT', QUAGSIRE='SURF EARTHQUAKE ICE_BEAM SLUDGE_BOMB', VAPOREON='SURF ICE_BEAM SHADOW_BALL ACID_ARMOR',
+                  LAPRAS='SURF ICE_BEAM THUNDERBOLT CONFUSE_RAY', KINGDRA='SURF ICE_BEAM DRAGONBREATH SMOKESCREEN', STARMIE='SURF PSYCHIC_M THUNDERBOLT RECOVER'),
+    'ERIKA': dict(JUMPLUFF='SLEEP_POWDER GIGA_DRAIN LEECH_SEED HEADBUTT', PARASECT='SPORE GIGA_DRAIN SLUDGE_BOMB DIG', VICTREEBEL='RAZOR_LEAF SLUDGE_BOMB SLEEP_POWDER GIGA_DRAIN',
+                  EXEGGUTOR='PSYCHIC_M GIGA_DRAIN SLUDGE_BOMB SLEEP_POWDER', VENUSAUR='RAZOR_LEAF SLEEP_POWDER HEADBUTT GIGA_DRAIN', VILEPLUME='GIGA_DRAIN SLUDGE_BOMB STUN_SPORE MOONLIGHT'),
+    'SABRINA': dict(HYPNO='HYPNOSIS DREAM_EATER PSYCHIC_M FIRE_PUNCH', GIRAFARIG='PSYCHIC_M SHADOW_BALL THUNDERBOLT EARTHQUAKE', MR__MIME='PSYCHIC_M THUNDERBOLT FIRE_PUNCH SHADOW_BALL',
+                    SLOWBRO='SURF PSYCHIC_M FLAMETHROWER AMNESIA', ESPEON='PSYCHIC_M SHADOW_BALL BITE MORNING_SUN', ALAKAZAM='PSYCHIC_M THUNDERPUNCH ICE_PUNCH RECOVER'),
+    'JANINE': dict(TENTACRUEL='SURF SLUDGE_BOMB ICE_BEAM GIGA_DRAIN', VENOMOTH='SLEEP_POWDER PSYCHIC_M SLUDGE_BOMB GIGA_DRAIN', NIDOKING='EARTHQUAKE ICE_BEAM THUNDERBOLT FIRE_BLAST',
+                   WEEZING='SLUDGE_BOMB FIRE_BLAST THUNDERBOLT EXPLOSION', MUK='SLUDGE_BOMB FIRE_BLAST THUNDERBOLT MINIMIZE', CROBAT='WING_ATTACK CONFUSE_RAY BITE GIGA_DRAIN'),
+    'BROCK': dict(GOLEM='EARTHQUAKE FIRE_BLAST STRENGTH EXPLOSION', OMASTAR='SURF ICE_BEAM ANCIENTPOWER BITE', AERODACTYL='WING_ATTACK EARTHQUAKE FIRE_BLAST ANCIENTPOWER',
+                  KABUTOPS='SURF SLASH ANCIENTPOWER GIGA_DRAIN', TYRANITAR='CRUNCH EARTHQUAKE FIRE_BLAST ROCK_SLIDE', RHYDON='EARTHQUAKE SURF IRON_TAIL FIRE_BLAST'),
+    'BLAINE': dict(NINETALES='CONFUSE_RAY FLAMETHROWER DIG QUICK_ATTACK', HOUNDOOM='SUNNY_DAY FLAMETHROWER CRUNCH SOLARBEAM', CHARIZARD='FLAMETHROWER WING_ATTACK EARTHQUAKE DRAGONBREATH',
+                   RAPIDASH='FLAMETHROWER STOMP IRON_TAIL SUNNY_DAY', MAGMAR='FLAMETHROWER THUNDERPUNCH PSYCHIC_M CONFUSE_RAY', ARCANINE='FLAMETHROWER EXTREMESPEED IRON_TAIL DRAGONBREATH'),
+    'BLUE': dict(PIDGEOT='FLY STEEL_WING SWIFT QUICK_ATTACK', ALAKAZAM='PSYCHIC_M THUNDERPUNCH ICE_PUNCH RECOVER', RHYDON='EARTHQUAKE SURF IRON_TAIL FIRE_BLAST',
+                 GYARADOS='SURF THUNDERBOLT ICE_BEAM BITE', EXEGGUTOR='PSYCHIC_M GIGA_DRAIN SLUDGE_BOMB SLEEP_POWDER', ARCANINE='FLAMETHROWER EXTREMESPEED IRON_TAIL DRAGONBREATH'),
+}
 LEADER_SPREAD = [5, 4, 3, 2, 1, 0]   # levels below the ace, first to last
-TRAINER_MAX = 4                      # gym trainers' party size cap (never shrinks)
+TRAINER_MAX = 2                      # the last trainer of each gym; the others have one Pokemon (Phase 1.11.13)
 
 
 def gym_trainers(mapname):
@@ -77,18 +98,24 @@ def plan():
     for mapname, (typ, (lcls, lid), ace, team) in GYMS.items():
         m, name, before = R.find_block(lcls, lid)
         after = [mon(sp, ace - d) for sp, d in zip(team, LEADER_SPREAD)]
+        for x in after:
+            if x['species'] in LEADER_MOVES[lcls]:
+                x['moves'] = LEADER_MOVES[lcls][x['species']].split()
+                bad = [m for m in x['moves'] if m not in R.legal_moves(x['species'], x['level'])]
+                if bad: print('ILLEGAL', lcls, x['species'], bad)
         held_items(after, lcls)
         out.append(dict(map=mapname, role='leader', type=typ, cls=lcls, tid=lid, name=name, before=before, after=after))
         ts = gym_trainers(mapname)
         for i, (cls, tid) in enumerate(ts):
             m, name, before = R.find_block(cls, tid)
             who = f'{cls}/{name}'
-            tace = ace - 7 + round(4 * i / max(1, len(ts) - 1))   # ace-7 .. ace-3
+            tace = ace - 5 + round(2 * i / max(1, len(ts) - 1))   # ace-5 .. ace-3
             species = [R.evolve(x['species'], tace, who) for x in before]
-            n = max(len(species), min(TRAINER_MAX, len(species) + 1))
+            n = max(len(species), 2); keep = TRAINER_MAX if i == len(ts) - 1 else 1
             pool = [s for s in team if s not in species]
             while len(species) < n and pool:
                 species.insert(0, pool.pop(R.pick(who, list(range(len(pool))))))
+            species = species[-keep:]
             after = []
             for k, sp in enumerate(species):
                 lv = max(tace - (len(species) - 1 - k), tace - 3)
@@ -100,7 +127,7 @@ def plan():
 
 
 def audit(ps):
-    o = ['# Kanto gyms (Phase 1.8.2)', '',
+    o = ['# Kanto gyms (Phases 1.8.2 and 1.11.13)', '',
          'Generated by [tools/kanto_gyms/rebalance.py](../tools/kanto_gyms/rebalance.py); do not edit by hand.',
          'Leaders are listed in the order the gyms are usually reached. Experience is what one Pokémon gets for',
          'defeating the whole party alone (trainer bonus included, no Lucky Egg). Red is unchanged.', '']
