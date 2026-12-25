@@ -692,6 +692,42 @@ difference of a few battles means nothing:
   than their first battles, until Phase 1.11.12.
 
 
+### Phase 1.11.10: Routes 26 and 27, Victory Road and the first Elite Four
+
+Battles won of 36 by an explorer, each one with a healed team. The experience of
+the battles before each member counts.
+
+| Opponent | With TMs, 50% | Without TMs, 50% | With TMs, 25% |
+|---|---:|---:|---:|
+| Will | 26 (72%) | 30 (83%) | 8 (22%) |
+| Koga | 28 (78%) | 22 (61%) | 7 (19%) |
+| Bruno | 31 (86%) | 28 (78%) | 11 (31%) |
+| Karen | 28 (78%) | 25 (69%) | 15 (42%) |
+| Lance | 23 (64%) | 13 (36%) | 8 (22%) |
+
+- **The five battles come in a row**, without a Pokémon Center, so each one alone
+  is a little easier than the 60–80% of a Gym Leader. The model does not measure
+  the whole row: it uses no items, and a person needs them here.
+- **At 25% the first Elite Four is very hard**, with a team at levels 54–56.
+- **The team matters, most of all against Lance:** the Cyndaquil team, with
+  Ampharos, won 12 of 12, the Totodile one 8 and the Chikorita one 3.
+- **Silver** in Victory Road: 11 of 12 with TMs, 6 of 12 without. The other
+  trainers lost all 48 battles, taking 6% of the party's HP on average.
+- The trainers the explorer meets give 44,305 experience, against 35,667 in
+  1.10.0, and the League 62,709 against 42,048. The player enters it around level
+  62 and leaves it around 65 (56–57 at 25%).
+- **Kanto comes next and starts below that:** Misty has levels 52–57 and Lt. Surge
+  54–59. Silver at Mt. Moon has levels 41–45, below his battle in Victory Road.
+  Phase 1.11.13 has to raise them.
+- Lance keeps his three Dragonite, now with different moves. Bruno has Heracross
+  instead of Hitmontop, which could not stop Psychic types, and Steelix instead
+  of Onix; Koga has Tentacruel and Weezing instead of Ariados and Forretress;
+  Will has Hypno instead of his second Xatu. Machamp and Aerodactyl keep Rock
+  Slide, a TM only in Generation I, which they had in the original game.
+- The first Pokégear rematches of Reena, José, Gaven and Beth are weaker than
+  their first battles, until Phase 1.11.12.
+
+
 ## Save compatibility
 
 **Fully backward compatible — validated.** Only trainer party data changed; no

@@ -63,9 +63,9 @@ def moves(sp,L):
   return out
 # TMs a player can have at each leader (one copy of each): given by the story, on
 # the way, or sold in Goldenrod City. HMs may be known by every Pokemon that can.
-LEADERS=['FALKNER','BUGSY','WHITNEY','MORTY','CHUCK','JASMINE','PRYCE','CLAIR']
+LEADERS=['FALKNER','BUGSY','WHITNEY','MORTY','CHUCK','JASMINE','PRYCE','CLAIR','WILL']   # WILL: the whole League
 NEW_TMS=dict(BUGSY=['MUD_SLAP'],WHITNEY=['FURY_CUTTER','HEADBUTT','ROLLOUT','DIG','FIRE_PUNCH','ICE_PUNCH','THUNDERPUNCH'],
- MORTY=['ROCK_SMASH'],CHUCK=['SHADOW_BALL'],PRYCE=['DYNAMICPUNCH','IRON_TAIL','THIEF'],CLAIR=['ICY_WIND','SLUDGE_BOMB'])
+ MORTY=['ROCK_SMASH'],CHUCK=['SHADOW_BALL'],PRYCE=['DYNAMICPUNCH','IRON_TAIL','THIEF'],CLAIR=['ICY_WIND','SLUDGE_BOMB'],WILL=['DRAGONBREATH','EARTHQUAKE'])
 NEW_HMS=dict(WHITNEY=['CUT'],MORTY=['SURF'],CHUCK=['STRENGTH'],PRYCE=['FLY'],CLAIR=['WHIRLPOOL','WATERFALL'])
 def available(new,leader): return [x for l in LEADERS[:LEADERS.index(leader)+1 if leader in LEADERS else None] for x in new.get(l,[])]
 TAUGHT={}

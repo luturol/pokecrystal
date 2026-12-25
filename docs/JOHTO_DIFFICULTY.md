@@ -1,7 +1,7 @@
 # Johto difficulty overhaul — plan (series 1.11)
 
-**Status: phases 1.11.1 to 1.11.9 done. The trainers up to Blackthorn
-City and the Dragon's Den have new teams.** It is the backlog
+**Status: phases 1.11.1 to 1.11.10 done. Every Johto trainer up to
+the first Elite Four has been reviewed.** It is the backlog
 of phases 1.11.1 to 1.11.14 of the
 [roadmap](single_player_changes.md#planned-111--johto-difficulty-overhaul).
 The roadmap and its order by region are approved. The series comes
@@ -260,8 +260,8 @@ Done: **1.11.3** (New Bark Town to Violet City), **1.11.4** (Route 32 to
 Azalea Town), **1.11.5** (Ilex Forest to Goldenrod City), **1.11.6** (Ecruteak
 City) and **1.11.7** (Olivine City and Cianwood City), all reviewed in
 **1.11.7.1** (TM and HM moves for leaders and notable trainers), **1.11.8**
-(Mahogany Town and the Rocket Base) and **1.11.9** (Radio Tower to Blackthorn
-City). Teams in
+(Mahogany Town and the Rocket Base), **1.11.9** (Radio Tower to Blackthorn City) and
+**1.11.10** (Routes 26 and 27, Victory Road and the first Elite Four). Teams in
 [JOHTO_TRAINERS.md](JOHTO_TRAINERS.md), results in
 [BALANCE.md](BALANCE.md#series-111-results-by-region).
 

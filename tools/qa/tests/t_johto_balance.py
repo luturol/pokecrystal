@@ -21,6 +21,14 @@ def lv(sp,e):
 evolved=lambda ps:[(form(s,l),l) for s,l in ps]
 BADGES=dict(FALKNER=0,BUGSY=1,WHITNEY=2,MORTY=3,CHUCK=4,JASMINE=5,PRYCE=6,CLAIR=7)
 
+LEAGUE=('WILL','KOGA','BRUNO','KAREN','CHAMPION')
+def in_league(name,ps,share):
+  """The team when it meets this member: the battles before it, in a row, give experience too."""
+  before=LEAGUE[:LEAGUE.index(name)] if name in LEAGUE else (); n=len(ps)
+  x=sum((lambda e:e+e//2)(R_.BASE[s]['exp']*l//7) for m_ in before for l,s in J.party((m_,J.IDS[m_][0])))*(1+(n-1)*share/100)/n
+  if x: ps=[(s,min(100,lv(s,J.exp_at(s,l)+int(x)))) for s,l in ps]
+  return ps
+
 if mode=='playthrough':
   # the model in the game: exact experience of the party share, every setting
   for share in J.SHARES:
@@ -51,12 +59,11 @@ def say(kind,leg,opp,cfg,pol,team,seed,x):
         **{k:x.get(k) for k in ('win','turns','fainted','hp_left','foes')})),flush=True)
 
 if mode=='leader':
-  LEAGUE=('WILL','KOGA','BRUNO','KAREN','CHAMPION')
   part,parts=map(int,sys.argv[4].split('/'))
   for name in [sys.argv[3]]:
     leg='WILL' if name in LEAGUE else name; tid=(name,J.IDS[name][0]); b=BADGES.get(name,8); bad=n=0
     def at(profile,share,team):
-      out={}; J.play(profile,J.CANON,team,6,share,at=lambda ld,ps:out.setdefault(ld,evolved(ps))); return out[leg]
+      out={}; J.play(profile,J.CANON,team,6,share,at=lambda ld,ps:out.setdefault(ld,ps)); return evolved(in_league(name,out[leg],share))
     jobs=[]
     for t in J.TEAMS:
       ref=at('explorer',50,t)
@@ -70,7 +77,7 @@ if mode=='leader':
 if mode=='sample':   # 12 battles with each team: a better sample of one leader
   name,share,tms=sys.argv[3],int(sys.argv[4]),sys.argv[5]=='1'; part,parts=map(int,sys.argv[6].split('/')); jobs=[]
   for t in J.TEAMS:
-    o={}; J.play('explorer',J.CANON,t,6,share,at=lambda ld,ps:o.setdefault(ld,evolved(ps))); jobs+=[(t,o[name],s) for s in range(12)]
+    o={}; J.play('explorer',J.CANON,t,6,share,at=lambda ld,ps:o.setdefault(ld,ps)); jobs+=[(t,evolved(in_league(name,o['WILL' if name in LEAGUE else name],share)),s) for s in range(12)]
   for t,team,s in jobs[part-1::parts]:
     if tms: teach(team,name)
     x=bench((name,J.IDS[name][0]),team,s,'matchup',BADGES.get(name,8)); say('sample',t,name,f'explorer {share}%','matchup',team,s,x)

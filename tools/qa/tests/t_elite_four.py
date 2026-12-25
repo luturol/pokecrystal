@@ -31,11 +31,7 @@ LEAGUE=[('WILL',(68,72)),('KOGA',(69,73)),('BRUNO',(70,74)),('KAREN',(71,75)),('
 ROCK_SLIDE_OK={'STEELIX','MACHAMP','AERODACTYL'}   # Rock Slide as in the original League teams (Gen I TM)
 
 # ---- 1. data
-base_rom=os.environ.get('QA_BASE_ROM')
-base_src=os.path.join(os.path.dirname(base_rom),'data','trainers','parties.asm') if base_rom else None
-if base_src and os.path.exists(base_src):
-  old=blocks(open(base_src).read())
-  check('original League teams are unchanged',all(cur[(c,1)]['text']==old[(c,1)]['text'] for c,_ in LEAGUE))
+check('first League teams are below their rematch teams',all(max(x['level'] for x in cur[(c,1)]['mons'])<lo for c,(lo,_) in LEAGUE))
 for cls,(lo,hi) in LEAGUE:
   t=cur.get((cls,2)); mons=t['mons'] if t else []
   lv=[x['level'] for x in mons]

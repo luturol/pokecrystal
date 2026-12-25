@@ -11,6 +11,12 @@ saves from 1.10.0 load, save and reload intact).
 
 ### Changed
 
+- **First Elite Four and the way to it** (Phase 1.11.10): **Will**, **Koga**,
+  **Bruno** and **Karen** have new teams of five (levels 59–64) and **Lance** six
+  (60–65), with TM moves and held items. **Silver's** battle in Victory Road has
+  levels 61–63. The trainers of Routes 26 and 27, the Wise Trio, and Hugh and
+  Kiyo in Mt. Mortar have new teams too. The rematch teams of the Elite Four,
+  for players with 16 badges, did not change.
 - **Trainers from the Radio Tower to Blackthorn City** (Phase 1.11.9): 65
   parties with new teams and TM moves: Team Rocket in Goldenrod City, Routes 44
   to 46, Blackthorn Gym, the Dragon's Den, and the parts of Route 34, Union Cave

@@ -58,6 +58,12 @@ REGIONS = {
    'CAMPER QUENTIN, CAMPER TED, PICNICKER ERIN1, HIKER BAILEY, COOLTRAINERF IRENE, COOLTRAINERF JENN, COOLTRAINERF KATE, '
    'POKEMANIAC ANDREW, POKEMANIAC CALVIN, HIKER PHILLIP, HIKER LEONARD, COOLTRAINERM NICK, COOLTRAINERF GWEN, '
    'COOLTRAINERF EMMA, PSYCHIC_T NATHAN'),
+ '1.11.10': ('Routes 26 and 27, Victory Road and the first Elite Four',
+   [('WILL', 'WILL1', 5), ('KOGA', 'KOGA1', 5), ('BRUNO', 'BRUNO1', 5), ('KAREN', 'KAREN1', 5), ('CHAMPION', 'LANCE', 6)],
+   'COOLTRAINERM BLAKE, COOLTRAINERM BRIAN, COOLTRAINERF REENA1, COOLTRAINERF MEGAN, PSYCHIC_T GILBERT, BIRD_KEEPER JOSE2, '
+   'COOLTRAINERM JAKE, COOLTRAINERM GAVEN3, COOLTRAINERF JOYCE, COOLTRAINERF BETH1, PSYCHIC_T RICHARD, FISHER SCOTT, '
+   'SUPER_NERD HUGH, BLACKBELT_T KIYO, SAGE GAKU, SAGE MASA, SAGE KOJI, '
+   'RIVAL1 RIVAL1_5_CHIKORITA, RIVAL1 RIVAL1_5_CYNDAQUIL, RIVAL1 RIVAL1_5_TOTODILE'),
 }
 
 
@@ -97,7 +103,9 @@ def problems(t):
         if mv is not None:
             if not mv: out.append(f'{sp} has no move')
             if len(set(mv)) < len(mv): out.append(f'{sp} repeats a move')
-            bad = [m for m in mv if m not in known(sp, lv)]
+            # the Elite Four had Rock Slide, a TM only in Generation I, from the start
+            kept = {m for _, s, _, x in before()[key(t)][1] if s == sp for m in x or []}
+            bad = [m for m in mv if m not in known(sp, lv) and m not in kept]
             if bad: out.append(f'{sp} {lv} cannot know {bad}')
         natural = mv if mv is not None else [m for l, m in R.LEARN[sp] if l <= lv]
         if 'THIEF' in natural: out.append(f'{sp} has Thief, which takes the player\'s item for good')
@@ -110,8 +118,9 @@ def problems(t):
 
 EARLY = {('FALKNER', 'FALKNER1'),  # Pidgeotto was his ace at level 9 in the original game
          ('MORTY', 'MORTY1')}      # and Gengar, Morty's at level 25
-# Trainers whose repeated species are on purpose: rows of Magikarp, Rattata and Geodude, and twins
-THEMED = {('FISHER', 'RAYMOND'), ('GRUNTM', 'GRUNTM_5'), ('COOLTRAINERM', 'PAUL'), ('HIKER', 'BAILEY'), ('TWINS', 'LEAANDPIA1')}
+# Trainers whose repeated species are on purpose: rows of Magikarp, Rattata and Geodude,
+# twins, and Lance's Dragonite
+THEMED = {('FISHER', 'RAYMOND'), ('GRUNTM', 'GRUNTM_5'), ('COOLTRAINERM', 'PAUL'), ('HIKER', 'BAILEY'), ('TWINS', 'LEAANDPIA1'), ('CHAMPION', 'LANCE')}
 
 
 def text(mons):
