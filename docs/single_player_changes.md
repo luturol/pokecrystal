@@ -64,13 +64,13 @@ targets and decisions are in [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md).
 
 ### 1.12 — People who know what you have done
 
-Requested by the project owner on 2026-12-25. Text, scripts and flags that already
-existed: no new map, sprite, battle or event flag.
+Requested by the project owner on 2026-12-25. Text and scripts: no new map, sprite or
+battle, and one new event flag, for the words of the player's mother.
 
 | Phase | Scope | Status |
 |---|---|---|
 | 1.12.1 | Kanto Gym Leaders, the Elite Four, Lance, five Johto leaders and some trainers react to the League and to the badges | Done |
-| 1.12.2 | More regular trainers and townspeople, if 1.12.1 reads well | Idea |
+| 1.12.2 | Mom, Prof. Elm, sixteen townspeople and four trainers of the first towns react to what the player did | Done |
 
 - **Each one has a different reason to react**, so it does not get repetitive:
 
@@ -85,6 +85,21 @@ existed: no new map, sprite, battle or event flag.
 | Falkner, Whitney, Chuck, Jasmine, Clair | The player became the Champion |
 | Erika, Bugsy, Morty, Pryce | Nothing: their words did not change |
 
+- **Townspeople** (1.12.2) react to a deed rather than to the title when there is
+  one, and with the flag the deed already had:
+
+| Reacts to | People |
+|---|---|
+| The title | New Bark Town, Guide Gent, Violet City, Goldenrod City, Blackthorn City, Indigo Plateau; Mikey, Abe, Carrie and Sage Li; Prof. Elm |
+| The Radio Tower, the Rocket Base | Goldenrod City; Ecruteak City and Mahogany Town |
+| Amphy's medicine | Olivine City |
+| Snorlax and the radio | Lavender Town |
+| Brock, Sabrina, Janine beaten | Pewter, Saffron and Fuchsia City |
+| All 16 badges | Vermilion City, Pallet Town |
+
+- **Mom** speaks once, the first time the Champion comes home, and then keeps the
+  savings as always (`EVENT_MOM_SAW_THE_CHAMPION`). Saves that are already past the
+  League hear her too.
 - **In Kanto the player is always the Champion**, because the S.S. Aqua ticket
   comes after the League, so those texts need no check.
 - Any order of the gyms works: the count comes from `VAR_BADGES`.

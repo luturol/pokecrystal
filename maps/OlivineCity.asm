@@ -71,7 +71,21 @@ OlivineCityRivalSceneBottom:
 	end
 
 OlivineCitySailor1Script:
-	jumptextfaceplayer OlivineCitySailor1Text
+; Phase 1.12.2: the player brought the medicine for Amphy
+	faceplayer
+	opentext
+	checkevent EVENT_JASMINE_RETURNED_TO_GYM
+	iftrue .Reacts
+	writetext OlivineCitySailor1Text
+	waitbutton
+	closetext
+	end
+
+.Reacts:
+	writetext OlivineCitySailor1LightText
+	waitbutton
+	closetext
+	end
 
 OlivineCityStandingYoungsterScript:
 	faceplayer
@@ -221,6 +235,20 @@ OlivineCitySailor1Text:
 
 	para "to guide it, no"
 	line "ship can sail."
+	done
+
+OlivineCitySailor1LightText:
+	text "See that light?"
+
+	para "My ship was lost"
+	line "in the dark until"
+	cont "it came back."
+
+	para "You brought AMPHY"
+	line "its medicine."
+
+	para "You brought us"
+	line "home, kid."
 	done
 
 OlivineCityStandingYoungsterPokegearText:

@@ -80,7 +80,21 @@ BlackthornCooltrainerF1Script:
 	jumptextfaceplayer BlackthornCooltrainerF1Text
 
 BlackthornYoungsterScript:
-	jumptextfaceplayer BlackthornYoungsterText
+; Phase 1.12.2: the player became the Champion
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .Reacts
+	writetext BlackthornYoungsterText
+	waitbutton
+	closetext
+	end
+
+.Reacts:
+	writetext BlackthornYoungsterChampionText
+	waitbutton
+	closetext
+	end
 
 BlackthornCooltrainerF2Script:
 	jumptextfaceplayer BlackthornCooltrainerF2Text
@@ -222,6 +236,20 @@ BlackthornYoungsterText:
 	text "Dragon masters all"
 	line "come from the city"
 	cont "of BLACKTHORN."
+	done
+
+BlackthornYoungsterChampionText:
+	text "Dragon masters all"
+	line "come from BLACK-"
+	cont "THORN."
+
+	para "But you beat LANCE"
+	line "and you're not"
+
+	para "from here…"
+
+	para "I have to train a"
+	line "lot more!"
 	done
 
 MeetSantosText:

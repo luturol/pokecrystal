@@ -144,7 +144,21 @@ IndigoPlateauPokecenter1FClerkScript:
 	end
 
 IndigoPlateauPokecenter1FCooltrainerMScript:
-	jumptextfaceplayer IndigoPlateauPokecenter1FCooltrainerMText
+; Phase 1.12.2: the player became the Champion
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .Reacts
+	writetext IndigoPlateauPokecenter1FCooltrainerMText
+	waitbutton
+	closetext
+	end
+
+.Reacts:
+	writetext IndigoPlateauPokecenter1FCooltrainerMChampionText
+	waitbutton
+	closetext
+	end
 
 TeleportGuyScript:
 	faceplayer
@@ -213,6 +227,19 @@ IndigoPlateauPokecenter1FCooltrainerMText:
 
 	para "lose, you have to"
 	line "start all over!"
+	done
+
+IndigoPlateauPokecenter1FCooltrainerMChampionText:
+	text "I lost to KAREN"
+	line "again…"
+
+	para "But I saw you walk"
+	line "out of there as"
+
+	para "the CHAMPION."
+
+	para "So it can be done!"
+	line "I'm going back in!"
 	done
 
 PlateauRivalText1:

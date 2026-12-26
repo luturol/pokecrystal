@@ -36,7 +36,21 @@ VermilionMachop:
 	end
 
 VermilionCitySuperNerdScript:
-	jumptextfaceplayer VermilionCitySuperNerdText
+; Phase 1.12.2: all 16 badges
+	faceplayer
+	opentext
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .Reacts
+	writetext VermilionCitySuperNerdText
+	waitbutton
+	closetext
+	end
+
+.Reacts:
+	writetext VermilionCitySuperNerdAllBadgesText
+	waitbutton
+	closetext
+	end
 
 VermilionSnorlax:
 	opentext
@@ -161,6 +175,17 @@ VermilionCitySuperNerdText:
 	para "That big building"
 	line "is VERMILION's"
 	cont "#MON GYM."
+	done
+
+VermilionCitySuperNerdAllBadgesText:
+	text "You beat all eight"
+	line "GYMS in KANTO?"
+
+	para "And JOHTO's too?!"
+
+	para "I live next to one"
+	line "and I've never won"
+	cont "a single BADGE!"
 	done
 
 VermilionCitySnorlaxSleepingText:

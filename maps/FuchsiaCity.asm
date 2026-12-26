@@ -18,7 +18,21 @@ FuchsiaCityYoungster:
 	jumptextfaceplayer FuchsiaCityYoungsterText
 
 FuchsiaCityPokefanM:
-	jumptextfaceplayer FuchsiaCityPokefanMText
+; Phase 1.12.2: the player beat Janine
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_JANINE
+	iftrue .Reacts
+	writetext FuchsiaCityPokefanMText
+	waitbutton
+	closetext
+	end
+
+.Reacts:
+	writetext FuchsiaCityPokefanMJanineText
+	waitbutton
+	closetext
+	end
 
 FuchsiaCityTeacher:
 	jumptextfaceplayer FuchsiaCityTeacherText
@@ -65,6 +79,18 @@ FuchsiaCityPokefanMText:
 	para "the GYM LEADER"
 	line "after he joined"
 	cont "the ELITE FOUR."
+	done
+
+FuchsiaCityPokefanMJanineText:
+	text "You beat both KOGA"
+	line "and his daughter?"
+
+	para "JANINE writes to"
+	line "him every night."
+
+	para "She's training for"
+	line "the next time you"
+	cont "come here!"
 	done
 
 FuchsiaCityTeacherText:

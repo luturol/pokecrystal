@@ -156,7 +156,21 @@ MoveTutorScript:
 	end
 
 GoldenrodCityPokefanMScript:
-	jumptextfaceplayer GoldenrodCityPokefanMText
+; Phase 1.12.2: the player saved the Radio Tower
+	faceplayer
+	opentext
+	checkevent EVENT_CLEARED_RADIO_TOWER
+	iftrue .Reacts
+	writetext GoldenrodCityPokefanMText
+	waitbutton
+	closetext
+	end
+
+.Reacts:
+	writetext GoldenrodCityPokefanMSavedText
+	waitbutton
+	closetext
+	end
 
 GoldenrodCityYoungster1Script:
 	jumptextfaceplayer GoldenrodCityYoungster1Text
@@ -200,7 +214,21 @@ GoldenrodCityLassScript:
 	jumptextfaceplayer GoldenrodCityLassText
 
 GoldenrodCityGrampsScript:
-	jumptextfaceplayer GoldenrodCityGrampsText
+; Phase 1.12.2: the player became the Champion
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .Reacts
+	writetext GoldenrodCityGrampsText
+	waitbutton
+	closetext
+	end
+
+.Reacts:
+	writetext GoldenrodCityGrampsChampionText
+	waitbutton
+	closetext
+	end
 
 GoldenrodCityRocketScoutScript:
 	opentext
@@ -289,6 +317,19 @@ GoldenrodCityPokefanMText:
 	line "creaky one."
 	done
 
+GoldenrodCityPokefanMSavedText:
+	text "My wife works in"
+	line "the RADIO TOWER."
+
+	para "TEAM ROCKET locked"
+	line "her in, and you"
+
+	para "got her out."
+
+	para "I won't forget it."
+	line "Thank you!"
+	done
+
 GoldenrodCityYoungster1Text:
 	text "I know there's a"
 	line "new BIKE SHOP, but"
@@ -359,6 +400,18 @@ GoldenrodCityGrampsText:
 
 	para "know where any-"
 	line "thing is."
+	done
+
+GoldenrodCityGrampsChampionText:
+	text "Oh! You're the"
+	line "CHAMPION, aren't"
+	cont "you?"
+
+	para "You know the whole"
+	line "country!"
+
+	para "So, which way is"
+	line "the train station?"
 	done
 
 GoldenrodCityRocketScoutText1:

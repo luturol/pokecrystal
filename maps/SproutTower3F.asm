@@ -85,7 +85,16 @@ SageLiScript:
 	end
 
 .GotFlash:
+; Phase 1.12.2: the player became the Champion
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .Champion
 	writetext SageLiAfterBattleText
+	waitbutton
+	closetext
+	end
+
+.Champion:
+	writetext SageLiChampionText
 	waitbutton
 	closetext
 	end
@@ -257,6 +266,18 @@ SageLiAfterBattleText:
 	text "I hope you learn"
 	line "and grow from your"
 	cont "journey."
+	done
+
+SageLiChampionText:
+	text "I once hoped that"
+	line "you would learn"
+
+	para "and grow from your"
+	line "journey."
+
+	para "Now it is I who"
+	line "should learn from"
+	cont "you, CHAMPION."
 	done
 
 SageJinSeenText:

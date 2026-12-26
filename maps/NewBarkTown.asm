@@ -102,7 +102,21 @@ NewBarkTownTeacherScript:
 	end
 
 NewBarkTownFisherScript:
-	jumptextfaceplayer Text_ElmDiscoveredNewMon
+; Phase 1.12.2: the player became the Champion
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .Reacts
+	writetext Text_ElmDiscoveredNewMon
+	waitbutton
+	closetext
+	end
+
+.Reacts:
+	writetext NewBarkTownFisherChampionText
+	waitbutton
+	closetext
+	end
 
 NewBarkTownRivalScript:
 	opentext
@@ -244,6 +258,17 @@ Text_ElmDiscoveredNewMon:
 	para "I hear PROF.ELM"
 	line "discovered some"
 	cont "new #MON."
+	done
+
+NewBarkTownFisherChampionText:
+	text "Yo, <PLAYER>!"
+
+	para "A CHAMPION from"
+	line "our little town!"
+
+	para "I tell everyone I"
+	line "saw you leave on"
+	cont "your first day!"
 	done
 
 NewBarkTownRivalText1:

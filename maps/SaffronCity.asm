@@ -51,7 +51,21 @@ SaffronCityPokefanMScript:
 	end
 
 SaffronCityCooltrainerMScript:
-	jumptextfaceplayer SaffronCityCooltrainerMText
+; Phase 1.12.2: the player beat Sabrina
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_SABRINA
+	iftrue .Reacts
+	writetext SaffronCityCooltrainerMText
+	waitbutton
+	closetext
+	end
+
+.Reacts:
+	writetext SaffronCityCooltrainerMSabrinaText
+	waitbutton
+	closetext
+	end
 
 SaffronCityCooltrainerFScript:
 	jumptextfaceplayer SaffronCityCooltrainerFText
@@ -159,6 +173,19 @@ SaffronCityCooltrainerMText:
 
 	para "Boy, I was pretty"
 	line "embarrassed."
+	done
+
+SaffronCityCooltrainerMSabrinaText:
+	text "I found the right"
+	line "GYM at last!"
+
+	para "But SABRINA said:"
+
+	para "“You will lose to"
+	line "me, as I lost to"
+	cont "<PLAYER>.”"
+
+	para "…She was right."
 	done
 
 SaffronCityCooltrainerFText:

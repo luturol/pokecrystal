@@ -116,6 +116,15 @@ MomScript:
 	checkscene
 	iffalse MeetMomTalkedScript ; SCENE_PLAYERSHOUSE1F_MEET_MOM
 	opentext
+; Phase 1.12.2: once, when the player comes home as the Champion
+	checkevent EVENT_MOM_SAW_THE_CHAMPION
+	iftrue .Usual
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iffalse .Usual
+	setevent EVENT_MOM_SAW_THE_CHAMPION
+	writetext MomChampionText
+	promptbutton
+.Usual:
 	checkevent EVENT_FIRST_TIME_BANKING_WITH_MOM
 	iftrue .FirstTimeBanking
 	checkevent EVENT_TALKED_TO_MOM_AFTER_MYSTERY_EGG_QUEST
@@ -316,6 +325,27 @@ ImBehindYouText:
 
 	para "I'm behind you all"
 	line "the way!"
+	done
+
+MomChampionText:
+	text "<PLAYER>! You're"
+	line "home!"
+
+	para "I watched it all"
+	line "on TV. My child,"
+	cont "the CHAMPION!"
+
+	para "It feels like only"
+	line "yesterday that you"
+
+	para "couldn't tie your"
+	line "own shoes."
+
+	para "…Let me look at"
+	line "you. You've grown."
+
+	para "I'm so proud of"
+	line "you, sweetheart."
 	done
 
 NeighborMornIntroText:

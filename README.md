@@ -392,10 +392,11 @@ Party EXP at its default. The method and the results of thousands of emulator
 battles are in [docs/JOHTO_DIFFICULTY.md](docs/JOHTO_DIFFICULTY.md) and
 [docs/BALANCE.md](docs/BALANCE.md).
 
-### Phase 1.12.1: people who know what you have done
+### Phases 1.12.1 and 1.12.2: people who know what you have done
 
 Kanto's Gym Leaders, the Elite Four, Lance and some Johto leaders and trainers
-react to your title and to your badges, each for a reason of their own.
+react to your title and to your badges, each for a reason of their own. So do
+your mother, Prof. Elm and people in many towns.
 
 ### Not done yet
 

@@ -62,7 +62,21 @@ EcruteakCityFisherScript:
 	end
 
 EcruteakCityYoungsterScript:
-	jumptextfaceplayer EcruteakCityYoungsterText
+; Phase 1.12.2: the player calmed the Lake of Rage
+	faceplayer
+	opentext
+	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
+	iftrue .Reacts
+	writetext EcruteakCityYoungsterText
+	waitbutton
+	closetext
+	end
+
+.Reacts:
+	writetext EcruteakCityYoungsterLakeText
+	waitbutton
+	closetext
+	end
 
 EcruteakCitySign:
 	jumptext EcruteakCitySignText
@@ -184,6 +198,18 @@ EcruteakCityYoungsterText:
 
 	para "LAKE OF RAGE. I'd"
 	line "like to see that."
+	done
+
+EcruteakCityYoungsterLakeText:
+	text "The LAKE OF RAGE"
+	line "is calm again."
+
+	para "Someone stopped"
+	line "TEAM ROCKET and a"
+	cont "red GYARADOS!"
+
+	para "…It was you?!"
+	line "Tell me more!"
 	done
 
 EcruteakCityGramps3Text:

@@ -13,7 +13,21 @@ PalletTownFlypointCallback:
 	endcallback
 
 PalletTownTeacherScript:
-	jumptextfaceplayer PalletTownTeacherText
+; Phase 1.12.2: all 16 badges
+	faceplayer
+	opentext
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .Reacts
+	writetext PalletTownTeacherText
+	waitbutton
+	closetext
+	end
+
+.Reacts:
+	writetext PalletTownTeacherAllBadgesText
+	waitbutton
+	closetext
+	end
 
 PalletTownFisherScript:
 	jumptextfaceplayer PalletTownFisherText
@@ -36,6 +50,17 @@ PalletTownTeacherText:
 
 	para "They serve as my"
 	line "private guards."
+	done
+
+PalletTownTeacherAllBadgesText:
+	text "Two boys from this"
+	line "town became the"
+	cont "CHAMPION."
+
+	para "When I look at you"
+
+	para "I see the same"
+	line "fire in your eyes."
 	done
 
 PalletTownFisherText:

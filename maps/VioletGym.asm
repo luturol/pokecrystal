@@ -90,7 +90,16 @@ TrainerBirdKeeperAbe:
 .Script:
 	endifjustbattled
 	opentext
+; Phase 1.12.2: the player became the Champion
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .Champion
 	writetext BirdKeeperAbeAfterBattleText
+	waitbutton
+	closetext
+	end
+
+.Champion:
+	writetext BirdKeeperAbeChampionText
 	waitbutton
 	closetext
 	end
@@ -272,6 +281,17 @@ BirdKeeperAbeAfterBattleText:
 	text "This is pathetic,"
 	line "losing to some"
 	cont "rookie trainer…"
+	done
+
+BirdKeeperAbeChampionText:
+	text "So I didn't lose"
+	line "to some rookie…"
+
+	para "I lost to a future"
+	line "CHAMPION!"
+
+	para "I feel a lot"
+	line "better now!"
 	done
 
 VioletGymGuideText:

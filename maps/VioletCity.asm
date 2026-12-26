@@ -63,7 +63,21 @@ VioletCitySuperNerdScript:
 	jumptextfaceplayer VioletCitySuperNerdText
 
 VioletCityGrampsScript:
-	jumptextfaceplayer VioletCityGrampsText
+; Phase 1.12.2: the player became the Champion
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .Reacts
+	writetext VioletCityGrampsText
+	waitbutton
+	closetext
+	end
+
+.Reacts:
+	writetext VioletCityGrampsChampionText
+	waitbutton
+	closetext
+	end
 
 VioletCityYoungsterScript:
 	jumptextfaceplayer VioletCityYoungsterText
@@ -237,6 +251,17 @@ VioletCityGrampsText:
 
 	para "has done a great"
 	line "job with it."
+	done
+
+VioletCityGrampsChampionText:
+	text "I remember you!"
+
+	para "You came here with"
+	line "no BADGES at all."
+
+	para "FALKNER says that"
+	line "losing to you made"
+	cont "him a better man."
 	done
 
 VioletCityYoungsterText:

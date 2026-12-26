@@ -201,7 +201,16 @@ TrainerYoungsterMikey:
 .Script:
 	endifjustbattled
 	opentext
+; Phase 1.12.2: the player became the Champion
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .Champion
 	writetext YoungsterMikeyAfterText
+	waitbutton
+	closetext
+	end
+
+.Champion:
+	writetext YoungsterMikeyChampionText
 	waitbutton
 	closetext
 	end
@@ -332,6 +341,18 @@ YoungsterMikeyAfterText:
 	para "I'm going to bat-"
 	line "tle other people"
 	cont "to get better."
+	done
+
+YoungsterMikeyChampionText:
+	text "No way! You're the"
+	line "CHAMPION!"
+
+	para "We battled right"
+	line "here when you were"
+	cont "just starting!"
+
+	para "I'm going to be"
+	line "like you someday!"
 	done
 
 BugCatcherDonSeenText:

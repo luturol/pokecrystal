@@ -104,7 +104,21 @@ MahoganyTownGrampsScript:
 	end
 
 MahoganyTownFisherScript:
-	jumptextfaceplayer MahoganyTownFisherText
+; Phase 1.12.2: the player drove Team Rocket out
+	faceplayer
+	opentext
+	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
+	iftrue .Reacts
+	writetext MahoganyTownFisherText
+	waitbutton
+	closetext
+	end
+
+.Reacts:
+	writetext MahoganyTownFisherRocketText
+	waitbutton
+	closetext
+	end
 
 MahoganyTownLassScript:
 	jumptextfaceplayer MahoganyTownLassText
@@ -211,6 +225,18 @@ MahoganyTownFisherText:
 
 	para "out LAKE OF RAGE"
 	line "right now."
+	done
+
+MahoganyTownFisherRocketText:
+	text "TEAM ROCKET was"
+	line "right under us all"
+	cont "that time!"
+
+	para "And you chased"
+	line "them all out?"
+
+	para "This town owes you"
+	line "one!"
 	done
 
 MahoganyTownLassText:

@@ -390,7 +390,16 @@ ElmGiveEverstoneScript:
 	end
 
 ElmScript_CallYou:
+; Phase 1.12.2: the player became the Champion
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .Champion
 	writetext ElmText_CallYou
+	waitbutton
+	closetext
+	end
+
+.Champion:
+	writetext ElmText_Champion
 	waitbutton
 ElmScript_NoRoomForEverstone:
 	closetext
@@ -1130,6 +1139,23 @@ ElmText_CallYou:
 	text "ELM: <PLAY_G>, I'll"
 	line "call you if any-"
 	cont "thing comes up."
+	done
+
+ElmText_Champion:
+	text "ELM: <PLAY_G>, do"
+	line "you see this desk?"
+
+	para "Your first #MON"
+	line "sat right here."
+
+	para "I only asked you"
+	line "to run an errand…"
+
+	para "And you came back"
+	line "as the CHAMPION!"
+
+	para "I'm so proud of"
+	line "you both!"
 	done
 
 AideText_AfterTheft:

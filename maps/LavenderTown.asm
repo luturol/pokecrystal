@@ -24,7 +24,21 @@ LavenderTownGrampsScript:
 	jumptextfaceplayer LavenderTownGrampsText
 
 LavenderTownYoungsterScript:
-	jumptextfaceplayer LavenderTownYoungsterText
+; Phase 1.12.2: the player woke Snorlax with the radio
+	faceplayer
+	opentext
+	checkevent EVENT_FOUGHT_SNORLAX
+	iftrue .Reacts
+	writetext LavenderTownYoungsterText
+	waitbutton
+	closetext
+	end
+
+.Reacts:
+	writetext LavenderTownYoungsterSnorlaxText
+	waitbutton
+	closetext
+	end
 
 LavenderTownSign:
 	jumptext LavenderTownSignText
@@ -73,6 +87,16 @@ LavenderTownYoungsterText:
 
 	para "Every trainer has"
 	line "to know that!"
+	done
+
+LavenderTownYoungsterSnorlaxText:
+	text "What? You woke a"
+	line "SNORLAX with the"
+	cont "RADIO?!"
+
+	para "I carried this old"
+	line "# FLUTE around"
+	cont "for nothing!"
 	done
 
 LavenderTownSignText:

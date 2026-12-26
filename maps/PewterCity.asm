@@ -16,7 +16,21 @@ PewterCityFlypointCallback:
 	endcallback
 
 PewterCityCooltrainerFScript:
-	jumptextfaceplayer PewterCityCooltrainerFText
+; Phase 1.12.2: the player beat Brock
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_BROCK
+	iftrue .Reacts
+	writetext PewterCityCooltrainerFText
+	waitbutton
+	closetext
+	end
+
+.Reacts:
+	writetext PewterCityCooltrainerFBrockText
+	waitbutton
+	closetext
+	end
 
 PewterCityBugCatcherScript:
 	jumptextfaceplayer PewterCityBugCatcherText
@@ -80,6 +94,16 @@ PewterCityCooltrainerFText:
 
 	para "The LEADER uses"
 	line "rock-type #MON."
+	done
+
+PewterCityCooltrainerFBrockText:
+	text "BROCK came out of"
+	line "the GYM smiling."
+
+	para "He hadn't lost to"
+	line "someone that"
+
+	para "strong in years!"
 	done
 
 PewterCityBugCatcherText:

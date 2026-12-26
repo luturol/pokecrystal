@@ -105,7 +105,16 @@ TrainerLassCarrie:
 .Script:
 	endifjustbattled
 	opentext
+; Phase 1.12.2: the player became the Champion
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .Champion
 	writetext LassCarrieAfterBattleText
+	waitbutton
+	closetext
+	end
+
+.Champion:
+	writetext LassCarrieChampionText
 	waitbutton
 	closetext
 	end
@@ -304,6 +313,14 @@ LassCarrieBeatenText:
 LassCarrieAfterBattleText:
 	text "Do my #MON"
 	line "think I'm cute?"
+	done
+
+LassCarrieChampionText:
+	text "The CHAMPION beat"
+	line "me here!"
+
+	para "I put a sign on"
+	line "this very spot!"
 	done
 
 LassBridgetSeenText:

@@ -31,12 +31,18 @@ version keeps battery saves (`.sav`) from the earlier ones working.
     badges, when they hold nothing back.
   - **In Johto**, Falkner, Whitney, Chuck, Jasmine and Clair react to your title.
   - Some trainers and gym guides of Kanto recognize the Champion too.
+- **So does everyone else** (Phase 1.12.2): your mother welcomes the Champion home,
+  Prof. Elm remembers your first Pokémon, and sixteen people in towns of Johto and
+  Kanto react to what you did for them: the Radio Tower, Amphy's medicine, the
+  Lake of Rage, a Gym Leader they know, or your title. Four trainers from the
+  start of the journey have a new view of their defeat.
 
 ### QA
 
 - `t_save_scripts` loads saves of the previous release in ten maps and talks to
   someone without leaving the map.
-- `t_dialogue_kanto`, `t_dialogue_league` and `t_dialogue_others` read the words
+- `t_dialogue_kanto`, `t_dialogue_league`, `t_dialogue_others` and
+  `t_dialogue_people` read the words
   from the screen, with several numbers of badges and every answer to the quiz.
 
 ## 1.11.0

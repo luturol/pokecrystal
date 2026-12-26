@@ -1484,7 +1484,8 @@
 	const EVENT_BEAT_SAILOR_FERRIS
 	const EVENT_BEAT_LASS_MARTA
 	const EVENT_BEAT_SUPER_NERD_ROSWELL
-; Unused: next 23 events
+	const EVENT_MOM_SAW_THE_CHAMPION
+; Unused: next 22 events
 
 	const_next 2048
 DEF NUM_EVENTS EQU const_value ; 800
