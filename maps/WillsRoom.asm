@@ -45,7 +45,21 @@ WillScript_Battle:
 	opentext
 	checkevent EVENT_BEAT_ELITE_4_WILL
 	iftrue WillScript_AfterBattle
+; Phase 1.12.1: other words for the Champion, and with all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .AllBadgesText
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .ChampionText
 	writetext WillScript_WillBeforeText
+	sjump .GotText
+
+.AllBadgesText:
+	writetext WillScript_WillAllBadgesText
+	sjump .GotText
+
+.ChampionText:
+	writetext WillScript_WillChampionText
+.GotText:
 	waitbutton
 	closetext
 	winlosstext WillScript_WillBeatenText, 0
@@ -109,6 +123,35 @@ WillScript_WillBeforeText:
 
 	para "Losing is not an"
 	line "option!"
+	done
+
+WillScript_WillChampionText:
+	text "Welcome back,"
+	line "<PLAYER>."
+
+	para "Your last visit"
+	line "still echoes in"
+	cont "my mind."
+
+	para "I have trained"
+	line "every day since."
+
+	para "Losing again is"
+	line "not an option!"
+	done
+
+WillScript_WillAllBadgesText:
+	text "Sixteen BADGES…"
+
+	para "My #MON sensed"
+	line "you long before"
+	cont "you walked in."
+
+	para "Today I hide"
+	line "nothing from you."
+
+	para "This is all of my"
+	line "psychic power!"
 	done
 
 WillScript_WillBeatenText:

@@ -80,6 +80,8 @@ SUITES['t_johto_trainers'] = ('t_johto_trainers.py', [], 'Series 1.11 rebalanced
 SUITES['t_olivine_gym'] = ('t_olivine_gym.py', [], "Phase 1.11.11 trainers of Jasmine's gym, saves made inside it")
 SUITES['t_rematches'] = ('t_rematches.py', ['data'], 'Phase 1.11.12 Pokegear rematches: scripts, teams and levels')
 for i in range(1, 5): SUITES[f't_rematches{i}'] = ('t_rematches.py', [f'{i}/4'], f'Phase 1.11.12 Pokegear rematches in the game, part {i} of 4')
+SUITES['t_save_scripts'] = ('t_save_scripts.py', [], 'P0-005 people of the map where an older save was made')
+for _m in ('kanto', 'league', 'others'): SUITES[f't_dialogue_{_m}'] = ('t_dialogue.py', [_m], f'Phase 1.12.1 words that react to the player: {_m}')
 SUITES['t_johto_play'] = ('t_johto_balance.py', ['playthrough'], 'Phase 1.11.1 progression model against the game, reported playthrough')
 for g in ('FALKNER', 'BUGSY', 'WHITNEY', 'MORTY', 'CHUCK', 'JASMINE', 'PRYCE', 'CLAIR', 'WILL', 'KOGA', 'BRUNO', 'KAREN', 'CHAMPION'):
     for i in range(1, 5):

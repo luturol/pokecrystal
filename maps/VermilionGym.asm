@@ -123,6 +123,17 @@ LtSurgeIntroText:
 	para "I'll zap you just"
 	line "like I did my"
 	cont "enemies in war!"
+
+	para "…So you're the new"
+	line "CHAMPION, huh?"
+
+	para "Ten-hut! I salute"
+	line "you, kid!"
+
+	para "That means full"
+	line "power from the"
+
+	para "start! No mercy!"
 	done
 
 LtSurgeWinLossText:
@@ -165,6 +176,9 @@ GentlemanGregorySeenText:
 
 	para "Not if I can help"
 	line "it!"
+
+	para "CHAMPION or not,"
+	line "you go through me!"
 	done
 
 GentlemanGregoryBeatenText:
@@ -226,6 +240,9 @@ JugglerHortonAfterBattleText:
 VermilionGymGuideText:
 	text "Yo! CHAMP in"
 	line "making!"
+
+	para "…Whoa, hold on!"
+	line "You ARE the CHAMP!"
 
 	para "You lucked out"
 	line "this time."

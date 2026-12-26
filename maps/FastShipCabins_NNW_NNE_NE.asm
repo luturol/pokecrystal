@@ -151,6 +151,9 @@ CooltrainermSeanAfterBattleText:
 CooltrainerfCarolSeenText:
 	text "I'm training to"
 	line "become the CHAMP!"
+
+	para "…Wait. You ARE the"
+	line "CHAMP?! Perfect!"
 	done
 
 CooltrainerfCarolBeatenText:

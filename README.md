@@ -392,10 +392,13 @@ Party EXP at its default. The method and the results of thousands of emulator
 battles are in [docs/JOHTO_DIFFICULTY.md](docs/JOHTO_DIFFICULTY.md) and
 [docs/BALANCE.md](docs/BALANCE.md).
 
+### Phase 1.12.1: people who know what you have done
+
+Kanto's Gym Leaders, the Elite Four, Lance and some Johto leaders and trainers
+react to your title and to your badges, each for a reason of their own.
+
 ### Not done yet
 
-- **Planned: Gym Leaders who know who you are (1.12).** Some Kanto leaders will
-  speak of the Elite Four or of your badges.
 - **Planned: narrative expansion (ROM 2.0).** Silver's story, Green, Team
   Rocket's return to Kanto, Giovanni and New Island. Nothing is implemented
   yet; see [docs/NARRATIVE_EXPANSION.md](docs/NARRATIVE_EXPANSION.md)

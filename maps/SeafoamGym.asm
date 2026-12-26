@@ -17,6 +17,25 @@ SeafoamGymBlaineScript:
 	checkflag ENGINE_VOLCANOBADGE
 	iftrue .FightDone
 	writetext BlaineIntroText
+; Phase 1.12.1: a quiz about the player's own badges, as in his old gym
+	promptbutton
+	writetext BlaineQuizText
+	yesorno
+	iftrue .SaidYes
+	readvar VAR_BADGES
+	ifgreater 12, .QuizWrong
+	sjump .QuizRight
+
+.SaidYes:
+	readvar VAR_BADGES
+	ifgreater 12, .QuizRight
+.QuizWrong:
+	writetext BlaineQuizWrongText
+	sjump .QuizDone
+
+.QuizRight:
+	writetext BlaineQuizRightText
+.QuizDone:
 	waitbutton
 	closetext
 	winlosstext BlaineWinLossText, 0
@@ -86,6 +105,32 @@ BlaineIntroText:
 
 	para "Ha! You'd better"
 	line "have BURN HEAL!"
+	done
+
+BlaineQuizText:
+	text "But first, a quiz!"
+
+	para "Do you have more"
+	line "than 12 BADGES?"
+	done
+
+BlaineQuizRightText:
+	text "BLAINE: Correct!"
+
+	para "An honest CHAMPION"
+	line "gets my hottest"
+	cont "flames of all!"
+	done
+
+BlaineQuizWrongText:
+	text "BLAINE: Bzzzt!"
+	line "Wrong!"
+
+	para "I counted them"
+	line "myself, CHAMPION!"
+
+	para "You'll get no"
+	line "mercy from me!"
 	done
 
 BlaineWinLossText:

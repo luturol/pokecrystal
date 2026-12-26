@@ -4,6 +4,41 @@ Versions follow the roadmap phases in
 [docs/single_player_changes.md](docs/single_player_changes.md). Every
 version keeps battery saves (`.sav`) from the earlier ones working.
 
+## Unreleased
+
+**Save compatibility: fully backward compatible — validated** (battery saves from
+1.8.0, 1.10.0 and 1.11.0), now also in the map where the save was made.
+
+### Fixed
+
+- **A reset or freeze after updating the ROM:** when a save made with an earlier
+  version was loaded, talking to someone, or being seen by a trainer, before leaving
+  the map could crash the game. It affected every version up to 1.11.0. **If you
+  play 1.11.0 with an older save, leave the map before talking to anyone, or use
+  this version.** The save itself is not damaged. See
+  [docs/UPSTREAM_BUG_AUDIT.md](docs/UPSTREAM_BUG_AUDIT.md) (P0-005).
+
+### New
+
+- **People know what you have done** (Phase 1.12.1):
+  - **Kanto Gym Leaders** meet the new Champion, each in their own way. Lt. Surge
+    salutes, Brock talks about Lance's dragons, Sabrina saw that battle in a
+    vision, Janine answers for her father, and Blue remembers being Champion.
+    Misty counts your badges once you have 12, and Blaine opens with a quiz about
+    them. Erika is as calm as ever.
+  - **The Elite Four and Lance** no longer introduce themselves again: they have
+    other words for a returning Champion, and others for someone with all 16
+    badges, when they hold nothing back.
+  - **In Johto**, Falkner, Whitney, Chuck, Jasmine and Clair react to your title.
+  - Some trainers and gym guides of Kanto recognize the Champion too.
+
+### QA
+
+- `t_save_scripts` loads saves of the previous release in ten maps and talks to
+  someone without leaving the map.
+- `t_dialogue_kanto`, `t_dialogue_league` and `t_dialogue_others` read the words
+  from the screen, with several numbers of badges and every answer to the quiz.
+
 ## 1.11.0
 
 The difficulty overhaul. Every trainer of Johto and Kanto was rebuilt so that

@@ -62,6 +62,13 @@ CeruleanGymMistyScript:
 	checkflag ENGINE_CASCADEBADGE
 	iftrue .FightDone
 	writetext MistyIntroText
+; Phase 1.12.1: many badges make her serious
+	readvar VAR_BADGES
+	ifless 12, .MistyReady
+	getnum STRING_BUFFER_3
+	promptbutton
+	writetext MistyManyBadgesText
+.MistyReady:
 	waitbutton
 	closetext
 	winlosstext MistyWinLossText, 0
@@ -254,6 +261,17 @@ MistyIntroText:
 	line "#MON are tough!"
 	done
 
+MistyManyBadgesText:
+	text "…Hold on. You have"
+	line "@"
+	text_ram wStringBuffer3
+	text " BADGES?!"
+
+	para "Forget what I"
+	line "said! I'm giving"
+	cont "it my all!"
+	done
+
 MistyWinLossText:
 	text "MISTY: You really"
 	line "are good…"
@@ -341,8 +359,7 @@ SwimmermParkerAfterBattleText:
 	done
 
 CeruleanGymGuideText:
-	text "Yo! CHAMP in"
-	line "making!"
+	text "Yo, CHAMP!"
 
 	para "Since MISTY was"
 	line "away, I went out"

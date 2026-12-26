@@ -136,6 +136,15 @@ SabrinaIntroText:
 	para "Since you wish it,"
 	line "I will show you my"
 	cont "psychic powers!"
+
+	para "I also saw LANCE"
+	line "fall to you…"
+
+	para "But the end of"
+	line "this battle stays"
+
+	para "dark. I can't hold"
+	line "back."
 	done
 
 SabrinaWinLossText:
@@ -265,8 +274,7 @@ PsychicJaredAfterBattleText:
 	done
 
 SaffronGymGuideText:
-	text "Yo, CHAMP in"
-	line "making!"
+	text "Yo, CHAMP!"
 
 	para "A trainer as"
 	line "skilled as you"

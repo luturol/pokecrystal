@@ -73,7 +73,16 @@ GoldenrodGymWhitneyScript:
 	end
 
 .GotAttract:
+; Phase 1.12.1: the player became the Champion
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .Champion
 	writetext WhitneyGoodCryText
+	waitbutton
+	closetext
+	end
+
+.Champion:
+	writetext WhitneyChampionText
 	waitbutton
 .NoRoomForAttract:
 	closetext
@@ -266,6 +275,17 @@ WhitneyGoodCryText:
 
 	para "Come for a visit"
 	line "again! Bye-bye!"
+	done
+
+WhitneyChampionText:
+	text "You're the CHAM-"
+	line "PION?! No way!"
+
+	para "So I lost to the"
+	line "best there is!"
+
+	para "That means it was"
+	line "okay to cry!"
 	done
 
 LassCarrieSeenText:

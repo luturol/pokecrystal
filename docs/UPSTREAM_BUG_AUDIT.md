@@ -31,6 +31,7 @@ Deferred · Blocked.
 | P0-002 | `ScriptCall` overflows `wScriptStack` | Present | Implemented — validated | Reproduced before, fixed after | Script nesting deeper than 5 silently skips the call |
 | P0-003 | `LoadSpriteGFX` does not limit `UsedSprites` | Present | Implemented — validated | Reproduced before, fixed after | None known |
 | P0-004 | `ReadObjectEvents` overflows into `wObjectMasks` | Present | Implemented — validated | Reproduced before, fixed after | None known |
+| P0-005 | A save keeps the script addresses of the map it was made in | Present | Implemented — validated (Phase 1.12.1) | Reset or freeze before, fixed after | Fixes loading saves of other versions |
 | P0-005 | `TryObjectEvent` arbitrary code execution | Present | Implemented — validated | Crash before, safe after | None known |
 | P0-006 | `ChooseWildEncounter` does not validate species | Present | Implemented — validated | Glitch battles before, none after | None known |
 | P0-007 | Surfing across a map connection does not load the map | Present (Goldenrod City → Route 34) | Implemented — validated | Reproduced before, fixed after | Surf now starts at walking speed |
@@ -153,6 +154,26 @@ patched copies of the ROM that were never used for anything else.
 - **Limit for new content:** 15 `object_event`s per map (checked at build
   time).
 
+### P0-005 — A save keeps the script addresses of its map
+
+A battery save holds `wMapObjects`, the people of the current map, and in it the
+address of each one's script. Continuing a game reads the map's scripts, warps and
+signs again, but not its people (`LoadMapAttributes_SkipObjects`), so that they
+stay where they were. In the original game that is safe, because the ROM never
+changes. In a fork that updates its ROM, a script can move, and talking to someone,
+or being seen by a trainer, **before leaving the map the save was made in** runs
+whatever is at the old address.
+
+- **Affected:** every version up to 1.11.0, whenever scripts of that map's bank
+  moved between the two. From 1.10.0 to 1.11.0: Routes 26, 30 and 32, Vermilion
+  City, Olivine, Pewter and Vermilion Gyms, among others. The game resets or
+  freezes; the battery save is not damaged.
+- **Fix:** `RefreshMapObjectScripts` (home/map.asm) reads again what never changes
+  while playing: palette and type, sight range, script and event flag. Position,
+  movement and visibility stay as saved.
+- **Missed until now** because `t_saves` left the map before doing anything.
+  `t_save_scripts` saves in ten maps with the previous release, loads the save in
+  the new ROM and talks to someone at once.
 
 ### P0-005 — `TryObjectEvent` arbitrary code execution
 

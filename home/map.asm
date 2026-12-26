@@ -412,9 +412,49 @@ ReadMapEvents::
 
 	pop af
 	and a ; skip object events?
-	ret nz
+	jr nz, RefreshMapObjectScripts
 
 	call ReadObjectEvents
+	ret
+
+RefreshMapObjectScripts:
+; Fixed in this fork (P0-005, see docs/UPSTREAM_BUG_AUDIT.md): a battery save keeps
+; the objects of the current map, with the addresses of their scripts. After a ROM
+; update those scripts can be somewhere else, and talking to anyone before leaving
+; the map ran whatever was at the old address. Read again what never changes while
+; playing: palette and type, sight range, script and event flag. Position, movement
+; and visibility stay as saved. hl = object events of the map.
+	ld a, [wCurMapObjectEventCount]
+	ld b, a
+	ld a, [hli]
+	cp b
+	jr nc, .got_count
+	ld b, a ; fewer objects in this version than in the save
+.got_count
+	ld a, b
+	and a
+	ret z
+	ld de, wMap1Object + MAPOBJECT_PALETTE
+.object
+	push bc
+	ld bc, MAPOBJECT_PALETTE - MAPOBJECT_SPRITE
+	add hl, bc
+	ld b, OBJECT_EVENT_SIZE - (MAPOBJECT_PALETTE - MAPOBJECT_SPRITE)
+.copy
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .copy
+	ld a, e
+	add MAPOBJECT_LENGTH - (OBJECT_EVENT_SIZE - (MAPOBJECT_PALETTE - MAPOBJECT_SPRITE))
+	ld e, a
+	jr nc, .next
+	inc d
+.next
+	pop bc
+	dec b
+	jr nz, .object
 	ret
 
 ReadMapScripts::

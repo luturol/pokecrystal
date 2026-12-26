@@ -67,7 +67,16 @@ CianwoodGymChuckScript:
 	end
 
 .AlreadyGotTM:
+; Phase 1.12.1: the player became the Champion
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .Champion
 	writetext ChuckAfterText
+	waitbutton
+	closetext
+	end
+
+.Champion:
+	writetext ChuckChampionText
 	waitbutton
 .BagFull:
 	closetext
@@ -236,6 +245,20 @@ ChuckAfterText:
 	para "From now on, I'm"
 	line "going to train 24"
 	cont "hours a day!"
+	done
+
+ChuckChampionText:
+	text "WAHAHAH! So you're"
+	line "the CHAMPION!"
+
+	para "My wife says I"
+	line "brag too much"
+
+	para "about losing to"
+	line "you!"
+
+	para "I'm up to 25 hours"
+	line "of training a day!"
 	done
 
 BlackbeltYoshiSeenText:

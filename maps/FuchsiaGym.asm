@@ -245,6 +245,15 @@ JanineText_DisappointYou:
 
 	para "JANINE of FUCHSIA"
 	line "GYM, that's me!"
+
+	para "…You're the one"
+	line "who beat KOGA!"
+
+	para "He's my father!"
+	line "I'll get you back"
+
+	para "with everything"
+	line "I've got!"
 	done
 
 JanineText_ToughOne:
@@ -358,8 +367,7 @@ CamperBarryAfterText:
 	done
 
 FuchsiaGymGuideText:
-	text "Yo, CHAMP in"
-	line "making!"
+	text "Yo, CHAMP!"
 
 	para "Whoops! Take a"
 	line "good look around"

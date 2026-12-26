@@ -45,7 +45,21 @@ BrunoScript_Battle:
 	opentext
 	checkevent EVENT_BEAT_ELITE_4_BRUNO
 	iftrue BrunoScript_AfterBattle
+; Phase 1.12.1: other words for the Champion, and with all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .AllBadgesText
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .ChampionText
 	writetext BrunoScript_BrunoBeforeText
+	sjump .GotText
+
+.AllBadgesText:
+	writetext BrunoScript_BrunoAllBadgesText
+	sjump .GotText
+
+.ChampionText:
+	writetext BrunoScript_BrunoChampionText
+.GotText:
 	waitbutton
 	closetext
 	winlosstext BrunoScript_BrunoBeatenText, 0
@@ -114,6 +128,34 @@ BrunoScript_BrunoBeforeText:
 	line "ing power!"
 
 	para "Hoo hah!"
+	done
+
+BrunoScript_BrunoChampionText:
+	text "Hoo hah! You came"
+	line "back, <PLAYER>!"
+
+	para "That defeat made"
+	line "us train harder"
+	cont "than ever!"
+
+	para "Feel the results"
+	line "with your own"
+	cont "body!"
+	done
+
+BrunoScript_BrunoAllBadgesText:
+	text "You conquered both"
+	line "JOHTO and KANTO!"
+
+	para "My fists have not"
+	line "shaken like this"
+	cont "in years!"
+
+	para "At last I can"
+	line "fight with all my"
+	cont "might!"
+
+	para "No mercy! Hoo hah!"
 	done
 
 BrunoScript_BrunoBeatenText:

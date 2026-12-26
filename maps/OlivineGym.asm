@@ -47,7 +47,16 @@ OlivineGymJasmineScript:
 	end
 
 .GotIronTail:
+; Phase 1.12.1: the player became the Champion
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .Champion
 	writetext Jasmine_GoodLuck
+	waitbutton
+	closetext
+	end
+
+.Champion:
+	writetext Jasmine_Champion
 	waitbutton
 .NoRoomForIronTail:
 	closetext
@@ -200,6 +209,20 @@ Jasmine_GoodLuck:
 	text "Um… I don't know"
 	line "how to say this,"
 	cont "but good luck…"
+	done
+
+Jasmine_Champion:
+	text "…Congratulations,"
+	line "CHAMPION."
+
+	para "AMPHY was so happy"
+	line "that the light-"
+
+	para "house shone all"
+	line "night long."
+
+	para "…Um… Thank you for"
+	line "being our friend."
 	done
 
 SailorFerrisSeenText:

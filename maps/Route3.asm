@@ -73,8 +73,11 @@ FirebreatherOtisAfterBattleText:
 	done
 
 YoungsterWarrenSeenText:
-	text "Hmmm… I don't know"
-	line "what to do…"
+	text "Hmmm… You're the"
+	line "CHAMPION, right?"
+
+	para "I don't know what"
+	line "to do…"
 	done
 
 YoungsterWarrenBeatenText:

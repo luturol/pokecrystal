@@ -402,6 +402,10 @@ CooltrainermKevinSeenText:
 
 	para "How about it? Let"
 	line "me take you on."
+
+	para "It isn't every day"
+	line "that I can battle"
+	cont "a CHAMPION!"
 	done
 
 CooltrainermKevinBeatenText:

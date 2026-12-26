@@ -52,7 +52,21 @@ Script_ApproachLanceFromRight:
 LancesRoomLanceScript:
 	turnobject LANCESROOM_LANCE, LEFT
 	opentext
+; Phase 1.12.1: other words for the Champion, and with all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .AllBadgesText
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .ChampionText
 	writetext LanceBattleIntroText
+	sjump .GotText
+
+.AllBadgesText:
+	writetext LanceBattleAllBadgesText
+	sjump .GotText
+
+.ChampionText:
+	writetext LanceBattleChampionText
+.GotText:
 	waitbutton
 	closetext
 	winlosstext LanceBattleWinText, 0
@@ -242,6 +256,44 @@ LanceBattleIntroText:
 	para "I, LANCE the drag-"
 	line "on master, accept"
 	cont "your challenge!"
+	done
+
+LanceBattleChampionText:
+	text "LANCE: Welcome"
+	line "back, <PLAY_G>."
+
+	para "The last time, you"
+	line "took my title."
+
+	para "My dragons and I"
+	line "have thought of"
+
+	para "that day ever"
+	line "since."
+
+	para "Come! Show me what"
+	line "a CHAMPION is!"
+	done
+
+LanceBattleAllBadgesText:
+	text "LANCE: Sixteen"
+	line "BADGES…"
+
+	para "<PLAY_G>, you have"
+	line "walked every road"
+
+	para "in JOHTO and"
+	line "KANTO."
+
+	para "All my life I have"
+	line "held my dragons"
+	cont "back in battle."
+
+	para "Not today. For"
+	line "you, they fight"
+
+	para "with everything"
+	line "they have!"
 	done
 
 LanceBattleWinText:

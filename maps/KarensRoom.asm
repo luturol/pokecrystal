@@ -45,7 +45,21 @@ KarenScript_Battle:
 	opentext
 	checkevent EVENT_BEAT_ELITE_4_KAREN
 	iftrue KarenScript_AfterBattle
+; Phase 1.12.1: other words for the Champion, and with all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .AllBadgesText
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .ChampionText
 	writetext KarenScript_KarenBeforeText
+	sjump .GotText
+
+.AllBadgesText:
+	writetext KarenScript_KarenAllBadgesText
+	sjump .GotText
+
+.ChampionText:
+	writetext KarenScript_KarenChampionText
+.GotText:
 	waitbutton
 	closetext
 	winlosstext KarenScript_KarenBeatenText, 0
@@ -107,6 +121,32 @@ KarenScript_KarenBeforeText:
 	cont "entertain me."
 
 	para "Let's go."
+	done
+
+KarenScript_KarenChampionText:
+	text "You again,"
+	line "<PLAYER>?"
+
+	para "Good. I was get-"
+	line "ting bored."
+
+	para "Let's see if you"
+	line "still win with the"
+	cont "#MON you love."
+	done
+
+KarenScript_KarenAllBadgesText:
+	text "Every BADGE there"
+	line "is, and you still"
+
+	para "fight beside your"
+	line "favorite #MON."
+
+	para "That's what I like"
+	line "about you."
+
+	para "So this time, I'm"
+	line "done playing nice."
 	done
 
 KarenScript_KarenBeatenText:

@@ -56,8 +56,11 @@ SchoolboyDannyAfterBattleText:
 	done
 
 CooltrainerfQuinnSeenText:
-	text "You there!"
-	line "Want to battle?"
+	text "You there! Aren't"
+	line "you the CHAMPION?"
+
+	para "Even better!"
+	line "Let's battle!"
 	done
 
 CooltrainerfQuinnBeatenText:

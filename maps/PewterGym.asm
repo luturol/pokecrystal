@@ -96,6 +96,15 @@ BrockIntroText:
 	line "any damage."
 
 	para "Come on!"
+
+	para "You beat LANCE,"
+	line "didn't you?"
+
+	para "Even dragons break"
+	line "on solid rock!"
+
+	para "I won't hold any-"
+	line "thing back!"
 	done
 
 BrockWinLossText:
@@ -176,8 +185,7 @@ CamperJerryAfterBattleText:
 	done
 
 PewterGymGuideText:
-	text "Yo! CHAMP in"
-	line "making! You're"
+	text "Yo, CHAMP! You're"
 
 	para "really rocking."
 	line "Are you battling"
@@ -193,8 +201,8 @@ PewterGymGuideText:
 	done
 
 PewterGymGuideWinText:
-	text "Yo! CHAMP in"
-	line "making! That GYM"
+	text "Yo, CHAMP!"
+	line "That GYM"
 
 	para "didn't give you"
 	line "much trouble."

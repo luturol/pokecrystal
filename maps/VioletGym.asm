@@ -47,7 +47,16 @@ VioletGymFalknerScript:
 	end
 
 .SpeechAfterTM:
+; Phase 1.12.1: the player became the Champion
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .Champion
 	writetext FalknerFightDoneText
+	waitbutton
+	closetext
+	end
+
+.Champion:
+	writetext FalknerChampionText
 	waitbutton
 .NoRoomForMudSlap:
 	closetext
@@ -205,6 +214,21 @@ FalknerFightDoneText:
 
 	para "the greatest bird"
 	line "master!"
+	done
+
+FalknerChampionText:
+	text "You're the CHAM-"
+	line "PION now?!"
+
+	para "My dad says birds"
+	line "fly highest when"
+
+	para "the wind blows"
+	line "against them."
+
+	para "One day I'll soar"
+	line "up there and chal-"
+	cont "lenge you!"
 	done
 
 BirdKeeperRodSeenText:

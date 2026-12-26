@@ -45,7 +45,21 @@ KogaScript_Battle:
 	opentext
 	checkevent EVENT_BEAT_ELITE_4_KOGA
 	iftrue KogaScript_AfterBattle
+; Phase 1.12.1: other words for the Champion, and with all 16 badges
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, .AllBadgesText
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .ChampionText
 	writetext KogaScript_KogaBeforeText
+	sjump .GotText
+
+.AllBadgesText:
+	writetext KogaScript_KogaAllBadgesText
+	sjump .GotText
+
+.ChampionText:
+	writetext KogaScript_KogaChampionText
+.GotText:
 	waitbutton
 	closetext
 	winlosstext KogaScript_KogaBeatenText, 0
@@ -113,6 +127,36 @@ KogaScript_KogaBeforeText:
 
 	para "force--you shall"
 	line "see soon enough!"
+	done
+
+KogaScript_KogaChampionText:
+	text "Fwahahahaha!"
+
+	para "So you return,"
+	line "<PLAYER>!"
+
+	para "You think you know"
+	line "my techniques?"
+
+	para "A ninja always"
+	line "keeps one more!"
+	done
+
+KogaScript_KogaAllBadgesText:
+	text "…You beat JANINE,"
+	line "my daughter."
+
+	para "She fought well."
+	line "I am proud of her."
+
+	para "Now her father"
+	line "must answer you!"
+
+	para "Behold the secret"
+	line "techniques I have"
+	cont "shown to no one!"
+
+	para "Fwahahahaha!"
 	done
 
 KogaScript_KogaBeatenText:

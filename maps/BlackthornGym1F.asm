@@ -85,7 +85,16 @@ BlackthornGymClairScript:
 	end
 
 .GotTM24:
+; Phase 1.12.1: the player became the Champion
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .Champion
 	writetext BlackthornGymClairText_League
+	waitbutton
+	closetext
+	end
+
+.Champion:
+	writetext BlackthornGymClairText_Champion
 	waitbutton
 	closetext
 	end
@@ -281,6 +290,23 @@ BlackthornGymClairText_League:
 
 	para "Give it every-"
 	line "thing you've got."
+	done
+
+BlackthornGymClairText_Champion:
+	text "So you beat LANCE…"
+
+	para "He's my cousin."
+	line "He told me how you"
+	cont "fought."
+
+	para "…He was smiling."
+
+	para "I still say it was"
+	line "luck!"
+
+	para "So don't you dare"
+	line "lose that title to"
+	cont "anyone but me!"
 	done
 
 CooltrainermPaulSeenText:

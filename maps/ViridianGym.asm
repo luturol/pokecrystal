@@ -90,6 +90,13 @@ LeaderBlueBeforeText:
 	para "battling you right"
 	line "now."
 
+	para "I was CHAMPION"
+	line "once. I know how"
+	cont "it feels to lose."
+
+	para "So I'm not going"
+	line "easy on you!"
+
 	para "Ready, JOHTO"
 	line "CHAMP?"
 	done
@@ -137,8 +144,7 @@ LeaderBlueEpilogueText:
 	done
 
 ViridianGymGuideText:
-	text "Yo, CHAMP in"
-	line "making!"
+	text "Yo, CHAMP!"
 
 	para "How's it going?"
 	line "Looks like you're"

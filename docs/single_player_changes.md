@@ -62,27 +62,32 @@ targets and decisions are in [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md).
 | 1.11.13.1 | Full parties in Kanto again, and Pokémon evolved to match their level in both regions | Done |
 | 1.11.14 | Code review, QA of the whole series, campaign validation and release | Done |
 
-### Planned: 1.12 — Gym Leaders who know who you are
+### 1.12 — People who know what you have done
 
-Requested by the project owner on 2026-12-25. Text and flags only: no new map,
-sprite or battle. After the release of 1.11.
+Requested by the project owner on 2026-12-25. Text, scripts and flags that already
+existed: no new map, sprite, battle or event flag.
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1.12.1 | **Kanto Gym Leaders react to the player's record.** Some of them, not all, speak of the Elite Four or of the badges before the battle, and say they will hold nothing back | Planned |
-| 1.12.2 | The same for some regular trainers of Kanto and for Johto leaders met again, if 1.12.1 reads well | Idea |
+| 1.12.1 | Kanto Gym Leaders, the Elite Four, Lance, five Johto leaders and some trainers react to the League and to the badges | Done |
+| 1.12.2 | More regular trainers and townspeople, if 1.12.1 reads well | Idea |
 
-- **Today:** only Blue ("JOHTO CHAMP") and Misty ("a lot of JOHTO GYM BADGES")
-  mention what the player has done.
-- **Not repetitive:** each leader who reacts has a different reason and voice.
-  Draft: Lt. Surge salutes whoever beat Lance; Sabrina saw the League battle in a
-  vision; Brock wants to test the Champion's team against rock; Blaine asks a
-  quiz about the badge count; Blue reacts to the player holding the other 15.
-  Erika, Janine and Misty keep their current words.
-- **Badge count:** gyms can be taken in any order, so a line about badges reads
-  the count (`VAR_BADGES`), with a version for few and one for many.
-- **Requirements:** 18 characters per line; the text fits the map's bank; every
-  order of the gyms works, as do saves that already have the badge.
+- **Each one has a different reason to react**, so it does not get repetitive:
+
+| Who | Reacts to |
+|---|---|
+| Lt. Surge, Brock, Sabrina | The player beat Lance |
+| Janine | The player beat Koga, her father |
+| Blue | He was Champion once |
+| Misty | 12 badges or more, with the number |
+| Blaine | A quiz: "more than 12 BADGES?". Right or wrong, he goes all out |
+| Will, Koga, Bruno, Karen, Lance | A returning Champion; all 16 badges |
+| Falkner, Whitney, Chuck, Jasmine, Clair | The player became the Champion |
+| Erika, Bugsy, Morty, Pryce | Nothing: their words did not change |
+
+- **In Kanto the player is always the Champion**, because the S.S. Aqua ticket
+  comes after the League, so those texts need no check.
+- Any order of the gyms works: the count comes from `VAR_BADGES`.
 
 ### Planned: ROM 2.0 — Narrative expansion
 
