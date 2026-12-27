@@ -64,6 +64,7 @@ targets and decisions are in [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md).
 
 ### 1.12 — People who know what you have done
 
+Released as 1.12.0, with the fix of P0-005 ([UPSTREAM_BUG_AUDIT.md](UPSTREAM_BUG_AUDIT.md)).
 Requested by the project owner on 2026-12-25. Text and scripts: no new map, sprite or
 battle, and one new event flag, for the words of the player's mother.
 

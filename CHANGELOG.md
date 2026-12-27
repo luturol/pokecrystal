@@ -4,10 +4,12 @@ Versions follow the roadmap phases in
 [docs/single_player_changes.md](docs/single_player_changes.md). Every
 version keeps battery saves (`.sav`) from the earlier ones working.
 
-## Unreleased
+## 1.12.0
+
+People know what you have done, and a crash after updating the ROM is gone.
 
 **Save compatibility: fully backward compatible — validated** (battery saves from
-1.8.0, 1.10.0 and 1.11.0), now also in the map where the save was made.
+1.8.0, 1.9.0, 1.10.0 and 1.11.0), now also in the map where the save was made.
 
 ### Fixed
 
@@ -42,8 +44,8 @@ version keeps battery saves (`.sav`) from the earlier ones working.
 - `t_save_scripts` loads saves of the previous release in ten maps and talks to
   someone without leaving the map.
 - `t_dialogue_kanto`, `t_dialogue_league`, `t_dialogue_others` and
-  `t_dialogue_people` read the words
-  from the screen, with several numbers of badges and every answer to the quiz.
+  `t_dialogue_people` read the words from the screen, with several numbers of
+  badges and every answer to the quiz.
 
 ## 1.11.0
 
