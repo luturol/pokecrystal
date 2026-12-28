@@ -78,6 +78,12 @@ _TitleScreen:
 	ld a, 1
 	call ByteFill
 
+; 'COMPLETE DEX'
+	hlbgcoord 6, 10
+	ld bc, 9 ; length of edition text
+	ld a, 1
+	call ByteFill
+
 ; Suicune gfx
 	hlbgcoord 0, 12
 	ld bc, 6 * TILEMAP_WIDTH ; the rest of the screen
@@ -91,6 +97,11 @@ _TitleScreen:
 ; Decompress logo
 	ld hl, TitleLogoGFX
 	ld de, vTiles1
+	call Decompress
+
+; Decompress edition text, after the logo and copyright tiles
+	ld hl, TitleCompleteDexGFX
+	ld de, vTiles2 tile $1c
 	call Decompress
 
 ; Decompress background crystal
@@ -109,6 +120,13 @@ _TitleScreen:
 	lb bc, 7, 20
 	ld d, $80
 	ld e, 20
+	call DrawTitleGraphic
+
+; Draw 'COMPLETE DEX' below the logo
+	hlcoord 6, 10
+	lb bc, 1, 9
+	ld d, $1c
+	ld e, 0
 	call DrawTitleGraphic
 
 ; Draw copyright text
@@ -366,6 +384,9 @@ INCBIN "gfx/title/suicune.2bpp.lz"
 
 TitleLogoGFX:
 INCBIN "gfx/title/logo.2bpp.lz"
+
+TitleCompleteDexGFX:
+INCBIN "gfx/title/complete_dex.2bpp.lz"
 
 TitleCrystalGFX:
 INCBIN "gfx/title/crystal.2bpp.lz"

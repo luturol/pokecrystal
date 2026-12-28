@@ -74,6 +74,7 @@ for i in range(1, 6):
 # Slow suites run only with --slow or when named with --only.
 SLOW = {'t_balance'}
 SUITES['t_balance'] = ('t_balance.py', ['', '1'], 'Phase 1.8.4 gameplay balance: real battles with legitimate teams (slow)')
+SUITES['t_title'] = ('t_title.py', [], "'COMPLETE DEX' on the title screen")
 SUITES['t_trainer_data'] = ('t_trainer_data.py', [], 'Phase 1.11.2 every trainer party, name and phone caller is read')
 SUITES['t_ai_strategy'] = ('t_ai_strategy.py', [], 'Phase 1.11.2 trainer AI: type advantage, strategies of the Gym Leaders')
 SUITES['t_johto_trainers'] = ('t_johto_trainers.py', [], 'Series 1.11 rebalanced Johto trainers: rules, levels, leaders in game')

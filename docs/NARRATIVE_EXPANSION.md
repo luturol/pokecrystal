@@ -1,7 +1,9 @@
 # ROM 2.0 — Narrative expansion plan
 
-**Status: planned. Nothing in this document is implemented.** It is the backlog
-of phases 2.0 to 2.13 of the
+**Status: Phase 2.0, the audit, is done; its results are in
+[NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md), and the story in
+[STORY_BIBLE.md](STORY_BIBLE.md) (spoilers). Nothing else in this document is
+implemented.** It is the backlog of phases 2.0 to 2.13 of the
 [roadmap](single_player_changes.md#planned-rom-20--narrative-expansion). Each
 phase starts only when the project owner approves it.
 
@@ -102,8 +104,8 @@ maps also depends on the findings of 2.0.
 ## Phases and order
 
 **The Johto difficulty overhaul (1.11, [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md))
-comes first.** New battles need a stable difficulty curve, so these phases wait
-for Phase 1.11.13. Only 2.0 (audit) and 2.5 (dialogue) do not depend on it. The
+came first**, and is done. New battles needed a stable difficulty curve, so these
+phases waited for Phase 1.11.13. Only 2.0 (audit) and 2.5 (dialogue) do not depend on it. The
 rebalancing of Silver's existing battles moved from 2.2 to 1.11.
 
 Phase numbers follow the existing roadmap, which ends at 1.10.2. No existing
@@ -143,20 +145,20 @@ visible.
 
 ## Technical baseline
 
-Read from the source and from `pokecrystal.map` of the current build
-(1.9.0 plus phases 1.10.1 and 1.10.2). Phase 2.0 must measure these again.
+Measured again on 1.12.0 by Phase 2.0. Details, prototypes and the budget of each
+phase are in [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md).
 
 ### Capacity
 
 | Resource | Now | Consequence |
 |---|---|---|
-| ROM | 445,500 bytes free in 127 banks of a 2 MB ROM; 15 banks have more than 8 KB free | Enough in total, but scattered. New text, scripts and pictures go in their own sections. 2 MB is the limit of the MBC3 cartridge type; growing it is not planned |
-| Map headers | Bank `$25` ("Maps" and "Events") has 54 bytes free, and a header takes 9 | **Only 6 new maps fit today.** Some code or data must leave that bank before Rocket or New Island maps (gap G1) |
-| Trainer parties | 17.6 KB free in two banks of their own since Phase 1.11.2; about 12 KB should remain after 1.11 | A party of six with items and moves takes about 50 bytes. Three starter variants multiply Silver's |
+| ROM | 434,823 bytes free in 127 banks of a 2 MB ROM; four banks are empty and 18 have more than 8 KB free | Enough in total, but scattered. New text, scripts and pictures go in their own sections. 2 MB is the limit of the MBC3 cartridge type; growing it is not planned |
+| Map headers | Bank `$25` ("Maps" and "Events") has 54 bytes free, and a header takes 9 | **Only 6 new maps fit today.** Moving the map attributes to another bank makes room for about 700 (gap G1) |
+| Trainer parties | 13,994 bytes free in two banks of their own | A party of six with items and moves takes about 50 bytes. Three starter variants multiply Silver's |
 | Pokémon and trainer pictures | Banks of "Pics 1"–"17" are full. Free: about 5.5 KB in each of the banks of "Pics 18" and "19", 10 KB in "20", 2.4 to 2.7 KB in each of "21" to "23" | Enough for some new pictures; the clone list must be budgeted |
-| Event flags | 2,048 declared, 654 unnamed: 40 single gaps and blocks of 6, 339, 167, 116 and 26 | Enough. Existing flags never move. Before using a block, check that no released version used it |
-| Saved bytes with no name | Runs of 13, 49 and 100 bytes in the saved player data | Possible room for counters or scene variables without moving anything. A new game clears them; check that nothing writes there |
-| Work RAM | 53 bytes free in WRAM0, 11 in WRAMX bank 1 | Prefer flags and existing scratch bytes. No symbol may move |
+| Event flags | 2,048 declared, 690 unnamed: blocks of 6, 339, 167, 116 and 22, and small gaps | Enough. Existing flags never move. [Ranges are reserved](NARRATIVE_AUDIT.md#flags-reserved-for-each-phase) for each phase, checked in every release since 1.8.0 |
+| Saved bytes with no name | Runs of 13, 49 and 100 bytes in the saved player data | Room for counters or scene variables without moving anything. They are 0 in the saves of every release since 1.8.0 |
+| Work RAM | 52 bytes free in WRAM0, 11 in WRAMX bank 1 | Prefer flags and existing scratch bytes. No symbol may move |
 | Key items | 22 in the game for 25 slots | At most 3 new key items, unless they can be given back. Quest progress should use flags |
 | Landmarks | 96 of the 126 values usable in caught data | Pokémon store where they were caught: new landmarks must be appended, never inserted |
 | Overworld sprites | IDs up to `$66`; Pokémon start at `$80` | 25 new character sprites at most |
@@ -184,8 +186,8 @@ tileset.
 | New trainer classes | Tables with one entry per class, 67 now | No engine gap; edited by hand |
 | New place on the Town Map | The Pokégear map assumes the order of landmarks | **G5:** only if New Island gets its own landmark |
 
-Gaps G1 to G5 are the only infrastructure proposed. Phase 2.0 confirms or
-drops each one.
+Gaps G1 to G5 are the only infrastructure proposed. Phase 2.0 confirmed all five,
+each with a working prototype: all are small.
 
 ### Remembering results
 
@@ -202,12 +204,12 @@ gone together with the loss.
 
 ### Recognizing the gifted Pokémon
 
-*Provisional; Phase 2.0 decides (D5).*
+*Phase 2.0 recommends option A and tried it (D5).*
 
 | Option | Survives evolution, PC, Day-Care | Cost |
 |---|---|---|
 | **A. Fixed trainer ID and trainer name** (recommended) | Yes: both are saved with every Pokémon, in the party, the boxes and the Day-Care | It counts as a traded Pokémon: 1.5× experience, may disobey above the badge level, and the Name Rater refuses it. Fits the story: it was Silver's |
-| B. The player's own ID plus a special caught location | Yes, though Phase 2.0 must check every use of caught data | Affects the Poké Seer and any other reader of caught data |
+| B. The player's own ID plus a special caught location | Yes, but every use of caught data would have to be checked | Affects the Poké Seer and any other reader of caught data |
 | C. The unused byte of the party structure | **No:** the PC does not store it | Rejected |
 | D. A fixed set of DVs | Yes | Another Pokémon can match, and the fork's shiny odds for gifts would not apply. Rejected |
 | E. Species only | No | Any other member of the species would match. Rejected |
@@ -229,7 +231,8 @@ Cases to handle with option A:
   different checks.
 
 **Knocking out Silver's Pokémon with it.** Check the active Pokémon when an
-enemy faints (`HandleEnemyMonFaint`), only in Silver's battles, and set an
+enemy faints (`UpdateBattleStateAndExperienceAfterEnemyFaint`, which also covers
+both falling together), only in Silver's battles, and set an
 event flag at once. That needs no new RAM. To define: poison, recoil,
 Perish Song, Destiny Bond and Explosion, and whether the flag counts if the
 battle is lost.
@@ -286,6 +289,7 @@ implemented here**. It is at CMS 2.10; CMS 3.0 is next.
 ### Cross-project dependencies
 
 Candidates for the Crystal Map Studio backlog. They have not been added there.
+Phase 2.0 [confirmed all seven](NARRATIVE_AUDIT.md#crystal-map-studio).
 
 | ID | Missing in the editor | Needed by | Until then | Blocks? |
 |---|---|---|---|---|
@@ -295,7 +299,7 @@ Candidates for the Crystal Map Studio backlog. They have not been added there.
 | X4 | Checking how many different sprites fit indoors | 2.8, 2.10 | Count by hand and look in the emulator | No |
 | X5 | Special poses and scene animations for characters, beyond walking, standing and still | 2.9, 2.11 | Extra still sprites and `variablesprite` | No |
 | X6 | Placing "free" library pictures in the game | 2.10, only if a full-screen picture is wanted | Connect by hand | No |
-| X7 | Adding landmarks and editing the Town Map; not in its user guide, to be confirmed | 2.10 | By hand (G5) | No |
+| X7 | Adding landmarks and editing the Town Map; confirmed: only the landmarks of existing maps can be chosen | 2.10 | By hand (G5) | No |
 
 Scripts, dialogue, wild encounters and trainer parties are source text in this
 repository and are not requested from the editor.
@@ -311,9 +315,9 @@ These apply to every phase below and are not repeated there.
   This includes what Giovanni and Green call him.
 - New text fits the text box and matches the original's tone.
 - New moves in parties are legal in Generation II, as in Phase 1.8.1.
-- New battles follow the curve in [BALANCE.md](BALANCE.md), as revised by 1.11: about level 48 on
-  arrival in Kanto, 57–70 for the gym aces, 68–77 for the Elite Four rematch
-  and 73–81 for Red. New trainers add experience, so the curve is computed
+- New battles follow the curve in [BALANCE.md](BALANCE.md), as revised by 1.11: about level 68 on
+  arrival in Kanto, 71–89 for the gym aces, 82–91 for the Elite Four rematch
+  and 91–95 for Red. Silver is at 73 at Mt. Moon and 86 at the Indigo Plateau. New trainers add experience, so the curve is computed
   again.
 - Defects are diagnosed to the root cause before they are fixed.
 
@@ -342,6 +346,9 @@ These apply to every phase below and are not repeated there.
 ## Phase backlog
 
 ### Phase 2.0 — Narrative infrastructure audit
+
+**Done.** Results: [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md) and
+[STORY_BIBLE.md](STORY_BIBLE.md).
 
 - **Objective:** know what the engine can do and what it costs before any
   content is built. An audit: no gameplay change.
@@ -399,17 +406,17 @@ These apply to every phase below and are not repeated there.
   - Dialogue that differs after an earlier loss.
   - Golbat becomes Crobat as a visible moment. Today it happens unseen:
     Golbat at Mt. Moon, Crobat at Indigo Plateau.
-- **Encounters** (levels before 1.11):
+- **Encounters** (levels since 1.11):
 
   | Place | Ace | Provisional role |
   |---|---:|---|
   | Cherrygrove City | 5 | Contempt. The player can lose and go on |
-  | Azalea Town | 16 | Strength is all that counts |
-  | Burned Tower | 22 | First doubt after losing again |
-  | Goldenrod Underground | 32 | Hates Team Rocket and what it stands for |
-  | Victory Road | 38 | Asks why he loses; Lance's words remain |
-  | Mt. Moon | 45 | First respect. Now below the nearby Kanto trainers |
-  | Indigo Plateau, Monday and Wednesday | 50 | Training partner. Crobat |
+  | Azalea Town | 21 | Strength is all that counts |
+  | Burned Tower | 32 | First doubt after losing again |
+  | Goldenrod Underground | 58 | Hates Team Rocket and what it stands for |
+  | Victory Road | 67 | Asks why he loses; Lance's words remain |
+  | Mt. Moon | 73 | First respect |
+  | Indigo Plateau, Monday and Wednesday | 86 | Training partner. Crobat |
 
 - **Technical requirements:** results as in
   [Remembering results](#remembering-results). Adaptive teams, if approved
@@ -680,7 +687,7 @@ These apply to every phase below and are not repeated there.
   respect and friendship; acknowledgement of the abandoned Pokémon if it is
   still pending.
 - **Encounters (provisional):** at the Indigo Plateau, or another place he
-  chooses. Aces about 75 to 78, between the Elite Four rematch and Red.
+  chooses. Aces about 90 to 92, between the Elite Four rematch and Red.
 - **Technical requirements:** the badge check of Phase 1.8.3; full team with
   items, Crobat, and the starter variant.
 - **Assets:** optional new battle picture for an older Silver.
@@ -717,16 +724,16 @@ These apply to every phase below and are not repeated there.
 
 | ID | Question | Recommendation | Needed before |
 |---|---|---|---|
-| D1 | Does New Island belong in Crystal or in a possible Pokémon Emerald project? The other movie concepts are not planned for Crystal | Decide with the feasibility results of 2.0 and 2.1 | 2.10 |
-| D2 | One 2.0.0 release at the end, or a release for each storyline? | Several, since every phase is complete by itself. Version numbers decided then | 2.2 release |
+| D1 | Does New Island belong in Crystal or in a possible Pokémon Emerald project? The other movie concepts are not planned for Crystal | No technical reason against it ([2.0](NARRATIVE_AUDIT.md#input-for-the-open-decisions)). Decide after the Rocket story is played | 2.10 |
+| D2 | One 2.0.0 release at the end, or a release for each storyline? | Several, one per finished story: 2.1–2.4, 2.5–2.6, 2.7–2.9 with 2.12, and New Island if approved. Version numbers decided then | 2.2 release |
 | D3 | After losing to Silver: blackout and retry, or go on? | Keep today's behavior: go on only at Cherrygrove | 2.2 |
 | D4 | How far do Silver's teams adapt? | Items, moves or one member, in Kanto and the endgame only. Never weaker as a punishment or much stronger after player wins | 2.2 |
-| D5 | How is the gifted Pokémon recognized, and may it count as traded? | Trainer ID and name (option A) | 2.1 |
+| D5 | How is the gifted Pokémon recognized, and may it count as traded? | Trainer ID 02002 and the rival's name (option A), tried in 2.0. It counts as traded | 2.1 |
 | D6 | Which species? | Teddiursa | 2.4 |
 | D7 | When is it offered, and again for later saves? | Between Azalea and Goldenrod; again in Kanto | 2.4 |
 | D8 | Green's name in the game, her look, and what she knows about Red and Blue | "GREEN"; the player learns it late | 2.6 |
-| D9 | Clones: new pictures or palettes? Can the player own one? | New picture for Armored Mewtwo, palettes and markings for the clones, none to own | 2.11, tested in 2.1 |
-| D10 | Where are the laboratory and headquarters, and do they need badges? | No badge needed beyond the Machine Part; places chosen with the 2.0 story bible | 2.7 |
+| D9 | Clones: new pictures or palettes? Can the player own one? | New picture for Armored Mewtwo, palettes for the clones, none to own. Both ways worked in 2.0 | 2.11 |
+| D10 | Where are the laboratory and headquarters, and do they need badges? | No badge needed beyond the Machine Part. Proposed: under Cinnabar, and under Celadon's Game Corner ([story bible](STORY_BIBLE.md#places)) | 2.7 |
 | D11 | What happens to Giovanni? | He leaves without a redemption; Silver does not forgive him yet | 2.9 |
 | D12 | Is New Island's Mewtwo the one in Cerulean Cave, or another? | If it was not caught, the same one. If it was, the island offers a second encounter, once. To be settled with Mew's quest in mind | 2.10 |
 
@@ -735,9 +742,9 @@ These apply to every phase below and are not repeated there.
 
 | ID | Risk | Effect | Response |
 |---|---|---|---|
-| R1 | Only 6 map headers fit in bank `$25` | Rocket and New Island maps do not build | G1 in 2.1, before map work |
+| R1 | Only 6 map headers fit in bank `$25` | Rocket and New Island maps do not build | G1 in 2.1, before map work. Tried in 2.0 with 40 maps |
 | R2 | Bank space is scattered, and picture banks are nearly full | Build fails late | Budgets in 2.0; own sections; check the map file at every phase |
-| R3 | Flags or bytes that look unused are set in some saves | Quests start in a wrong state | Check in saves of every release since 1.8.0 |
+| R3 | Flags or bytes that look unused are set in some saves | Quests start in a wrong state | Checked in 2.0 for every release since 1.8.0: all 0 |
 | R4 | A new landmark in the middle of the list | Pokémon already caught show a wrong place | Append only |
 | R5 | Maps or flags renumbered after a release | A save made there breaks | Final once released |
 | R6 | The gifted Pokémon is mistaken for another, or lost | Silver's story breaks | Name and ID, neutral dialogue, no dead end |

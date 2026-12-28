@@ -11,7 +11,8 @@ These pages are for documenting pieces of the [pokecrystal](https://github.com/p
 
 - [single_player_changes.md](single_player_changes.md)
 - [JOHTO_DIFFICULTY.md](JOHTO_DIFFICULTY.md) and [JOHTO_TRAINERS.md](JOHTO_TRAINERS.md)
-- [NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md) (planned, not implemented)
+- [NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md) (planned, not implemented), with
+  [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md) and [STORY_BIBLE.md](STORY_BIBLE.md) (spoilers)
 
 
 ## Map event scripts

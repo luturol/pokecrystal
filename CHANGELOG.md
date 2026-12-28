@@ -4,6 +4,16 @@ Versions follow the roadmap phases in
 [docs/single_player_changes.md](docs/single_player_changes.md). Every
 version keeps battery saves (`.sav`) from the earlier ones working.
 
+## Unreleased
+
+**Save compatibility: fully backward compatible — validated** (battery saves from
+1.12.0).
+
+### New
+
+- **"COMPLETE DEX" on the title screen**, below "CRYSTAL VERSION", to tell this
+  game apart from the original and from other hacks.
+
 ## 1.12.0
 
 People know what you have done, and a crash after updating the ROM is gone.

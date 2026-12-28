@@ -107,15 +107,15 @@ battle, and one new event flag, for the words of the player's mother.
 
 ### Planned: ROM 2.0 — Narrative expansion
 
-Planned, not started. Each phase needs the project owner's approval. The
+The audit is done; the rest is planned. Each phase needs the project owner's approval. The
 backlog, technical findings, asset workflow, open decisions and risks are in
 [NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md). Numbers from 2.1 on are
 provisional; no earlier phase number changes. Phases 2.0 (audit) and 2.5
-(dialogue) do not depend on 1.11; the others wait for Phase 1.11.13.
+(dialogue) did not depend on 1.11; the others waited for Phase 1.11.13, now done.
 
 | Phase | Scope | Status |
 |---|---|---|
-| 2.0 | Narrative infrastructure audit (no gameplay change) | Planned |
+| 2.0 | Narrative infrastructure audit (no gameplay change): [results](NARRATIVE_AUDIT.md), [story bible](STORY_BIBLE.md) | Done |
 | 2.1 | Targeted infrastructure and asset pilot, only for gaps found in 2.0 | Planned |
 | 2.2 | Silver: results remembered, dialogue and Crobat in his existing battles | Planned |
 | 2.3 | Silver: new encounters in Johto and early Kanto | Planned |

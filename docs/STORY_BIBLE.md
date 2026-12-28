@@ -1,0 +1,210 @@
+# ROM 2.0 — Story bible
+
+**Spoilers for everything.** Written in Phase 2.0 for the phases of
+[NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md).
+
+- **In the game** marks what Crystal, or this fork, already says. New text must
+  not contradict it.
+- **Proposal** marks what the new story adds. It is a draft: the project owner
+  can change any of it before the phase that uses it, and nothing is built yet.
+
+
+## Timeline
+
+| When | What | |
+|---|---|---|
+| Long ago | A laboratory in a mansion on Cinnabar studies Mew. Its journal says that Mew gave birth to Mewtwo | In the game (Cinnabar) |
+| Before Red | Giovanni pays for that research. He wants a Pokémon that obeys only him | Proposal |
+| Three years ago | Team Rocket goes after Silph Co. and has its hideout under Celadon's Game Corner | In the game |
+| Three years ago | Red beats Team Rocket. Giovanni disbands it and leaves "to train" | In the game (Mahogany, Radio Tower) |
+| That same year | Blue is Champion for a short time, until Red beats him. Red goes away and does not come home | In the game (Cinnabar, Pallet) |
+| That same year | Silver sees his father give up. He decides that a strong person never needs anyone | Proposal |
+| Since then | The volcano destroys Cinnabar and what was left of the laboratory. Mewtwo is in Cerulean Cave | In the game |
+| The player's journey | Remnants of Team Rocket act at Slowpoke Well, Mahogany and the Radio Tower. They call for Giovanni; nobody answers. The executive disbands the group | In the game |
+| Kanto, after the League | A foreign Rocket steals the Machine Part and learns that the group is gone | In the game (Route 24) |
+| After the Machine Part | Scientists and equipment disappear. Someone is rebuilding, quietly, without the black uniforms | Proposal, 2.7 |
+| Then | Green's trail, the laboratory, the headquarters, Giovanni | Proposal, 2.6–2.9 |
+| Last | New Island, if approved, and Silver's battle between equals | Proposal, 2.10–2.12 |
+
+
+## Characters
+
+### Silver
+
+He is always `<RIVAL>` in the text: the player chose his name.
+
+- **Wants** to be the strongest. **Needs** to learn that strength was never what
+  his father lacked.
+- **Voice:** short sentences, "Humph!", silence before anything honest. He never
+  says thank you directly. He becomes calmer, not nicer.
+- **Path:**
+
+| Step | Place | Ace now | He believes |
+|---|---|---:|---|
+| 1 | Cherrygrove City | 5 | The weak are a waste |
+| 2 | Azalea Town | 21 | He lost because his Pokémon were weak |
+| 3 | Burned Tower | 32 | It is somebody else's fault |
+| 4 | Olivine, Rocket Base | — | Lance's words about love and trust make him angry |
+| 5 | Goldenrod Underground | 58 | "Why do I lose?" |
+| 6 | Victory Road | 67 | Something is missing, and it is in him |
+| 7 | Dragon's Den | — | He holds back because his team is tired |
+| 8 | Mt. Moon | 73 | "These guys are behind me" |
+| 9 | Indigo Plateau | 86 | His partners. Golbat is now Crobat, which needs friendship |
+| 10 | Headquarters, with Giovanni | — | He is not his father, and chooses it himself |
+| 11 | Last battle, 16 badges | — | The player is his equal and his friend |
+
+- **Crobat is the proof.** Golbat evolves only when it is happy. He has a Golbat
+  at Mt. Moon and a Crobat at the Indigo Plateau, and nobody says it today.
+
+### The abandoned Pokémon (proposal: Teddiursa)
+
+- He leaves it because it "hesitates". It hesitated because it was afraid of him.
+- It is never a joke and never a punishment for him: it is the first one who
+  shows him he was wrong.
+- His last line about it admits that he was wrong, not that it became strong.
+
+### Green
+
+- **Wants** what was taken from the Cinnabar laboratory, before Team Rocket gets
+  it. She knew Red and Blue as children and is tired of being asked about them.
+- **Voice:** playful, answers with questions, leaves first.
+- **Never** the player's guide, and never in love with anybody in this story.
+
+### Blue and Red
+
+- **Blue** lost what he wanted most in one day, and can laugh about it now. In
+  Cinnabar he is serious; in his gym he is proud. He knows Green, and that
+  Giovanni had been the leader of his gym.
+- **Red** does not speak. Every person remembers another Red: his mother, a boy
+  who does not call; Prof. Oak, the empty Pokédex he filled; a former Rocket, the
+  child who ended everything. **No one explains why he is on Mt. Silver.**
+
+### Giovanni
+
+- **Wants** control. Mewtwo was the one thing he paid for and could not own.
+- **Voice:** polite, exact, never shouts. He calls people by what they are worth.
+- Losing to a child did not make him sorry. It made him patient.
+- He did not look for his son, and says so without shame.
+- **End (D11):** he leaves, without a redemption. Silver does not forgive him.
+
+### Team Rocket
+
+- Those who came back are not the clumsy grunts of Johto: technicians, guards,
+  people who had a normal job for three years.
+- Some of them do not want to be there. The missing scientists were not all
+  kidnapped.
+
+### Mewtwo
+
+- It belongs to nobody. In every version, its last decision is its own.
+
+
+## Who knows what, and when
+
+| Fact | Silver | Green | Blue | The player learns it |
+|---|---|---|---|---|
+| Giovanni led Team Rocket | Always | Always | Always | Johto |
+| Giovanni is Silver's father | Always. Hides it | Suspects it after seeing them alike | No | 2.9, from Silver. A hint in 2.3 |
+| Team Rocket is active in Kanto | From 2.7, by himself | Before the player | From the player | 2.7 |
+| Giovanni is back | 2.8 | 2.8 | After 2.9 | End of 2.8 |
+| Giovanni paid for Mewtwo's creation | 2.9 | From the documents of 2.8 | No | 2.8, optional; 2.9, always |
+| Where Mewtwo is | No | Not at first | Knows of the cave | Cerulean Cave, by exploring |
+| Why Red left | No | Says that she does not know | Says that he does not know | Never |
+
+**Before the player learns a fact, nobody may mention it by accident.** Each row
+is a check for the dialogue of the phases after it.
+
+
+## Quest states
+
+Each state is one event flag, set and never cleared. The numbers are reserved in
+[NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md#flags-reserved-for-each-phase); the names
+are proposals.
+
+### Silver's battles (2.2)
+
+For each of his seven battles: **met** (set just before it) and **lost here**
+(set on the next try, if he was met and not beaten). What says "beaten":
+
+- Mt. Moon: `EVENT_BEAT_RIVAL_IN_MT_MOON`.
+- The others up to Victory Road: the finished scene of the map (`checkmapscene`).
+- Cherrygrove: the scene also ends after a loss, so an older save is **unknown**.
+- Indigo Plateau, every week: it needs a flag of its own.
+
+**The flags called `EVENT_RIVAL_…` only hide him, and most are set from the
+start: they do not say that he was beaten.**
+
+| Met | Beaten | Lost here | Dialogue |
+|---|---|---|---|
+| no | no | no | First time |
+| yes | no | set now | "Back again?" |
+| yes | yes | no | He never won here |
+| yes | yes | yes | He remembers that he won once |
+| no | yes | no | **Unknown:** a save from before 2.2. Neutral |
+
+### The abandoned Pokémon (2.4)
+
+```
+offered ─► accepted ─► brought ─► knocked one out ─► beat his ace ─► acknowledged
+   └─► declined ─► offered again (Kanto)
+```
+
+- Steps can be skipped. The best one reached decides what he says.
+- A save past Goldenrod gets the offer in Kanto.
+- In the PC, in the Day-Care, released or traded: he asks about it once and does
+  not insist. The story goes on without it.
+
+### Team Rocket (2.7 to 2.9)
+
+```
+Elite Four and Machine Part ─► first clue (Green)
+   ├─► power      ┐
+   ├─► people     ├─ any order ─► laboratory ─► scientist safe ─► headquarters
+   └─► equipment  ┘                                                    │
+                                    Silver arrives ◄─ Giovanni ◄───────┘
+                                         └─► Giovanni beaten ─► epilogue
+```
+
+- Green repeats what is known and what is missing.
+- With 16 badges, or Red already beaten, the quest is the same and only the
+  greetings change.
+- **If Silver was not met at Mt. Moon**, he comes to the headquarters with his
+  own version of the scene: he has not seen the player since Johto.
+
+### New Island (2.10 and 2.11, if approved)
+
+```
+Giovanni beaten ─► coordinates ─► island ─► laboratory records ─► arena
+   ─► clone battles ─► armor breaks ─► Mewtwo decides ─► epilogue
+```
+
+- Mewtwo in Cerulean Cave stays there until it is caught, and Mew's quest does
+  not change (D12).
+
+
+## Places
+
+Proposals for D10.
+
+| Place | Where | Why |
+|---|---|---|
+| Clue: power | Power Plant | The Machine Part was stolen there; someone was measuring what the plant could give |
+| Clue: people | Lavender Town | The family of a scientist who told them not to worry |
+| Clue: equipment | Silph Co., Saffron City | Team Rocket already wanted that company once |
+| Laboratory | Under the ruins of Cinnabar | The journal, the volcano, a place where nobody looks |
+| Headquarters | Under the Game Corner, Celadon City | A man there says that the hideout was in that basement "three years ago". Everybody thinks it is history |
+| Last battle with Silver | Indigo Plateau, or the place where he left the abandoned Pokémon | The second is stronger, if the player accepted it |
+
+None of them needs a badge beyond what the Machine Part already needs.
+
+
+## Rules for the dialogue
+
+1. Nobody explains the theme. Show it with what they do.
+2. One idea per scene, at most about eight text boxes. Optional documents: four.
+3. No line is used twice by two people.
+4. A greeting that repeats is short. The long version is said once.
+5. `<PLAYER>` and `<RIVAL>` always; never "Silver" in the game's text.
+6. No modern slang, no jokes about other games, no words the original would not
+   use.
+7. An unknown past gets a line that is true in every case.
