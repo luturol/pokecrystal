@@ -5,8 +5,9 @@ is missing and what it costs. **Nothing here changes the game.** Measured on
 release 1.12.0 (ROM SHA-1 `d8a9b039…`).
 
 Every "tried" below is a prototype built in a copy of the project, outside
-this repository, and played in the emulator. The prototypes are not kept:
-Phase 2.1 writes the real ones, with their own tests.
+this repository, and played in the emulator. The prototypes were not kept.
+[Phase 2.1](#what-phase-21-built) wrote the real G1, G2 and G3, with their own
+tests; the numbers of the audit itself are from before it.
 
 Contents:
 [Answers](#answers) ·
@@ -16,7 +17,8 @@ Contents:
 [Flags](#flags-reserved-for-each-phase) ·
 [Budget](#budget) ·
 [Crystal Map Studio](#crystal-map-studio) ·
-[Decisions](#input-for-the-open-decisions)
+[Decisions](#input-for-the-open-decisions) ·
+[Phase 2.1](#what-phase-21-built)
 
 
 ## Answers
@@ -128,8 +130,9 @@ draws the enemy, and the palette in `GetEnemyFrontpicPalettePointer`.
 - **The artwork has a constraint:** the entrance animation belongs to the
   species, so a new front must give the same tilemap as the original
   (`front.animated.tilemap`). Otherwise the look needs its own animation, or none.
-- Left for 2.1: Transform, Substitute and Minimize, which draw the enemy
-  through `engine/battle_anims/anim_commands.asm`.
+- Tried in 2.1, still as a prototype: the look comes back when a Substitute
+  breaks, and Minimize hides it as usual. An enemy that uses Transform shows the
+  normal picture of its target and keeps its own palette, as in the original game.
 
 ### G5 — A new landmark
 
@@ -269,3 +272,46 @@ None of them blocks a phase.
 - The same regression on the copy with the five prototypes and 40 more maps:
   67 of 67 passed. 16,121 RAM and SRAM symbols compared, none moved.
 - Save compatibility: this phase does not change the ROM.
+
+
+## What Phase 2.1 built
+
+Only what the audit confirmed. Nothing in the game uses it yet, so the player
+sees no difference.
+
+| Gap | In the ROM | Test |
+|---|---|---|
+| G1 | "Map Attributes" is a section of its own, in bank `$7b`. Bank `$25` has 6,414 bytes free, room for 712 headers | `t_map_space`: the headers of all 396 maps lead to their attributes, blocks, scripts and events |
+| G2 | `special GiveRivalsMon` and `special FindRivalsMon`, in `engine/events/rivals_mon.asm` | `t_rivals_mon1`: party, open and closed boxes, both places of the Day-Care, full party, a battery save |
+| G3 | `RecordRivalsMonKnockout`, called when an enemy faints | `t_rivals_mon2`: whole battles against the rival and others, both falling together, evolution after a battle |
+
+G4 stays a prototype until 2.11, and G5 waits for the decision about New Island.
+
+**How a script uses them:**
+
+```
+	setval TEDDIURSA
+	special GiveRivalsMon  ; TRUE, or FALSE if the party is full
+	special FindRivalsMon  ; RIVALS_MON_NOT_FOUND, _IN_PARTY, _IN_DAYCARE, _IN_PC
+```
+
+- `FindRivalsMon` also leaves its present species in `wCurPartySpecies` and, in
+  the party, its position in `wCurPartyMon`.
+- Released, or traded away, it is "not found": the script needs its own flag to
+  know that it was given.
+- `EVENT_RIVALS_MON_KNOCKED_ONE_OUT` (321) and `EVENT_RIVALS_MON_BEAT_HIS_ACE`
+  (322) are set at once, even if the battle is lost later. The ace is the last
+  Pokémon in the rival's list.
+- The level, 14, is provisional: Phase 2.4 decides it with the species.
+
+**Pilot of the artwork.** This time through the screens of Crystal Map Studio, in
+a copy: a character made from another one, with its own palette; a tileset copied
+from the laboratory; a small map with both. The editor refused to save until the
+character had a script name, then changed or added 20 files. The ROM built once the
+dialogue was written, the character turned to the player from the four sides, and
+a save made inside the map loaded. The new character and tileset were copies with
+other names: **no original art has been drawn yet.** That starts with Green, in 2.6.
+
+**Checks of Phase 2.1.** Regression against 1.12.0: 71 of 71 passed; no RAM or
+SRAM symbol moved. Battery saves made with 1.8.0, 1.9.0 and 1.12.0 load, save and
+load again. Save compatibility: **fully backward compatible — validated**.

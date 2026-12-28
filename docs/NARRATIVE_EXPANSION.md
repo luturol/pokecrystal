@@ -1,9 +1,9 @@
 # ROM 2.0 — Narrative expansion plan
 
-**Status: Phase 2.0, the audit, is done; its results are in
+**Status: phases 2.0, the audit, and 2.1, the infrastructure, are done. The results are in
 [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md), and the story in
 [STORY_BIBLE.md](STORY_BIBLE.md) (spoilers). Nothing else in this document is
-implemented.** It is the backlog of phases 2.0 to 2.13 of the
+implemented, and the player sees no difference yet.** It is the backlog of phases 2.0 to 2.13 of the
 [roadmap](single_player_changes.md#planned-rom-20--narrative-expansion). Each
 phase starts only when the project owner approves it.
 
@@ -153,7 +153,7 @@ phase are in [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md).
 | Resource | Now | Consequence |
 |---|---|---|
 | ROM | 434,823 bytes free in 127 banks of a 2 MB ROM; four banks are empty and 18 have more than 8 KB free | Enough in total, but scattered. New text, scripts and pictures go in their own sections. 2 MB is the limit of the MBC3 cartridge type; growing it is not planned |
-| Map headers | Bank `$25` ("Maps" and "Events") has 54 bytes free, and a header takes 9 | **Only 6 new maps fit today.** Moving the map attributes to another bank makes room for about 700 (gap G1) |
+| Map headers | Bank `$25` ("Maps" and "Events") has 6,414 bytes free, and a header takes 9 | Only 6 more maps fit before Phase 2.1 moved the map attributes to another bank. Now there is room for about 700 (gap G1) |
 | Trainer parties | 13,994 bytes free in two banks of their own | A party of six with items and moves takes about 50 bytes. Three starter variants multiply Silver's |
 | Pokémon and trainer pictures | Banks of "Pics 1"–"17" are full. Free: about 5.5 KB in each of the banks of "Pics 18" and "19", 10 KB in "20", 2.4 to 2.7 KB in each of "21" to "23" | Enough for some new pictures; the clone list must be budgeted |
 | Event flags | 2,048 declared, 690 unnamed: blocks of 6, 339, 167, 116 and 22, and small gaps | Enough. Existing flags never move. [Ranges are reserved](NARRATIVE_AUDIT.md#flags-reserved-for-each-phase) for each phase, checked in every release since 1.8.0 |
@@ -375,6 +375,8 @@ These apply to every phase below and are not repeated there.
 - **Open:** D2; gives the first input for D1.
 
 ### Phase 2.1 — Targeted infrastructure and asset pilot
+
+**Done.** Results: [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md#what-phase-21-built).
 
 - **Objective:** close only the gaps that 2.0 confirmed, and prove the route
   from Crystal Map Studio to the emulator. Skipped, or cut, if 2.0 finds less.

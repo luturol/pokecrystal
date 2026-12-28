@@ -2110,6 +2110,7 @@ DoubleSwitch:
 	ret
 
 UpdateBattleStateAndExperienceAfterEnemyFaint:
+	farcall RecordRivalsMonKnockout
 	call UpdateBattleMonInParty
 	ld a, [wBattleMode]
 	dec a

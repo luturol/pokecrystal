@@ -283,6 +283,13 @@ DEF NUM_DECODESCS EQU const_value
 	const SHUCKIE_HAPPY     ; 3
 	const SHUCKIE_FAINTED   ; 4
 
+; FindRivalsMon return values
+	const_def
+	const RIVALS_MON_NOT_FOUND  ; 0
+	const RIVALS_MON_IN_PARTY   ; 1
+	const RIVALS_MON_IN_DAYCARE ; 2
+	const RIVALS_MON_IN_PC      ; 3
+
 ; CheckPartyFullAfterContest return values
 	const_def
 	const BUGCONTEST_CAUGHT_MON ; 0

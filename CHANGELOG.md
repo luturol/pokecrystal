@@ -14,6 +14,12 @@ version keeps battery saves (`.sav`) from the earlier ones working.
 - **"COMPLETE DEX" on the title screen**, below "CRYSTAL VERSION", to tell this
   game apart from the original and from other hacks.
 
+### Internal
+
+- Groundwork for the story of ROM 2.0 (Phase 2.1): room for hundreds of new maps,
+  and a way to recognize one Pokémon given by the rival. Nothing in the game uses
+  it yet.
+
 ## 1.12.0
 
 People know what you have done, and a crash after updating the ROM is gone.

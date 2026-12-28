@@ -33,3 +33,24 @@ def call(pb,label,regs={},max_frames=120,snap=(),press_a=False,ei=False):
     res['returned']=False
     for sym,n in snap: res[sym]=[pb.memory[SYM[sym]+i] for i in range(n)]
   return res
+def visit(pb,label,max_frames=600):
+  """Run `label` from the overworld's main loop and come back to it, so that many
+  calls can follow each other. Returns wScriptVar, or None if it did not return."""
+  bank,addr=BANKSYM[label]; at,back=BANKSYM['HandleMap'],BANKSYM['Reset']; rf=pb.register_file; st={}
+  REG=('A','B','C','D','E','F','HL','SP','PC')
+  def enter(_):
+    if st: return
+    st.update({k:getattr(rf,k) for k in REG},bank=pb.memory[SYM['hROMBank']])
+    if bank: pb.memory[0x2000]=bank; pb.memory[SYM['hROMBank']]=bank
+    rf.SP=rf.SP-2; pb.memory[rf.SP]=back[1]&255; pb.memory[rf.SP+1]=back[1]>>8; rf.PC=addr
+  def leave(_):
+    if 'v' in st or not st: return
+    a=SYM['wScriptVar']; st['v']=pb.memory[1,a] if a>=0xd000 else pb.memory[a]
+    pb.memory[0x2000]=st['bank']; pb.memory[SYM['hROMBank']]=st['bank']
+    for k in REG: setattr(rf,k,st[k])
+  pb.hook_register(*at,enter,None); pb.hook_register(*back,leave,None)
+  for _ in range(max_frames):
+    pb.tick(1)
+    if 'v' in st: break
+  pb.hook_deregister(*at); pb.hook_deregister(*back)
+  return st.get('v')

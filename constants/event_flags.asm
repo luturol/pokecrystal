@@ -268,7 +268,14 @@
 	const EVENT_DANA_GAVE_THUNDERSTONE
 	const EVENT_TULLY_GAVE_WATER_STONE
 	const EVENT_TIFFANY_GAVE_PINK_BOW
-; Unused: next 339 events
+; Unused: next 60 events
+
+	const_next 321
+; The Pokémon that the rival abandoned (events 261 to 599 are reserved for the
+; phases of ROM 2.0, see docs/NARRATIVE_AUDIT.md)
+	const EVENT_RIVALS_MON_KNOCKED_ONE_OUT
+	const EVENT_RIVALS_MON_BEAT_HIS_ACE
+; Unused: next 277 events
 
 	const_next 600
 ; Kurt Apricorn events

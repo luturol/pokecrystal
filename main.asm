@@ -718,3 +718,8 @@ INCLUDE "engine/battle/party_exp_share.asm"
 SECTION "Type Tags", ROMX
 
 INCLUDE "engine/battle/type_tags.asm"
+
+
+SECTION "Rival's Pokemon", ROMX
+
+INCLUDE "engine/events/rivals_mon.asm"

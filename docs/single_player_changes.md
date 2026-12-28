@@ -107,7 +107,7 @@ battle, and one new event flag, for the words of the player's mother.
 
 ### Planned: ROM 2.0 — Narrative expansion
 
-The audit is done; the rest is planned. Each phase needs the project owner's approval. The
+The audit and the infrastructure are done; the rest is planned. Each phase needs the project owner's approval. The
 backlog, technical findings, asset workflow, open decisions and risks are in
 [NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md). Numbers from 2.1 on are
 provisional; no earlier phase number changes. Phases 2.0 (audit) and 2.5
@@ -116,7 +116,7 @@ provisional; no earlier phase number changes. Phases 2.0 (audit) and 2.5
 | Phase | Scope | Status |
 |---|---|---|
 | 2.0 | Narrative infrastructure audit (no gameplay change): [results](NARRATIVE_AUDIT.md), [story bible](STORY_BIBLE.md) | Done |
-| 2.1 | Targeted infrastructure and asset pilot, only for gaps found in 2.0 | Planned |
+| 2.1 | Targeted infrastructure and asset pilot, only for gaps found in 2.0: [results](NARRATIVE_AUDIT.md#what-phase-21-built) | Done |
 | 2.2 | Silver: results remembered, dialogue and Crobat in his existing battles | Planned |
 | 2.3 | Silver: new encounters in Johto and early Kanto | Planned |
 | 2.4 | Silver: the abandoned Pokémon | Planned |

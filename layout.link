@@ -172,6 +172,7 @@ ROMX $3e
 	"bank3E"
 ROMX $3f
 	"bank3F"
+	"Rival's Pokemon"
 ROMX $40
 	"mobile40"
 ROMX $41
@@ -308,6 +309,7 @@ ROMX $78
 	"Tileset Data 8"
 ROMX $7b
 	"Battle Tower Text"
+	"Map Attributes"
 ROMX $7c
 	"Battle Tower Trainer Data"
 	"Enemy Trainer Parties 2"
