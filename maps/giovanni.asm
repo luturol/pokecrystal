@@ -853,3 +853,75 @@ LavenderHaleRivalText:
 	cont "legs when I walk"
 	cont "in!"
 	done
+
+LavenderHaleSixMoreText:
+	text "DR.HALE: People"
+	line "write to me from"
+	cont "everywhere now."
+	cont "'It has marks!'"
+
+	para "I tell them all:"
+	line "it's not ill. It's"
+	cont "only new here."
+	done
+
+LavenderHaleCharizardText:
+	text "This one is from"
+	line "VICTORY ROAD. Or"
+	cont "ROUTE 45. They fly"
+	cont "far."
+
+	para "'A striped shadow"
+	line "with a flame.' I"
+	cont "keep that one."
+	done
+
+LavenderHaleBlastoiseText:
+	text "A swimmer saw one"
+	line "off ROUTE 20. And"
+	cont "a fisher, at the"
+	cont "LAKE OF RAGE."
+
+	para "It pushed his boat"
+	line "home."
+	done
+
+LavenderHaleVenusaurText:
+	text "ILEX FOREST. And"
+	line "ROUTE 14, on sunny"
+	cont "days."
+
+	para "The flowers grow"
+	line "faster where it"
+	cont "sleeps."
+	done
+
+LavenderHalePikachuText:
+	text "ROUTE 2, says a"
+	line "BUG CATCHER. ROUTE"
+	cont "38, says a farmer."
+
+	para "'Its ears have"
+	line "teeth!' They do, a"
+	cont "little."
+	done
+
+LavenderHaleWigglytuffText:
+	text "NATIONAL PARK, at"
+	line "night. And ROUTE"
+	cont "3."
+
+	para "It hums an old"
+	line "song from the"
+	cont "radio."
+	done
+
+LavenderHaleNinetalesText:
+	text "ROUTE 7. And ROUTE"
+	line "37, near the old"
+	cont "towers."
+
+	para "A grandmother"
+	line "bowed to it. It"
+	cont "bowed, too."
+	done

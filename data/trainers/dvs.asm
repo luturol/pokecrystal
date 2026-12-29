@@ -71,4 +71,5 @@ TrainerClassDVs:
 	dn  9,  8,  8,  8 ; MYSTICALMAN
 	dn  9, 13, 13, 13 ; GREEN
 	dn 15, 15, 15, 15 ; GIOVANNI
+	dn 15, 15, 15, 15 ; MEWTWO_COPIES
 	assert_table_length NUM_TRAINER_CLASSES

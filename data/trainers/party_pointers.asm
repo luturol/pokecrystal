@@ -72,6 +72,7 @@ TrainerGroups:
 	dw MysticalmanGroup
 	dw GreenGroup
 	dw GiovanniGroup
+	dw MewtwoCopiesGroup
 	assert_table_length NUM_TRAINER_CLASSES
 
 ; Phase 1.11.2: the bank of each group. In a table of its own, so that
@@ -148,4 +149,5 @@ TrainerGroupBanks:
 	db BANK(MysticalmanGroup)
 	db BANK(GreenGroup)
 	db BANK(GiovanniGroup)
+	db BANK(MewtwoCopiesGroup)
 	assert_table_length NUM_TRAINER_CLASSES

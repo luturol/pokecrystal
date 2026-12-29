@@ -1377,6 +1377,11 @@ _BallBlockedText::
 	line "blocked the BALL!"
 	prompt
 
+_BallHitTheArmorText::
+	text "The BALL bounced"
+	line "off the armor!"
+	prompt
+
 _BallDontBeAThiefText::
 	text "Don't be a thief!"
 	prompt

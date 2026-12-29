@@ -775,4 +775,7 @@ DEF KRIS EQU __trainer_class__
 	trainerclass GIOVANNI ; 45
 	const GIOVANNI1
 
+	trainerclass MEWTWO_COPIES ; 46
+	const COPIES1
+
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1

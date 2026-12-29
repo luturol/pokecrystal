@@ -44,7 +44,7 @@ elif PART=='COLORS':
     for i in range(34,48,2): m[b+i]=hp>>8; m[b+i+1]=hp&255
     m[b+2]=0x39; m[b+23]=30; warp(p,ROOF,4,8); press(p,'left'); press(p,'a',wait=4); seen={}; attr=lambda:[[p.memory[1,0x9800+32*y+x]&7 for x in range(12,20)] for y in range(7)]; want=[[5]*8]*2+[[1]*8]*5
     color=lambda q,c:tuple(int(v) for v in p.screen.image.convert('RGB').getpixel(q)) if c is None else None
-    for n in range(2500):
+    for n in range(4500):
       p.tick(4); t=screen_text(p)
       if 'wants' in t and 'intro' not in seen: p.tick(30); seen['intro']=attr()==want; ims=p.screen.image.convert('RGB').crop((96,0,152,56)); cs={c for _,c in ims.getcolors()}; seen['colors']=len(cs)==5; shot(p,f'colors_{win}')
       if 'FIGHT' in t and 'menu' not in seen: p.tick(40); a=attr(); seen['menu']=all(v==1 for r_ in a[1:] for v in r_)
@@ -65,7 +65,7 @@ else:
     if not win: m[b+42]=m[b+43]=m[b+44]=m[b+45]=0
     m[b+2]=0x39; m[b+23]=30
     warp(p,ROOF,4,8); press(p,'left'); press(p,'a',wait=4); words=[]; team=None; idle=0; whited=False; shown=False
-    for n in range(2500):
+    for n in range(4500):
       p.tick(6); t=' '.join(screen_text(p).split()); mode=rd(p,'wBattleMode')
       if t and (not words or words[-1]!=t): words.append(t)
       if 'wants' in t and not shown: shown=True; p.tick(20); shot(p,'green_'+name)

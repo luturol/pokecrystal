@@ -107,7 +107,7 @@ battle, and one new event flag, for the words of the player's mother.
 
 ### Planned: ROM 2.0 — Narrative expansion
 
-Phases 2.0 to 2.10 are done; the rest is planned. Each phase needs the project owner's approval. The
+Phases 2.0 to 2.11 are done; the rest is planned. Each phase needs the project owner's approval. The
 backlog, technical findings, asset workflow, open decisions and risks are in
 [NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md). Numbers from 2.1 on are
 provisional; no earlier phase number changes. Phases 2.0 (audit) and 2.5
@@ -126,14 +126,14 @@ provisional; no earlier phase number changes. Phases 2.0 (audit) and 2.5
 | 2.8 | Team Rocket II: laboratories and headquarters | Done |
 | 2.9 | Giovanni, and his confrontation with Silver | Done |
 | 2.10 | New Island I: the island and Mewtwo's origin | Done |
-| 2.11 | New Island II: clones, Armored Mewtwo and the final encounter | Planned; New Island approved |
+| 2.11 | New Island II: clones, Armored Mewtwo, the final encounter and the copies in the wild | Done |
 | 2.12 | Silver: endgame rematch after 16 badges | Planned |
 | 2.13 | Integration, balance and release | Planned |
 | — | Movie-inspired expansions (movies 1 to 4) | [Long-term concepts](NARRATIVE_EXPANSION.md#long-term-concepts-movie-inspired-expansions) only; game not decided |
 
 Work deferred from earlier phases stays deferred: the save shutoff fix
 (1.5.1), Battle Tower Spikes (1.5.3) and the visual fixes of 1.5.6. The
-prepared Mewtwo overworld sprite is a candidate for Phase 2.11.
+prepared Mewtwo overworld sprite is used since Phase 2.11.
 
 
 ## Phase 1 — Obtainable species

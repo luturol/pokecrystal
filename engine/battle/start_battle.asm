@@ -45,6 +45,8 @@ PlayBattleMusic:
 	cp BATTLETYPE_SUICUNE
 	ld de, MUSIC_SUICUNE_BATTLE
 	jp z, .done
+	cp BATTLETYPE_ARMORED
+	jp z, .done
 	cp BATTLETYPE_ROAMING
 	jp z, .done
 
@@ -61,7 +63,7 @@ PlayBattleMusic:
 	ld de, MUSIC_JOHTO_WILD_BATTLE
 	ld a, [wTimeOfDay]
 	cp NITE_F
-	jr nz, .done
+	jp nz, .done
 	ld de, MUSIC_JOHTO_WILD_BATTLE_NIGHT
 	jr .done
 
@@ -72,6 +74,8 @@ PlayBattleMusic:
 .trainermusic
 	ld de, MUSIC_CHAMPION_BATTLE
 	cp CHAMPION
+	jr z, .done
+	cp MEWTWO_COPIES
 	jr z, .done
 	cp RED
 	jr z, .done

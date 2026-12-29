@@ -1064,7 +1064,7 @@ PCMonInfo:
 	predef GetUnownLetter
 	call GetBaseData
 	ld de, vTiles2 tile $00
-	predef GetMonFrontpic
+	farcall GetTempMonFrontpic
 	xor a
 	ld [wBillsPC_MonHasMail], a
 	ld a, [wCurPartySpecies]
@@ -1157,6 +1157,7 @@ endr
 	inc de
 	ld a, [hl]
 	ld [de], a
+	call .CaughtLocation
 	call CloseSRAM
 	ret
 
@@ -1183,6 +1184,7 @@ endr
 	inc de
 	ld a, [hl]
 	ld [de], a
+	call .CaughtLocation
 	ret
 
 .sBox
@@ -1212,8 +1214,17 @@ endr
 	inc de
 	ld a, [hl]
 	ld [de], a
+	call .CaughtLocation
 
 	call CloseSRAM
+	ret
+
+.CaughtLocation:
+; hl is at the second byte of the DVs, in the party or in a box
+	ld de, MON_CAUGHTLOCATION - (MON_DVS + 1)
+	add hl, de
+	ld a, [hl]
+	ld [wTempMonCaughtLocation], a
 	ret
 
 BillsPC_RefreshTextboxes:

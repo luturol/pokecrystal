@@ -678,7 +678,19 @@ GetEnemyFrontpicPalettePointer:
 	ld a, [wTempEnemyMonSpecies]
 	call GetFrontpicPalettePointer
 	pop de
+; Phase 2.11: Armored Mewtwo has colors of its own
+	ld a, [wBattleType]
+	cp BATTLETYPE_ARMORED
+	ret nz
+	ld a, [wTempEnemyMonSpecies]
+	cp MEWTWO
+	ret nz
+	ld hl, .ArmoredPalette
 	ret
+
+.ArmoredPalette:
+	RGB 18, 19, 21
+	RGB 16, 05, 20
 
 GetPlayerOrMonPalettePointer:
 	and a

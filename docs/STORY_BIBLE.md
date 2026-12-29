@@ -133,7 +133,9 @@ He is always `<RIVAL>` in the text: the player chose his name.
 - **There are two (2.10).** 150 asked "Why", nobody answered, and it left; it is in
   Cerulean Cave. **150-B** was taught not to ask. It opened the tanks, closed the armor on
   itself, "to hold them out", and wrote the letters. It speaks in quotes, politely, with
-  no name. It has not found its question yet.
+  no name. Its question, in the arena, is "If I'm not strong… who stays?"
+- **The copies** stayed with it when they could leave. In the end it tells them to go and see
+  the world, "and one day, tell me". They are not ill and not wrong: they are new.
 
 ### Mr. Fuji
 
@@ -218,7 +220,7 @@ Elite Four and Machine Part ─► first clue (Green)
 
 ```
 Giovanni beaten ─► letter ─► island ─► laboratory records ─► voice ─► arena (2.11)
-   ─► clone battles ─► armor breaks ─► Mewtwo decides ─► epilogue
+   ─► the six copies ─► the armor breaks ─► its question ─► the copies go free
 ```
 
 - The one on the island is 150-B, not the Mewtwo of Cerulean Cave, which stays there

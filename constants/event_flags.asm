@@ -693,7 +693,22 @@
 	const EVENT_NEW_ISLAND_1F_MAX_REVIVE
 	const EVENT_NEW_ISLAND_PP_UP
 	const EVENT_REMEMBERED_FUJI_ISLAND
-; Unused: next 150 events
+; Unused: next 50 events
+
+	const_next 900
+; The arena of New Island (Phase 2.11)
+	const EVENT_NEW_ISLAND_RIVAL ; hides him in the hall
+	const EVENT_NEW_ISLAND_GREEN ; hides her in the gallery
+	const EVENT_NEW_ISLAND_COPIES ; hides them
+	const EVENT_NEW_ISLAND_ARMORED_MEWTWO ; hides it
+	const EVENT_NEW_ISLAND_MEWTWO ; hides it
+	const EVENT_NEW_ISLAND_ARENA_RIVAL ; hides him
+	const EVENT_BEAT_THE_COPIES
+	const EVENT_BROKE_THE_ARMOR
+	const EVENT_CAUGHT_THE_SECOND_MEWTWO
+	const EVENT_REMEMBERED_FUJI_COPIES
+	const EVENT_FREED_THE_COPIES
+; Unused: next 89 events
 
 	const_next 1000
 ; Trainer flags

@@ -222,6 +222,10 @@ GetCaughtLocation:
 	jr z, .event
 	cp LANDMARK_GIFT
 	jr z, .fail
+	cp LANDMARK_COPY
+	jr nz, .landmark
+	ld a, LANDMARK_NEW_ISLAND ; where it comes from
+.landmark
 	ld e, a
 	farcall GetLandmarkName
 	ld hl, wStringBuffer1

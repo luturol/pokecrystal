@@ -75,6 +75,37 @@ GetAnimatedFrontpic:
 	ldh [rWBK], a
 	ret
 
+GetEnemyAnimatedFrontpic::
+; The enemy's picture in a battle, which may be that of a form. The player's own Pokémon,
+; the Pokédex and every other battle use the normal one.
+	push de
+	farcall GetEnemyForm
+	pop de
+	call GetAnimatedFrontpic
+	xor a
+	ld [wMonFormPic], a
+	ret
+
+GetTempMonFrontpic::
+; The picture of the Pokémon in wTempMon, which may be a copy.
+	push de
+	farcall GetTempMonForm
+	pop de
+	call GetMonFrontpic
+	xor a
+	ld [wMonFormPic], a
+	ret
+
+GetBattleMonFormBackpic::
+; The player's Pokémon in battle, which may be a copy.
+	push de
+	farcall GetBattleMonForm
+	pop de
+	call GetMonBackpic
+	xor a
+	ld [wMonFormPic], a
+	ret
+
 _GetFrontpic:
 	push de
 	call GetBaseData
@@ -103,6 +134,13 @@ _GetFrontpic:
 	ret
 
 GetFrontpicPointer:
+	ld a, [wMonFormPic]
+	and a
+	jr z, .species
+	farcall GetFormPic
+	ret
+
+.species
 	ld a, [wCurPartySpecies]
 	cp UNOWN
 	jr z, .unown
@@ -197,6 +235,19 @@ GetMonBackpic:
 	call IsAPokemon
 	ret c
 
+	ld a, [wMonFormPic] ; before the RAM bank changes
+	and a
+	jr z, .species
+	farcall GetFormBackpic
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wDecompressScratch)
+	ldh [rWBK], a
+	push de
+	ld a, b
+	jr .load
+
+.species
 	ld a, [wCurPartySpecies]
 	ld b, a
 	ld a, [wUnownLetter]
@@ -229,8 +280,9 @@ GetMonBackpic:
 	inc hl
 	ld a, d
 	call GetFarWord
-	ld de, wDecompressScratch
 	pop af
+.load
+	ld de, wDecompressScratch
 	call FarDecompress
 	ld hl, wDecompressScratch
 	ld c, 6 * 6

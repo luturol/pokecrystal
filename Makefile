@@ -201,6 +201,17 @@ gfx/pokemon/%/frames.asm: gfx/pokemon/%/front.animated.tilemap gfx/pokemon/%/fro
 	tools/pokemon_animation -f $^ > $@
 
 
+# The copies of New Island are the species' own frames with marks on them. Their tilemap must
+# stay the same as that of the species, whose animation they use (t_arena_pics checks it).
+gfx/clones/%.2bpp: gfx/clones/%.png gfx/pokemon/%/normal.gbcpal
+	$(RGBGFX) $(RGBGFXFLAGS) --colors gbc:$(word 2,$^) -o $@ $<
+gfx/clones/%_back.2bpp: RGBGFXFLAGS += --columns
+gfx/clones/%_back.2bpp: gfx/clones/%_back.png gfx/pokemon/%/normal.gbcpal
+	$(RGBGFX) $(RGBGFXFLAGS) --colors gbc:$(word 2,$^) -o $@ $<
+gfx/clones/%.animated.2bpp: gfx/clones/%.2bpp gfx/pokemon/%/front.dimensions
+	tools/pokemon_animation_graphics -o $@ $^
+
+
 ### Terrible hacks to match animations. Delete these rules if you don't care about matching.
 
 # Dewgong has an unused tile id in its last frame. The tile itself is missing.

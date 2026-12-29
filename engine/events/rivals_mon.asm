@@ -271,7 +271,7 @@ RecordRivalsMonKnockout:
 
 RivalWonBattle:
 ; Called when the player loses a trainer battle. Return carry if the winner has
-; something to say: the rival, which is remembered, Green or Giovanni.
+; something to say: the rival, which is remembered, Green, Giovanni or 150-B.
 	ld a, [wOtherTrainerClass]
 	cp RIVAL1
 	jr z, .rival
@@ -280,6 +280,8 @@ RivalWonBattle:
 	cp GREEN
 	jr z, .words
 	cp GIOVANNI
+	jr z, .words
+	cp MEWTWO_COPIES
 	jr z, .words
 	and a
 	ret

@@ -116,3 +116,5 @@ GreenSpriteGFX::             INCBIN "gfx/sprites/green.2bpp"
 SECTION "Giovanni Sprite", ROMX
 
 GiovanniSpriteGFX::          INCBIN "gfx/sprites/giovanni.2bpp"
+ArmoredMewtwoSpriteGFX::     INCBIN "gfx/sprites/armored_mewtwo.2bpp"
+MewtwoSpriteGFX::            INCBIN "gfx/sprites/mewtwo.2bpp"

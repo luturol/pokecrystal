@@ -573,3 +573,11 @@ Experience of these trainers together: 0 → 86,636.
 | Scientist Nolan | New | Electrode 87 @ Magnet: Thunderbolt, Swift, Screech, Light Screen<br>Weezing 87 @ Gold Berry: Sludge Bomb, Fire Blast, Thunderbolt, Haze<br>Hypno 87 @ Miracleberry: Psychic M, Ice Punch, Fire Punch, Hypnosis<br>Magmar 88 @ Charcoal: Flamethrower, Thunderpunch, Psychic M, Confuse Ray | 0 → 12,244 |
 | Scientist Ivor | New | Muk 87 @ Gold Berry: Sludge Bomb, Fire Blast, Thunderbolt, Screech<br>Forretress 87 @ Miracleberry: Explosion, Spikes, Toxic, Protect<br>Electabuzz 87 @ Magnet: Thunderbolt, Ice Punch, Psychic M, Swift<br>Alakazam 88 @ Gold Berry: Psychic M, Fire Punch, Thunderpunch, Ice Punch | 0 → 11,539 |
 | Scientist Mercer | New | Starmie 91 @ Mystic Water: Surf, Psychic M, Thunderbolt, Ice Beam<br>Snorlax 91 @ Leftovers: Strength, Earthquake, Shadow Ball, Fire Blast<br>Gengar 91 @ Gold Berry: Shadow Ball, Thunderbolt, Psychic M, Hypnosis<br>Steelix 92 @ Quick Claw: Earthquake, Iron Tail, Strength, Crunch<br>Porygon2 92 @ Miracleberry: Tri Attack, Ice Beam, Thunderbolt, Psychic M<br>Scizor 93 @ Gold Berry: Steel Wing, Slash, Wing Attack, Swords Dance | 0 → 22,140 |
+
+## Phase 2.11 — New Island: the six copies
+
+Experience of these trainers together: 0 → 19,651.
+
+| Trainer | Before | After | Experience |
+|---|---|---|---:|
+| Mewtwo Copies 150-B | New | Pikachu 92 @ Light Ball: Thunderbolt, Iron Tail, Thunder Wave, Quick Attack<br>Wigglytuff 91 @ Leftovers: Strength, Ice Beam, Flamethrower, Sing<br>Ninetales 92 @ Miracleberry: Flamethrower, Confuse Ray, Dig, Quick Attack<br>Venusaur 92 @ Gold Berry: Razor Leaf, Giga Drain, Sleep Powder, Leech Seed<br>Blastoise 92 @ Mystic Water: Surf, Ice Beam, Earthquake, Bite<br>Charizard 93 @ Charcoal: Flamethrower, Wing Attack, Earthquake, Slash | 0 → 19,651 |

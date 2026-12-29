@@ -2352,7 +2352,8 @@ wStringBuffer5:: ds STRING_BUFFER_LENGTH
 
 wBattleMenuCursorPosition:: db
 
-	ds 1
+wMonFormPic:: ; the form (engine/pokemon/forms.asm) of the Pokémon whose picture is loaded, or 0
+	db
 
 wCurBattleMon::
 ; index of the player's mon currently in battle (0-5)

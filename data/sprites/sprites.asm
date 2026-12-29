@@ -111,4 +111,6 @@ OverworldSprites:
 	overworld_sprite StandingYoungsterSpriteGFX, 12, STANDING_SPRITE, PAL_OW_BLUE
 	overworld_sprite GreenSpriteGFX, 12, WALKING_SPRITE, PAL_OW_GREEN
 	overworld_sprite GiovanniSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED
+	overworld_sprite ArmoredMewtwoSpriteGFX, 4, STILL_SPRITE, PAL_OW_EMOTE
+	overworld_sprite MewtwoSpriteGFX, 4, STILL_SPRITE, PAL_OW_EMOTE
 	assert_table_length NUM_OVERWORLD_SPRITES

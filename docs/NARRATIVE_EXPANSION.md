@@ -3,7 +3,7 @@
 **Status: phases 2.0, the audit, 2.1, the infrastructure, 2.2, Silver's existing
 battles, 2.3, his new encounters, 2.4,
 the abandoned Pokémon, 2.5, Blue and Red, 2.6, Green, 2.7,
-the investigation, 2.8, the laboratory and the headquarters, 2.9, Giovanni, and 2.10, New Island, are done. The results of the first two are in
+the investigation, 2.8, the laboratory and the headquarters, 2.9, Giovanni, 2.10, New Island, and 2.11, its arena, are done. The results of the first two are in
 [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md), and the story in
 [STORY_BIBLE.md](STORY_BIBLE.md) (spoilers). Nothing else in this document is
 implemented.** It is the backlog of phases 2.0 to 2.13 of the
@@ -870,7 +870,58 @@ Celadon Mansion and asks for help. Three clues, in any order:
 
 ### Phase 2.11 — New Island II: clones and Mewtwo
 
-**Subject to technical feasibility and product approval.**
+**Done.** One more map, `NEW_ISLAND_ARENA`, number 18 of the Fast Ship's group.
+
+1. **The door opens** once Mr. Fuji has told his part. The ferryman remembers him, and brings
+   a second letter: "COME". Silver waits at the door and heals the team; Green watches from
+   the gallery.
+2. **The six copies**, led by 150-B (`MEWTWO_COPIES`, trainer class 70): Pikachu,
+   Wigglytuff, Ninetales, Venusaur, Blastoise and Charizard, 91 to 93. They could leave
+   and stayed.
+3. **Armored Mewtwo**, level 100. No ball holds it and nobody can run. Then the armor
+   breaks, and it asks its question: "If I'm not strong… who stays?"
+4. **Mewtwo without the armor**, level 85, as itself. It can be caught; if it is knocked out
+   or the player runs, it waits.
+5. **After that first battle it sends the copies into the world.** Silver wanted to take them
+   home. Giovanni came as far as the door, and asked if it had said anything about him.
+
+**Armored Mewtwo's base stats**, set by the project owner after Pokémon GO's:
+
+| | HP | Attack | Defense | Sp. Atk | Sp. Def | Speed | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Mewtwo | 106 | 110 | 90 | 154 | 90 | 130 | 680 |
+| Armored Mewtwo | 106 | 75 | 150 | 100 | 150 | 99 | 680 |
+
+It is pure Psychic, with Psychic, Thunderbolt, Ice Beam and Recover. The stats are loaded before
+the game calculates those of the enemy, so they count in every turn.
+
+**Forms** (`engine/pokemon/forms.asm`; this settles G4 and D9). They are not species, so the
+Pokédex still has 251.
+
+- Armored Mewtwo is the MEWTWO of a `BATTLETYPE_ARMORED` battle. Nothing else reads its data.
+- An enemy is a copy against `MEWTWO_COPIES` or in a `BATTLETYPE_COPY` battle.
+- **A copy of the player is known by the place where it was caught**, `LANDMARK_COPY` (`$7d`),
+  a value that no Pokémon had before. So it stays a copy in the party, the PC and a save, with
+  no new saved data. The Poké Seer says "NEW ISLAND".
+- The pictures are the species' own frames with marks, front and back, so their animations
+  and shiny colors work as they are (`artwork/clones`).
+- Not covered: the Hall of Fame, the trade and evolution animations and the printer show the
+  normal picture. A copy of Pikachu that evolves looks like any Raichu. Eggs are normal.
+
+**In the wild**, once free: 8% of the encounters in these places, and 10% of them are shiny.
+
+| Copy | Kanto | Johto | Levels |
+|---|---|---|---|
+| Charizard | Victory Road | Route 45 | 60–63 |
+| Blastoise | Route 20, surfing | Lake of Rage, surfing | 60–63 |
+| Venusaur | Route 14 | Ilex Forest | 60–63 |
+| Pikachu | Route 2 | Route 38 | 55–58 |
+| Wigglytuff | Route 3 | National Park | 55–58 |
+| Ninetales | Route 7 | Route 37 | 58–61 |
+
+- Five teams won 28 of 40 against the copies at levels 87 and 90, and 37 of 40 against the
+  armor, with full health and no items.
+- Flags 900 to 910. Suites: `t_arena_*`, `t_copies_*`.
 
 - **Objective:** the climax: Mewtwo decides what it is, apart from Giovanni.
 - **Functional requirements:** Armored Mewtwo and clone Pokémon with their
@@ -954,7 +1005,7 @@ Celadon Mansion and asks for help. Three clues, in any order:
 | D6 | Which species? | **Decided: Teddiursa** | 2.4 |
 | D7 | When is it offered, and again for later saves? | **Decided:** between Azalea and Goldenrod, in Ilex Forest; again in Kanto, in Pewter City | 2.4 |
 | D8 | Green's name in the game, her look, and what she knows about Red and Blue | **Decided:** "GREEN"; she says it at the end of 2.7. Her look was approved in 2.6 | 2.6 |
-| D9 | Clones: new pictures or palettes? Can the player own one? | New picture for Armored Mewtwo, palettes for the clones, none to own. Both ways worked in 2.0 | 2.11 |
+| D9 | Clones: new pictures or palettes? Can the player own one? | **Settled in 2.11 by the project owner:** the species' own pictures with marks, as in the first film, front and back. Yes: they are freed and can be caught in the wild, shiny too | 2.11 |
 | D10 | Where are the laboratory and headquarters, and do they need badges? | **Decided:** no badge beyond those of the battle with Green. Under Cinnabar Island, and under Celadon's Game Corner | 2.7 |
 | D11 | What happens to Giovanni? | He leaves without a redemption; Silver does not forgive him yet | 2.9 |
 | D12 | Is New Island's Mewtwo the one in Cerulean Cave, or another? | **Settled in 2.10:** always another, 150-B. The cave's Mewtwo and Mew's quest do not change | 2.10 |

@@ -101,6 +101,8 @@ DEF SPDSPCDV_SHINY EQU $AA
 	const BATTLETYPE_FORCEITEM
 	const BATTLETYPE_CELEBI
 	const BATTLETYPE_SUICUNE
+	const BATTLETYPE_ARMORED ; Armored Mewtwo: its own look, base stats and moves
+	const BATTLETYPE_COPY ; one of the freed copies of New Island
 
 ; BattleVarPairs indexes (see home/battle_vars.asm)
 	const_def

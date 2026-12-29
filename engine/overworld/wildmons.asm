@@ -339,6 +339,7 @@ ChooseWildEncounter:
 .loadwildmon
 	ld a, b
 	ld [wTempWildMonSpecies], a
+	farcall TryCopyEncounter
 
 .startwildbattle
 	xor a

@@ -21,7 +21,19 @@ VermilionFerrymanScript:
 	sjump .Ask
 
 .Calm:
+	checkevent EVENT_FREED_THE_COPIES
+	iftrue .Ended
+	checkevent EVENT_REMEMBERED_FUJI_ISLAND
+	iftrue .SecondLetter
 	writetext FerrymanCalmText
+	sjump .Ask
+
+.SecondLetter:
+	writetext FerrymanSecondLetterText
+	sjump .Ask
+
+.Ended:
+	writetext FerrymanEndedText
 .Ask:
 	yesorno
 	iffalse .No
@@ -94,9 +106,21 @@ FerrymanAgainText:
 	done
 
 FerrymanCalmText:
-	text "To the island? The"
-	line "sea's as flat as a"
-	cont "plate these days."
+	text "The sea's as flat"
+	line "as a plate these"
+	cont "days."
+
+	para "You know, only one"
+	line "other man ever"
+	cont "asked me for that"
+	cont "island."
+
+	para "A kind old man,"
+	line "from LAVENDER. He"
+	cont "cried the whole"
+	cont "way home."
+
+	para "Shall we go?"
 	done
 
 FerrymanLeavesText:
@@ -112,4 +136,34 @@ FerrymanNoText:
 
 FerryLaprasText:
 	text "LAPRAS: Kyuuu!"
+	done
+
+FerrymanSecondLetterText:
+	text "Another letter!"
+	line "She won't let go of"
+	cont "it. It's one word."
+
+	para "'COME.'"
+
+	para "Shall we go?"
+	done
+
+FerrymanEndedText:
+	text "A man in a dark"
+	line "suit crossed"
+	cont "yesterday. He"
+	cont "stood at the door"
+	cont "for an hour."
+
+	para "On the way back he"
+	line "asked if it had"
+	cont "said anything"
+	cont "about him."
+
+	para "I said I didn't"
+	line "know. He left"
+	cont "without his"
+	cont "change."
+
+	para "Shall we go?"
 	done

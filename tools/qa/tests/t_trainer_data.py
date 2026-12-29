@@ -23,7 +23,7 @@ def txt(b):
   o=''
   for x in b:
     if x==0x50: break
-    o+=chr(ord('A')+x-0x80) if 0x80<=x<0x9a else chr(ord('a')+x-0xa0) if 0xa0<=x<0xba else {0x7f:' ',0xe8:'.',0xe9:'&',0xe6:'?'}.get(x,'#')
+    o+=chr(ord('A')+x-0x80) if 0x80<=x<0x9a else chr(ord('a')+x-0xa0) if 0xa0<=x<0xba else {0x7f:' ',0xe8:'.',0xe9:'&',0xe6:'?',0xe3:'-',**{0xf6+k:str(k) for k in range(10)}}.get(x,'#')
   return o
 pb=base(); buf=__import__('io').BytesIO(); pb.save_state(buf)
 bad=dict(party=[],name=[],level=[]); dump={}

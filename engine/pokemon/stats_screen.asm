@@ -890,6 +890,13 @@ CanEvolveString:
 	db "CAN EVOLVE@"
 
 StatsScreen_PlaceFrontpic:
+	farcall GetTempMonForm
+	call .Place
+	xor a
+	ld [wMonFormPic], a
+	ret
+
+.Place:
 	ld hl, wTempMonDVs
 	predef GetUnownLetter
 	call StatsScreen_GetAnimationParam

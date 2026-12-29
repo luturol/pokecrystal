@@ -216,6 +216,8 @@ PokeBallEffect:
 	jp nz, UseBallInTrainerBattle
 
 	ld a, [wBattleType]
+	cp BATTLETYPE_ARMORED
+	jp z, UseBallInTrainerBattle
 	cp BATTLETYPE_TUTORIAL
 	jr z, .room_in_party
 
@@ -2609,9 +2611,14 @@ UseBallInTrainerBattle:
 	ldh [hBattleTurn], a
 	ld [wBattleAfterAnim], a
 	predef PlayBattleAnim
+	ld a, [wBattleType]
+	cp BATTLETYPE_ARMORED
+	ld hl, BallHitTheArmorText
+	jr z, .print
 	ld hl, BallBlockedText
 	call PrintText
 	ld hl, BallDontBeAThiefText
+.print
 	call PrintText
 	jr UseDisposableItem
 
@@ -2689,6 +2696,10 @@ ItemWontHaveEffectText:
 
 BallBlockedText:
 	text_far _BallBlockedText
+	text_end
+
+BallHitTheArmorText:
+	text_far _BallHitTheArmorText
 	text_end
 
 BallDontBeAThiefText:

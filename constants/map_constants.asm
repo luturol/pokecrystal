@@ -342,6 +342,7 @@ ENDM
 	map_const NEW_ISLAND_2F,                          6,  5 ; 15
 	map_const NEW_ISLAND_B1F,                        12,  9 ; 16
 	map_const NEW_ISLAND_B2F,                        10, 10 ; 17
+	map_const NEW_ISLAND_ARENA,                         9,  9 ; 18
 	endgroup
 
 	newgroup INDIGO                                               ; 16

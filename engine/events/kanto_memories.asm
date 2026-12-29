@@ -60,6 +60,7 @@ ENDM
 	memory BlueGiovanni, EVENT_REMEMBERED_BLUE_GIOVANNI
 	memory AideRival, EVENT_REMEMBERED_ELMS_AIDE_RIVAL
 	memory FujiIsland, EVENT_REMEMBERED_FUJI_ISLAND
+	memory FujiCopies, EVENT_REMEMBERED_FUJI_COPIES
 
 RememberedScript:
 	waitbutton
@@ -517,4 +518,22 @@ FujiIslandRemembersText:
 	line "something, don't be"
 	cont "clever. Stay, and"
 	cont "listen."
+	done
+
+FujiCopiesRemembersText:
+	text "MR.FUJI: 'Who"
+	line "stays?' It asked"
+	cont "that?"
+
+	para "<……> <……> <……>"
+
+	para "We had forty"
+	line "people in that"
+	cont "building. None of"
+	cont "us thought to say"
+	cont "it."
+
+	para "Thank you for"
+	line "being there. And"
+	cont "for staying."
 	done

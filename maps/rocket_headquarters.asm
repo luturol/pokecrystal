@@ -48,9 +48,44 @@ LabHaleScript:
 	end
 
 LavenderHaleHomeScript:
+	checkevent EVENT_FREED_THE_COPIES
+	iftrue .SixMore
 	checkevent EVENT_BEAT_GIOVANNI
 	iftrue .Rival
 	writetext LavenderHaleText
+	sjump .Close
+
+.SixMore:
+; where the copies have been seen (see CopyHabitats)
+	writetext LavenderHaleSixMoreText
+	promptbutton
+	random 6
+	ifequal 0, .Charizard
+	ifequal 1, .Blastoise
+	ifequal 2, .Venusaur
+	ifequal 3, .Pikachu
+	ifequal 4, .Wigglytuff
+	writetext LavenderHaleNinetalesText
+	sjump .Close
+
+.Charizard:
+	writetext LavenderHaleCharizardText
+	sjump .Close
+
+.Blastoise:
+	writetext LavenderHaleBlastoiseText
+	sjump .Close
+
+.Venusaur:
+	writetext LavenderHaleVenusaurText
+	sjump .Close
+
+.Pikachu:
+	writetext LavenderHalePikachuText
+	sjump .Close
+
+.Wigglytuff:
+	writetext LavenderHaleWigglytuffText
 	sjump .Close
 
 .Rival:

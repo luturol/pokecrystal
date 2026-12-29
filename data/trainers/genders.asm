@@ -72,4 +72,5 @@ BTTrainerClassGenders:
 	db MALE   ; MYSTICALMAN
 	db FEMALE ; GREEN
 	db MALE   ; GIOVANNI
+	db MALE   ; MEWTWO_COPIES
 	assert_table_length NUM_TRAINER_CLASSES

@@ -41,7 +41,13 @@ version keeps battery saves (`.sav`) from the earlier ones working.
   decides can be seen later in New Bark Town and Lavender Town.
 - **New Island**, a new place in the open sea with five maps, six battles and its own
   name on the Pokégear's map. After Giovanni, an old man in Vermilion City's port has
-  a letter for you. Its great door does not open yet.
+  a letter for you.
+- **The one behind the great door.** Six copies of Pokémon, each with marks of its own,
+  and an armored Mewtwo with its own base stats. Without the armor, it can be caught.
+  It is not the Mewtwo of Cerulean Cave, which is still there.
+- **The copies go free.** After that they can be met in the wild, now and then, in twelve
+  places of Johto and Kanto. A copy keeps its marks in battle, in its stats screen and
+  in the PC, and it can be shiny. Dr. Hale, in Lavender Town, hears where they are.
 
 ### Internal
 

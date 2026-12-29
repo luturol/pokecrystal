@@ -113,6 +113,9 @@ DEF NUM_LANDMARKS EQU const_value
 	const_def $7f, -1
 	const LANDMARK_EVENT             ; $7f
 	const LANDMARK_GIFT              ; $7e
+; Phase 2.11: a copy of New Island, wherever it was caught. This is what makes it one, in
+; the party, the PC and after a trade. No earlier save has this value.
+	const LANDMARK_COPY              ; $7d
 
 ; Regions
 	const_def

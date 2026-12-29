@@ -3712,6 +3712,8 @@ TryToRunAwayFromBattle:
 	jp z, .cant_escape
 	cp BATTLETYPE_SUICUNE
 	jp z, .cant_escape
+	cp BATTLETYPE_ARMORED
+	jp z, .cant_escape
 
 	ld a, [wLinkMode]
 	and a
@@ -6261,6 +6263,7 @@ LoadEnemyMon:
 	ld a, [wCurPartyLevel]
 	ld [wEnemyMonLevel], a
 ; Fill stats
+	farcall LoadArmoredBaseStats
 	ld de, wEnemyMonMaxHP
 	ld b, FALSE
 	ld hl, wEnemyMonDVs - (MON_DVS - MON_STAT_EXP + 1)
@@ -8053,7 +8056,7 @@ DropPlayerSub:
 	ld hl, wBattleMonDVs
 	predef GetUnownLetter
 	ld de, vTiles2 tile $31
-	predef GetMonBackpic
+	farcall GetBattleMonFormBackpic
 	pop af
 	ld [wCurPartySpecies], a
 	ret
@@ -8090,7 +8093,7 @@ DropEnemySub:
 	ld hl, wEnemyMonDVs
 	predef GetUnownLetter
 	ld de, vTiles2
-	predef GetAnimatedFrontpic
+	farcall GetEnemyAnimatedFrontpic
 	pop af
 	ld [wCurPartySpecies], a
 	ret
@@ -8263,6 +8266,7 @@ InitEnemyWildmon:
 	ld [wBattleMode], a
 	farcall StubbedTrainerRankings_WildBattles
 	call LoadEnemyMon
+	farcall LoadArmoredMoves
 	ld hl, wEnemyMonMoves
 	ld de, wWildMonMoves
 	ld bc, NUM_MOVES
@@ -8283,7 +8287,7 @@ InitEnemyWildmon:
 	ld [wFirstUnownSeen], a
 .skip_unown
 	ld de, vTiles2
-	predef GetAnimatedFrontpic
+	farcall GetEnemyAnimatedFrontpic
 	xor a
 	ld [wTrainerClass], a
 	ldh [hGraphicStartTile], a
@@ -9255,7 +9259,10 @@ CheckEnemyMonHiddenForAnim:
 	jr nz, .hidden
 	ld a, [wEnemyMinimized]
 	and a
-	ret z
+	jr nz, .hidden
+	farcall CheckArmoredPicForAnim
+	ret
+
 .hidden
 	scf
 	ret

@@ -19,7 +19,7 @@ TESTS = os.path.join(QA, 'tests')
 # Shiny contexts, sampled in four groups so they run in parallel.
 SHINY_GROUPS = [
     'wild_pidgey,wild_bulbasaur,wild_fish_magikarp,wild_tree_aipom,wild_contest_scyther,static_snorlax,wild_larvitar,wild_chansey',
-    'wild_togepi,wild_tyrogue',
+    'wild_togepi,wild_tyrogue,wild_copy_charizard',
     'legend_suicune,legend_hooh,legend_mewtwo,legend_celebi,roaming_init',
     'gift_eevee,starter_chikorita,gift_box_eevee,oddegg,red_gyarados',
     'breed_ditto_pidgey,breed_shinyditto_pidgey,breed_pidgey_shinyfather',
@@ -92,6 +92,10 @@ for i in ('STORY', 'LOSE', 'VERSIONS1', 'VERSIONS2', 'COLORS', 'GATES'):
     SUITES[f't_giovanni_{i.lower()}'] = ('t_giovanni.py', [i], 'Phase 2.9 Giovanni: Tohjo Falls, his office with the rival, and the battle')
 for i in ('MAPS', 'STORY', 'LOSE', 'EXITS', 'MAP', 'GATES'):
     SUITES[f't_new_island_{i.lower()}'] = ('t_new_island.py', [i], 'Phase 2.10 New Island: the maps, the story, the exits and the map of the Pokegear')
+for i in ('WILD', 'CATCH1', 'CATCH2', 'BOX', 'SAVE'):
+    SUITES[f't_copies_{i.lower()}'] = ('t_copies.py', [i], 'Phase 2.11 the copies in the wild: where, caught, pictures, shiny, PC and save')
+for i in ('FORM', 'NORMAL', 'PICS', 'STORY', 'LOSE', 'GATES'):
+    SUITES[f't_arena_{i.lower()}'] = ('t_arena.py', [i], 'Phase 2.11 the arena: Armored Mewtwo, the copies, and the normal Mewtwo')
 SUITES['t_map_space'] = ('t_map_space.py', [], 'Phase 2.1 map headers and attributes, room for new maps')
 for i in (1, 2):
     SUITES[f't_rivals_mon{i}'] = ('t_rivals_mon.py', [str(i)], 'Phase 2.1 the abandoned Pokemon: gift, party, PC, Day-Care, save (1), battles with the rival (2)')

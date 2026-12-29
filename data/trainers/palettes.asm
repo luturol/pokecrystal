@@ -78,5 +78,6 @@ INCBIN "gfx/trainers/grunt_f.gbcpal", middle_colors
 INCBIN "gfx/trainers/mysticalman.gbcpal", middle_colors
 INCBIN "gfx/trainers/green.gbcpal", middle_colors
 INCBIN "gfx/trainers/giovanni.gbcpal", middle_colors
+INCBIN "gfx/trainers/armored_mewtwo.gbcpal", middle_colors
 
 	assert_table_length NUM_TRAINER_CLASSES + 1

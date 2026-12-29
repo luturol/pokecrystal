@@ -191,7 +191,7 @@ These are test saves. The project owner's own save was not read.
 | 571–585 | 2.12 Silver's last battle |
 | 586–599 | Spare for the phases above |
 | 833–899 | 2.10 New Island I (833–849 used) |
-| 900–960 | 2.11 New Island II |
+| 900–960 | 2.11 New Island II (900–910 used) |
 | 961–999 | Spare for New Island |
 | 1484–1599, 2026–2047 | Everything outside ROM 2.0, such as fixes |
 

@@ -1107,3 +1107,6 @@ NewIslandB1F_Blocks:
 
 NewIslandB2F_Blocks:
 	INCBIN "maps/NewIslandB2F.blk"
+
+NewIslandArena_Blocks:
+	INCBIN "maps/NewIslandArena.blk"

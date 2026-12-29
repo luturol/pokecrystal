@@ -11,8 +11,8 @@ from quest import *
 from bag import open_pack
 NI,H1,G2,L1,L2='NEW_ISLAND','NEW_ISLAND_1F','NEW_ISLAND_2F','NEW_ISLAND_B1F','NEW_ISLAND_B2F'; PORT='VERMILION_PORT'
 LOCK='EVENT_OPENED_NEW_ISLAND_LOCK'; MERCER='EVENT_BEAT_DR_MERCER'; VOICE='EVENT_HEARD_THE_VOICE_OF_NEW_ISLAND'; BEAT='EVENT_BEAT_GIOVANNI'
-Grid.name=staticmethod(lambda m,old=Grid.name:{NI:'NewIsland',H1:'NewIsland1F',G2:'NewIsland2F',L1:'NewIslandB1F',L2:'NewIslandB2F'}.get(m) or old(m))
-SHUT={(6,4):0x22}; UP={(16,10):0x29}; NOUP={(16,10):0x2d}
+Grid.name=staticmethod(lambda m,old=Grid.name:{NI:'NewIsland',H1:'NewIsland1F',G2:'NewIsland2F',L1:'NewIslandB1F',L2:'NewIslandB2F','NEW_ISLAND_ARENA':'NewIslandArena'}.get(m) or old(m))
+SHUT={(6,4):0x22}; UP={(16,10):0x29,(8,2):0x16}; NOUP={(16,10):0x2d}   # (8, 2) is the great door, open in 2.11
 def lock(p,k):
   warp(p,L1,9,5); press(p,'down'); press(p,'a',wait=4)
   for _ in range(200):
@@ -22,7 +22,7 @@ def lock(p,k):
   for _ in range(k): press(p,'down',wait=12)
   press(p,'a',wait=20); return play(p)[0]
 if PART=='MAPS':
-  G={NI:{},H1:UP,G2:{},L1:{},L2:{}}; src={m:re.findall(r'warp_event\s+(\d+),\s*(\d+), (\w+), (\d+)',Grid(m).m.src) for m in G}
+  G={NI:{},H1:UP,G2:{},L1:{},L2:{}}; src={m:re.findall(r'warp_event\s+(\d+),\s*(\d+), (\w+), (\d+)',Grid(m).m.src) for m in (*G,'NEW_ISLAND_ARENA')}
   for m,ch in G.items():
     g=Grid(m,ch); g0=g.warps[0]; full=set(g.flood(g0)) | ({c for w_ in g.warps for c in g.flood(w_)})
     busy={(x,y) for x,y,_,_ in g.objects}; near=lambda x,y,r: any((x+a,y+b) in r for a,b in ((0,1),(0,-1),(1,0),(-1,0)))

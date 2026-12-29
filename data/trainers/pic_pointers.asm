@@ -72,4 +72,5 @@ TrainerPicPointers::
 	dba_pic MysticalmanPic
 	dba_pic GreenPic
 	dba_pic GiovanniPic
+	dba_pic ArmoredMewtwoPic
 	assert_table_length NUM_TRAINER_CLASSES

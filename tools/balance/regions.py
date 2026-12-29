@@ -109,6 +109,8 @@ REGIONS = {
    'GIOVANNI GIOVANNI1'),
  '2.10': ('New Island: the ones who got a letter, and the scientists', [],
    'COOLTRAINERM GAVIN, COOLTRAINERF NAOMI, PSYCHIC_T ELIAS, SCIENTIST NOLAN, SCIENTIST IVOR, SCIENTIST MERCER'),
+ '2.11': ('New Island: the six copies', [],
+   'MEWTWO_COPIES COPIES1'),
 }
 
 
@@ -154,7 +156,7 @@ def later_form(sp, level, t):
     By level when it has one; with a stone, an item or friendship from level 36 (Golbat from 48).
     Silver keeps Golbat until Indigo Plateau: its evolution belongs to Phase 2.2."""
     ev = R.EVOS.get(sp, [])
-    if t in YOUNG or sp == 'GOLBAT' and t[0].startswith('RIVAL'): return None
+    if t in YOUNG or sp == 'GOLBAT' and t[0].startswith('RIVAL') or sp == 'PIKACHU' and t[0] == 'MEWTWO_COPIES': return None
     lv = [e for e in ev if e[0] == 'EVOLVE_LEVEL']
     if lv: return lv[0][2] if level >= int(lv[0][1]) else None
     return ev[0][2] if ev and level >= (48 if sp == 'GOLBAT' else 36) else None

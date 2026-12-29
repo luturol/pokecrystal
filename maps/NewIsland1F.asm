@@ -3,6 +3,7 @@
 	const NEWISLAND1F_NAOMI
 	const NEWISLAND1F_ELIAS
 	const NEWISLAND1F_POKE_BALL
+	const NEWISLAND1F_RIVAL
 
 NewIsland1F_MapScripts:
 	def_scene_scripts
@@ -12,6 +13,14 @@ NewIsland1F_MapScripts:
 	callback MAPCALLBACK_TILES, NewIsland1FStairsCallback
 
 NewIsland1FTrainersCallback:
+; Phase 2.11: the rival waits at the open door until the copies are free
+	setevent EVENT_NEW_ISLAND_RIVAL
+	checkevent EVENT_REMEMBERED_FUJI_ISLAND
+	iffalse .Trainers
+	checkevent EVENT_FREED_THE_COPIES
+	iftrue .Trainers
+	clearevent EVENT_NEW_ISLAND_RIVAL
+.Trainers:
 	checkevent EVENT_HEARD_THE_VOICE_OF_NEW_ISLAND
 	iftrue .Hide
 	clearevent EVENT_NEW_ISLAND_TRAINERS
@@ -26,14 +35,60 @@ NewIsland1FStairsCallback:
 	checkevent EVENT_BEAT_DR_MERCER
 	iffalse .Closed
 	changeblock 16, 10, $29 ; stairs
+; Phase 2.11: the great door opens once Mr. Fuji has told his part
+	checkevent EVENT_REMEMBERED_FUJI_ISLAND
+	iffalse .Closed
+	changeblock 8, 2, $16 ; open door
 .Closed:
 	endcallback
 
+NewIsland1FRivalScript:
+	faceplayer
+	opentext
+	checkevent EVENT_BROKE_THE_ARMOR
+	iftrue .Free
+	checkevent EVENT_BEAT_THE_COPIES
+	iftrue .Again
+	writetext NewIslandRivalText
+	sjump .Heal
+
+.Again:
+	writetext NewIslandRivalAgainText
+	sjump .Heal
+
+.Free:
+	writetext NewIslandRivalFreeText
+.Heal:
+	promptbutton
+	writetext NewIslandRivalHealText
+	waitbutton
+	closetext
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	playmusic MUSIC_HEAL
+	special HealParty
+	pause 60
+	special FadeInFromBlack
+	special RestartMapMusic
+	opentext
+	writetext NewIslandRivalGoText
+	waitbutton
+	closetext
+	end
+
 NewIsland1FDoor:
 	opentext
+	checkevent EVENT_REMEMBERED_FUJI_ISLAND
+	iftrue .Open
 	checkevent EVENT_HEARD_THE_VOICE_OF_NEW_ISLAND
 	iftrue .Warm
 	writetext NewIsland1FDoorText
+	waitbutton
+	closetext
+	end
+
+.Open:
+	writetext NewIsland1FDoorOpenText
 	waitbutton
 	closetext
 	end
@@ -160,6 +215,56 @@ NewIsland1FDoorWarmText:
 	para "…It's warm."
 	done
 
+NewIsland1FDoorOpenText:
+	text "The great door is"
+	line "open."
+	done
+
+NewIslandRivalText:
+	text "<RIVAL>: I got a"
+	line "letter. It was on"
+	cont "my pillow."
+
+	para "'You know what it"
+	line "is to be made by"
+	cont "him.'"
+
+	para "I had my hand on"
+	line "that door. Then I"
+	cont "heard it."
+
+	para "It isn't asking for"
+	line "me. It's asking for"
+	cont "you."
+	done
+
+NewIslandRivalAgainText:
+	text "<RIVAL>: I heard"
+	line "them. All six."
+
+	para "They got up again,"
+	line "didn't they? …Yeah."
+	cont "They do that."
+	done
+
+NewIslandRivalFreeText:
+	text "<RIVAL>: It took"
+	line "it off by itself?"
+
+	para "…I know that"
+	line "feeling. It's cold"
+	cont "at first."
+	done
+
+NewIslandRivalHealText:
+	text "Hold still."
+	done
+
+NewIslandRivalGoText:
+	text "There. I'm right"
+	line "here."
+	done
+
 NewIsland1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -168,6 +273,8 @@ NewIsland1F_MapEvents:
 	warp_event  9, 17, NEW_ISLAND, 1
 	warp_event  1, 11, NEW_ISLAND_B1F, 1
 	warp_event 17, 11, NEW_ISLAND_2F, 1
+	warp_event  8,  2, NEW_ISLAND_ARENA, 1
+	warp_event  9,  2, NEW_ISLAND_ARENA, 2
 
 	def_coord_events
 
@@ -180,3 +287,4 @@ NewIsland1F_MapEvents:
 	object_event  7, 12, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerfNaomi, EVENT_NEW_ISLAND_TRAINERS
 	object_event  4, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerPsychicElias, EVENT_NEW_ISLAND_TRAINERS
 	object_event  1,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, NewIsland1FMaxRevive, EVENT_NEW_ISLAND_1F_MAX_REVIVE
+	object_event 11,  4, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NewIsland1FRivalScript, EVENT_NEW_ISLAND_RIVAL

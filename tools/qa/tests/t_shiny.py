@@ -7,7 +7,7 @@ import sys,io,random,time;sys.path.insert(0,sys.argv[1])
 from callharness import *
 from capture_lib import wild_battle
 CTXS,N,SEED=sys.argv[2].split(','),int(sys.argv[3]),int(sys.argv[4]); ctx=CTXS[0]
-BT={k:i for i,k in enumerate('NORMAL CANLOSE DEBUG TUTORIAL FISH ROAMING CONTEST FORCESHINY TREE TRAP FORCEITEM CELEBI SUICUNE'.split())}
+BT={k:i for i,k in enumerate('NORMAL CANLOSE DEBUG TUTORIAL FISH ROAMING CONTEST FORCESHINY TREE TRAP FORCEITEM CELEBI SUICUNE ARMORED COPY'.split())}
 pb=base(); wild_battle(pb); m=pb.memory; rf=pb.register_file
 R=random.Random(SEED); FR=[0]; TO=[0]
 stub=SYM['wStringBuffer4']; flag=stub+40; done=[False]
@@ -76,7 +76,7 @@ def oddegg():
   w(pb,'wBattleMode',0); run('_GiveOddEgg'); return dv('wOddEgg',21)
 C={'wild_pidgey':wild('PIDGEY'),'wild_fish_magikarp':wild('MAGIKARP','FISH'),'wild_contest_scyther':wild('SCYTHER','CONTEST'),
  'wild_tree_aipom':wild('AIPOM','TREE'),'wild_larvitar':wild('LARVITAR'),'wild_togepi':wild('TOGEPI'),'wild_tyrogue':wild('TYROGUE'),'wild_chansey':wild('CHANSEY'),'static_snorlax':wild('SNORLAX'),'wild_bulbasaur':wild('BULBASAUR'),
- 'legend_suicune':wild('SUICUNE','SUICUNE'),'legend_hooh':wild('HO_OH'),'legend_celebi':wild('CELEBI','CELEBI'),'legend_mewtwo':wild('MEWTWO'),
+ 'legend_suicune':wild('SUICUNE','SUICUNE'),'legend_hooh':wild('HO_OH'),'legend_celebi':wild('CELEBI','CELEBI'),'legend_mewtwo':wild('MEWTWO'),'wild_copy_charizard':wild('CHARIZARD','COPY'),
  'roaming_init':roaming_init,'gift_eevee':gift('EEVEE'),'starter_chikorita':gift('CHIKORITA'),'gift_box_eevee':gift_box,
  'breed_ditto_pidgey':breed('DITTO',(0x55,0x55),'PIDGEY',(0x33,0x33)),
  'breed_shinyditto_pidgey':breed('DITTO',(0xEA,0xAA),'PIDGEY',(0x33,0x33)),

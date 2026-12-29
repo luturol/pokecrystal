@@ -783,6 +783,7 @@ SECTION "Pics 20", ROMX
 OmastarBackpic:      INCBIN "gfx/pokemon/omastar/back.2bpp.lz"
 GreenPic:            INCBIN "gfx/trainers/green.2bpp.lz"
 GiovanniPic:         INCBIN "gfx/trainers/giovanni.2bpp.lz"
+ArmoredMewtwoPic::   INCBIN "gfx/trainers/armored_mewtwo.2bpp.lz" ; also Armored Mewtwo's own picture
 
 SECTION "Pics 21", ROMX
 
@@ -791,3 +792,20 @@ SECTION "Pics 22", ROMX
 SECTION "Pics 23", ROMX
 
 SECTION "Pics 24", ROMX
+
+SECTION "Copy Pics", ROMX
+
+; the copies of New Island (Phase 2.11), in the order of FormPics
+CopyCharizardPic::   INCBIN "gfx/clones/charizard.animated.2bpp.lz"
+CopyBlastoisePic::   INCBIN "gfx/clones/blastoise.animated.2bpp.lz"
+CopyVenusaurPic::    INCBIN "gfx/clones/venusaur.animated.2bpp.lz"
+CopyPikachuPic::     INCBIN "gfx/clones/pikachu.animated.2bpp.lz"
+CopyWigglytuffPic::  INCBIN "gfx/clones/wigglytuff.animated.2bpp.lz"
+CopyNinetalesPic::   INCBIN "gfx/clones/ninetales.animated.2bpp.lz"
+
+CopyCharizardBackpic::   INCBIN "gfx/clones/charizard_back.2bpp.lz"
+CopyBlastoiseBackpic::   INCBIN "gfx/clones/blastoise_back.2bpp.lz"
+CopyVenusaurBackpic::    INCBIN "gfx/clones/venusaur_back.2bpp.lz"
+CopyPikachuBackpic::     INCBIN "gfx/clones/pikachu_back.2bpp.lz"
+CopyWigglytuffBackpic::  INCBIN "gfx/clones/wigglytuff_back.2bpp.lz"
+CopyNinetalesBackpic::   INCBIN "gfx/clones/ninetales_back.2bpp.lz"

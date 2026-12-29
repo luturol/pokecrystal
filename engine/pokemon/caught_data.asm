@@ -192,6 +192,11 @@ SetBoxmonOrEggmonCaughtData:
 .NotPokecenter2F:
 	call GetWorldMapLocation
 	ld b, a
+	ld a, [wBattleType]
+	cp BATTLETYPE_COPY
+	jr nz, .got_location
+	ld b, LANDMARK_COPY
+.got_location
 	ld a, [wPlayerGender]
 	rrca ; shift bit 0 (PLAYERGENDER_FEMALE_F) to bit 7 (CAUGHT_GENDER_MASK)
 	or b
