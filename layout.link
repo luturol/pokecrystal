@@ -314,6 +314,8 @@ ROMX $78
 	"Tileset Data 8"
 ROMX $79
 	"Map Scripts 28"
+ROMX $75
+	"Map Scripts 29"
 ROMX $7a
 	"Map Scripts 27"
 ROMX $7b

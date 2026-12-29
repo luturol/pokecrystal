@@ -16,6 +16,10 @@ MrFuji:
 	iffalse .Welcome
 	farscall FujiRemembersScript
 	iftrue .Remembered
+	checkevent EVENT_HEARD_THE_VOICE_OF_NEW_ISLAND
+	iffalse .Welcome
+	farscall FujiIslandRemembersScript
+	iftrue .Remembered
 .Welcome:
 	setevent EVENT_MET_MR_FUJI
 	writetext MrFujiText

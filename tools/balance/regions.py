@@ -107,6 +107,8 @@ REGIONS = {
    'GRUNTM GRUNTM_36, GRUNTF GRUNTF_9, EXECUTIVEF EXECUTIVEF_4, EXECUTIVEM EXECUTIVEM_5'),
  '2.9': ('Giovanni, in his office under Celadon City', [],
    'GIOVANNI GIOVANNI1'),
+ '2.10': ('New Island: the ones who got a letter, and the scientists', [],
+   'COOLTRAINERM GAVIN, COOLTRAINERF NAOMI, PSYCHIC_T ELIAS, SCIENTIST NOLAN, SCIENTIST IVOR, SCIENTIST MERCER'),
 }
 
 

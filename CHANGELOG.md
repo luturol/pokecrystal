@@ -39,6 +39,9 @@ version keeps battery saves (`.sav`) from the earlier ones working.
 - **Giovanni is back, in person.** Green knows where to look for him once his
   headquarters are empty. Your rival has something to settle there too, and what he
   decides can be seen later in New Bark Town and Lavender Town.
+- **New Island**, a new place in the open sea with five maps, six battles and its own
+  name on the Pokégear's map. After Giovanni, an old man in Vermilion City's port has
+  a letter for you. Its great door does not open yet.
 
 ### Internal
 

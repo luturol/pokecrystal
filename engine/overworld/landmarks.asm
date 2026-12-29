@@ -70,6 +70,10 @@ RegionCheck:
 	cp KANTO_LANDMARK
 	jr c, .johto
 
+; New Island comes after the S.S. Aqua in the list.
+	cp LANDMARK_NEW_ISLAND
+	jr z, .kanto
+
 ; Victory Road area is considered to be Johto.
 	cp LANDMARK_VICTORY_ROAD
 	jr c, .kanto

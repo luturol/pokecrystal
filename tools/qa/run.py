@@ -90,6 +90,8 @@ for i in ('MAPS', 'LAB', 'BASE', 'LOSE', 'EXITS', 'GATES'):
     SUITES[f't_headquarters_{i.lower()}'] = ('t_headquarters.py', [i], 'Phase 2.8 the laboratory and the headquarters of Team Rocket')
 for i in ('STORY', 'LOSE', 'VERSIONS1', 'VERSIONS2', 'COLORS', 'GATES'):
     SUITES[f't_giovanni_{i.lower()}'] = ('t_giovanni.py', [i], 'Phase 2.9 Giovanni: Tohjo Falls, his office with the rival, and the battle')
+for i in ('MAPS', 'STORY', 'LOSE', 'EXITS', 'MAP', 'GATES'):
+    SUITES[f't_new_island_{i.lower()}'] = ('t_new_island.py', [i], 'Phase 2.10 New Island: the maps, the story, the exits and the map of the Pokegear')
 SUITES['t_map_space'] = ('t_map_space.py', [], 'Phase 2.1 map headers and attributes, room for new maps')
 for i in (1, 2):
     SUITES[f't_rivals_mon{i}'] = ('t_rivals_mon.py', [str(i)], 'Phase 2.1 the abandoned Pokemon: gift, party, PC, Day-Care, save (1), battles with the rival (2)')

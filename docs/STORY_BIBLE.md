@@ -130,6 +130,16 @@ He is always `<RIVAL>` in the text: the player chose his name.
 ### Mewtwo
 
 - It belongs to nobody. In every version, its last decision is its own.
+- **There are two (2.10).** 150 asked "Why", nobody answered, and it left; it is in
+  Cerulean Cave. **150-B** was taught not to ask. It opened the tanks, closed the armor on
+  itself, "to hold them out", and wrote the letters. It speaks in quotes, politely, with
+  no name. It has not found its question yet.
+
+### Mr. Fuji
+
+- He was one of those who made 150, and signs "F." in the notes. He turned off its lock
+  and went home to Lavender Town, to look after abandoned Pokémon.
+- "People here call me kind. I was only ever sorry." He says it once, after the island.
 
 
 ## Who knows what, and when
@@ -204,15 +214,15 @@ Elite Four and Machine Part ─► first clue (Green)
 - **If Silver was not met at Mt. Moon**, he comes to the headquarters with his
   own version of the scene: he has not seen the player since Johto.
 
-### New Island (2.10 and 2.11, if approved)
+### New Island (2.10 and 2.11)
 
 ```
-Giovanni beaten ─► coordinates ─► island ─► laboratory records ─► arena
+Giovanni beaten ─► letter ─► island ─► laboratory records ─► voice ─► arena (2.11)
    ─► clone battles ─► armor breaks ─► Mewtwo decides ─► epilogue
 ```
 
-- Mewtwo in Cerulean Cave stays there until it is caught, and Mew's quest does
-  not change (D12).
+- The one on the island is 150-B, not the Mewtwo of Cerulean Cave, which stays there
+  until it is caught. Mew's quest does not change (D12).
 
 
 ## Places

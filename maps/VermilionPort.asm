@@ -2,6 +2,8 @@
 	const VERMILIONPORT_SAILOR1
 	const VERMILIONPORT_SAILOR2
 	const VERMILIONPORT_SUPER_NERD
+	const VERMILIONPORT_FERRYMAN
+	const VERMILIONPORT_LAPRAS
 
 VermilionPort_MapScripts:
 	def_scene_scripts
@@ -20,7 +22,21 @@ VermilionPortLeaveShipScene:
 
 VermilionPortFlypointCallback:
 	setflag ENGINE_FLYPOINT_VERMILION
+; Phase 2.10: the way to New Island
+	checkevent EVENT_BEAT_GIOVANNI
+	iffalse .NoFerry
+	clearevent EVENT_VERMILION_PORT_FERRYMAN
 	endcallback
+
+.NoFerry:
+	setevent EVENT_VERMILION_PORT_FERRYMAN
+	endcallback
+
+VermilionPortFerrymanScript:
+	farsjump VermilionFerrymanScript
+
+VermilionPortLaprasScript:
+	farsjump VermilionFerryLaprasScript
 
 VermilionPortLeaveShipScript:
 	applymovement PLAYER, VermilionPortLeaveFastShipMovement
@@ -313,3 +329,5 @@ VermilionPort_MapEvents:
 	object_event  7, 17, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortSailorAtGangwayScript, EVENT_VERMILION_PORT_SAILOR_AT_GANGWAY
 	object_event  6, 11, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortSailorScript, -1
 	object_event 11, 11, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortSuperNerdScript, -1
+	object_event 15, 10, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortFerrymanScript, EVENT_VERMILION_PORT_FERRYMAN
+	object_event 16, 10, SPRITE_BIG_LAPRAS, SPRITEMOVEDATA_BIGDOLLSYM, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, VermilionPortLaprasScript, EVENT_VERMILION_PORT_FERRYMAN

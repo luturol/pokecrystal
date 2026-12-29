@@ -560,3 +560,16 @@ Experience of these trainers together: 0 → 20,233.
 | Trainer | Before | After | Experience |
 |---|---|---|---:|
 | Giovanni Giovanni | New | Persian 92 @ Gold Berry: Slash, Shadow Ball, Thunderbolt, Faint Attack<br>Dugtrio 92 @ Quick Claw: Earthquake, Slash, Sludge Bomb, Tri Attack<br>Nidoqueen 93 @ Miracleberry: Earthquake, Ice Beam, Thunderbolt, Fire Blast<br>Marowak 92 @ Thick Club: Earthquake, Strength, Ice Beam, Thunderpunch<br>Nidoking 93 @ Gold Berry: Earthquake, Surf, Ice Beam, Thunderbolt<br>Rhydon 94 @ Leftovers: Earthquake, Strength, Ice Beam, Thunderbolt | 0 → 20,233 |
+
+## Phase 2.10 — New Island: the ones who got a letter, and the scientists
+
+Experience of these trainers together: 0 → 86,636.
+
+| Trainer | Before | After | Experience |
+|---|---|---|---:|
+| Cooltrainerm Gavin | New | Tauros 86 @ Gold Berry: Strength, Earthquake, Iron Tail, Scary Face<br>Starmie 87 @ Mystic Water: Surf, Psychic M, Thunderbolt, Recover<br>Arcanine 87 @ Charcoal: Flamethrower, Extremespeed, Bite, Dig<br>Dragonite 88 @ Gold Berry: Outrage, Wing Attack, Thunderbolt, Ice Beam | 0 → 15,826 |
+| Cooltrainerf Naomi | New | Wigglytuff 86 @ Gold Berry: Strength, Ice Beam, Flamethrower, Sing<br>Vaporeon 87 @ Leftovers: Surf, Ice Beam, Shadow Ball, Acid Armor<br>Tangela 87 @ Miracle Seed: Giga Drain, Sludge Bomb, Sleep Powder, Stun Spore<br>Ampharos 88 @ Magnet: Thunderbolt, Fire Punch, Thunder Wave, Strength | 0 → 12,413 |
+| Psychic T Elias | New | Xatu 86 @ Gold Berry: Psychic M, Fly, Confuse Ray, Giga Drain<br>Jynx 87 @ Nevermeltice: Ice Beam, Psychic M, Shadow Ball, Lovely Kiss<br>Slowking 87 @ Leftovers: Surf, Psychic M, Flamethrower, Amnesia<br>Espeon 88 @ Twistedspoon: Psychic M, Shadow Ball, Bite, Swift | 0 → 12,474 |
+| Scientist Nolan | New | Electrode 87 @ Magnet: Thunderbolt, Swift, Screech, Light Screen<br>Weezing 87 @ Gold Berry: Sludge Bomb, Fire Blast, Thunderbolt, Haze<br>Hypno 87 @ Miracleberry: Psychic M, Ice Punch, Fire Punch, Hypnosis<br>Magmar 88 @ Charcoal: Flamethrower, Thunderpunch, Psychic M, Confuse Ray | 0 → 12,244 |
+| Scientist Ivor | New | Muk 87 @ Gold Berry: Sludge Bomb, Fire Blast, Thunderbolt, Screech<br>Forretress 87 @ Miracleberry: Explosion, Spikes, Toxic, Protect<br>Electabuzz 87 @ Magnet: Thunderbolt, Ice Punch, Psychic M, Swift<br>Alakazam 88 @ Gold Berry: Psychic M, Fire Punch, Thunderpunch, Ice Punch | 0 → 11,539 |
+| Scientist Mercer | New | Starmie 91 @ Mystic Water: Surf, Psychic M, Thunderbolt, Ice Beam<br>Snorlax 91 @ Leftovers: Strength, Earthquake, Shadow Ball, Fire Blast<br>Gengar 91 @ Gold Berry: Shadow Ball, Thunderbolt, Psychic M, Hypnosis<br>Steelix 92 @ Quick Claw: Earthquake, Iron Tail, Strength, Crunch<br>Porygon2 92 @ Miracleberry: Tri Attack, Ice Beam, Thunderbolt, Psychic M<br>Scizor 93 @ Gold Berry: Steel Wing, Slash, Wing Attack, Swords Dance | 0 → 22,140 |

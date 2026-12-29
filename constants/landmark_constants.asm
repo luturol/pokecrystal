@@ -104,6 +104,8 @@ DEF KANTO_LANDMARK_LAST EQU const_value - 1
 
 DEF OTHER_LANDMARK EQU const_value
 	const LANDMARK_FAST_SHIP         ; 5f
+; new landmarks go here: saves keep these numbers
+	const LANDMARK_NEW_ISLAND        ; 60, in Kanto
 
 DEF NUM_LANDMARKS EQU const_value
 

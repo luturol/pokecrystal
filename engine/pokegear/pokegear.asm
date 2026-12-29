@@ -636,7 +636,11 @@ PokegearMap_ContinueMap:
 	ld hl, wPokegearMapCursorLandmark
 	ld a, [hl]
 	cp e
-	jr nz, .wrap_around_down
+	jr z, .to_last
+	cp d ; New Island is beyond the last one
+	jr z, .wrap_around_down
+	jr c, .wrap_around_down
+.to_last
 	ld a, d
 	inc a
 	ld [hl], a
@@ -1867,7 +1871,11 @@ _TownMap:
 	ld hl, wTownMapCursorLandmark
 	ld a, [hl]
 	cp e
-	jr nz, .okay2
+	jr z, .to_last
+	cp d ; New Island is beyond the last one
+	jr z, .okay2
+	jr c, .okay2
+.to_last
 	ld a, d
 	inc a
 	ld [hl], a

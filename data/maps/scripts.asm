@@ -516,3 +516,13 @@ INCLUDE "maps/CeladonHideoutB2F.asm"
 INCLUDE "maps/CeladonHideoutB3F.asm"
 INCLUDE "maps/rocket_headquarters.asm"
 INCLUDE "maps/giovanni.asm"
+
+
+SECTION "Map Scripts 29", ROMX
+
+INCLUDE "maps/NewIsland.asm"
+INCLUDE "maps/NewIsland1F.asm"
+INCLUDE "maps/NewIsland2F.asm"
+INCLUDE "maps/NewIslandB1F.asm"
+INCLUDE "maps/NewIslandB2F.asm"
+INCLUDE "maps/new_island.asm"

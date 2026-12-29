@@ -59,6 +59,7 @@ ENDM
 	memory BlueGreen, EVENT_REMEMBERED_BLUE_GREEN
 	memory BlueGiovanni, EVENT_REMEMBERED_BLUE_GIOVANNI
 	memory AideRival, EVENT_REMEMBERED_ELMS_AIDE_RIVAL
+	memory FujiIsland, EVENT_REMEMBERED_FUJI_ISLAND
 
 RememberedScript:
 	waitbutton
@@ -483,4 +484,37 @@ AideRivalRemembersText:
 	para "PROF.ELM laughed."
 	line "He said it had"
 	cont "made up its mind."
+	done
+
+FujiIslandRemembersText:
+	text "MR.FUJI: You smell"
+	line "of the sea."
+
+	para "<……> <……> <……>"
+
+	para "There was a"
+	line "blanket. Is it"
+	cont "still on the"
+	cont "couch?"
+
+	para "I was young. I"
+	line "thought making was"
+	cont "the same as"
+	cont "loving."
+
+	para "I opened one door."
+	line "I thought that one"
+	cont "was enough."
+
+	para "A second one…? So"
+	line "they did it again."
+
+	para "People here call"
+	line "me kind. I was"
+	cont "only ever sorry."
+
+	para "If it asks you"
+	line "something, don't be"
+	cont "clever. Stay, and"
+	cont "listen."
 	done

@@ -1092,3 +1092,18 @@ CeladonHideoutB2F_Blocks:
 
 CeladonHideoutB3F_Blocks:
 	INCBIN "maps/CeladonHideoutB3F.blk"
+
+NewIsland_Blocks:
+	INCBIN "maps/NewIsland.blk"
+
+NewIsland1F_Blocks:
+	INCBIN "maps/NewIsland1F.blk"
+
+NewIsland2F_Blocks:
+	INCBIN "maps/NewIsland2F.blk"
+
+NewIslandB1F_Blocks:
+	INCBIN "maps/NewIslandB1F.blk"
+
+NewIslandB2F_Blocks:
+	INCBIN "maps/NewIslandB2F.blk"

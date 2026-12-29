@@ -117,6 +117,9 @@ DEF KRIS EQU __trainer_class__
 	const GILES
 	const HUGO
 	const VOSS
+	const NOLAN
+	const IVOR
+	const MERCER
 
 	trainerclass ERIKA ; 15
 	const ERIKA1
@@ -236,6 +239,7 @@ DEF KRIS EQU __trainer_class__
 	const ALLEN
 	const DARIN
 	const GAVEN4
+	const GAVIN
 
 	trainerclass COOLTRAINERF ; 1c
 	const GWEN
@@ -261,6 +265,7 @@ DEF KRIS EQU __trainer_class__
 	const CARA
 	const BETH4
 	const REENA4
+	const NAOMI
 
 	trainerclass BEAUTY ; 1d
 	const VICTORIA
@@ -602,6 +607,7 @@ DEF KRIS EQU __trainer_class__
 	const GILBERT
 	const JARED
 	const RODNEY
+	const ELIAS
 
 	trainerclass PICNICKER ; 35
 	const LIZ1

@@ -3,7 +3,7 @@
 **Status: phases 2.0, the audit, 2.1, the infrastructure, 2.2, Silver's existing
 battles, 2.3, his new encounters, 2.4,
 the abandoned Pokémon, 2.5, Blue and Red, 2.6, Green, 2.7,
-the investigation, 2.8, the laboratory and the headquarters, and 2.9, Giovanni, are done. The results of the first two are in
+the investigation, 2.8, the laboratory and the headquarters, 2.9, Giovanni, and 2.10, New Island, are done. The results of the first two are in
 [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md), and the story in
 [STORY_BIBLE.md](STORY_BIBLE.md) (spoilers). Nothing else in this document is
 implemented.** It is the backlog of phases 2.0 to 2.13 of the
@@ -811,7 +811,39 @@ Celadon Mansion and asks for help. Three clues, in any order:
 
 ### Phase 2.10 — New Island I: the island
 
-**Subject to technical feasibility and product approval.**
+**Done.** Approved by the project owner (D1). Five maps in the Fast Ship's group, 13 to 17.
+
+1. **Vermilion City's port.** After Giovanni, a ferryman and his Lapras have a letter for
+   the player: no name, and a ring in the open sea. Green's last words point to him.
+   The crossing is free and can be repeated, both ways.
+2. **`NEW_ISLAND`:** a rock with a fortress, always at night, under a storm that does not
+   move.
+3. **`NEW_ISLAND_1F`:** the hall. Three strong trainers got letters, too. The great door at
+   the end has no handle and does not open: it is the door of 2.11.
+4. **`NEW_ISLAND_B1F`:** the laboratory. Four notes, by somebody who signs "F.": the first
+   word of 150 was "WHY", the man who paid answered "TO WIN", and one night F. turned
+   the lock off and went home to a town with a tower. The way down asks for that first
+   word. The answer can be tried again at no cost.
+5. **`NEW_ISLAND_B2F`:** six open tanks and an empty suit of armor. **Dr. Mercer**, ace 93,
+   until a voice in his head tells him, politely, that he may go.
+6. **`NEW_ISLAND_2F`:** a gallery over the arena, which opens then. Something tall, in
+   armor, speaks once: it is the second one, it was taught not to ask, and it will
+   open the door when it knows what to say. The storm stops.
+7. **Mr. Fuji** tells the rest: "I opened one door. I thought that one was enough."
+
+- **The end is complete without 2.11:** the island is quiet, the trainers go home, and the
+  door has a reason to be shut.
+- **D12, settled:** the one on the island is **another**, 150-B, the one that the label in
+  Cinnabar's laboratory named in 2.8. The Mewtwo of Cerulean Cave and Mew's quest are not
+  touched, in any save.
+- **Battles:** trainers 86 to 88. Five teams won 28 of 40 against Dr. Mercer at levels 87 and
+  90, with full health and no items. Naomi, Elias, Nolan and Ivor cannot be avoided.
+- **Existing tilesets and sprites**, with the big Lapras of the decorations.
+- `LANDMARK_NEW_ISLAND` is `$60`, after the S.S. Aqua. `RegionCheck` and the cursor of the
+  Town Map and of the Pokégear know it. The cursor cannot come back to it, since it is
+  not in the list of Kanto.
+- Flags 833 to 849. Suites: `t_new_island_*`. The ferry's scenes are in
+  `maps/new_island.asm`.
 
 - **Objective:** a place worth the journey, which tells Mewtwo's origin.
 - **Functional requirements:** the sea around it, the island, the fortress,
@@ -914,7 +946,7 @@ Celadon Mansion and asks for help. Three clues, in any order:
 
 | ID | Question | Recommendation | Needed before |
 |---|---|---|---|
-| D1 | Does New Island belong in Crystal or in a possible Pokémon Emerald project? The other movie concepts are not planned for Crystal | No technical reason against it ([2.0](NARRATIVE_AUDIT.md#input-for-the-open-decisions)). Decide after the Rocket story is played | 2.10 |
+| D1 | Does New Island belong in Crystal or in a possible Pokémon Emerald project? The other movie concepts are not planned for Crystal | No technical reason against it ([2.0](NARRATIVE_AUDIT.md#input-for-the-open-decisions)). **Approved** by the project owner in 2.10 | 2.10 |
 | D2 | One 2.0.0 release at the end, or a release for each storyline? | Several, one per finished story: 2.1–2.4, 2.5–2.6, 2.7–2.9 with 2.12, and New Island if approved. Version numbers decided then | 2.2 release |
 | D3 | After losing to Silver: blackout and retry, or go on? | **Decided: today's behavior**, go on only at Cherrygrove. He gloats when he wins | 2.2 |
 | D4 | How far do Silver's teams adapt? | **Decided:** items, moves or one member, in Kanto and the endgame only. Never weaker as a punishment or much stronger after player wins | 2.2 |
@@ -925,7 +957,7 @@ Celadon Mansion and asks for help. Three clues, in any order:
 | D9 | Clones: new pictures or palettes? Can the player own one? | New picture for Armored Mewtwo, palettes for the clones, none to own. Both ways worked in 2.0 | 2.11 |
 | D10 | Where are the laboratory and headquarters, and do they need badges? | **Decided:** no badge beyond those of the battle with Green. Under Cinnabar Island, and under Celadon's Game Corner | 2.7 |
 | D11 | What happens to Giovanni? | He leaves without a redemption; Silver does not forgive him yet | 2.9 |
-| D12 | Is New Island's Mewtwo the one in Cerulean Cave, or another? | If it was not caught, the same one. If it was, the island offers a second encounter, once. To be settled with Mew's quest in mind | 2.10 |
+| D12 | Is New Island's Mewtwo the one in Cerulean Cave, or another? | **Settled in 2.10:** always another, 150-B. The cave's Mewtwo and Mew's quest do not change | 2.10 |
 
 
 ## Technical risks

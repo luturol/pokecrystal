@@ -337,6 +337,11 @@ ENDM
 	map_const MOUNT_MOON_SQUARE,                           15,  9 ; 10
 	map_const MOUNT_MOON_GIFT_SHOP,                         4,  4 ; 11
 	map_const TIN_TOWER_ROOF,                              10,  9 ; 12
+	map_const NEW_ISLAND,                            11, 11 ; 13
+	map_const NEW_ISLAND_1F,                          9,  9 ; 14
+	map_const NEW_ISLAND_2F,                          6,  5 ; 15
+	map_const NEW_ISLAND_B1F,                        12,  9 ; 16
+	map_const NEW_ISLAND_B2F,                        10, 10 ; 17
 	endgroup
 
 	newgroup INDIGO                                               ; 16

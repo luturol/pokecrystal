@@ -381,8 +381,15 @@ GreenSaysGoodbyeText:
 
 	para "…Well! Nothing"
 	line "left here worth"
-	cont "taking. See you,"
-	cont "<PLAYER>."
+	cont "taking."
+
+	para "But that ring on"
+	line "his map? An old"
+	cont "man at VERMILION's"
+	cont "port knows that"
+	cont "water."
+
+	para "See you, <PLAYER>."
 	done
 
 TohjoGiovanniText:
