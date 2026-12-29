@@ -26,7 +26,9 @@ def talk_(p,mapc,x,y,face,yes=True,snap=None):
     p.button('a',3)
     idle=idle+1 if not rd(p,'wScriptMode') else 0
     if idle==2 and words: break
-  for _ in range(4): press(p,'b',wait=12)
+  for _ in range(80):   # the last A may have started another talk
+    press(p,'b',wait=12)
+    if not rd(p,'wScriptMode') and _>3: break
   return ' '.join(words)
 def free(p):   # the player can walk
   a=(rd(p,'wXCoord'),rd(p,'wYCoord'))

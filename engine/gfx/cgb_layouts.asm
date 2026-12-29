@@ -119,8 +119,31 @@ _CGB_BattleColors:
 	call ApplyPals
 	call _CGB_FinishBattleScreenLayout
 	farcall RestoreTypeTags
+	call .GreensHair
 	call ApplyAttrmap
 	ret
+
+.GreensHair:
+; Her picture has brown hair and green clothes. While it is on the screen there is no
+; enemy Pokemon, so the palette of its type tag is free for the two upper rows.
+	ld a, [wTempEnemyMonSpecies]
+	and a
+	ret nz
+	ld a, [wTrainerClass]
+	cp GREEN
+	ret nz
+	ld hl, .HairPalette
+	ld de, wBGPals1 palette PAL_BATTLE_BG_ENEMY_TYPE
+	call LoadPalette_White_Col1_Col2_Black
+	call ApplyPals
+	hlcoord 12, 0, wAttrmap
+	lb bc, 2, 8
+	ld a, PAL_BATTLE_BG_ENEMY_TYPE
+	jp FillBoxCGB
+
+.HairPalette:
+	RGB 28, 18, 09
+	RGB 16, 09, 04
 
 _CGB_FinishBattleScreenLayout:
 	call InitPartyMenuBGPal7

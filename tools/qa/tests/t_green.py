@@ -1,6 +1,7 @@
 # Phase 2.6: Green. Argument: SILPH (the first meeting and what the guard asks),
 # ROOF (when she is on the roof of Celadon Mansion, and what she says),
-# BATTLE (lost, tried again and won; the team for 13 and for 16 badges; her picture).
+# BATTLE (lost, tried again and won; the team for 13 and for 16 badges),
+# COLORS (brown hair and green clothes, on the map and in battle, and nobody else has two palettes).
 import sys;sys.path.insert(0,sys.argv[1])
 PART=sys.argv[2]
 from people import *
@@ -25,6 +26,37 @@ elif PART=='ROOF':
     p=start(31,evs); a=say(p,ROOF,HER); check(name,'GAME CORNER' in a and all(s in a for s in has) and not any(s in a for s in no) and 'It free' in a.replace('  ',' ') and GREEN in sprites(p) and free(p),a[-300:])
     a=say(p,ROOF,HER); check('refused: she asks again later','Back for more' in a and 'GAME CORNER' not in a,a[-120:]); p.stop(save=False)
   p=start(255,('EVENT_BEAT_GREEN','EVENT_BEAT_BLUE','EVENT_BLUE_IN_CINNABAR'),('EVENT_VIRIDIAN_GYM_BLUE',)); a=say(p,'VIRIDIAN_GYM','ViridianGymBlueScript'); b=say(p,'VIRIDIAN_GYM','ViridianGymBlueScript'); check('Blue knows who she is, once','back in KANTO' in a and 'back in KANTO' not in b and 'better not' in b,(a[-160:],b[-80:])); p.stop(save=False)
+elif PART=='COLORS':
+  BROWN,GRN=3,2   # PAL_OW_*
+  def oam(p):
+    '''Palettes of the upper and of the lower tiles of each person on the screen.'''
+    e=[[p.memory[SYM['wShadowOAM']+4*k+i] for i in range(4)] for k in range(40)]; out=[]
+    for k in range(0,40,4):
+      g=e[k:k+4]
+      if all(0<x[0]<160 for x in g):
+        y=min(x[0] for x in g); out.append((tuple({x[3]&7 for x in g if x[0]==y}),tuple({x[3]&7 for x in g if x[0]!=y})))
+    return out
+  p=start(255,MET)
+  for x,y,f in ((4,8,'left'),(2,8,'right'),(3,7,'down')):
+    warp(p,ROOF,x,y); press(p,f); p.tick(30); o=oam(p); check(f'on the map, seen from {x},{y}: brown hair, green clothes, only her',o.count(((BROWN,),(GRN,)))==1 and all(a==b for a,b in o if (a,b)!=((BROWN,),(GRN,))),o)
+  for win in (False,True):
+    m=p.memory; b=SYM['wPartyMon1']; hp=900 if win else 1; own_mon(p,0,'LUGIA' if win else 'PIDGEY',100 if win else 2)
+    for i in range(34,48,2): m[b+i]=hp>>8; m[b+i+1]=hp&255
+    m[b+2]=0x39; m[b+23]=30; warp(p,ROOF,4,8); press(p,'left'); press(p,'a',wait=4); seen={}; attr=lambda:[[p.memory[1,0x9800+32*y+x]&7 for x in range(12,20)] for y in range(7)]; want=[[5]*8]*2+[[1]*8]*5
+    color=lambda q,c:tuple(int(v) for v in p.screen.image.convert('RGB').getpixel(q)) if c is None else None
+    for n in range(2500):
+      p.tick(4); t=screen_text(p)
+      if 'wants' in t and 'intro' not in seen: p.tick(30); seen['intro']=attr()==want; ims=p.screen.image.convert('RGB').crop((96,0,152,56)); cs={c for _,c in ims.getcolors()}; seen['colors']=len(cs)==5; shot(p,f'colors_{win}')
+      if 'FIGHT' in t and 'menu' not in seen: p.tick(40); a=attr(); seen['menu']=all(v==1 for r_ in a[1:] for v in r_)
+      if ('Oh my' if win else 'Too slow') in t: p.tick(40); seen['end']=attr()==want; break
+      if 'FIGHT' in t and 'RUN' in t: m[1,SYM['wBattleMonPP']]=30; press(p,'up',wait=4); press(p,'left',wait=4); press(p,'a',wait=16); press(p,'a',wait=16)
+      else: p.button('a' if n%2 or 'YES' in t else 'b',3)
+    check(f'in a battle {"won" if win else "lost"}: her two palettes at the start and at the end, and the normal one for her Pokemon',seen=={'intro':True,'colors':True,'menu':True,'end':True},seen)
+    for _ in range(200):
+      p.button('b',3); p.tick(8)
+      if not rd(p,'wScriptMode') and not rd(p,'wBattleMode') and rd(p,'wMapStatus')==2: break
+    p.tick(200)
+  p.stop(save=False)
 else:
   def fight(p,win,name):
     m=p.memory; b=SYM['wPartyMon1']; hp=900 if win else 1

@@ -2926,6 +2926,16 @@ InitSprites:
 	or OAM_PRIO
 .not_in_grass
 	ldh [hCurSpriteOAMFlags], a
+; Green has brown hair and green clothes: bit 0, which no sprite uses here, marks her
+	ld hl, OBJECT_SPRITE
+	add hl, bc
+	ld a, [hl]
+	cp SPRITE_GREEN
+	jr nz, .one_palette
+	ldh a, [hCurSpriteOAMFlags]
+	set 0, a
+	ldh [hCurSpriteOAMFlags], a
+.one_palette
 	ld hl, OBJECT_SPRITE_X
 	add hl, bc
 	ld a, [hl]
@@ -3007,6 +3017,9 @@ InitSprites:
 	dec a
 	ldh [hUsedSpriteTile], a
 	jr nz, .addsprite
+	ldh a, [hCurSpriteOAMFlags]
+	rra
+	call c, .ColorHead
 	ld a, c
 	ldh [hUsedSpriteIndex], a
 .done
@@ -3015,6 +3028,29 @@ InitSprites:
 
 .full
 	scf
+	ret
+
+.ColorHead:
+; Give the upper half of the sprite that ends at bc the brown palette.
+	ld h, b
+	ldh a, [hUsedSpriteIndex]
+	ld l, a
+.head_loop
+	ldh a, [hCurSpriteYPixel]
+	cp [hl] ; the upper tiles are at the sprite's own height
+	inc hl
+	inc hl
+	inc hl
+	jr nz, .next_tile
+	ld a, [hl]
+	and ~OAM_PALETTE
+	or PAL_OW_BROWN
+	ld [hl], a
+.next_tile
+	inc hl
+	ld a, l
+	cp c
+	jr nz, .head_loop
 	ret
 
 .GetObjectStructPointer:

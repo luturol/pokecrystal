@@ -1,6 +1,6 @@
-# Green, version 1 — approved
+# Green, version 1 — replaced by [version 2](../v2/README.md)
 
-Used since Phase 2.6 as `gfx/trainers/green.png` and `gfx/sprites/green.png`. Drawn for this
+Used at first in Phase 2.6, and never released. Drawn for this
 project, pixel by pixel; not copied from another game.
 
 - `green_battle.png`: battle picture, 56×56, two colors besides black and white.

@@ -82,7 +82,7 @@ for i in (['ILEX'], ['PEWTER'], ['WINDOWS'], ['TALK', '1'], ['TALK', '2']):
     SUITES['t_teddiursa_' + ''.join(i).lower()] = ('t_teddiursa.py', i, 'Phase 2.4 the Teddiursa that the rival abandons: offers, and what he says')
 for i in ('PEOPLE1', 'PEOPLE2', 'BLUE'):
     SUITES[f't_memories_{i.lower()}'] = ('t_memories.py', [i], 'Phase 2.5 Blue after his badge, and what Kanto remembers of Red')
-for i in ('SILPH', 'ROOF', 'BATTLE'):
+for i in ('SILPH', 'ROOF', 'BATTLE', 'COLORS'):
     SUITES[f't_green_{i.lower()}'] = ('t_green.py', [i], 'Phase 2.6 Green: her two meetings and her battle')
 for i in ('ORDER1', 'ORDER2', 'ORDER3', 'LOSE', 'GATES'):
     SUITES[f't_rockets_{i.lower()}'] = ('t_rockets.py', [i], 'Phase 2.7 the investigation of Team Rocket, in every order')

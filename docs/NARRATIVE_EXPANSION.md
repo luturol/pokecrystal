@@ -623,7 +623,10 @@ name yet (D8).
 - `GREEN` is trainer class 68, the last one, and `SPRITE_GREEN` is `$67`. A picture
   was moved out of "Pics 3" to make room for her picture's pointer; there is room
   for more classes now.
-- The art is in [artwork/green](../artwork/green/v1/README.md).
+- **Her look** (second version, asked for by the project owner): the picture is based
+  on the game's own picture of Whitney, with green clothes and brown hair; the
+  walking sprite is new. She is the only character with two palettes, brown above
+  and green below: see [artwork/green](../artwork/green/v2/README.md).
 - Flags 381 to 388. Suites: `t_green_*`.
 
 - **Objective:** a third view of Kanto's past, and the player's way into the

@@ -17,8 +17,10 @@ check('P0-004 object masks are valid after loading a map with 4 objects',all(m[b
 pb=base(); own_mon(pb,1,'PIDGEY',10); strong(pb)
 warp(pb,'ROUTE_32',18,16); d=['up','down'];k=0
 while not r(pb,'wBattleMode') and k<600: press(pb,d[k%2],hold=16,wait=4);k+=1
-for _ in range(12): press(pb,'b',wait=40)
-e=SYM['wEnemyMonHP']; m=pb.memory
+for _ in range(60):   # wait for the menu: how long the first turn takes depends on the wild Pokemon
+  if 'FIGHT' in screen_text(pb): break
+  press(pb,'b',wait=40)
+pb.tick(40); e=SYM['wEnemyMonHP']; m=pb.memory
 for o in (0,2): m[e+o]=0; m[e+o+1]=3
 press(pb,'up',wait=10); press(pb,'right',wait=20); press(pb,'a',wait=80)   # PKMN
 press(pb,'down',wait=20); press(pb,'a',wait=60); press(pb,'a',wait=60)     # 2nd mon > SWITCH
