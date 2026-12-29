@@ -87,7 +87,9 @@ He is always `<RIVAL>` in the text: the player chose his name.
   Giovanni had been the leader of his gym.
 - **Red** does not speak. Every person remembers another Red: his mother, a boy
   who does not call; Prof. Oak, the empty Pokédex he filled; a former Rocket, the
-  child who ended everything. **No one explains why he is on Mt. Silver.**
+  child who ended everything. **No one explains why he is on Mt. Silver.** Built in
+  2.5: he fell into Misty's pool, searched Surge's trash cans twice, and left a
+  game on pause in his room.
 
 ### Giovanni
 

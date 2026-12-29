@@ -31,9 +31,12 @@ ViridianGymBlueScript:
 	end
 
 .FightDone:
+	farscall BlueRedRemembersScript
+	iftrue .Remembered
 	writetext LeaderBlueEpilogueText
 	waitbutton
 	closetext
+.Remembered:
 	end
 
 ViridianGymGuideScript:

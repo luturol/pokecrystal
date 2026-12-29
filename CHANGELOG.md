@@ -24,6 +24,9 @@ version keeps battery saves (`.sav`) from the earlier ones working.
 - **The Pokémon he left behind.** Your rival abandons a Teddiursa in Ilex Forest, and
   you can take it. He notices when you bring it, when it evolves and when it
   beats him. In older saves, he offers it in Pewter City after Mt. Moon.
+- **Kanto remembers Red.** Gym Leaders, Mr. Fuji, Prof. Oak and others tell what a
+  silent boy did three years ago. After his badge, Blue can be met on Route 22 and
+  in Red's room, and the people who care about Red react when you beat him.
 
 ### Internal
 

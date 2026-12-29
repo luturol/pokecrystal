@@ -84,10 +84,16 @@ CeruleanGymMistyScript:
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_CASCADEBADGE
+	sjump .Usual
+
 .FightDone:
+	farscall MistyRemembersScript
+	iftrue .Remembered
+.Usual:
 	writetext MistyFightDoneText
 	waitbutton
 	closetext
+.Remembered:
 	end
 
 TrainerSwimmerfDiana:

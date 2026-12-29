@@ -57,9 +57,12 @@ SeafoamGymBlaineScript:
 	end
 
 .FightDone:
+	farscall BlaineRemembersScript
+	iftrue .Remembered
 	writetext BlaineFightDoneText
 	waitbutton
 	closetext
+.Remembered:
 	end
 
 SeafoamGymGuideScript:

@@ -11,9 +11,22 @@ DaisyScript:
 	opentext
 	readvar VAR_HOUR
 	ifequal 15, .ThreePM
+	checkflag ENGINE_EARTHBADGE
+	iftrue .BeatHerBrother
+	checkevent EVENT_BLUE_IN_CINNABAR
+	iffalse .Usual
+	farscall DaisyCinnabarRemembersScript
+	iftrue .Remembered
+	sjump .Usual
+
+.BeatHerBrother:
+	farscall DaisyBadgeRemembersScript
+	iftrue .Remembered
+.Usual:
 	writetext DaisyHelloText
 	waitbutton
 	closetext
+.Remembered:
 	end
 
 .ThreePM:

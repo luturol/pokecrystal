@@ -10,7 +10,19 @@ SoulHouse_MapScripts:
 	def_callbacks
 
 MrFuji:
-	jumptextfaceplayer MrFujiText
+	faceplayer
+	opentext
+	checkevent EVENT_MET_MR_FUJI
+	iffalse .Welcome
+	farscall FujiRemembersScript
+	iftrue .Remembered
+.Welcome:
+	setevent EVENT_MET_MR_FUJI
+	writetext MrFujiText
+	waitbutton
+	closetext
+.Remembered:
+	end
 
 SoulHouseTeacherScript:
 	jumptextfaceplayer SoulHouseTeacherText

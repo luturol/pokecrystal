@@ -21,9 +21,17 @@ RedsMom:
 	setevent EVENT_MET_REDS_MOM
 	end
 .MetAlready:
+	farscall RedsMomRedRemembersScript
+	iftrue .Remembered
+	checkflag ENGINE_EARTHBADGE
+	iffalse .Usual
+	farscall RedsMomBlueRemembersScript
+	iftrue .Remembered
+.Usual:
 	writetext RedsMomText2
 	waitbutton
 	closetext
+.Remembered:
 	end
 
 RedsHouse1FTV:

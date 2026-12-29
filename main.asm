@@ -728,3 +728,8 @@ INCLUDE "engine/events/rivals_mon.asm"
 SECTION "Rival's Pokemon Scripts", ROMX
 
 INCLUDE "engine/events/rivals_mon_scripts.asm"
+
+
+SECTION "Kanto Memories", ROMX
+
+INCLUDE "engine/events/kanto_memories.asm"

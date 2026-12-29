@@ -183,7 +183,7 @@ These are test saves. The project owner's own save was not read.
 | 261–290 | 2.2 Silver, existing battles (261–276 used) |
 | 291–320 | 2.3 Silver, new encounters (291–307 used) |
 | 321–350 | 2.4 The abandoned Pokémon (321–333 used) |
-| 351–380 | 2.5 Blue and Red |
+| 351–380 | 2.5 Blue and Red (351–370 used) |
 | 381–410 | 2.6 Green |
 | 411–460 | 2.7 Team Rocket I |
 | 461–540 | 2.8 Team Rocket II |

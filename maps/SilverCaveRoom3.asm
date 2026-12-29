@@ -26,6 +26,7 @@ Red:
 	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
 	disappear SILVERCAVEROOM3_RED
+	setevent EVENT_BEAT_RED
 	pause 15
 	special FadeInFromBlack
 	pause 30

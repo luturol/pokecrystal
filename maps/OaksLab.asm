@@ -29,19 +29,27 @@ Oak:
 	sjump .AhGood
 
 .CheckPokedex:
+	farscall OakRedRemembersScript
+	iftrue .Remembered
+	checkevent EVENT_OPENED_MT_SILVER
+	iffalse .NoMemory
+	farscall OakRemembersScript
+	iftrue .Remembered
+.NoMemory:
 	writetext OakLabDexCheckText
 	waitbutton
 	special ProfOaksPCBoot
 	writetext OakLabGoodbyeText
 	waitbutton
 	closetext
+.Remembered:
 	end
 
 .OpenMtSilver:
 	writetext OakOpenMtSilverText
 	promptbutton
 	setevent EVENT_OPENED_MT_SILVER
-	sjump .CheckPokedex
+	sjump .NoMemory
 
 .Complain:
 	writetext OakNoKantoBadgesText

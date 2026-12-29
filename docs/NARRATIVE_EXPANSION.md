@@ -1,8 +1,8 @@
 # ROM 2.0 — Narrative expansion plan
 
 **Status: phases 2.0, the audit, 2.1, the infrastructure, 2.2, Silver's existing
-battles, 2.3, his new encounters, and 2.4,
-the abandoned Pokémon, are done. The results of the first two are in
+battles, 2.3, his new encounters, 2.4,
+the abandoned Pokémon, and 2.5, Blue and Red, are done. The results of the first two are in
 [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md), and the story in
 [STORY_BIBLE.md](STORY_BIBLE.md) (spoilers). Nothing else in this document is
 implemented.** It is the backlog of phases 2.0 to 2.13 of the
@@ -565,6 +565,24 @@ story, each place is as before.
 - **Open:** D5, D6, D7.
 
 ### Phase 2.5 — Blue and Red: expanded lore
+
+**Done.** Text and flags only. Red, his battle and Mt. Silver are as before.
+
+- **Blue after his badge:** on Route 22, where he battled Red twice, and in Red's
+  room, where a game has been on pause for three years. Each is seen once. His gym
+  always has him, and before the badge nothing about him changes.
+- **After Red is beaten**, Blue, Prof. Oak and Red's mother know it. Nobody can say
+  why Red is there.
+- **Memories of Red, each told once:** Brock, Misty, Lt. Surge and Blaine after
+  their badges, Mr. Fuji, the receptionist of Silph Co., Prof. Oak and a former
+  Rocket. Daisy and Red's mother talk about Blue.
+- **The way into Phase 2.7:** after the Machine Part, the former Rocket of Celadon's
+  Game Corner says that somebody offered him his old job.
+- An older save that has beaten Red is recognized: Red is gone from Mt. Silver
+  until the next Hall of Fame. If the player has been there again since, the
+  game cannot know, until Red is beaten again.
+- Flags 351 to 370. The texts are in `engine/events/kanto_memories.asm`. Suites:
+  `t_memories_*`.
 
 - **Objective:** make Kanto remember what happened three years ago.
 - **Functional requirements:** Blue in more places, before and after his

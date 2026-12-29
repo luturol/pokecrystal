@@ -33,9 +33,12 @@ PewterGymBrockScript:
 	end
 
 .FightDone:
+	farscall BrockRemembersScript
+	iftrue .Remembered
 	writetext BrockFightDoneText
 	waitbutton
 	closetext
+.Remembered:
 	end
 
 TrainerCamperJerry:

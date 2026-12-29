@@ -37,9 +37,12 @@ VermilionGymSurgeScript:
 	end
 
 .FightDone:
+	farscall SurgeRemembersScript
+	iftrue .Remembered
 	writetext LtSurgeFightDoneText
 	waitbutton
 	closetext
+.Remembered:
 	end
 
 TrainerGentlemanGregory:

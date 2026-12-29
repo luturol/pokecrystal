@@ -8,7 +8,18 @@ SilphCo1F_MapScripts:
 	def_callbacks
 
 SilphCoReceptionistScript:
-	jumptextfaceplayer SilphCoReceptionistText
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_UP_GRADE
+	iffalse .Usual
+	farscall SilphRemembersScript
+	iftrue .Remembered
+.Usual:
+	writetext SilphCoReceptionistText
+	waitbutton
+	closetext
+.Remembered:
+	end
 
 SilphCoOfficerScript:
 	faceplayer
