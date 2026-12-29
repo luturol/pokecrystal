@@ -10,12 +10,49 @@
 	const ILEXFOREST_POKE_BALL2
 	const ILEXFOREST_POKE_BALL3
 	const ILEXFOREST_POKE_BALL4
+	const ILEXFOREST_RIVAL
+	const ILEXFOREST_TEDDIURSA
 
 IlexForest_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 	callback MAPCALLBACK_OBJECTS, IlexForestFarfetchdCallback
+	callback MAPCALLBACK_NEWMAP, IlexForestRivalCallback
+
+IlexForestRivalCallback:
+; Phase 2.4: after his battle in Azalea Town, until the Burned Tower
+	checkevent EVENT_GOT_RIVALS_TEDDIURSA
+	iftrue .Hide
+	checkevent EVENT_RIVAL_BURNED_TOWER
+	iftrue .Hide
+	checkevent EVENT_CLEARED_SLOWPOKE_WELL
+	iffalse .Hide
+	checkmapscene AZALEA_TOWN
+	ifequal SCENE_AZALEATOWN_RIVAL_BATTLE, .Hide
+	clearevent EVENT_RIVAL_ILEX_FOREST
+	endcallback
+
+.Hide:
+	setevent EVENT_RIVAL_ILEX_FOREST
+	endcallback
+
+IlexForestRivalScript:
+	farscall RivalOffersTeddiursaScript
+	checkevent EVENT_GOT_RIVALS_TEDDIURSA
+	iffalse .Stays
+	playsound SFX_EXIT_BUILDING
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	disappear ILEXFOREST_RIVAL
+	disappear ILEXFOREST_TEDDIURSA
+	waitsfx
+	special FadeInFromBlack
+.Stays:
+	end
+
+IlexForestTeddiursaScript:
+	farsjump RivalsTeddiursaScript
 
 IlexForestFarfetchdCallback:
 	checkevent EVENT_GOT_HM01_CUT
@@ -963,3 +1000,5 @@ IlexForest_MapEvents:
 	object_event  9, 17, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, IlexForestXAttack, EVENT_ILEX_FOREST_X_ATTACK
 	object_event 17,  7, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, IlexForestAntidote, EVENT_ILEX_FOREST_ANTIDOTE
 	object_event 27,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, IlexForestEther, EVENT_ILEX_FOREST_ETHER
+	object_event  9,  6, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IlexForestRivalScript, EVENT_RIVAL_ILEX_FOREST
+	object_event 10,  6, SPRITE_TEDDIURSA, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, IlexForestTeddiursaScript, EVENT_RIVAL_ILEX_FOREST

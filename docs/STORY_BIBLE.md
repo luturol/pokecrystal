@@ -66,7 +66,7 @@ He is always `<RIVAL>` in the text: the player chose his name.
 - **Umbreon** comes every other week to the Indigo Plateau since 2.2: "I almost
   left it behind once. …Almost." It prepares the abandoned Pokémon.
 
-### The abandoned Pokémon (proposal: Teddiursa)
+### The abandoned Pokémon: Teddiursa (2.4)
 
 - He leaves it because it "hesitates". It hesitated because it was afraid of him.
 - It is never a joke and never a punishment for him: it is the first one who
@@ -155,12 +155,12 @@ start: they do not say that he was beaten.**
 ### The abandoned Pokémon (2.4)
 
 ```
-offered ─► accepted ─► brought ─► knocked one out ─► beat his ace ─► acknowledged
+offered ─► accepted ─► brought ─► knocked one out ─► acknowledged (Indigo Plateau)
    └─► declined ─► offered again (Kanto)
 ```
 
-- Steps can be skipped. The best one reached decides what he says.
-- A save past Goldenrod gets the offer in Kanto.
+- Beating his ace adds a remark. It is not needed for the end.
+- Whoever does not have it after Mt. Moon gets the offer in Pewter City.
 - In the PC, in the Day-Care, released or traded: he asks about it once and does
   not insist. The story goes on without it.
 

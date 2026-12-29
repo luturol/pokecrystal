@@ -4,11 +4,45 @@
 	const PEWTERPOKECENTER1F_JIGGLYPUFF
 	const PEWTERPOKECENTER1F_BUG_CATCHER
 	const PEWTERPOKECENTER1F_CHRIS
+	const PEWTERPOKECENTER1F_RIVAL
+	const PEWTERPOKECENTER1F_TEDDIURSA
 
 PewterPokecenter1F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, PewterPokecenter1FRivalCallback
+
+PewterPokecenter1FRivalCallback:
+; Phase 2.4: after his battle in Mt. Moon, until the player takes it
+	checkevent EVENT_GOT_RIVALS_TEDDIURSA
+	iftrue .Hide
+	checkevent EVENT_BEAT_RIVAL_IN_MT_MOON
+	iffalse .Hide
+	clearevent EVENT_RIVAL_PEWTER_POKECENTER
+	endcallback
+
+.Hide:
+	setevent EVENT_RIVAL_PEWTER_POKECENTER
+	endcallback
+
+PewterPokecenter1FRivalScript:
+	farscall RivalOffersTeddiursaInKantoScript
+	checkevent EVENT_GOT_RIVALS_TEDDIURSA
+	iffalse .Stays
+	playsound SFX_EXIT_BUILDING
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	disappear PEWTERPOKECENTER1F_RIVAL
+	disappear PEWTERPOKECENTER1F_TEDDIURSA
+	waitsfx
+	special FadeInFromBlack
+.Stays:
+	end
+
+PewterPokecenter1FTeddiursaScript:
+	farsjump RivalsTeddiursaScript
+
 
 PewterPokecenter1FNurseScript:
 	jumpstd PokecenterNurseScript
@@ -83,3 +117,5 @@ PewterPokecenter1F_MapEvents:
 	object_event  1,  3, SPRITE_JIGGLYPUFF, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterJigglypuff, -1
 	object_event  2,  3, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PewterPokecenter1FBugCatcherScript, -1
 	object_event  7,  2, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Chris, -1
+	object_event  9,  3, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterPokecenter1FRivalScript, EVENT_RIVAL_PEWTER_POKECENTER
+	object_event  9,  4, SPRITE_TEDDIURSA, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, PewterPokecenter1FTeddiursaScript, EVENT_RIVAL_PEWTER_POKECENTER

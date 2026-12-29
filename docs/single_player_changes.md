@@ -107,7 +107,7 @@ battle, and one new event flag, for the words of the player's mother.
 
 ### Planned: ROM 2.0 — Narrative expansion
 
-Phases 2.0 to 2.3 are done; the rest is planned. Each phase needs the project owner's approval. The
+Phases 2.0 to 2.4 are done; the rest is planned. Each phase needs the project owner's approval. The
 backlog, technical findings, asset workflow, open decisions and risks are in
 [NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md). Numbers from 2.1 on are
 provisional; no earlier phase number changes. Phases 2.0 (audit) and 2.5
@@ -119,7 +119,7 @@ provisional; no earlier phase number changes. Phases 2.0 (audit) and 2.5
 | 2.1 | Targeted infrastructure and asset pilot, only for gaps found in 2.0: [results](NARRATIVE_AUDIT.md#what-phase-21-built) | Done |
 | 2.2 | Silver: results remembered, gloating, dialogue and Crobat in his existing battles | Done |
 | 2.3 | Silver: new encounters in Johto and early Kanto | Done |
-| 2.4 | Silver: the abandoned Pokémon | Planned |
+| 2.4 | Silver: the abandoned Pokémon, a Teddiursa | Done |
 | 2.5 | Blue and Red: expanded lore | Planned |
 | 2.6 | Green: the mysterious trainer | Planned |
 | 2.7 | Team Rocket I: the investigation | Planned |

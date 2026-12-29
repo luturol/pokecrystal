@@ -21,12 +21,14 @@ version keeps battery saves (`.sav`) from the earlier ones working.
 - **Your rival has a life of his own.** Three new encounters in Johto and three in
   Kanto, two of them battles. All are optional: he is there, and you choose to talk
   to him. The ones in Kanto also appear in older saves, after Mt. Moon.
+- **The Pokémon he left behind.** Your rival abandons a Teddiursa in Ilex Forest, and
+  you can take it. He notices when you bring it, when it evolves and when it
+  beats him. In older saves, he offers it in Pewter City after Mt. Moon.
 
 ### Internal
 
 - Groundwork for the story of ROM 2.0 (Phase 2.1): room for hundreds of new maps,
-  and a way to recognize one Pokémon given by the rival. Nothing in the game uses
-  it yet.
+  and a way to recognize one Pokémon given by the rival.
 
 ## 1.12.0
 

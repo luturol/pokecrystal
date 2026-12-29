@@ -4,17 +4,15 @@
 ; every copy of it keeps in the party, the PC and the Day-Care, evolved or not.
 ; No gift or trade of the game uses this ID.
 DEF RIVALS_MON_OT_ID EQU 02002
-DEF RIVALS_MON_LEVEL EQU 14 ; provisional: Phase 2.4 decides
 
 GiveRivalsMon:
-; Give the player the rival's Pokémon, of the species in wScriptVar.
+; Give the player the rival's Pokémon, of the species in wScriptVar and at the
+; level in wCurPartyLevel.
 ; Return TRUE in wScriptVar, or FALSE if the party is full (nothing changes then).
 	xor a ; PARTYMON
 	ld [wMonType], a
 	ld a, [wScriptVar]
 	ld [wCurPartySpecies], a
-	ld a, RIVALS_MON_LEVEL
-	ld [wCurPartyLevel], a
 	predef TryAddMonToParty
 	ld a, FALSE
 	jr nc, .done
@@ -39,6 +37,23 @@ GiveRivalsMon:
 	ld a, TRUE
 .done
 	ld [wScriptVar], a
+	ret
+
+NameRivalsMon:
+; Ask for the nickname of the Pokémon that was just given. The Name Rater never
+; changes it, since its trainer is not the player.
+	ld a, [wPartyCount]
+	dec a
+	ld [wCurPartyMon], a
+	ld a, [wCurPartySpecies]
+	ld [wNamedObjectIndex], a
+	call GetPokemonName
+	ld a, [wCurPartyMon]
+	ld hl, wPartyMonNicknames
+	call SkipNames
+	ld d, h
+	ld e, l
+	farcall InitNickname
 	ret
 
 FindRivalsMon:

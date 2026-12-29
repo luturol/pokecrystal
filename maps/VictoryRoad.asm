@@ -63,6 +63,7 @@ VictoryRoadRivalNext:
 .Greeted:
 	waitbutton
 	closetext
+	farscall RivalSeesTeddiursaScript
 	setevent EVENT_MET_RIVAL_IN_VICTORY_ROAD
 	setevent EVENT_RIVAL_VICTORY_ROAD
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
@@ -106,6 +107,7 @@ VictoryRoadRivalNext:
 	writetext VictoryRoadRivalAfterText
 	waitbutton
 	closetext
+	farscall RivalTalksAboutTeddiursaScript
 	end
 
 VictoryRoadTMEarthquake:

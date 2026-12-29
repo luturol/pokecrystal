@@ -14,7 +14,7 @@ def flag(p,e): i=EV[e]; return bool(rd(p,'wEventFlags',i//8)>>(i%8)&1)
 def rival(p,name=SILVER):
   for i,c in enumerate(name): p.memory[SYM['wRivalName']+i]=c
 def find(p): return visit(p,'FindRivalsMon'),MON.get(rd(p,'wCurPartySpecies')),rd(p,'wCurPartyMon')
-def give(p,sp='TEDDIURSA'): w(p,'wScriptVar',MONID[sp]); return visit(p,'GiveRivalsMon')
+def give(p,sp='TEDDIURSA'): w(p,'wScriptVar',MONID[sp]); w(p,'wCurPartyLevel',14); return visit(p,'GiveRivalsMon')
 def deposit(p,slot):
   sp=p.memory[SYM['wPartySpecies']+slot]
   w(p,'wCurPartyMon',slot); w(p,'wCurPartySpecies',sp); w(p,'wPokemonWithdrawDepositParameter',1); visit(p,'SendGetMonIntoFromBox')

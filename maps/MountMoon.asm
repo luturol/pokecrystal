@@ -34,6 +34,7 @@ MountMoonRivalBattleScript:
 .Greeted:
 	waitbutton
 	closetext
+	farscall RivalSeesTeddiursaScript
 	setevent EVENT_MET_RIVAL_IN_MT_MOON
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
 	iftrue .Totodile
@@ -76,6 +77,7 @@ MountMoonRivalBattleScript:
 	writetext MountMoonRivalTextAfter
 	waitbutton
 	closetext
+	farscall RivalTalksAboutTeddiursaScript
 	applymovement MOUNTMOON_RIVAL, MountMoonRivalMovementAfter
 	disappear MOUNTMOON_RIVAL
 	setscene SCENE_MOUNTMOON_NOOP

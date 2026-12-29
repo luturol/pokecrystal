@@ -72,6 +72,7 @@ BurnedTowerRivalBattleScript:
 .Greeted:
 	waitbutton
 	closetext
+	farscall RivalSeesTeddiursaScript
 	setevent EVENT_MET_RIVAL_IN_BURNED_TOWER
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
 	iftrue .totodile
@@ -114,6 +115,7 @@ BurnedTowerRivalBattleScript:
 	writetext BurnedTowerRival_AfterText1
 	waitbutton
 	closetext
+	farscall RivalTalksAboutTeddiursaScript
 	setscene SCENE_BURNEDTOWER1F_NOOP
 	setevent EVENT_RIVAL_BURNED_TOWER
 	special FadeOutMusic

@@ -138,6 +138,7 @@ UndergroundRivalBattleScript:
 .Greeted:
 	waitbutton
 	closetext
+	farscall RivalSeesTeddiursaScript
 	setevent EVENT_MET_RIVAL_IN_UNDERGROUND
 	setevent EVENT_RIVAL_GOLDENROD_UNDERGROUND
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
@@ -181,6 +182,7 @@ UndergroundRivalBattleScript:
 	writetext UndergroundRivalAfterText
 	waitbutton
 	closetext
+	farscall RivalTalksAboutTeddiursaScript
 	end
 
 TrainerGruntM11:

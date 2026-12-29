@@ -182,7 +182,7 @@ These are test saves. The project owner's own save was not read.
 |---|---|
 | 261–290 | 2.2 Silver, existing battles (261–276 used) |
 | 291–320 | 2.3 Silver, new encounters (291–307 used) |
-| 321–350 | 2.4 The abandoned Pokémon |
+| 321–350 | 2.4 The abandoned Pokémon (321–333 used) |
 | 351–380 | 2.5 Blue and Red |
 | 381–410 | 2.6 Green |
 | 411–460 | 2.7 Team Rocket I |
@@ -276,8 +276,7 @@ None of them blocks a phase.
 
 ## What Phase 2.1 built
 
-Only what the audit confirmed. Nothing in the game uses it yet, so the player
-sees no difference.
+Only what the audit confirmed. Phase 2.4 is the first to use G2 and G3.
 
 | Gap | In the ROM | Test |
 |---|---|---|
@@ -290,6 +289,7 @@ G4 stays a prototype until 2.11, and G5 waits for the decision about New Island.
 **How a script uses them:**
 
 ```
+	loadmem wCurPartyLevel, 14
 	setval TEDDIURSA
 	special GiveRivalsMon  ; TRUE, or FALSE if the party is full
 	special FindRivalsMon  ; RIVALS_MON_NOT_FOUND, _IN_PARTY, _IN_DAYCARE, _IN_PC
@@ -302,7 +302,8 @@ G4 stays a prototype until 2.11, and G5 waits for the decision about New Island.
 - `EVENT_RIVALS_MON_KNOCKED_ONE_OUT` (321) and `EVENT_RIVALS_MON_BEAT_HIS_ACE`
   (322) are set at once, even if the battle is lost later. The ace is the last
   Pokémon in the rival's list.
-- The level, 14, is provisional: Phase 2.4 decides it with the species.
+- Since Phase 2.4 the level comes from `wCurPartyLevel`, and `special
+  NameRivalsMon` asks for a nickname.
 
 **Pilot of the artwork.** This time through the screens of Crystal Map Studio, in
 a copy: a character made from another one, with its own palette; a tileset copied

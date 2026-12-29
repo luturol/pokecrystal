@@ -1,7 +1,8 @@
 # ROM 2.0 — Narrative expansion plan
 
 **Status: phases 2.0, the audit, 2.1, the infrastructure, 2.2, Silver's existing
-battles, and 2.3, his new encounters, are done. The results of the first two are in
+battles, 2.3, his new encounters, and 2.4,
+the abandoned Pokémon, are done. The results of the first two are in
 [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md), and the story in
 [STORY_BIBLE.md](STORY_BIBLE.md) (spoilers). Nothing else in this document is
 implemented.** It is the backlog of phases 2.0 to 2.13 of the
@@ -509,6 +510,25 @@ story, each place is as before.
 
 ### Phase 2.4 — Silver: the abandoned Pokémon
 
+**Done.** It is a **Teddiursa** (D6).
+
+- **Offered in Ilex Forest** at level 14, after his battle in Azalea Town and until
+  the Burned Tower (D7). It can be refused; he stays and asks again. A full party
+  changes nothing.
+- **Offered again in Pewter City's Pokémon Center** at level 60, after Mt. Moon, to
+  anybody who does not have it: those who refused, and saves that were already
+  past Ilex Forest.
+- A nickname can be given at once, and only then: the Name Rater refuses it.
+- **What he says.** Before a battle, once each: that it will freeze; that it has
+  become an Ursaring; where it is, if it is not in the party. After losing, once
+  each: that it did not freeze, or that it beat his ace.
+- **The end** is at the Indigo Plateau, any week, when it is in the party and has
+  ever knocked out one of his: he admits that it was afraid of him. If it has not,
+  he asks to see it fight. Afterwards he greets it.
+- Stored, released or traded: he asks once, and nothing else changes.
+- Flags 321 to 333, and `SPRITE_TEDDIURSA`. The shared scripts are in
+  `engine/events/rivals_mon_scripts.asm`. Suites: `t_teddiursa_*`, `t_rivals_mon*`.
+
 - **Objective:** the heart of Silver's arc: the Pokémon he threw away proves
   him wrong.
 - **Functional requirements:** dialogue for accepting, declining, bringing it
@@ -776,8 +796,8 @@ story, each place is as before.
 | D3 | After losing to Silver: blackout and retry, or go on? | **Decided: today's behavior**, go on only at Cherrygrove. He gloats when he wins | 2.2 |
 | D4 | How far do Silver's teams adapt? | **Decided:** items, moves or one member, in Kanto and the endgame only. Never weaker as a punishment or much stronger after player wins | 2.2 |
 | D5 | How is the gifted Pokémon recognized, and may it count as traded? | Trainer ID 02002 and the rival's name (option A), tried in 2.0. It counts as traded | 2.1 |
-| D6 | Which species? | Teddiursa | 2.4 |
-| D7 | When is it offered, and again for later saves? | Between Azalea and Goldenrod; again in Kanto | 2.4 |
+| D6 | Which species? | **Decided: Teddiursa** | 2.4 |
+| D7 | When is it offered, and again for later saves? | **Decided:** between Azalea and Goldenrod, in Ilex Forest; again in Kanto, in Pewter City | 2.4 |
 | D8 | Green's name in the game, her look, and what she knows about Red and Blue | "GREEN"; the player learns it late | 2.6 |
 | D9 | Clones: new pictures or palettes? Can the player own one? | New picture for Armored Mewtwo, palettes for the clones, none to own. Both ways worked in 2.0 | 2.11 |
 | D10 | Where are the laboratory and headquarters, and do they need badges? | No badge needed beyond the Machine Part. Proposed: under Cinnabar, and under Celadon's Game Corner ([story bible](STORY_BIBLE.md#places)) | 2.7 |

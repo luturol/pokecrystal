@@ -110,6 +110,7 @@ PlateauRivalBattleCommon:
 .Greeted:
 	waitbutton
 	closetext
+	farscall RivalSeesTeddiursaScript
 	setevent EVENT_MET_RIVAL_AT_INDIGO_PLATEAU
 	setevent EVENT_INDIGO_PLATEAU_POKECENTER_RIVAL
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
@@ -157,6 +158,7 @@ PlateauRivalStartBattle:
 	writetext PlateauRivalText2
 	waitbutton
 	closetext
+	farscall RivalAdmitsHeWasWrongScript
 	turnobject PLAYER, DOWN
 	applymovement INDIGOPLATEAUPOKECENTER1F_RIVAL, PlateauRivalLeavesMovement
 	disappear INDIGOPLATEAUPOKECENTER1F_RIVAL

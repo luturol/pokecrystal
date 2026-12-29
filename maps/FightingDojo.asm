@@ -47,6 +47,7 @@ FightingDojoRivalScript:
 	writetext FightingDojoRivalFightText
 	waitbutton
 	closetext
+	farscall RivalSeesTeddiursaScript
 	setevent EVENT_MET_RIVAL_IN_DOJO
 	winlosstext FightingDojoRivalWinText, FightingDojoRivalLossText
 	setlasttalked FIGHTINGDOJO_RIVAL
@@ -99,6 +100,7 @@ FightingDojoRivalScript:
 	writetext FightingDojoRivalAfterText
 	waitbutton
 	closetext
+	farscall RivalTalksAboutTeddiursaScript
 	playsound SFX_EXIT_BUILDING
 	special FadeOutToBlack
 	special ReloadSpritesNoPalettes

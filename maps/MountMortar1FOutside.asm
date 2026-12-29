@@ -47,6 +47,7 @@ MountMortarRivalScript:
 	writetext MountMortarRivalFightText
 	waitbutton
 	closetext
+	farscall RivalSeesTeddiursaScript
 	setevent EVENT_MET_RIVAL_IN_MT_MORTAR
 	winlosstext MountMortarRivalWinText, MountMortarRivalLossText
 	setlasttalked MOUNTMORTAR1FOUTSIDE_RIVAL
@@ -78,6 +79,7 @@ MountMortarRivalScript:
 	writetext MountMortarRivalAfterText
 	waitbutton
 	closetext
+	farscall RivalTalksAboutTeddiursaScript
 	playsound SFX_EXIT_BUILDING
 	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
