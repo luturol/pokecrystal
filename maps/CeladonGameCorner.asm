@@ -14,6 +14,18 @@ CeladonGameCorner_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, CeladonGameCornerStairsCallback
+
+CeladonGameCornerStairsCallback:
+; Phase 2.8: the stairs behind the poster. Every visit starts with the doors of the
+; headquarters as they were
+	clearevent EVENT_CELADON_HIDEOUT_SWITCH_1
+	clearevent EVENT_CELADON_HIDEOUT_SWITCH_2
+	checkevent EVENT_OPENED_CELADON_HIDEOUT
+	iffalse .Closed
+	changeblock 8, 2, $31 ; stairs
+.Closed:
+	endcallback
 
 CeladonGameCornerFormerRocketScript:
 	faceplayer
@@ -111,7 +123,30 @@ CeladonGameCornerPoster1Script:
 	jumptext CeladonGameCornerPoster1Text
 
 CeladonGameCornerPoster2Script:
+	checkevent EVENT_OPENED_CELADON_HIDEOUT
+	iftrue .Open
+	checkevent EVENT_RESCUED_DR_HALE
+	iftrue .Switch
 	jumptext CeladonGameCornerPoster2Text
+
+.Open:
+	jumptext CeladonGameCornerPosterOpenText
+
+.Switch:
+	opentext
+	writetext CeladonGameCornerPosterSwitchText
+	yesorno
+	iffalse .No
+	playsound SFX_ENTER_DOOR
+	changeblock 8, 2, $31 ; stairs
+	refreshmap
+	waitsfx
+	setevent EVENT_OPENED_CELADON_HIDEOUT
+	writetext CeladonGameCornerStairsText
+	waitbutton
+.No:
+	closetext
+	end
 
 CeladonGameCornerLuckySlotMachineScript:
 	random 6
@@ -302,6 +337,26 @@ CeladonGameCornerPoster1Text:
 	para "There's nothing!"
 	done
 
+CeladonGameCornerPosterSwitchText:
+	text "Hey!"
+
+	para "Underneath this"
+	line "poster…"
+
+	para "There's a switch!"
+	line "Press it?"
+	done
+
+CeladonGameCornerStairsText:
+	text "Stairs appeared in"
+	line "the floor!"
+	done
+
+CeladonGameCornerPosterOpenText:
+	text "The switch is"
+	line "stuck."
+	done
+
 CeladonGameCornerPoster2Text:
 	text "Hey!"
 
@@ -331,6 +386,7 @@ CeladonGameCorner_MapEvents:
 	def_warp_events
 	warp_event 14, 13, CELADON_CITY, 6
 	warp_event 15, 13, CELADON_CITY, 6
+	warp_event  9,  2, CELADON_HIDEOUT_B1F, 1
 
 	def_coord_events
 

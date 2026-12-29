@@ -505,3 +505,13 @@ SECTION "Map Scripts 27", ROMX
 
 INCLUDE "maps/SilphCo2F.asm"
 INCLUDE "maps/rocket_investigation.asm"
+
+
+SECTION "Map Scripts 28", ROMX
+
+INCLUDE "maps/CinnabarLabB1F.asm"
+INCLUDE "maps/CinnabarLabB2F.asm"
+INCLUDE "maps/CeladonHideoutB1F.asm"
+INCLUDE "maps/CeladonHideoutB2F.asm"
+INCLUDE "maps/CeladonHideoutB3F.asm"
+INCLUDE "maps/rocket_headquarters.asm"

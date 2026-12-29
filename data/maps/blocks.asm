@@ -1077,3 +1077,18 @@ SECTION "Map Blocks 4", ROMX
 
 SilphCo2F_Blocks:
 	INCBIN "maps/SilphCo2F.blk"
+
+CinnabarLabB1F_Blocks:
+	INCBIN "maps/CinnabarLabB1F.blk"
+
+CinnabarLabB2F_Blocks:
+	INCBIN "maps/CinnabarLabB2F.blk"
+
+CeladonHideoutB1F_Blocks:
+	INCBIN "maps/CeladonHideoutB1F.blk"
+
+CeladonHideoutB2F_Blocks:
+	INCBIN "maps/CeladonHideoutB2F.blk"
+
+CeladonHideoutB3F_Blocks:
+	INCBIN "maps/CeladonHideoutB3F.blk"

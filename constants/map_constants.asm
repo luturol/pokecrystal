@@ -195,6 +195,8 @@ ENDM
 	map_const SEAFOAM_ISLANDS_B2F,                            15,  9 ; 11
 	map_const SEAFOAM_ISLANDS_B3F,                            15,  9 ; 12
 	map_const SEAFOAM_ISLANDS_B4F,                            15,  9 ; 13
+	map_const CINNABAR_LAB_B1F,                            10,  7 ; 14
+	map_const CINNABAR_LAB_B2F,                            12,  9 ; 15
 	endgroup
 
 	newgroup CERULEAN                                             ;  7
@@ -424,6 +426,9 @@ ENDM
 	map_const ROUTE_16_GATE,                                5,  4 ; 24
 	map_const ROUTE_7_SAFFRON_GATE,                         5,  4 ; 25
 	map_const ROUTE_17_ROUTE_18_GATE,                       5,  4 ; 26
+	map_const CELADON_HIDEOUT_B1F,                         10,  8 ; 27
+	map_const CELADON_HIDEOUT_B2F,                         10,  8 ; 28
+	map_const CELADON_HIDEOUT_B3F,                          8,  7 ; 29
 	endgroup
 
 	newgroup CIANWOOD                                             ; 22

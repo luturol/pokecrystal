@@ -8,7 +8,7 @@ def fresh(hour=None):
   b=SYM['wPartyMon1']; pb.memory[b+6]=pb.memory[SYM['wPlayerID']]; pb.memory[b+7]=pb.memory[SYM['wPlayerID']+1]
   if hour is not None: w(pb,'wStartHour',hour); pb.tick(120)
   return pb
-def talk_scientist(pb,n=25):
+def talk_scientist(pb,n=45):   # the longest text needs about 27
   warp(pb,'CINNABAR_ISLAND',7,11); press(pb,'up'); press(pb,'a',wait=60); seen=''
   for _ in range(n):
     seen+=screen_text(pb); press(pb,'b',wait=40)

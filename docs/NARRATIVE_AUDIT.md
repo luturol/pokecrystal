@@ -186,7 +186,7 @@ These are test saves. The project owner's own save was not read.
 | 351–380 | 2.5 Blue and Red (351–370 used) |
 | 381–410 | 2.6 Green (381–388 used) |
 | 411–460 | 2.7 Team Rocket I (411–423 used) |
-| 461–540 | 2.8 Team Rocket II |
+| 461–540 | 2.8 Team Rocket II (461–489 used) |
 | 541–570 | 2.9 Giovanni |
 | 571–585 | 2.12 Silver's last battle |
 | 586–599 | Spare for the phases above |

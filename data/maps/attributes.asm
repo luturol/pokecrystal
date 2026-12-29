@@ -703,6 +703,16 @@ ENDM
 	map_attributes SilphCo1F, SILPH_CO_1F, $00
 
 	map_attributes SilphCo2F, SILPH_CO_2F, $00
+
+	map_attributes CinnabarLabB1F, CINNABAR_LAB_B1F, $00
+
+	map_attributes CinnabarLabB2F, CINNABAR_LAB_B2F, $00
+
+	map_attributes CeladonHideoutB1F, CELADON_HIDEOUT_B1F, $00
+
+	map_attributes CeladonHideoutB2F, CELADON_HIDEOUT_B2F, $00
+
+	map_attributes CeladonHideoutB3F, CELADON_HIDEOUT_B3F, $00
 	map_attributes CopycatsHouse1F, COPYCATS_HOUSE_1F, $00
 	map_attributes CopycatsHouse2F, COPYCATS_HOUSE_2F, $00
 	map_attributes Route5UndergroundPathEntrance, ROUTE_5_UNDERGROUND_PATH_ENTRANCE, $00

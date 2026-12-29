@@ -124,7 +124,7 @@ CinnabarGroupSprites:
 	db SPRITE_FISHER
 	db SPRITE_FAIRY ; Mew (Cinnabar Island)
 	db SPRITE_BLUE
-	db SPRITE_GRAMPS
+	db SPRITE_GREEN ; Phase 2.8 (Cinnabar Island)
 	db SPRITE_BUG_CATCHER
 	db SPRITE_COOLTRAINER_F
 	db SPRITE_SWIMMER_GIRL

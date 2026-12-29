@@ -2,8 +2,8 @@
 
 **Status: phases 2.0, the audit, 2.1, the infrastructure, 2.2, Silver's existing
 battles, 2.3, his new encounters, 2.4,
-the abandoned Pokémon, 2.5, Blue and Red, 2.6, Green, and 2.7,
-the investigation, are done. The results of the first two are in
+the abandoned Pokémon, 2.5, Blue and Red, 2.6, Green, 2.7,
+the investigation, and 2.8, the laboratory and the headquarters, are done. The results of the first two are in
 [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md), and the story in
 [STORY_BIBLE.md](STORY_BIBLE.md) (spoilers). Nothing else in this document is
 implemented.** It is the backlog of phases 2.0 to 2.13 of the
@@ -701,6 +701,33 @@ Celadon Mansion and asks for help. Three clues, in any order:
 
 ### Phase 2.8 — Team Rocket II: laboratories and headquarters
 
+**Done.** Two places, five maps, after the investigation of 2.7.
+
+- **The laboratory under Cinnabar Island** (`CINNABAR_LAB_B1F`, `B2F`). Green waits by
+  a cave in the cliff. Six tanks hold copies of Pokémon made from the old Mewtwo
+  research; one is empty and says "150-B. No armor for it yet". Dr. Voss, beaten,
+  opens the room of three scientists, among them the husband of Lavender Town. At
+  home, his wife gives a PP Up.
+- **The headquarters under the Game Corner of Celadon City** (`CELADON_HIDEOUT_B1F` to
+  `B3F`). The switch is behind the poster that always said "There's nothing!". Two
+  switches move three doors. The executive of Silph Co. stops the player on the
+  second floor, and on the third is the one who disbanded Team Rocket in the Radio
+  Tower.
+- **The end:** a voice on a speaker. Giovanni is back, and was never there. Green
+  leaves to tell Blue "and somebody else". The story rests here until 2.9.
+- **Safe to leave:** every stair works both ways and an Escape Rope works in all
+  five. The doors return to their first state when the player goes back to the
+  Game Corner. `t_headquarters_maps` tries every state of the doors from every place
+  that can be reached: there is always a way out, and the way down always needs
+  both switches.
+- **Battles:** grunts and scientists 81 to 84, Dr. Voss ace 86, the executives 87 and
+  89. Five teams won 17 of 20 against Dr. Voss and 25 of 30 against each executive,
+  at levels 84 and 87, starting with full health.
+- **Existing tilesets.** The Game Corner's got one more block, stairs, with four tiles
+  copied from another tileset.
+- Map numbers 14 and 15 of Cinnabar's group and 27 to 29 of Celadon's are final once
+  released. Flags 461 to 489. Suites: `t_headquarters_*`.
+
 - **Objective:** find what Team Rocket is rebuilding, and for whom.
 - **Functional requirements:** a secret laboratory and an underground
   headquarters, with exploration, environmental storytelling, optional rooms
@@ -862,7 +889,7 @@ Celadon Mansion and asks for help. Three clues, in any order:
 | D7 | When is it offered, and again for later saves? | **Decided:** between Azalea and Goldenrod, in Ilex Forest; again in Kanto, in Pewter City | 2.4 |
 | D8 | Green's name in the game, her look, and what she knows about Red and Blue | **Decided:** "GREEN"; she says it at the end of 2.7. Her look was approved in 2.6 | 2.6 |
 | D9 | Clones: new pictures or palettes? Can the player own one? | New picture for Armored Mewtwo, palettes for the clones, none to own. Both ways worked in 2.0 | 2.11 |
-| D10 | Where are the laboratory and headquarters, and do they need badges? | No badge needed beyond the Machine Part. Proposed: under Cinnabar, and under Celadon's Game Corner ([story bible](STORY_BIBLE.md#places)) | 2.7 |
+| D10 | Where are the laboratory and headquarters, and do they need badges? | **Decided:** no badge beyond those of the battle with Green. Under Cinnabar Island, and under Celadon's Game Corner | 2.7 |
 | D11 | What happens to Giovanni? | He leaves without a redemption; Silver does not forgive him yet | 2.9 |
 | D12 | Is New Island's Mewtwo the one in Cerulean Cave, or another? | If it was not caught, the same one. If it was, the island offers a second encounter, once. To be settled with Mew's quest in mind | 2.10 |
 

@@ -356,13 +356,14 @@ GreenBlueText3:
 	done
 
 GreenGoodbyeText:
-	text "GREEN: There must"
-	line "be a door. I'm off"
-	cont "to find it."
+	text "GREEN: I'm off to"
+	line "CINNABAR ISLAND."
 
-	para "It'll take time."
-	line "Get stronger until"
-	cont "then, <PLAYER>."
+	para "There must be a"
+	line "door somewhere."
+
+	para "Come when you're"
+	line "ready, <PLAYER>."
 
 	para "And thanks. I'm"
 	line "not used to help."

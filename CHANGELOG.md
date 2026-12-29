@@ -34,6 +34,8 @@ version keeps battery saves (`.sav`) from the earlier ones working.
 - **Something is wrong in Kanto.** Power, people and crates disappear. Follow three
   clues, in any order, in the Power Plant, Lavender Town and Silph Co. It starts on
   the roof of Celadon Mansion, after the battle there and the Machine Part.
+- **Team Rocket's secret laboratory and headquarters**, five new maps with new
+  battles, on Cinnabar Island and in Celadon City.
 
 ### Internal
 

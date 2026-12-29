@@ -88,7 +88,13 @@ He is always `<RIVAL>` in the text: the player chose his name.
 - **What is known after 2.7:** a cable south into the sea, letters full of ash from
   eleven families, and six tanks on a boat: the laboratory is under Cinnabar. The
   executive says that they are a company now, and that "the boss" will see what
-  grows in the tanks. Nobody has said that Giovanni is back.
+  grows in the tanks.
+- **2.8:** the tanks hold small copies of Pokémon, alive, looked after by the rescued
+  scientists. A big one was broken from the inside, and another waits for "the
+  armor". The data was sent away on a boat: a map in the office has a ring in the
+  open sea. On the desk there is a photograph of a red-haired boy, face down.
+  **Giovanni is back**, only as a voice: "It is always a child." Green guesses who
+  the boy is and does not say it.
 
 ### Blue and Red
 

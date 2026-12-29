@@ -5,33 +5,11 @@
 import sys;sys.path.insert(0,sys.argv[1])
 PART=sys.argv[2]
 import itertools
-from people import *
+from quest import *
 GREEN,BLUE=SPRITE['GREEN'],SPRITE['BLUE']; ROOF='CELADON_MANSION_ROOF'
 OPEN=('EVENT_MET_GREEN','EVENT_BEAT_GREEN','EVENT_RETURNED_MACHINE_PART','EVENT_GOT_TM07_ZAP_CANNON','EVENT_GOT_UP_GRADE','EVENT_SILPH_CO_GUARD_ASKED_ABOUT_GREEN','EVENT_REMEMBERED_SILPH_RECEPTIONIST')
 CLUE=dict(P='EVENT_FOUND_CLUE_POWER',L='EVENT_FOUND_CLUE_LETTERS',T='EVENT_FOUND_CLUE_TANKS')
 YES=dict(P='by a cable',L='volcanic ash',T='Six glass tanks'); NO=dict(P='disappears from',L='Find the wife',T='Crates are missing')
-def team(p,win):
-  m=p.memory; b=SYM['wPartyMon1']; hp=900 if win else 1; own_mon(p,0,'LUGIA' if win else 'PIDGEY',100 if win else 2)
-  for i in range(34,48,2): m[b+i]=hp>>8; m[b+i+1]=hp&255
-  if not win: m[b+42]=m[b+43]=m[b+44]=m[b+45]=0
-  m[b+2]=0x39; m[b+23]=30; m[b+3]=0x3a; m[b+24]=30; m[b+32]=0   # Surf, Ice Beam
-def play(p,snap=None):
-  """Fight and read until the player is free. Returns the text, the battles fought, and if the player blacked out."""
-  words=[]; idle=0; fights=[]; inside=False; whited=False; m=p.memory
-  for n in range(4000):
-    p.tick(6); t=' '.join(screen_text(p).split()); mode=rd(p,'wBattleMode')
-    if t and (not words or words[-1]!=t): words.append(t)
-    if snap and snap in t: shot(p,'rockets_'+snap.split()[0])
-    if 'FIGHT' in t and 'RUN' in t:
-      if not inside: inside=True; fights.append([(MON.get(rd(p,'wOTPartySpecies',k)),rd(p,'wOTPartyMon1',48*k+31)) for k in range(rd(p,'wOTPartyCount'))])
-      m[1,SYM['wBattleMonPP']]=30; press(p,'up',wait=4); press(p,'left',wait=4); press(p,'a',wait=16); press(p,'a',wait=16)
-    else: p.button('a' if inside and n%2 else 'b',3)
-    if inside and not mode and not rd(p,'wScriptMode') and 'FIGHT' not in t: inside=False
-    whited=whited or 'whited' in t
-    idle=idle+1 if not mode and not rd(p,'wScriptMode') else 0
-    if idle>12: break
-  return ' '.join(words),fights,whited
-def go(p,mapc,x,y,face,**k): warp(p,mapc,x,y); press(p,face); press(p,'a',wait=4); return play(p,**k)
 def green(p,**k): return go(p,ROOF,4,8,'left',**k)[0]
 def clue(p,c,win=True):
   team(p,win)

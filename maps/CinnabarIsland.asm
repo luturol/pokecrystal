@@ -2,6 +2,7 @@
 	const CINNABARISLAND_BLUE
 	const CINNABARISLAND_SCIENTIST
 	const CINNABARISLAND_MEW
+	const CINNABARISLAND_GREEN
 
 CinnabarIsland_MapScripts:
 	def_scene_scripts
@@ -9,10 +10,31 @@ CinnabarIsland_MapScripts:
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, CinnabarIslandFlypointCallback
 	callback MAPCALLBACK_OBJECTS, CinnabarIslandMewCallback
+	callback MAPCALLBACK_TILES, CinnabarIslandLaboratoryCallback
 
 CinnabarIslandFlypointCallback:
 	setflag ENGINE_FLYPOINT_CINNABAR
+; Phase 2.8: Green found the way into the laboratory
+	checkevent EVENT_SOLVED_ROCKET_INVESTIGATION
+	iffalse .NoGreen
+	checkevent EVENT_OPENED_CELADON_HIDEOUT
+	iftrue .NoGreen
+	clearevent EVENT_GREEN_CINNABAR
 	endcallback
+
+.NoGreen:
+	setevent EVENT_GREEN_CINNABAR
+	endcallback
+
+CinnabarIslandLaboratoryCallback:
+	checkevent EVENT_SOLVED_ROCKET_INVESTIGATION
+	iffalse .Closed
+	changeblock 8, 4, $06 ; cave
+.Closed:
+	endcallback
+
+CinnabarIslandGreen:
+	farsjump CinnabarGreenScript
 
 CinnabarIslandMewCallback:
 ; Mew comes to the ruins at night, once the scientist has told you about it
@@ -317,6 +339,7 @@ CinnabarIsland_MapEvents:
 
 	def_warp_events
 	warp_event 11, 11, CINNABAR_POKECENTER_1F, 1
+	warp_event  8,  5, CINNABAR_LAB_B1F, 1
 
 	def_coord_events
 
@@ -330,3 +353,4 @@ CinnabarIsland_MapEvents:
 	object_event  9,  6, SPRITE_BLUE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarIslandBlue, EVENT_BLUE_IN_CINNABAR
 	object_event  7, 10, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CinnabarIslandFossilScientist, -1
 	object_event 13, 12, SPRITE_FAIRY, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_PINK, OBJECTTYPE_SCRIPT, 0, CinnabarIslandMew, EVENT_CINNABAR_ISLAND_MEW
+	object_event  6,  6, SPRITE_GREEN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarIslandGreen, EVENT_GREEN_CINNABAR

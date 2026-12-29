@@ -311,6 +311,8 @@ ROMX $78
 	"Green Sprite"
 	"Debug Room"
 	"Tileset Data 8"
+ROMX $79
+	"Map Scripts 28"
 ROMX $7a
 	"Map Scripts 27"
 ROMX $7b

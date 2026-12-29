@@ -102,6 +102,9 @@ REGIONS = {
    'GREEN GREEN1, GREEN GREEN2'),
  '2.7': ('Team Rocket in Kanto: the night engineer, the mail carrier and Silph Co.', [],
    'SCIENTIST GILES, GRUNTF GRUNTF_6, GRUNTM GRUNTM_32, EXECUTIVEF EXECUTIVEF_3'),
+ '2.8': ('Team Rocket: the laboratory under Cinnabar Island and the headquarters under Celadon City', [],
+   'GRUNTM GRUNTM_33, GRUNTF GRUNTF_7, SCIENTIST HUGO, GRUNTM GRUNTM_34, SCIENTIST VOSS, GRUNTM GRUNTM_35, GRUNTF GRUNTF_8, '
+   'GRUNTM GRUNTM_36, GRUNTF GRUNTF_9, EXECUTIVEF EXECUTIVEF_4, EXECUTIVEM EXECUTIVEM_5'),
 }
 
 
