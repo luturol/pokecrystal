@@ -432,7 +432,15 @@
 	const EVENT_CELADON_HIDEOUT_MASTER_BALL ; also hides it until it is there
 	const EVENT_REMEMBERED_BLUE_GIOVANNI
 	const EVENT_REMEMBERED_ELMS_AIDE_RIVAL
-; Unused: next 46 events
+; Unused: next 17 events
+
+	const_next 571
+; The rival's last battle, with 16 badges (Phase 2.12). The first two are cleared
+; when he is beaten: he can be battled every day.
+	const EVENT_MET_RIVAL_IN_LAST_BATTLE
+	const EVENT_LOST_TO_RIVAL_IN_LAST_BATTLE
+	const EVENT_BEAT_RIVAL_IN_LAST_BATTLE
+; Unused: next 26 events
 
 	const_next 600
 ; Kurt Apricorn events

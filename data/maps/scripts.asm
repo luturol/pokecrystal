@@ -505,6 +505,7 @@ SECTION "Map Scripts 27", ROMX
 
 INCLUDE "maps/SilphCo2F.asm"
 INCLUDE "maps/rocket_investigation.asm"
+INCLUDE "maps/rivals_last_battle.asm"
 
 
 SECTION "Map Scripts 28", ROMX

@@ -48,6 +48,11 @@ version keeps battery saves (`.sav`) from the earlier ones working.
 - **The copies go free.** After that they can be met in the wild, now and then, in twelve
   places of Johto and Kanto. A copy keeps its marks in battle, in its stats screen and
   in the PC, and it can be shiny. Dr. Hale, in Lavender Town, hears where they are.
+- **Your rival's last battle.** With all 16 badges he waits in the Pokémon Center of
+  the Indigo Plateau, and this time he asks. It is the strongest team of the game (ace
+  97), in two versions that take turns, once a day. What he says depends on what you
+  have lived together. He no longer stops you there on Mondays and Wednesdays, and
+  after the battle he goes back to Dragon's Den on Tuesdays and Thursdays.
 
 ### Internal
 

@@ -3,7 +3,7 @@
 **Status: phases 2.0, the audit, 2.1, the infrastructure, 2.2, Silver's existing
 battles, 2.3, his new encounters, 2.4,
 the abandoned Pokémon, 2.5, Blue and Red, 2.6, Green, 2.7,
-the investigation, 2.8, the laboratory and the headquarters, 2.9, Giovanni, 2.10, New Island, and 2.11, its arena, are done. The results of the first two are in
+the investigation, 2.8, the laboratory and the headquarters, 2.9, Giovanni, 2.10, New Island, 2.11, its arena, and 2.12, Silver's last battle, are done. The results of the first two are in
 [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md), and the story in
 [STORY_BIBLE.md](STORY_BIBLE.md) (spoilers). Nothing else in this document is
 implemented.** It is the backlog of phases 2.0 to 2.13 of the
@@ -953,6 +953,31 @@ Pokédex still has 251.
 - **Open:** D9, D12.
 
 ### Phase 2.12 — Silver: endgame rematch
+
+**Done**, in the Pokémon Center of the Indigo Plateau. The place in Ilex Forest was left
+out: it needs a player who accepted the Teddiursa.
+
+1. **Where he is:** with 16 badges he stands beside the way to the Elite Four and waits to
+   be talked to. His ambush of Mondays and Wednesdays ends. Until he is beaten he is
+   there every day; after that he spends Tuesdays and Thursdays in Dragon's Den, with
+   new words.
+2. **The battle:** Sneasel, Crobat, Gengar, Alakazam and his starter (97), with Magneton
+   or Umbreon in turns, levels 93–97, all with items and legal moves, and no items of
+   his own to use. Once a day after the first win; a loss can be retried at once. Five
+   teams at level 90, with full health and no items, won 9 of 15, against 4 of 5 for
+   Giovanni and 2 of 5 for Red: a small sample.
+3. **What he says before it** depends on Mt. Moon, on the weekly battle (Crobat) and on
+   Giovanni. If the player never went to Mt. Moon, he waited there for days.
+4. **The end of his arc:** he waits to get angry, and nothing comes. After Giovanni, he
+   has nothing to write in his father's list; before, he tells about the night when he
+   left the starter's ball open, and gives nothing away. "You can sit with us. I guess."
+5. **Teddiursa:** the scenes of 2.4 play before and after the battle, so he can still
+   admit there that he was wrong.
+6. **Mt. Moon** closes if it was still open, so that the earlier battle cannot come after
+   this one. What it opens (Pewter City, Celadon City, the Underground Path, the
+   Fighting Dojo and Dragon's Den) opens all the same.
+
+The original scope follows.
 
 - **Objective:** the last battle between equals, and the end of his arc.
 - **Functional requirements:** an advanced, repeatable battle after 16 badges;

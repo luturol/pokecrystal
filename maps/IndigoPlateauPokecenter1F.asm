@@ -12,6 +12,7 @@ IndigoPlateauPokecenter1F_MapScripts:
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, IndigoPlateauPokecenter1FPrepareElite4Callback
+	callback MAPCALLBACK_OBJECTS, IndigoPlateauPokecenter1FRivalCallback
 
 IndigoPlateauPokecenter1FNoopScene:
 	end
@@ -41,9 +42,31 @@ IndigoPlateauPokecenter1FPrepareElite4Callback:
 	setevent EVENT_LANCES_ROOM_OAK_AND_MARY
 	endcallback
 
+IndigoPlateauPokecenter1FRivalCallback:
+; Phase 2.12: with 16 badges the rival waits here, out of the way. Once beaten, he
+; goes back to Dragon's Den on his days there.
+	readvar VAR_BADGES
+	ifnotequal NUM_BADGES, .Done
+	checkevent EVENT_BEAT_RIVAL_IN_LAST_BATTLE
+	iffalse .Appear
+	readvar VAR_WEEKDAY
+	ifequal TUESDAY, .Away
+	ifequal THURSDAY, .Away
+.Appear:
+	moveobject INDIGOPLATEAUPOKECENTER1F_RIVAL, 15, 9
+	appear INDIGOPLATEAUPOKECENTER1F_RIVAL
+.Done:
+	endcallback
+
+.Away:
+	disappear INDIGOPLATEAUPOKECENTER1F_RIVAL
+	endcallback
+
 PlateauRivalBattle1:
 	checkevent EVENT_BEAT_RIVAL_IN_MT_MOON
 	iffalse PlateauRivalScriptDone
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, PlateauRivalScriptDone ; he waits to be asked instead
 	checkflag ENGINE_INDIGO_PLATEAU_RIVAL_FIGHT
 	iftrue PlateauRivalScriptDone
 	readvar VAR_WEEKDAY
@@ -66,6 +89,8 @@ PlateauRivalBattle1:
 PlateauRivalBattle2:
 	checkevent EVENT_BEAT_RIVAL_IN_MT_MOON
 	iffalse PlateauRivalScriptDone
+	readvar VAR_BADGES
+	ifequal NUM_BADGES, PlateauRivalScriptDone ; he waits to be asked instead
 	checkflag ENGINE_INDIGO_PLATEAU_RIVAL_FIGHT
 	iftrue PlateauRivalScriptDone
 	readvar VAR_WEEKDAY
@@ -178,6 +203,18 @@ PlateauRivalStartBattle:
 	clearevent EVENT_RIVAL_BRINGS_UMBREON
 PlateauRivalScriptDone:
 	end
+
+PlateauRivalWaitingScript:
+	farsjump RivalLastBattleScript
+
+PlateauRivalLastBattleScript:
+; the words of both ends are read from the bank of the map
+	winlosstext PlateauRivalLastBattleWinText, PlateauRivalLastBattleLossText
+	setlasttalked INDIGOPLATEAUPOKECENTER1F_RIVAL
+	startbattle
+	dontrestartmapmusic
+	reloadmapafterbattle
+	farsjump RivalLastBattleWonScript
 
 IndigoPlateauPokecenter1FNurseScript:
 	jumpstd PokecenterNurseScript
@@ -397,6 +434,23 @@ PlateauRivalLostHereText:
 	line "that all week."
 	done
 
+PlateauRivalLastBattleWinText:
+	text "…"
+
+	para "That was all of"
+	line "it. We had nothing"
+	cont "left."
+	done
+
+PlateauRivalLastBattleLossText:
+	text "Ha! Did you see"
+	line "that?!"
+
+	para "…Not you, <PLAYER>."
+	line "I'm talking to"
+	cont "them."
+	done
+
 TeleportGuyText1:
 	text "Ah! You're chal-"
 	line "lenging the ELITE"
@@ -451,6 +505,6 @@ IndigoPlateauPokecenter1F_MapEvents:
 	object_event  3,  7, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IndigoPlateauPokecenter1FNurseScript, -1
 	object_event 11,  7, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IndigoPlateauPokecenter1FClerkScript, -1
 	object_event 11, 11, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IndigoPlateauPokecenter1FCooltrainerMScript, -1
-	object_event 16,  9, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_INDIGO_PLATEAU_POKECENTER_RIVAL
+	object_event 16,  9, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PlateauRivalWaitingScript, EVENT_INDIGO_PLATEAU_POKECENTER_RIVAL
 	object_event  1,  9, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TeleportGuyScript, EVENT_TELEPORT_GUY
 	object_event  0,  9, SPRITE_JYNX, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, AbraScript, EVENT_TELEPORT_GUY

@@ -30,6 +30,15 @@ DragonsDenB1FCheckRivalCallback:
 	endcallback
 
 .CheckDay:
+; Phase 2.12: with 16 badges he waits at the Indigo Plateau until he is beaten there
+	readvar VAR_BADGES
+	ifnotequal NUM_BADGES, .CheckWeekday
+	checkevent EVENT_BEAT_RIVAL_IN_LAST_BATTLE
+	iftrue .CheckWeekday
+	disappear DRAGONSDENB1F_RIVAL
+	endcallback
+
+.CheckWeekday:
 	readvar VAR_WEEKDAY
 	ifequal TUESDAY, .AppearRival
 	ifequal THURSDAY, .AppearRival
@@ -154,12 +163,21 @@ DragonsDenB1FRivalScript:
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	faceplayer
 	opentext
+	checkevent EVENT_BEAT_RIVAL_IN_LAST_BATTLE
+	iftrue .AfterLastBattle
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	iftrue .RivalTalkAgain
 	writetext RivalText_Training1
 	waitbutton
 	closetext
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	special RestartMapMusic
+	end
+
+.AfterLastBattle:
+	writetext RivalText_TrainingAfterLastBattle
+	waitbutton
+	closetext
 	special RestartMapMusic
 	end
 
@@ -304,6 +322,20 @@ RivalText_Training1:
 
 	para "the greatest #-"
 	line "MON trainer…"
+	done
+
+RivalText_TrainingAfterLastBattle:
+	text "Shh. It's nap"
+	line "time."
+
+	para "CLAIR says that's"
+	line "not training."
+
+	para "She hasn't seen"
+	line "them after a nap."
+
+	para "INDIGO PLATEAU."
+	line "Tomorrow."
 	done
 
 RivalText_Training2:

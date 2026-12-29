@@ -188,7 +188,7 @@ These are test saves. The project owner's own save was not read.
 | 411–460 | 2.7 Team Rocket I (411–423 used) |
 | 461–540 | 2.8 Team Rocket II (461–489 used) |
 | 541–570 | 2.9 Giovanni (541–553 used) |
-| 571–585 | 2.12 Silver's last battle |
+| 571–585 | 2.12 Silver's last battle (571–573 used) |
 | 586–599 | Spare for the phases above |
 | 833–899 | 2.10 New Island I (833–849 used) |
 | 900–960 | 2.11 New Island II (900–910 used) |

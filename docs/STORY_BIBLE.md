@@ -57,7 +57,7 @@ He is always `<RIVAL>` in the text: the player chose his name.
 | 8c | Fighting Dojo (2.3) | 79 | His team wanted the battle |
 | 9 | Indigo Plateau | 86 | His partners. Golbat is now Crobat, which needs friendship |
 | 10 | Headquarters, with Giovanni (2.9) | — | He is not his father, and chooses it himself |
-| 11 | Last battle, 16 badges | — | The player is his equal and his friend |
+| 11 | Last battle, 16 badges (2.12) | 97 | The player is his equal and his friend. He waits to get angry, and nothing comes |
 
 - **Crobat is the proof.** Golbat evolves only when it is happy. He has a Golbat
   at Mt. Moon and a Crobat at the Indigo Plateau, where he says so (2.2).
