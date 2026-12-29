@@ -15,8 +15,8 @@ if not BASE: print('SKIP no baseline ROM'); sys.exit(0)
 # map: a person to talk to, by the label of its script
 SPOTS=[('OLIVINE_GYM','OlivineGymGuideScript'),('GOLDENROD_GYM','GoldenrodGymGuideScript'),('VIOLET_GYM','VioletGymGuideScript'),('AZALEA_GYM','AzaleaGymGuideScript'),
        ('PEWTER_GYM','PewterGymGuideScript'),('VERMILION_GYM','VermilionGymGuideScript'),('ROUTE_30','Route30YoungsterScript'),('ROUTE_26',None),('ROUTE_32',None),('VERMILION_CITY','VermilionCityTeacherScript'),
-       # maps that got another person in phases 2.3 to 2.8
-       ('FIGHTING_DOJO','FightingDojoBlackBelt'),('MAHOGANY_POKECENTER_1F','MahoganyPokecenter1FYoungsterScript'),('CELADON_POKECENTER_1F','CeladonPokecenter1FPharmacistScript'),('PEWTER_POKECENTER_1F','PewterPokecenter1FTeacherScript'),('CELADON_GAME_CORNER','CeladonGameCornerGrampsScript'),('SILPH_CO_1F','SilphCoReceptionistScript'),('POWER_PLANT','PowerPlantOfficerScript'),('LAVENDER_SPEECH_HOUSE','LavenderSpeechHousePokefanFScript'),('CINNABAR_ISLAND','CinnabarIslandFossilScientist')]
+       # maps that got another person in phases 2.3 to 2.9
+       ('FIGHTING_DOJO','FightingDojoBlackBelt'),('MAHOGANY_POKECENTER_1F','MahoganyPokecenter1FYoungsterScript'),('CELADON_POKECENTER_1F','CeladonPokecenter1FPharmacistScript'),('PEWTER_POKECENTER_1F','PewterPokecenter1FTeacherScript'),('CELADON_GAME_CORNER','CeladonGameCornerGrampsScript'),('SILPH_CO_1F','SilphCoReceptionistScript'),('POWER_PLANT','PowerPlantOfficerScript'),('LAVENDER_SPEECH_HOUSE','LavenderSpeechHousePokefanFScript'),('CINNABAR_ISLAND','CinnabarIslandFossilScientist'),('TOHJO_FALLS',None)]
 ADDR={}
 for l in open(SYMPATH):
   q=l.split()

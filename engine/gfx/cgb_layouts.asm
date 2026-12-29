@@ -119,19 +119,22 @@ _CGB_BattleColors:
 	call ApplyPals
 	call _CGB_FinishBattleScreenLayout
 	farcall RestoreTypeTags
-	call .GreensHair
+	call .ThirdColor
 	call ApplyAttrmap
 	ret
 
-.GreensHair:
-; Her picture has brown hair and green clothes. While it is on the screen there is no
-; enemy Pokemon, so the palette of its type tag is free for the two upper rows.
+.ThirdColor:
+; Two pictures have a part with colors of its own. While a trainer is on the screen there
+; is no enemy Pokemon, so the palette of its type tag is free.
 	ld a, [wTempEnemyMonSpecies]
 	and a
 	ret nz
 	ld a, [wTrainerClass]
+	cp GIOVANNI
+	jr z, .Badge
 	cp GREEN
 	ret nz
+; Green has green clothes, and brown hair in the two upper rows.
 	ld hl, .HairPalette
 	ld de, wBGPals1 palette PAL_BATTLE_BG_ENEMY_TYPE
 	call LoadPalette_White_Col1_Col2_Black
@@ -141,9 +144,32 @@ _CGB_BattleColors:
 	ld a, PAL_BATTLE_BG_ENEMY_TYPE
 	jp FillBoxCGB
 
+.Badge:
+; Giovanni has skin, a charcoal suit and a red R, which fills two tiles.
+	ld hl, .BadgePalette
+	ld de, wBGPals1 palette PAL_BATTLE_BG_ENEMY_TYPE
+	call LoadPalette_White_Col1_Col2_Black
+	call ApplyPals
+; He stands two tiles further to the right when he comes back at the end.
+	hlcoord 16, 2
+	ld a, [hl]
+	cp 4 * 7 + 2 ; the upper tile of the R
+	hlcoord 16, 2, wAttrmap
+	jr z, .got_badge
+	inc hl
+	inc hl
+.got_badge
+	lb bc, 2, 1
+	ld a, PAL_BATTLE_BG_ENEMY_TYPE
+	jp FillBoxCGB
+
 .HairPalette:
 	RGB 28, 18, 09
 	RGB 16, 09, 04
+
+.BadgePalette:
+	RGB 25, 03, 04
+	RGB 09, 09, 11
 
 _CGB_FinishBattleScreenLayout:
 	call InitPartyMenuBGPal7

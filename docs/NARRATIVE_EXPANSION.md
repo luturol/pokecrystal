@@ -3,7 +3,7 @@
 **Status: phases 2.0, the audit, 2.1, the infrastructure, 2.2, Silver's existing
 battles, 2.3, his new encounters, 2.4,
 the abandoned Pokémon, 2.5, Blue and Red, 2.6, Green, 2.7,
-the investigation, and 2.8, the laboratory and the headquarters, are done. The results of the first two are in
+the investigation, 2.8, the laboratory and the headquarters, and 2.9, Giovanni, are done. The results of the first two are in
 [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md), and the story in
 [STORY_BIBLE.md](STORY_BIBLE.md) (spoilers). Nothing else in this document is
 implemented.** It is the backlog of phases 2.0 to 2.13 of the
@@ -752,6 +752,39 @@ Celadon Mansion and asks for help. Three clues, in any order:
 
 ### Phase 2.9 — Giovanni: the Rocket legacy
 
+**Done.** In battle he is "BOSS GIOVANNI", with the music of Kanto's Gym Leaders.
+
+1. **Green, in the Game Corner**, once the headquarters are empty: somebody saw a man in
+   a dark suit at Tohjo Falls, with a radio.
+2. **Tohjo Falls**, the island in the upper pool. No battle. He heard Johto's Radio Tower
+   call him and did not answer. He lists what he lost (a company, a gym, one Pokémon)
+   and leaves out his son. He offers a job, and remembers the answer. He names the place: his office.
+3. **His office** (`CELADON_HIDEOUT_B3F`). He paid for Mewtwo. Silver arrives, asks what
+   he lost that day, hears the same list, and says that he is his father. He does not
+   take the battle, since it would be about Giovanni again; he heals the player's team.
+   If the Teddiursa is in the party, one more exchange, with two versions: before and
+   after Silver admitted that he was wrong.
+4. **Battle:** Persian, Dugtrio, Nidoqueen, Marowak, Nidoking and Rhydon, ace 94, with
+   two Full Restores. Five teams won 25 of 40 at level 87 and 30 of 40 at level 90, with
+   full health and no items. A loss can be retried: a short greeting, and Silver heals
+   the team each time. He has words when he wins.
+5. **After it:** "They kept looking at you. You never looked back." Silver will tell
+   Prof. Elm himself that he stole his first Pokémon, and look after the copies.
+   Giovanni leaves a Master Ball that he had bought for Mewtwo, and no apology (D11).
+6. **Traces:** Elm's aide, Dr. Hale, Blue, Green's last words, and the photograph gone
+   from the desk.
+
+- **If Mt. Moon has not happened**, Silver has his own lines here and sends the player
+  there, where he greets with other words. After this scene he is no longer in Celadon's
+  Pokémon Center.
+- `GIOVANNI` is trainer class 69 and `SPRITE_GIOVANNI` is `$68`. His picture and sprite
+  are redrawn from Red and Blue's (`artwork/giovanni`). A picture has two colors besides
+  black and white; the red R is a third, with the technique of Green's hair
+  (`_CGB_BattleColors`). On the map his suit is black.
+- The end depends on New Island only in one thing: nobody says what the ring on the map
+  of his office is.
+- Flags 541 to 553. Scenes and texts are in `maps/giovanni.asm`. Suites: `t_giovanni_*`.
+
 - **Objective:** the main antagonist of Kanto, and the end of Silver's
   conflict with his father.
 - **Functional requirements:** at least two encounters; his motives after his
@@ -843,11 +876,12 @@ Celadon Mansion and asks for help. Three clues, in any order:
   respect and friendship; acknowledgement of the abandoned Pokémon if it is
   still pending.
 - **Encounters (provisional):** at the Indigo Plateau, or another place he
-  chooses. Aces about 90 to 92, between the Elite Four rematch and Red.
+  chooses. Decided by the project owner: the strongest team of the game, ace about 97,
+  above Giovanni (94) and Red (95), always with legal moves.
 - **Technical requirements:** the badge check of Phase 1.8.3; full team with
   items, Crobat, and the starter variant.
-- **Assets:** optional new battle picture for an older Silver.
-- **Crystal Map Studio:** only for that picture.
+- **Assets:** none. Decided: he keeps his present picture, with new dialogue.
+- **Crystal Map Studio:** none.
 - **Dependencies:** 2.4, 2.9.
 - **Acceptance:** 16 badges alone open the battle; dialogue follows the
   storylines finished so far, and does not reveal those that are not.

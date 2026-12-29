@@ -415,7 +415,24 @@
 	const EVENT_CELADON_HIDEOUT_MAX_ELIXER
 	const EVENT_CELADON_HIDEOUT_CARBOS
 	const EVENT_CELADON_HIDEOUT_NUGGET
-; Unused: next 110 events
+; Unused: next 51 events
+
+	const_next 541
+; Giovanni (Phase 2.9)
+	const EVENT_CELADON_GAME_CORNER_GREEN ; hides her
+	const EVENT_GREEN_FOUND_GIOVANNI
+	const EVENT_GREEN_SAID_GOODBYE
+	const EVENT_TOHJO_FALLS_GIOVANNI ; hides him
+	const EVENT_MET_GIOVANNI
+	const EVENT_ACCEPTED_GIOVANNIS_JOB
+	const EVENT_CELADON_HIDEOUT_GIOVANNI ; hides him
+	const EVENT_CELADON_HIDEOUT_RIVAL ; hides him
+	const EVENT_CONFRONTED_GIOVANNI
+	const EVENT_BEAT_GIOVANNI
+	const EVENT_CELADON_HIDEOUT_MASTER_BALL ; also hides it until it is there
+	const EVENT_REMEMBERED_BLUE_GIOVANNI
+	const EVENT_REMEMBERED_ELMS_AIDE_RIVAL
+; Unused: next 46 events
 
 	const_next 600
 ; Kurt Apricorn events

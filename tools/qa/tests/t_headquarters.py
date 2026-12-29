@@ -27,7 +27,7 @@ if PART=='MAPS':
     check(f'{m}: all of the floor can be reached',floor<=full,sorted(floor-full)[:6])
     r2=set(g.flood(g.warps[0],busy)); near=lambda x,y: any((x+a,y+b) in r2 for a,b in ((0,1),(0,-1),(1,0),(-1,0)))
     check(f'{m}: everybody and everything can be reached, with everybody in place',all(near(x,y) for x,y,_,_ in g.objects) and all(w_ in r2 for w_ in g.warps),[(x,y,l) for x,y,l,_ in g.objects if not near(x,y)])
-    check(f'{m}: nobody stands on a stair',not busy&set(g.warps) and len(busy)==len(g.objects))
+    check(f'{m}: nobody stands on a stair',not busy&set(g.warps) and len(busy)==len([1 for o in g.objects if o[2] not in ('OfficeGiovanniScript','CeladonHideoutB3FMasterBall')]))   # one after the other in the same place (2.9)
   # stairs lead to each other
   src={m:re.findall(r'warp_event\s+(\d+),\s*(\d+), (\w+), (\d+)',Grid(m).m.src) for m in (CI,GC,*G)}
   bad=[(m,i,w_) for m in G for i,w_ in enumerate(src[m],1) if (src[w_[2]][int(w_[3])-1][2],int(src[w_[2]][int(w_[3])-1][3]))!=(m,i)]; check('every stair leads back to itself',not bad,bad)

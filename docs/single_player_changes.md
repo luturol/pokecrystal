@@ -107,7 +107,7 @@ battle, and one new event flag, for the words of the player's mother.
 
 ### Planned: ROM 2.0 — Narrative expansion
 
-Phases 2.0 to 2.8 are done; the rest is planned. Each phase needs the project owner's approval. The
+Phases 2.0 to 2.9 are done; the rest is planned. Each phase needs the project owner's approval. The
 backlog, technical findings, asset workflow, open decisions and risks are in
 [NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md). Numbers from 2.1 on are
 provisional; no earlier phase number changes. Phases 2.0 (audit) and 2.5
@@ -124,7 +124,7 @@ provisional; no earlier phase number changes. Phases 2.0 (audit) and 2.5
 | 2.6 | Green: the mysterious trainer | Done |
 | 2.7 | Team Rocket I: the investigation | Done |
 | 2.8 | Team Rocket II: laboratories and headquarters | Done |
-| 2.9 | Giovanni, and his confrontation with Silver | Planned |
+| 2.9 | Giovanni, and his confrontation with Silver | Done |
 | 2.10 | New Island I: the island and Mewtwo's origin | Subject to feasibility and approval |
 | 2.11 | New Island II: clones, Armored Mewtwo and the final encounter | Subject to feasibility and approval |
 | 2.12 | Silver: endgame rematch after 16 badges | Planned |

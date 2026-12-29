@@ -9,12 +9,30 @@
 	const CELADONGAMECORNER_GYM_GUIDE
 	const CELADONGAMECORNER_GRAMPS
 	const CELADONGAMECORNER_FORMER_ROCKET
+	const CELADONGAMECORNER_GREEN
 
 CeladonGameCorner_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 	callback MAPCALLBACK_TILES, CeladonGameCornerStairsCallback
+	callback MAPCALLBACK_NEWMAP, CeladonGameCornerGreenCallback
+
+CeladonGameCornerGreenCallback:
+; Phase 2.9: from the end of the headquarters until Giovanni is beaten and she says so
+	checkevent EVENT_CLEARED_CELADON_HIDEOUT
+	iffalse .Hide
+	checkevent EVENT_GREEN_SAID_GOODBYE
+	iftrue .Hide
+	clearevent EVENT_CELADON_GAME_CORNER_GREEN
+	endcallback
+
+.Hide:
+	setevent EVENT_CELADON_GAME_CORNER_GREEN
+	endcallback
+
+CeladonGameCornerGreenScript:
+	farsjump GameCornerGreenScript
 
 CeladonGameCornerStairsCallback:
 ; Phase 2.8: the stairs behind the poster. Every visit starts with the doors of the
@@ -441,3 +459,4 @@ CeladonGameCorner_MapEvents:
 	object_event 11,  3, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonGymGuideScript, -1
 	object_event  2,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerGrampsScript, -1
 	object_event 18, 12, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerFormerRocketScript, -1
+	object_event 16, 12, SPRITE_GREEN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerGreenScript, EVENT_CELADON_GAME_CORNER_GREEN

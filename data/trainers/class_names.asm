@@ -69,4 +69,5 @@ TrainerClassNames::
 	li "ROCKET"
 	li "MYSTICALMAN"
 	li "TRAINER" ; GREEN: nobody knows her name yet
+	li "BOSS" ; GIOVANNI
 	assert_list_length NUM_TRAINER_CLASSES

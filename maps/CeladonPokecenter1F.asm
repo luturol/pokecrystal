@@ -13,7 +13,9 @@ CeladonPokecenter1F_MapScripts:
 	callback MAPCALLBACK_OBJECTS, CeladonPokecenter1FRivalCallback
 
 CeladonPokecenter1FRivalCallback:
-; Phase 2.3: after his battle in Mt. Moon
+; Phase 2.3: after his battle in Mt. Moon, and before he sees Giovanni (2.9)
+	checkevent EVENT_CONFRONTED_GIOVANNI
+	iftrue .Hide
 	checkevent EVENT_RIVAL_HEARD_ABOUT_GIOVANNI
 	iftrue .Hide
 	checkevent EVENT_BEAT_RIVAL_IN_MT_MOON

@@ -90,6 +90,8 @@ PlayBattleMusic:
 	jr z, .done
 
 	ld de, MUSIC_KANTO_GYM_LEADER_BATTLE
+	cp GIOVANNI ; he led Viridian's Gym
+	jr z, .done
 	farcall IsKantoGymLeader
 	jr c, .done
 

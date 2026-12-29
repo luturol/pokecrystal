@@ -766,4 +766,7 @@ DEF KRIS EQU __trainer_class__
 	const GREEN1
 	const GREEN2
 
+	trainerclass GIOVANNI ; 45
+	const GIOVANNI1
+
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1

@@ -34,8 +34,13 @@ ViridianGymBlueScript:
 	farscall BlueRedRemembersScript
 	iftrue .Remembered
 	checkevent EVENT_BEAT_GREEN
-	iffalse .Usual
+	iffalse .Giovanni
 	farscall BlueGreenRemembersScript
+	iftrue .Remembered
+.Giovanni:
+	checkevent EVENT_BEAT_GIOVANNI
+	iffalse .Usual
+	farscall BlueGiovanniRemembersScript
 	iftrue .Remembered
 .Usual:
 	writetext LeaderBlueEpilogueText

@@ -525,6 +525,12 @@ AideScript_ReceiveTheBalls:
 ElmsAideScript:
 	faceplayer
 	opentext
+; Phase 2.9: what the rival did after his father's battle
+	checkevent EVENT_BEAT_GIOVANNI
+	iffalse .Usual
+	farscall AideRivalRemembersScript
+	iftrue .Remembered
+.Usual:
 	checkevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
 	iftrue AideScript_AfterTheft
 	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
@@ -534,6 +540,7 @@ ElmsAideScript:
 	writetext AideText_AlwaysBusy
 	waitbutton
 	closetext
+.Remembered:
 	end
 
 AideScript_TheftTestimony:

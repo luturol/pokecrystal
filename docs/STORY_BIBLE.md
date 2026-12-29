@@ -56,7 +56,7 @@ He is always `<RIVAL>` in the text: the player chose his name.
 | 8b | Celadon City (2.3) | — | He hears his father's name, and leaves |
 | 8c | Fighting Dojo (2.3) | 79 | His team wanted the battle |
 | 9 | Indigo Plateau | 86 | His partners. Golbat is now Crobat, which needs friendship |
-| 10 | Headquarters, with Giovanni | — | He is not his father, and chooses it himself |
+| 10 | Headquarters, with Giovanni (2.9) | — | He is not his father, and chooses it himself |
 | 11 | Last battle, 16 badges | — | The player is his equal and his friend |
 
 - **Crobat is the proof.** Golbat evolves only when it is happy. He has a Golbat
@@ -114,6 +114,11 @@ He is always `<RIVAL>` in the text: the player chose his name.
 - Losing to a child did not make him sorry. It made him patient.
 - He did not look for his son, and says so without shame.
 - **End (D11):** he leaves, without a redemption. Silver does not forgive him.
+- **2.9:** he counts what he lost, twice, and his son is not on the list. "You were not
+  lost. You were at home." He leaves the Master Ball that he bought for Mewtwo.
+- **What Silver chooses:** not to battle him, to say in New Bark Town that he was the
+  thief, and to look after the copies on Sundays. His Pokémon did not want to be
+  given back.
 
 ### Team Rocket
 

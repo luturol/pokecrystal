@@ -552,3 +552,11 @@ Experience of these trainers together: 0 → 136,993.
 | Rocket Grunt | New | Venomoth 83: Psychic M, Sludge Bomb, Sleep Powder, Giga Drain<br>Murkrow 84: Fly, Faint Attack, Shadow Ball, Icy Wind<br>Persian 84: Slash, Shadow Ball, Thunderbolt, Screech<br>Nidoqueen 84 @ Gold Berry: Earthquake, Shadow Ball, Ice Beam, Thunderbolt | 0 → 10,536 |
 | Executivef Executive | New | Vileplume 85 @ Miracleberry: Giga Drain, Sludge Bomb, Sleep Powder, Stun Spore<br>Gyarados 85 @ Gold Berry: Surf, Hydro Pump, Bite, Ice Beam<br>Persian 85: Slash, Shadow Ball, Thunderbolt, Screech<br>Gengar 85 @ Spell Tag: Shadow Ball, Thunderbolt, Psychic M, Hypnosis<br>Murkrow 86 @ Gold Berry: Fly, Faint Attack, Shadow Ball, Icy Wind<br>Nidoqueen 87 @ Leftovers: Earthquake, Shadow Ball, Ice Beam, Thunderbolt | 0 → 18,990 |
 | Executivem Executive | New | Crobat 87 @ Gold Berry: Wing Attack, Giga Drain, Confuse Ray, Bite<br>Machamp 87 @ Miracleberry: Cross Chop, Earthquake, Fire Blast, Strength<br>Gengar 87 @ Gold Berry: Shadow Ball, Thunderbolt, Psychic M, Hypnosis<br>Nidoking 87: Earthquake, Shadow Ball, Ice Beam, Thunderbolt<br>Tyranitar 88 @ Miracleberry: Crunch, Earthquake, Fire Blast, Ice Beam<br>Houndoom 89 @ Leftovers: Flamethrower, Crunch, Shadow Ball, Faint Attack | 0 → 22,573 |
+
+## Phase 2.9 — Giovanni, in his office under Celadon City
+
+Experience of these trainers together: 0 → 20,233.
+
+| Trainer | Before | After | Experience |
+|---|---|---|---:|
+| Giovanni Giovanni | New | Persian 92 @ Gold Berry: Slash, Shadow Ball, Thunderbolt, Faint Attack<br>Dugtrio 92 @ Quick Claw: Earthquake, Slash, Sludge Bomb, Tri Attack<br>Nidoqueen 93 @ Miracleberry: Earthquake, Ice Beam, Thunderbolt, Fire Blast<br>Marowak 92 @ Thick Club: Earthquake, Strength, Ice Beam, Thunderpunch<br>Nidoking 93 @ Gold Berry: Earthquake, Surf, Ice Beam, Thunderbolt<br>Rhydon 94 @ Leftovers: Earthquake, Strength, Ice Beam, Thunderbolt | 0 → 20,233 |

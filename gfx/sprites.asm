@@ -111,3 +111,8 @@ StandingYoungsterSpriteGFX::   INCBIN "gfx/sprites/standing_youngster.2bpp"
 SECTION "Green Sprite", ROMX
 
 GreenSpriteGFX::             INCBIN "gfx/sprites/green.2bpp"
+
+
+SECTION "Giovanni Sprite", ROMX
+
+GiovanniSpriteGFX::          INCBIN "gfx/sprites/giovanni.2bpp"

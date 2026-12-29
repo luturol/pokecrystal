@@ -105,6 +105,8 @@ REGIONS = {
  '2.8': ('Team Rocket: the laboratory under Cinnabar Island and the headquarters under Celadon City', [],
    'GRUNTM GRUNTM_33, GRUNTF GRUNTF_7, SCIENTIST HUGO, GRUNTM GRUNTM_34, SCIENTIST VOSS, GRUNTM GRUNTM_35, GRUNTF GRUNTF_8, '
    'GRUNTM GRUNTM_36, GRUNTF GRUNTF_9, EXECUTIVEF EXECUTIVEF_4, EXECUTIVEM EXECUTIVEM_5'),
+ '2.9': ('Giovanni, in his office under Celadon City', [],
+   'GIOVANNI GIOVANNI1'),
 }
 
 

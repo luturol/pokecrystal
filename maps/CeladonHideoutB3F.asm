@@ -2,6 +2,9 @@
 	const CELADONHIDEOUTB3F_EXECUTIVE
 	const CELADONHIDEOUTB3F_GREEN
 	const CELADONHIDEOUTB3F_POKE_BALL
+	const CELADONHIDEOUTB3F_GIOVANNI
+	const CELADONHIDEOUTB3F_RIVAL
+	const CELADONHIDEOUTB3F_MASTER_BALL
 
 CeladonHideoutB3F_MapScripts:
 	def_scene_scripts
@@ -11,6 +14,19 @@ CeladonHideoutB3F_MapScripts:
 
 CeladonHideoutB3FRocketsCallback:
 	setevent EVENT_CELADON_HIDEOUT_GREEN
+; Phase 2.9: Giovanni waits here after Tohjo Falls, and the rival stays until he is beaten
+	setevent EVENT_CELADON_HIDEOUT_GIOVANNI
+	setevent EVENT_CELADON_HIDEOUT_RIVAL
+	checkevent EVENT_BEAT_GIOVANNI
+	iftrue .Rockets
+	setevent EVENT_CELADON_HIDEOUT_MASTER_BALL
+	checkevent EVENT_MET_GIOVANNI
+	iffalse .Rockets
+	clearevent EVENT_CELADON_HIDEOUT_GIOVANNI
+	checkevent EVENT_CONFRONTED_GIOVANNI
+	iffalse .Rockets
+	clearevent EVENT_CELADON_HIDEOUT_RIVAL
+.Rockets:
 	checkevent EVENT_CLEARED_CELADON_HIDEOUT
 	iftrue .Hide
 	clearevent EVENT_CELADON_HIDEOUT_ROCKETS
@@ -36,14 +52,20 @@ CeladonHideoutB3FExecutiveScript:
 	closetext
 	sjump HideoutVoiceScript
 
+CeladonHideoutB3FRivalScript:
+	jumptextfaceplayer OfficeAgainHealedText
+
 CeladonHideoutB3FNugget:
 	itemball NUGGET
+
+CeladonHideoutB3FMasterBall:
+	itemball MASTER_BALL
 
 CeladonHideoutB3FDesk:
 	jumptext HideoutDeskText
 
 CeladonHideoutB3FDesk2:
-	jumptext HideoutDesk2Text
+	sjump OfficePhotoScript
 
 CeladonHideoutB3FBooks:
 	jumptext HideoutBooksText
@@ -122,3 +144,6 @@ CeladonHideoutB3F_MapEvents:
 	object_event  7,  5, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonHideoutB3FExecutiveScript, EVENT_CELADON_HIDEOUT_ROCKETS
 	object_event  7,  9, SPRITE_GREEN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CELADON_HIDEOUT_GREEN
 	object_event 14, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CeladonHideoutB3FNugget, EVENT_CELADON_HIDEOUT_NUGGET
+	object_event  7,  5, SPRITE_GIOVANNI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OfficeGiovanniScript, EVENT_CELADON_HIDEOUT_GIOVANNI
+	object_event  9,  5, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonHideoutB3FRivalScript, EVENT_CELADON_HIDEOUT_RIVAL
+	object_event  7,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CeladonHideoutB3FMasterBall, EVENT_CELADON_HIDEOUT_MASTER_BALL

@@ -48,7 +48,14 @@ LabHaleScript:
 	end
 
 LavenderHaleHomeScript:
+	checkevent EVENT_BEAT_GIOVANNI
+	iftrue .Rival
 	writetext LavenderHaleText
+	sjump .Close
+
+.Rival:
+	writetext LavenderHaleRivalText
+.Close:
 	waitbutton
 	closetext
 	turnobject LAVENDERSPEECHHOUSE_DR_HALE, LEFT

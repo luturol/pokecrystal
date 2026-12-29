@@ -25,7 +25,13 @@ MountMoonRivalBattleScript:
 	opentext
 	checkevent EVENT_MET_RIVAL_IN_MT_MOON
 	iftrue .LostHere
+	checkevent EVENT_CONFRONTED_GIOVANNI
+	iftrue .AfterGiovanni
 	writetext MountMoonRivalTextBefore
+	sjump .Greeted
+
+.AfterGiovanni:
+	farscall MountMoonAfterGiovanniScript
 	sjump .Greeted
 
 .LostHere:

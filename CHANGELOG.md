@@ -36,6 +36,9 @@ version keeps battery saves (`.sav`) from the earlier ones working.
   the roof of Celadon Mansion, after the battle there and the Machine Part.
 - **Team Rocket's secret laboratory and headquarters**, five new maps with new
   battles, on Cinnabar Island and in Celadon City.
+- **Giovanni is back, in person.** Green knows where to look for him once his
+  headquarters are empty. Your rival has something to settle there too, and what he
+  decides can be seen later in New Bark Town and Lavender Town.
 
 ### Internal
 

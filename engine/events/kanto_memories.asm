@@ -57,6 +57,8 @@ ENDM
 	memory_of_red_on_mt_silver RedsMomRed, EVENT_REMEMBERED_REDS_MOM_RED
 	memory_of_red_on_mt_silver BlueRed, EVENT_REMEMBERED_BLUE_RED
 	memory BlueGreen, EVENT_REMEMBERED_BLUE_GREEN
+	memory BlueGiovanni, EVENT_REMEMBERED_BLUE_GIOVANNI
+	memory AideRival, EVENT_REMEMBERED_ELMS_AIDE_RIVAL
 
 RememberedScript:
 	waitbutton
@@ -442,4 +444,43 @@ BlueGreenRemembersText:
 
 	para "She beat me once."
 	line "ONCE. Don't ask."
+	done
+
+BlueGiovanniRemembersText:
+	text "BLUE: So he's"
+	line "really back. This"
+	cont "was HIS GYM, you"
+	cont "know."
+
+	para "I found his old"
+	line "trophy in a"
+	cont "drawer. I never"
+	cont "threw it out."
+
+	para "You beat him in"
+	line "his own office?"
+
+	para "…Put that on YOUR"
+	line "trophy, <PLAYER>."
+	done
+
+AideRivalRemembersText:
+	text "That red-haired"
+	line "boy came back!"
+
+	para "He walked in and"
+	line "said 'It was me.'"
+	cont "His voice cracked."
+
+	para "He held out the"
+	line "BALL to give it"
+	cont "back."
+
+	para "PROF.ELM opened"
+	line "it. It ran and hid"
+	cont "behind the boy!"
+
+	para "PROF.ELM laughed."
+	line "He said it had"
+	cont "made up its mind."
 	done

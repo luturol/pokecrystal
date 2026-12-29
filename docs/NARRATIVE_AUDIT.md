@@ -187,7 +187,7 @@ These are test saves. The project owner's own save was not read.
 | 381–410 | 2.6 Green (381–388 used) |
 | 411–460 | 2.7 Team Rocket I (411–423 used) |
 | 461–540 | 2.8 Team Rocket II (461–489 used) |
-| 541–570 | 2.9 Giovanni |
+| 541–570 | 2.9 Giovanni (541–553 used) |
 | 571–585 | 2.12 Silver's last battle |
 | 586–599 | Spare for the phases above |
 | 833–899 | 2.10 New Island I |
@@ -216,7 +216,7 @@ Silver's battles about 1 KB of text.
 | 2.7 | 1–2 | 9 KB | 0.7 KB | None | — |
 | 2.8 | 4–8 | 20 KB | 1.5 KB | Laboratory and headquarters tilesets, about 6 KB each if new | 12 KB |
 | 2.9 | 1 | 7 KB | 0.5 KB | Giovanni: walking sprite, battle picture | 1 KB |
-| 2.12 | 0 | 3 KB | 0.5 KB | Older Silver's picture, optional | 0.6 KB |
+| 2.12 | 0 | 3 KB | 0.5 KB | None: he keeps his picture | — |
 | **Without New Island** | **6–12** | **67 KB** | **5 KB** | **2 characters, 2–3 pictures, 0–2 tilesets** | **15 KB** |
 | 2.10 | 5–8 | 18 KB | 0.5 KB | Fortress and laboratory tilesets | 12 KB |
 | 2.11 | 0–2 | 10 KB | 1.5 KB | Armored Mewtwo's front; clones by palette, or up to six fronts; Mewtwo's sprite | 1.5–6 KB |
