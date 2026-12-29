@@ -514,3 +514,12 @@ Experience of these trainers together: 0 → 134,484.
 | Silver | New | Sneasel 77: Faint Attack, Ice Beam, Slash, Screech<br>Crobat 77 @ Gold Berry: Wing Attack, Bite, Confuse Ray, Giga Drain<br>Magneton 77 @ Magnet: Thunderbolt, Tri Attack, Thunder Wave, Swift<br>Gengar 78 @ Miracleberry: Shadow Ball, Hypnosis, Dream Eater, Thunderbolt<br>Alakazam 78 @ Gold Berry: Psychic M, Fire Punch, Thunderpunch, Recover<br>Meganium 79 @ Leftovers: Razor Leaf, Body Slam, Earthquake, Giga Drain | 0 → 18,003 |
 | Silver | New | Sneasel 77: Faint Attack, Ice Beam, Slash, Screech<br>Crobat 77 @ Gold Berry: Wing Attack, Bite, Confuse Ray, Giga Drain<br>Magneton 77 @ Magnet: Thunderbolt, Tri Attack, Thunder Wave, Swift<br>Gengar 78 @ Miracleberry: Shadow Ball, Hypnosis, Dream Eater, Thunderbolt<br>Alakazam 78 @ Gold Berry: Psychic M, Fire Punch, Thunderpunch, Recover<br>Typhlosion 79 @ Leftovers: Flamethrower, Earthquake, Thunderpunch, Quick Attack | 0 → 18,020 |
 | Silver | New | Sneasel 77: Faint Attack, Ice Beam, Slash, Screech<br>Crobat 77 @ Gold Berry: Wing Attack, Bite, Confuse Ray, Giga Drain<br>Magneton 77 @ Magnet: Thunderbolt, Tri Attack, Thunder Wave, Swift<br>Gengar 78 @ Miracleberry: Shadow Ball, Hypnosis, Dream Eater, Thunderbolt<br>Alakazam 78 @ Gold Berry: Psychic M, Fire Punch, Thunderpunch, Recover<br>Feraligatr 79 @ Leftovers: Surf, Ice Beam, Earthquake, Bite | 0 → 18,038 |
+
+## Phase 2.6 — Green, on the roof of Celadon Mansion with 13 and with 16 badges
+
+Experience of these trainers together: 0 → 38,803.
+
+| Trainer | Before | After | Experience |
+|---|---|---|---:|
+| Green ??? | New | Clefable 81 @ Miracleberry: Ice Beam, Thunderbolt, Psychic M, Strength<br>Kangaskhan 82: Strength, Earthquake, Shadow Ball, Surf<br>Victreebel 81 @ Gold Berry: Razor Leaf, Sludge Bomb, Sleep Powder, Giga Drain<br>Ninetales 82 @ Charcoal: Flamethrower, Confuse Ray, Dig, Quick Attack<br>Gengar 82 @ Spell Tag: Shadow Ball, Thunderbolt, Psychic M, Hypnosis<br>Blastoise 83 @ Leftovers: Surf, Ice Beam, Earthquake, Bite | 0 → 18,827 |
+| Green ??? | New | Clefable 86 @ Miracleberry: Ice Beam, Thunderbolt, Psychic M, Strength<br>Kangaskhan 87: Strength, Earthquake, Shadow Ball, Surf<br>Victreebel 86 @ Gold Berry: Razor Leaf, Sludge Bomb, Sleep Powder, Giga Drain<br>Ninetales 87 @ Charcoal: Flamethrower, Confuse Ray, Dig, Quick Attack<br>Gengar 87 @ Spell Tag: Shadow Ball, Thunderbolt, Psychic M, Hypnosis<br>Blastoise 88 @ Leftovers: Surf, Ice Beam, Earthquake, Bite | 0 → 19,976 |

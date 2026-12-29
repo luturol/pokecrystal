@@ -27,6 +27,9 @@ version keeps battery saves (`.sav`) from the earlier ones working.
 - **Kanto remembers Red.** Gym Leaders, Mr. Fuji, Prof. Oak and others tell what a
   silent boy did three years ago. After his badge, Blue can be met on Route 22 and
   in Red's room, and the people who care about Red react when you beat him.
+- **A new trainer in Kanto.** A girl who will not tell her name is looking for
+  something, first at Silph Co. and then on a roof in Celadon City, where she
+  wants to battle you. New artwork, drawn for this project.
 
 ### Internal
 

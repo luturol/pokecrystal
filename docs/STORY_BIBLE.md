@@ -79,6 +79,10 @@ He is always `<RIVAL>` in the text: the player chose his name.
   it. She knew Red and Blue as children and is tired of being asked about them.
 - **Voice:** playful, answers with questions, leaves first.
 - **Never** the player's guide, and never in love with anybody in this story.
+- **So far (2.6):** she took nothing from Silph Co.; the drawer of the Cinnabar
+  laboratory was open. She says that Team Rocket wants what was in it, that she
+  is ahead of them, and that people go into the Game Corner at night and do not
+  come out. Her name is still unknown.
 
 ### Blue and Red
 

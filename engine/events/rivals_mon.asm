@@ -270,13 +270,15 @@ RecordRivalsMonKnockout:
 	jp EventFlagAction
 
 RivalWonBattle:
-; Called when the player loses a trainer battle. Return carry if it was against
-; the rival and he has something to say, and remember that he won.
+; Called when the player loses a trainer battle. Return carry if the winner has
+; something to say: the rival, which is remembered, or Green.
 	ld a, [wOtherTrainerClass]
 	cp RIVAL1
 	jr z, .rival
 	cp RIVAL2
 	jr z, .rival
+	cp GREEN
+	jr z, .words
 	and a
 	ret
 
@@ -284,6 +286,7 @@ RivalWonBattle:
 	ld de, EVENT_LOST_TO_RIVAL
 	ld b, SET_FLAG
 	call EventFlagAction
+.words
 ; without words for this battle, there is nothing to show
 	ld hl, wLossTextPointer
 	ld a, [hli]

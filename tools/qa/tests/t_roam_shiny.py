@@ -25,8 +25,8 @@ give_test_mon(pb); strong(pb,999)
 place(pb); w(pb,'wRoamMon1Level',40); w(pb,'wRoamMon1HP',100); pb.memory[SYM['wRoamMon1DVs']]=0xEA; pb.memory[SYM['wRoamMon1DVs']+1]=0xAA
 warp(pb,'ROUTE_32',18,16)
 b=SYM['wPartyMon1']; pb.memory[b+42]=3; pb.memory[b+43]=0xe7   # faster than Raikou, so it cannot flee first
-for attempt in range(5):
-  ok=find(pb); d1=edv(pb); mx=pb.memory[SYM['wEnemyMonMaxHP']+1]
+for attempt in range(12):   # it can flee several times in a row
+  pb.tick(37*attempt); ok=find(pb); d1=edv(pb); mx=pb.memory[SYM['wEnemyMonMaxHP']+1]
   res=finish_result(pb,'ko')
   if r(pb,'wRoamMon1HP')!=100: break   # knocked out (a beast that fled keeps the HP it had)
   warp(pb,'ROUTE_32',18,16)

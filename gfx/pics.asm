@@ -73,7 +73,6 @@ DewgongFrontpic:     INCBIN "gfx/pokemon/dewgong/front.animated.2bpp.lz"
 VictreebelFrontpic:  INCBIN "gfx/pokemon/victreebel/front.animated.2bpp.lz"
 RaichuFrontpic:      INCBIN "gfx/pokemon/raichu/front.animated.2bpp.lz"
 PrimeapeFrontpic:    INCBIN "gfx/pokemon/primeape/front.animated.2bpp.lz"
-OmastarBackpic:      INCBIN "gfx/pokemon/omastar/back.2bpp.lz"
 
 
 SECTION "Pics 4", ROMX
@@ -779,6 +778,10 @@ INCBIN "gfx/pokemon/unown_r/back.2bpp.lz"
 ; but entries for their banks exist in FixPicBank (see engine/gfx/load_pics.asm).
 
 SECTION "Pics 20", ROMX
+
+; moved from "Pics 3" in Phase 2.6: the pointer of a new trainer picture shares its bank
+OmastarBackpic:      INCBIN "gfx/pokemon/omastar/back.2bpp.lz"
+GreenPic:            INCBIN "gfx/trainers/green.2bpp.lz"
 
 SECTION "Pics 21", ROMX
 

@@ -747,4 +747,8 @@ DEF KRIS EQU __trainer_class__
 	trainerclass MYSTICALMAN ; 43
 	const EUSINE
 
+	trainerclass GREEN ; 44
+	const GREEN1
+	const GREEN2
+
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1

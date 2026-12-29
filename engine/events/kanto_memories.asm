@@ -56,6 +56,7 @@ ENDM
 	memory_of_red_on_mt_silver OakRed, EVENT_REMEMBERED_OAK_RED
 	memory_of_red_on_mt_silver RedsMomRed, EVENT_REMEMBERED_REDS_MOM_RED
 	memory_of_red_on_mt_silver BlueRed, EVENT_REMEMBERED_BLUE_RED
+	memory BlueGreen, EVENT_REMEMBERED_BLUE_GREEN
 
 RememberedScript:
 	waitbutton
@@ -426,4 +427,19 @@ FormerRocketPhoneText:
 
 	para "…I wonder who else"
 	line "got that call."
+	done
+
+BlueGreenRemembersText:
+	text "BLUE: A girl who"
+	line "spins a # BALL"
+	cont "on one finger?"
+
+	para "…No way. She's"
+	line "back in KANTO?"
+
+	para "If it's her, watch"
+	line "your pockets."
+
+	para "She beat me once."
+	line "ONCE. Don't ask."
 	done

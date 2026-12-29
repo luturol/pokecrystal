@@ -33,6 +33,11 @@ ViridianGymBlueScript:
 .FightDone:
 	farscall BlueRedRemembersScript
 	iftrue .Remembered
+	checkevent EVENT_BEAT_GREEN
+	iffalse .Usual
+	farscall BlueGreenRemembersScript
+	iftrue .Remembered
+.Usual:
 	writetext LeaderBlueEpilogueText
 	waitbutton
 	closetext

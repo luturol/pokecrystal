@@ -103,6 +103,8 @@ PlayBattleMusic:
 	ld a, [wOtherTrainerClass]
 	cp RIVAL1
 	jr z, .done
+	cp GREEN
+	jr z, .done
 	cp RIVAL2
 	jr nz, .othertrainer
 

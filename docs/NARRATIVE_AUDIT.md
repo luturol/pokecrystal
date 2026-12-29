@@ -184,7 +184,7 @@ These are test saves. The project owner's own save was not read.
 | 291–320 | 2.3 Silver, new encounters (291–307 used) |
 | 321–350 | 2.4 The abandoned Pokémon (321–333 used) |
 | 351–380 | 2.5 Blue and Red (351–370 used) |
-| 381–410 | 2.6 Green |
+| 381–410 | 2.6 Green (381–388 used) |
 | 411–460 | 2.7 Team Rocket I |
 | 461–540 | 2.8 Team Rocket II |
 | 541–570 | 2.9 Giovanni |

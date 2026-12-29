@@ -2,7 +2,7 @@
 
 **Status: phases 2.0, the audit, 2.1, the infrastructure, 2.2, Silver's existing
 battles, 2.3, his new encounters, 2.4,
-the abandoned Pokémon, and 2.5, Blue and Red, are done. The results of the first two are in
+the abandoned Pokémon, 2.5, Blue and Red, and 2.6, Green, are done. The results of the first two are in
 [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md), and the story in
 [STORY_BIBLE.md](STORY_BIBLE.md) (spoilers). Nothing else in this document is
 implemented.** It is the backlog of phases 2.0 to 2.13 of the
@@ -606,6 +606,25 @@ story, each place is as before.
 
 ### Phase 2.6 — Green: the mysterious trainer
 
+**Done.** She appears as "GIRL" and, in battle, as "TRAINER ???": nobody says her
+name yet (D8).
+
+- **Silph Co., first floor,** from any save in Kanto: she comes down from the
+  offices and leaves. Then the guard finds a drawer open, of the Cinnabar
+  laboratory, and asks if the player saw anybody.
+- **The roof of Celadon Mansion,** with five badges of Kanto: she watches the Game
+  Corner. She knows what the player told the guard. **Battle**, which can be
+  refused and tried again; afterwards she gives the first clue for 2.7.
+- **Her team** is the reference team, with Generation II moves: ace 83, or 88 with
+  16 badges. Five teams won 27 of 40 battles against each, with TMs.
+- When she wins, she comes back to the screen to say something, as the rival does.
+- Blue recognizes her from the player's words, and does not say her name.
+- `GREEN` is trainer class 68, the last one, and `SPRITE_GREEN` is `$67`. A picture
+  was moved out of "Pics 3" to make room for her picture's pointer; there is room
+  for more classes now.
+- The art is in [artwork/green](../artwork/green/v1/README.md).
+- Flags 381 to 388. Suites: `t_green_*`.
+
 - **Objective:** a third view of Kanto's past, and the player's way into the
   Rocket story.
 - **Functional requirements:** first meeting, a second meeting and a battle;
@@ -816,7 +835,7 @@ story, each place is as before.
 | D5 | How is the gifted Pokémon recognized, and may it count as traded? | Trainer ID 02002 and the rival's name (option A), tried in 2.0. It counts as traded | 2.1 |
 | D6 | Which species? | **Decided: Teddiursa** | 2.4 |
 | D7 | When is it offered, and again for later saves? | **Decided:** between Azalea and Goldenrod, in Ilex Forest; again in Kanto, in Pewter City | 2.4 |
-| D8 | Green's name in the game, her look, and what she knows about Red and Blue | "GREEN"; the player learns it late | 2.6 |
+| D8 | Green's name in the game, her look, and what she knows about Red and Blue | **Decided:** "GREEN"; the player learns it late, after 2.6. Her look was approved in 2.6 | 2.6 |
 | D9 | Clones: new pictures or palettes? Can the player own one? | New picture for Armored Mewtwo, palettes for the clones, none to own. Both ways worked in 2.0 | 2.11 |
 | D10 | Where are the laboratory and headquarters, and do they need badges? | No badge needed beyond the Machine Part. Proposed: under Cinnabar, and under Celadon's Game Corner ([story bible](STORY_BIBLE.md#places)) | 2.7 |
 | D11 | What happens to Giovanni? | He leaves without a redemption; Silver does not forgive him yet | 2.9 |

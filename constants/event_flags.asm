@@ -353,7 +353,19 @@
 	const EVENT_REMEMBERED_OAK_RED
 	const EVENT_REMEMBERED_REDS_MOM_RED
 	const EVENT_REMEMBERED_BLUE_RED
-; Unused: next 229 events
+; Unused: next 9 events
+
+	const_next 381
+; Green (Phase 2.6). The flags of the places hide her
+	const EVENT_GREEN_SILPH_CO
+	const EVENT_MET_GREEN
+	const EVENT_SILPH_CO_GUARD_ASKED_ABOUT_GREEN
+	const EVENT_TOLD_THE_GUARD_ABOUT_GREEN
+	const EVENT_GREEN_CELADON_MANSION
+	const EVENT_MET_GREEN_ON_THE_ROOF
+	const EVENT_BEAT_GREEN
+	const EVENT_REMEMBERED_BLUE_GREEN
+; Unused: next 211 events
 
 	const_next 600
 ; Kurt Apricorn events

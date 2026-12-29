@@ -70,6 +70,7 @@ TrainerGroups:
 	dw OfficerGroup
 	dw GruntFGroup
 	dw MysticalmanGroup
+	dw GreenGroup
 	assert_table_length NUM_TRAINER_CLASSES
 
 ; Phase 1.11.2: the bank of each group. In a table of its own, so that
@@ -144,4 +145,5 @@ TrainerGroupBanks:
 	db BANK(OfficerGroup)
 	db BANK(GruntFGroup)
 	db BANK(MysticalmanGroup)
+	db BANK(GreenGroup)
 	assert_table_length NUM_TRAINER_CLASSES
