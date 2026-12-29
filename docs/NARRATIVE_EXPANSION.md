@@ -1,7 +1,7 @@
 # ROM 2.0 — Narrative expansion plan
 
-**Status: phases 2.0, the audit, 2.1, the infrastructure, and 2.2, Silver's existing
-battles, are done. The results of the first two are in
+**Status: phases 2.0, the audit, 2.1, the infrastructure, 2.2, Silver's existing
+battles, and 2.3, his new encounters, are done. The results of the first two are in
 [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md), and the story in
 [STORY_BIBLE.md](STORY_BIBLE.md) (spoilers). Nothing else in this document is
 implemented.** It is the backlog of phases 2.0 to 2.13 of the
@@ -459,6 +459,30 @@ These apply to every phase below and are not repeated there.
 - **Open:** D3, D4.
 
 ### Phase 2.3 — Silver: new encounters
+
+**Done.** Six new encounters. In all of them he is somewhere and the player
+chooses to talk to him, so none can block the way. Outside its part of the
+story, each place is as before.
+
+| Place | When | What happens |
+|---|---|---|
+| Moomoo Farm's barn | After Olivine City, until the Radio Tower is cleared | He does not see why anybody feeds a sick Miltank. When it is healed, he leaves |
+| Mt. Mortar, first floor | From Jasmine's badge until the Rocket hideout is cleared | He trains his team without rest. **Battle**, ace 52 |
+| Mahogany's Pokémon Center | After the hideout, until the Radio Tower is cleared | He waits for his team to recover, refuses help, and asks a question |
+| Underground Path | After Mt. Moon | He stands between a former Rocket and a Growlithe |
+| Celadon's Pokémon Center | After Mt. Moon | He hears about Giovanni, and leaves |
+| Fighting Dojo, Saffron City | After Mt. Moon, with four badges of Kanto | His team asked for another battle. **Battle**, ace 79 |
+
+- The scenes of Kanto wait for Mt. Moon, where he says that they have not met for
+  a while. The Underground Path also needs the Power Plant, as before.
+- The battles can be refused, retried after a loss, and are fought once. In the
+  Dojo he has Golbat or Crobat, as at the Indigo Plateau.
+- 40 battles against each, with five teams and TMs: 35 won in Mt. Mortar at levels
+  50 and 52 (his team is worn out, and the story says so), 25 in the Dojo at 77 and
+  78.
+- Each battle gives about one level to a single Pokémon. The tables of the
+  difficulty model do not count them, since they are optional.
+- Flags 291 to 307. Suites: `t_rival_mt_mortar`, `t_rival_dojo`, `t_rival_scene_*`.
 
 - **Objective:** show the change between the battles, not only in them.
 - **Functional requirements:** at least two scenes without a battle and one

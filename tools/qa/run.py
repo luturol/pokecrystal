@@ -74,8 +74,10 @@ for i in range(1, 6):
 # Slow suites run only with --slow or when named with --only.
 SLOW = {'t_balance'}
 SUITES['t_balance'] = ('t_balance.py', ['', '1'], 'Phase 1.8.4 gameplay balance: real battles with legitimate teams (slow)')
-for i in ('CHERRYGROVE', 'AZALEA', 'BURNED_TOWER', 'UNDERGROUND', 'VICTORY_ROAD', 'MT_MOON', 'INDIGO', 'OTHERS'):
+for i in ('CHERRYGROVE', 'AZALEA', 'BURNED_TOWER', 'UNDERGROUND', 'VICTORY_ROAD', 'MT_MOON', 'INDIGO', 'MT_MORTAR', 'DOJO', 'OTHERS'):
     SUITES[f't_rival_{i.lower()}'] = ('t_rival.py', [i], 'Phase 2.2 the rival remembers: greetings, gloating, after a loss')
+for i in ('BARN', 'MAHOGANY', 'UNDERGROUND', 'CELADON', 'WINDOWS'):
+    SUITES[f't_rival_scene_{i.lower()}'] = ('t_rival_scenes.py', [i], 'Phase 2.3 the rival between the battles: scenes, and when he is there')
 SUITES['t_map_space'] = ('t_map_space.py', [], 'Phase 2.1 map headers and attributes, room for new maps')
 for i in (1, 2):
     SUITES[f't_rivals_mon{i}'] = ('t_rivals_mon.py', [str(i)], 'Phase 2.1 the abandoned Pokemon: gift, party, PC, Day-Care, save (1), battles with the rival (2)')

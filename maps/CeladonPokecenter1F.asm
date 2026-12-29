@@ -4,11 +4,63 @@
 	const CELADONPOKECENTER1F_PHARMACIST
 	const CELADONPOKECENTER1F_COOLTRAINER_F
 	const CELADONPOKECENTER1F_EUSINE
+	const CELADONPOKECENTER1F_RIVAL
 
 CeladonPokecenter1F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, CeladonPokecenter1FRivalCallback
+
+CeladonPokecenter1FRivalCallback:
+; Phase 2.3: after his battle in Mt. Moon
+	checkevent EVENT_RIVAL_HEARD_ABOUT_GIOVANNI
+	iftrue .Hide
+	checkevent EVENT_BEAT_RIVAL_IN_MT_MOON
+	iffalse .Hide
+	clearevent EVENT_RIVAL_CELADON_POKECENTER
+	endcallback
+
+.Hide:
+	setevent EVENT_RIVAL_CELADON_POKECENTER
+	endcallback
+
+CeladonPokecenter1FRivalScript:
+	opentext
+	writetext CeladonPokecenter1FRivalQuietText
+	waitbutton
+	closetext
+	turnobject CELADONPOKECENTER1F_PHARMACIST, RIGHT
+	pause 15
+	opentext
+	writetext CeladonPokecenter1FPharmacistBossText
+	waitbutton
+	closetext
+	pause 30
+	showemote EMOTE_SHOCK, CELADONPOKECENTER1F_RIVAL, 15
+	opentext
+	writetext CeladonPokecenter1FRivalEnoughText
+	waitbutton
+	closetext
+	faceplayer
+	pause 15
+	opentext
+	writetext CeladonPokecenter1FRivalStaringText
+	waitbutton
+	closetext
+	playsound SFX_EXIT_BUILDING
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	disappear CELADONPOKECENTER1F_RIVAL
+	waitsfx
+	special FadeInFromBlack
+	setevent EVENT_RIVAL_HEARD_ABOUT_GIOVANNI
+	opentext
+	writetext CeladonPokecenter1FPharmacistWonderText
+	waitbutton
+	closetext
+	turnobject CELADONPOKECENTER1F_PHARMACIST, DOWN
+	end
 
 CeladonPokecenter1FNurseScript:
 	jumpstd PokecenterNurseScript
@@ -143,6 +195,45 @@ NoBeastsText:
 	line "you, <PLAYER>!"
 	done
 
+CeladonPokecenter1FRivalQuietText:
+	text "<RIVAL>: Quiet."
+	line "I'm listening."
+	done
+
+CeladonPokecenter1FPharmacistBossText:
+	text "As I was saying,"
+	line "the boss of TEAM"
+	cont "ROCKET…"
+
+	para "GIOVANNI! That was"
+	line "his name."
+
+	para "He lost to a kid"
+	line "and walked out on"
+
+	para "everything. Even"
+	line "his family, they"
+	cont "say."
+	done
+
+CeladonPokecenter1FRivalEnoughText:
+	text "<RIVAL>: …That's"
+	line "enough."
+	done
+
+CeladonPokecenter1FRivalStaringText:
+	text "<RIVAL>: What are"
+	line "you staring at?"
+	done
+
+CeladonPokecenter1FPharmacistWonderText:
+	text "He's the one who"
+	line "asked me!"
+
+	para "…Did I say some-"
+	line "thing wrong?"
+	done
+
 CeladonPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -161,3 +252,4 @@ CeladonPokecenter1F_MapEvents:
 	object_event  0,  3, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonPokecenter1FPharmacistScript, -1
 	object_event  8,  6, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonPokecenter1FCooltrainerFScript, -1
 	object_event  4,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonEusine, EVENT_SET_WHEN_FOUGHT_HO_OH
+	object_event  1,  3, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonPokecenter1FRivalScript, EVENT_RIVAL_CELADON_POKECENTER

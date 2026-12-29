@@ -288,7 +288,29 @@
 	const EVENT_LOST_TO_RIVAL_AT_INDIGO_PLATEAU
 	const EVENT_BEAT_RIVAL_AT_INDIGO_PLATEAU
 	const EVENT_RIVAL_BRINGS_UMBREON ; changes each time he is beaten there
-; Unused: next 44 events
+; Unused: next 14 events
+
+	const_next 291
+; Silver's other encounters (Phase 2.3). The first flag of each place hides him, and
+; a map callback sets it: it says nothing about what happened.
+	const EVENT_RIVAL_MOOMOO_BARN
+	const EVENT_TALKED_TO_RIVAL_IN_MOOMOO_BARN
+	const EVENT_RIVAL_LEFT_MOOMOO_BARN
+	const EVENT_RIVAL_MT_MORTAR
+	const EVENT_MET_RIVAL_IN_MT_MORTAR
+	const EVENT_LOST_TO_RIVAL_IN_MT_MORTAR
+	const EVENT_BEAT_RIVAL_IN_MT_MORTAR
+	const EVENT_RIVAL_MAHOGANY_POKECENTER
+	const EVENT_TALKED_TO_RIVAL_IN_MAHOGANY
+	const EVENT_RIVAL_UNDERGROUND_PATH
+	const EVENT_RIVAL_DEFENDED_GROWLITHE
+	const EVENT_RIVAL_CELADON_POKECENTER
+	const EVENT_RIVAL_HEARD_ABOUT_GIOVANNI
+	const EVENT_RIVAL_FIGHTING_DOJO
+	const EVENT_MET_RIVAL_IN_DOJO
+	const EVENT_LOST_TO_RIVAL_IN_DOJO
+	const EVENT_BEAT_RIVAL_IN_DOJO
+; Unused: next 13 events
 
 	const_next 321
 ; The Pokémon that the rival abandoned (events 261 to 599 are reserved for the

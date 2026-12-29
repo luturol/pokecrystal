@@ -45,10 +45,16 @@ He is always `<RIVAL>` in the text: the player chose his name.
 | 2 | Azalea Town | 21 | He lost because his Pokémon were weak |
 | 3 | Burned Tower | 32 | It is somebody else's fault |
 | 4 | Olivine, Rocket Base | — | Lance's words about love and trust make him angry |
+| 4a | Moomoo Farm (2.3) | — | Why care for one that cannot fight? |
+| 4b | Mt. Mortar (2.3) | 52 | His team rests when it wins |
+| 4c | Mahogany Town (2.3) | — | "Mine check my face first. Every time." |
 | 5 | Goldenrod Underground | 58 | "Why do I lose?" |
 | 6 | Victory Road | 67 | Something is missing, and it is in him |
 | 7 | Dragon's Den | — | He holds back because his team is tired |
 | 8 | Mt. Moon | 73 | "These guys are behind me" |
+| 8a | Underground Path (2.3) | — | "I used to say things like that" |
+| 8b | Celadon City (2.3) | — | He hears his father's name, and leaves |
+| 8c | Fighting Dojo (2.3) | 79 | His team wanted the battle |
 | 9 | Indigo Plateau | 86 | His partners. Golbat is now Crobat, which needs friendship |
 | 10 | Headquarters, with Giovanni | — | He is not his father, and chooses it himself |
 | 11 | Last battle, 16 badges | — | The player is his equal and his friend |

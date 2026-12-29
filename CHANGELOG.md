@@ -18,6 +18,9 @@ version keeps battery saves (`.sav`) from the earlier ones working.
   has something to say if you beat him after losing.
 - **His Crobat has a moment of its own** at the Indigo Plateau. His weekly battle
   there now alternates between two teams, one of them with Umbreon.
+- **Your rival has a life of his own.** Three new encounters in Johto and three in
+  Kanto, two of them battles. All are optional: he is there, and you choose to talk
+  to him. The ones in Kanto also appear in older saves, after Mt. Moon.
 
 ### Internal
 

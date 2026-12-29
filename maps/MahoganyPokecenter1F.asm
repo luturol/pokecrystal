@@ -3,11 +3,61 @@
 	const MAHOGANYPOKECENTER1F_POKEFAN_M
 	const MAHOGANYPOKECENTER1F_YOUNGSTER
 	const MAHOGANYPOKECENTER1F_COOLTRAINER_F
+	const MAHOGANYPOKECENTER1F_RIVAL
 
 MahoganyPokecenter1F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, MahoganyPokecenter1FRivalCallback
+
+MahoganyPokecenter1FRivalCallback:
+; Phase 2.3: between Team Rocket's hideout and the Radio Tower
+	checkevent EVENT_CLEARED_RADIO_TOWER
+	iftrue .Hide
+	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
+	iffalse .Hide
+	clearevent EVENT_RIVAL_MAHOGANY_POKECENTER
+	endcallback
+
+.Hide:
+	setevent EVENT_RIVAL_MAHOGANY_POKECENTER
+	endcallback
+
+MahoganyPokecenter1FRivalScript:
+	opentext
+	checkevent EVENT_TALKED_TO_RIVAL_IN_MAHOGANY
+	iftrue .Again
+	writetext MahoganyPokecenter1FRivalText
+	yesorno
+	writetext MahoganyPokecenter1FRivalNoHelpText
+	waitbutton
+	closetext
+	pause 30
+	faceplayer
+	opentext
+	writetext MahoganyPokecenter1FRivalQuestionText
+	yesorno
+	iffalse .No
+	writetext MahoganyPokecenter1FRivalYesText
+	sjump .Done
+
+.No:
+	writetext MahoganyPokecenter1FRivalNoText
+.Done:
+	promptbutton
+	writetext MahoganyPokecenter1FRivalMineText
+	waitbutton
+	closetext
+	setevent EVENT_TALKED_TO_RIVAL_IN_MAHOGANY
+	turnobject MAHOGANYPOKECENTER1F_RIVAL, LEFT
+	end
+
+.Again:
+	writetext MahoganyPokecenter1FRivalAgainText
+	waitbutton
+	closetext
+	end
 
 MahoganyPokecenter1FNurseScript:
 	jumpstd PokecenterNurseScript
@@ -51,6 +101,54 @@ MahoganyPokecenter1FCooltrainerFText:
 	cont "more slowly."
 	done
 
+MahoganyPokecenter1FRivalText:
+	text "The nurse says it"
+	line "will take all"
+	cont "night."
+
+	para "I pushed them too"
+	line "hard…"
+
+	para "What? Did you come"
+	line "to help me?"
+	done
+
+MahoganyPokecenter1FRivalNoHelpText:
+	text "I don't need help."
+	line "Least of all from"
+	cont "you."
+	done
+
+MahoganyPokecenter1FRivalQuestionText:
+	text "…Hey."
+
+	para "When you call your"
+	line "#MON, do they"
+	cont "come right away?"
+	done
+
+MahoganyPokecenter1FRivalYesText:
+	text "…Right. Of course"
+	line "they do."
+	done
+
+MahoganyPokecenter1FRivalNoText:
+	text "…Huh. Yours too?"
+	done
+
+MahoganyPokecenter1FRivalMineText:
+	text "Mine check my face"
+	line "first. Every time."
+
+	para "…Forget I asked."
+	done
+
+MahoganyPokecenter1FRivalAgainText:
+	text "Keep it down."
+
+	para "They're sleeping."
+	done
+
 MahoganyPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -68,3 +166,4 @@ MahoganyPokecenter1F_MapEvents:
 	object_event  7,  2, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, MahoganyPokecenter1FPokefanMScript, -1
 	object_event  1,  3, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, MahoganyPokecenter1FYoungsterScript, -1
 	object_event  2,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyPokecenter1FCooltrainerFScript, -1
+	object_event  9,  5, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyPokecenter1FRivalScript, EVENT_RIVAL_MAHOGANY_POKECENTER

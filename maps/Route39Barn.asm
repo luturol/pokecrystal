@@ -2,11 +2,62 @@
 	const ROUTE39BARN_TWIN1
 	const ROUTE39BARN_TWIN2
 	const ROUTE39BARN_MOOMOO
+	const ROUTE39BARN_RIVAL
 
 Route39Barn_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, Route39BarnRivalCallback
+
+Route39BarnRivalCallback:
+; Phase 2.3: from his words in Olivine City until Team Rocket leaves the Radio Tower
+	checkevent EVENT_RIVAL_LEFT_MOOMOO_BARN
+	iftrue .Hide
+	checkevent EVENT_CLEARED_RADIO_TOWER
+	iftrue .Hide
+	checkmapscene OLIVINE_CITY
+	ifequal SCENE_OLIVINECITY_RIVAL_ENCOUNTER, .Hide
+	clearevent EVENT_RIVAL_MOOMOO_BARN
+	endcallback
+
+.Hide:
+	setevent EVENT_RIVAL_MOOMOO_BARN
+	endcallback
+
+Route39BarnRivalScript:
+	faceplayer
+	opentext
+	checkevent EVENT_HEALED_MOOMOO
+	iftrue .Healed
+	checkevent EVENT_TALKED_TO_RIVAL_IN_MOOMOO_BARN
+	iftrue .Again
+	writetext Route39BarnRivalSickText
+	waitbutton
+	closetext
+	setevent EVENT_TALKED_TO_RIVAL_IN_MOOMOO_BARN
+	turnobject ROUTE39BARN_RIVAL, LEFT
+	end
+
+.Again:
+	writetext Route39BarnRivalStillHereText
+	waitbutton
+	closetext
+	turnobject ROUTE39BARN_RIVAL, LEFT
+	end
+
+.Healed:
+	writetext Route39BarnRivalHealedText
+	waitbutton
+	closetext
+	setevent EVENT_RIVAL_LEFT_MOOMOO_BARN
+	playsound SFX_EXIT_BUILDING
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	disappear ROUTE39BARN_RIVAL
+	waitsfx
+	special FadeInFromBlack
+	end
 
 Route39BarnTwin1Script:
 	faceplayer
@@ -186,6 +237,39 @@ Route39BarnRefusedBerryText:
 	para "MILTANK looks sad."
 	done
 
+Route39BarnRivalSickText:
+	text "…You."
+
+	para "Look at it. It"
+	line "can't even stand."
+
+	para "It can't battle."
+
+	para "And those two feed"
+	line "it. Every day."
+
+	para "What do they get"
+	line "out of it?"
+	done
+
+Route39BarnRivalStillHereText:
+	text "They're feeding it"
+	line "again…"
+	done
+
+Route39BarnRivalHealedText:
+	text "…It got up."
+
+	para "BERRIES? That's"
+	line "all it took?"
+
+	para "<……> <……> <……>"
+
+	para "It licked my hand."
+
+	para "Disgusting."
+	done
+
 Route39Barn_MapEvents:
 	db 0, 0 ; filler
 
@@ -201,3 +285,4 @@ Route39Barn_MapEvents:
 	object_event  2,  3, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39BarnTwin1Script, -1
 	object_event  4,  3, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route39BarnTwin2Script, -1
 	object_event  3,  3, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MoomooScript, -1
+	object_event  6,  4, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39BarnRivalScript, EVENT_RIVAL_MOOMOO_BARN
