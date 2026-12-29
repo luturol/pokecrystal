@@ -84,6 +84,8 @@ for i in ('PEOPLE1', 'PEOPLE2', 'BLUE'):
     SUITES[f't_memories_{i.lower()}'] = ('t_memories.py', [i], 'Phase 2.5 Blue after his badge, and what Kanto remembers of Red')
 for i in ('SILPH', 'ROOF', 'BATTLE'):
     SUITES[f't_green_{i.lower()}'] = ('t_green.py', [i], 'Phase 2.6 Green: her two meetings and her battle')
+for i in ('ORDER1', 'ORDER2', 'ORDER3', 'LOSE', 'GATES'):
+    SUITES[f't_rockets_{i.lower()}'] = ('t_rockets.py', [i], 'Phase 2.7 the investigation of Team Rocket, in every order')
 SUITES['t_map_space'] = ('t_map_space.py', [], 'Phase 2.1 map headers and attributes, room for new maps')
 for i in (1, 2):
     SUITES[f't_rivals_mon{i}'] = ('t_rivals_mon.py', [str(i)], 'Phase 2.1 the abandoned Pokemon: gift, party, PC, Day-Care, save (1), battles with the rival (2)')

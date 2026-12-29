@@ -523,3 +523,14 @@ Experience of these trainers together: 0 → 38,803.
 |---|---|---|---:|
 | Green ??? | New | Clefable 81 @ Miracleberry: Ice Beam, Thunderbolt, Psychic M, Strength<br>Kangaskhan 82: Strength, Earthquake, Shadow Ball, Surf<br>Victreebel 81 @ Gold Berry: Razor Leaf, Sludge Bomb, Sleep Powder, Giga Drain<br>Ninetales 82 @ Charcoal: Flamethrower, Confuse Ray, Dig, Quick Attack<br>Gengar 82 @ Spell Tag: Shadow Ball, Thunderbolt, Psychic M, Hypnosis<br>Blastoise 83 @ Leftovers: Surf, Ice Beam, Earthquake, Bite | 0 → 18,827 |
 | Green ??? | New | Clefable 86 @ Miracleberry: Ice Beam, Thunderbolt, Psychic M, Strength<br>Kangaskhan 87: Strength, Earthquake, Shadow Ball, Surf<br>Victreebel 86 @ Gold Berry: Razor Leaf, Sludge Bomb, Sleep Powder, Giga Drain<br>Ninetales 87 @ Charcoal: Flamethrower, Confuse Ray, Dig, Quick Attack<br>Gengar 87 @ Spell Tag: Shadow Ball, Thunderbolt, Psychic M, Hypnosis<br>Blastoise 88 @ Leftovers: Surf, Ice Beam, Earthquake, Bite | 0 → 19,976 |
+
+## Phase 2.7 — Team Rocket in Kanto: the night engineer, the mail carrier and Silph Co.
+
+Experience of these trainers together: 0 → 44,589.
+
+| Trainer | Before | After | Experience |
+|---|---|---|---:|
+| Scientist Giles | New | Magneton 80: Thunderbolt, Thunder Wave, Tri Attack, Swift<br>Electrode 80: Thunderbolt, Swift, Screech, Explosion<br>Porygon2 81 @ Gold Berry: Tri Attack, Ice Beam, Psychic M, Thunderbolt | 0 → 8,454 |
+| Rocket Grunt | New | Arbok 80: Sludge Bomb, Earthquake, Glare, Bite<br>Venomoth 80: Psychic M, Sludge Bomb, Sleep Powder, Giga Drain<br>Persian 80: Slash, Shadow Ball, Screech, Bite<br>Crobat 81 @ Gold Berry: Wing Attack, Giga Drain, Confuse Ray, Bite | 0 → 10,961 |
+| Rocket Grunt | New | Raticate 80: Hyper Fang, Shadow Ball, Dig, Quick Attack<br>Muk 80: Sludge Bomb, Fire Blast, Thunderbolt, Screech<br>Houndoom 81 @ Gold Berry: Flamethrower, Crunch, Faint Attack, Roar | 0 → 8,218 |
+| Executivef Executive | New | Arbok 82: Sludge Bomb, Earthquake, Glare, Bite<br>Vileplume 82 @ Miracleberry: Giga Drain, Sludge Bomb, Sleep Powder, Stun Spore<br>Weezing 83: Sludge Bomb, Fire Blast, Thunderbolt, Explosion<br>Persian 83: Slash, Shadow Ball, Thunderbolt, Screech<br>Murkrow 83 @ Gold Berry: Fly, Faint Attack, Shadow Ball, Icy Wind<br>Nidoqueen 85 @ Leftovers: Earthquake, Shadow Ball, Ice Beam, Thunderbolt | 0 → 16,956 |

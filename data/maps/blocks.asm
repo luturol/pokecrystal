@@ -1071,3 +1071,9 @@ CeruleanCaveB1F_Blocks:
 	INCBIN "maps/CeruleanCaveB1F.blk"
 
 ENDSECTION
+
+
+SECTION "Map Blocks 4", ROMX
+
+SilphCo2F_Blocks:
+	INCBIN "maps/SilphCo2F.blk"

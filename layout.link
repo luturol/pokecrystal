@@ -307,9 +307,12 @@ ROMX $77
 ROMX $78
 	"Rival's Pokemon Scripts"
 	"Kanto Memories"
+	"Map Blocks 4"
 	"Green Sprite"
 	"Debug Room"
 	"Tileset Data 8"
+ROMX $7a
+	"Map Scripts 27"
 ROMX $7b
 	"Battle Tower Text"
 	"Map Attributes"

@@ -114,6 +114,7 @@ DEF KRIS EQU __trainer_class__
 	const JED
 	const MARC
 	const RICH
+	const GILES
 
 	trainerclass ERIKA ; 15
 	const ERIKA1
@@ -328,6 +329,7 @@ DEF KRIS EQU __trainer_class__
 	const GRUNTM_29
 	const GRUNTM_30 ; unused
 	const GRUNTM_31
+	const GRUNTM_32
 
 	trainerclass GENTLEMAN ; 20
 	const PRESTON
@@ -654,6 +656,7 @@ DEF KRIS EQU __trainer_class__
 	trainerclass EXECUTIVEF ; 37
 	const EXECUTIVEF_1
 	const EXECUTIVEF_2
+	const EXECUTIVEF_3
 
 	trainerclass SAGE ; 38
 	const CHOW
@@ -743,6 +746,7 @@ DEF KRIS EQU __trainer_class__
 	const GRUNTF_3
 	const GRUNTF_4
 	const GRUNTF_5
+	const GRUNTF_6
 
 	trainerclass MYSTICALMAN ; 43
 	const EUSINE

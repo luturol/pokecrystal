@@ -365,7 +365,24 @@
 	const EVENT_MET_GREEN_ON_THE_ROOF
 	const EVENT_BEAT_GREEN
 	const EVENT_REMEMBERED_BLUE_GREEN
-; Unused: next 211 events
+; Unused: next 22 events
+
+	const_next 411
+; Team Rocket, the investigation (Phase 2.7)
+	const EVENT_STARTED_ROCKET_INVESTIGATION
+	const EVENT_FOUND_CLUE_POWER
+	const EVENT_FOUND_CLUE_LETTERS
+	const EVENT_FOUND_CLUE_TANKS
+	const EVENT_SOLVED_ROCKET_INVESTIGATION
+	const EVENT_BLUE_CELADON_MANSION ; hides him
+	const EVENT_POWER_PLANT_NIGHT_ENGINEER ; hides him
+	const EVENT_LAVENDER_MAIL_CARRIER ; hides her
+	const EVENT_SILPH_CO_GUARD_LET_PLAYER_UP
+	const EVENT_SILPH_CO_2F_ROCKETS ; hides them
+	const EVENT_BEAT_ROCKET_GRUNTM_32
+	const EVENT_SILPH_CO_2F_MAX_REVIVE
+	const EVENT_SILPH_CO_GUARD_THANKED_PLAYER
+; Unused: next 176 events
 
 	const_next 600
 ; Kurt Apricorn events

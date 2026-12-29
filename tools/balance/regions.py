@@ -100,6 +100,8 @@ REGIONS = {
    'RIVAL2 RIVAL2_5_CHIKORITA, RIVAL2 RIVAL2_5_CYNDAQUIL, RIVAL2 RIVAL2_5_TOTODILE'),
  '2.6': ('Green, on the roof of Celadon Mansion with 13 and with 16 badges', [],
    'GREEN GREEN1, GREEN GREEN2'),
+ '2.7': ('Team Rocket in Kanto: the night engineer, the mail carrier and Silph Co.', [],
+   'SCIENTIST GILES, GRUNTF GRUNTF_6, GRUNTM GRUNTM_32, EXECUTIVEF EXECUTIVEF_3'),
 }
 
 

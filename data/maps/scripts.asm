@@ -499,3 +499,9 @@ INCLUDE "maps/CeruleanCave2F.asm"
 INCLUDE "maps/CeruleanCaveB1F.asm"
 
 ENDSECTION
+
+
+SECTION "Map Scripts 27", ROMX
+
+INCLUDE "maps/SilphCo2F.asm"
+INCLUDE "maps/rocket_investigation.asm"

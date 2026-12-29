@@ -107,7 +107,7 @@ battle, and one new event flag, for the words of the player's mother.
 
 ### Planned: ROM 2.0 — Narrative expansion
 
-Phases 2.0 to 2.6 are done; the rest is planned. Each phase needs the project owner's approval. The
+Phases 2.0 to 2.7 are done; the rest is planned. Each phase needs the project owner's approval. The
 backlog, technical findings, asset workflow, open decisions and risks are in
 [NARRATIVE_EXPANSION.md](NARRATIVE_EXPANSION.md). Numbers from 2.1 on are
 provisional; no earlier phase number changes. Phases 2.0 (audit) and 2.5
@@ -122,7 +122,7 @@ provisional; no earlier phase number changes. Phases 2.0 (audit) and 2.5
 | 2.4 | Silver: the abandoned Pokémon, a Teddiursa | Done |
 | 2.5 | Blue and Red: expanded lore | Done |
 | 2.6 | Green: the mysterious trainer | Done |
-| 2.7 | Team Rocket I: the investigation | Planned |
+| 2.7 | Team Rocket I: the investigation | Done |
 | 2.8 | Team Rocket II: laboratories and headquarters | Planned |
 | 2.9 | Giovanni, and his confrontation with Silver | Planned |
 | 2.10 | New Island I: the island and Mewtwo's origin | Subject to feasibility and approval |

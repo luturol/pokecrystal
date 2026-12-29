@@ -7,6 +7,7 @@
 	const POWERPLANT_MANAGER
 	const POWERPLANT_FOREST
 	const POWERPLANT_ZAPDOS
+	const POWERPLANT_ENGINEER
 
 PowerPlant_MapScripts:
 	def_scene_scripts
@@ -15,6 +16,32 @@ PowerPlant_MapScripts:
 
 	def_callbacks
 	callback MAPCALLBACK_OBJECTS, PowerPlantZapdosCallback
+	callback MAPCALLBACK_NEWMAP, PowerPlantEngineerCallback
+
+PowerPlantEngineerCallback:
+; Phase 2.7
+	checkevent EVENT_FOUND_CLUE_POWER
+	iftrue .Hide
+	checkevent EVENT_STARTED_ROCKET_INVESTIGATION
+	iffalse .Hide
+	clearevent EVENT_POWER_PLANT_NIGHT_ENGINEER
+	endcallback
+
+.Hide:
+	setevent EVENT_POWER_PLANT_NIGHT_ENGINEER
+	endcallback
+
+PowerPlantEngineerScript:
+	farscall PowerPlantEngineerBeforeScript
+	winlosstext PowerPlantEngineerWinText, 0
+	loadtrainer SCIENTIST, GILES
+	startbattle
+	reloadmapafterbattle
+	farsjump PowerPlantEngineerAfterScript
+
+PowerPlantEngineerWinText:
+	text "My machines…!"
+	done
 
 PowerPlantZapdosCallback:
 	checkevent EVENT_CAUGHT_ZAPDOS
@@ -217,9 +244,12 @@ PowerPlantManager:
 	end
 
 .GotZapCannon:
+	farscall PowerPlantManagerInvestigationScript
+	iftrue .Investigation
 	writetext PowerPlantManagerMyBelovedGeneratorText
 	waitbutton
 	closetext
+.Investigation:
 	end
 
 Forest:
@@ -445,3 +475,4 @@ PowerPlant_MapEvents:
 	object_event 14, 10, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PowerPlantManager, -1
 	object_event  5,  5, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Forest, -1
 	object_event 18,  2, SPRITE_BIRD, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, PowerPlantZapdos, EVENT_POWER_PLANT_ZAPDOS
+	object_event 18, 14, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PowerPlantEngineerScript, EVENT_POWER_PLANT_NIGHT_ENGINEER

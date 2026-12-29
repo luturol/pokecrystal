@@ -10,7 +10,12 @@ SilphCo1F_MapScripts:
 	callback MAPCALLBACK_OBJECTS, SilphCo1FGreenCallback
 
 SilphCo1FGreenCallback:
-; Phase 2.6: the first meeting, once
+; Phase 2.7: the guard lets the player go upstairs
+	checkevent EVENT_SILPH_CO_GUARD_LET_PLAYER_UP
+	iffalse .AtHisPost
+	moveobject SILPHCO1F_OFFICER, 12, 1
+.AtHisPost:
+; Phase 2.6: the first meeting with Green, once
 	checkevent EVENT_MET_GREEN
 	iftrue .Hide
 	clearevent EVENT_GREEN_SILPH_CO
@@ -73,6 +78,8 @@ SilphCoOfficerScript:
 	end
 
 .Usual:
+	farscall SilphGuardInvestigationScript
+	iftrue .Investigation
 	checkevent EVENT_GOT_UP_GRADE
 	iftrue .GotUpGrade
 	writetext SilphCoOfficerText
@@ -85,6 +92,7 @@ SilphCoOfficerScript:
 	waitbutton
 .NoRoom:
 	closetext
+.Investigation:
 	end
 
 SilphCoReceptionistText:
@@ -168,6 +176,7 @@ SilphCo1F_MapEvents:
 	def_warp_events
 	warp_event  2,  7, SAFFRON_CITY, 7
 	warp_event  3,  7, SAFFRON_CITY, 7
+	warp_event 13,  0, SILPH_CO_2F, 1
 
 	def_coord_events
 

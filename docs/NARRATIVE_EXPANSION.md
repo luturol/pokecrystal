@@ -2,7 +2,8 @@
 
 **Status: phases 2.0, the audit, 2.1, the infrastructure, 2.2, Silver's existing
 battles, 2.3, his new encounters, 2.4,
-the abandoned Pokémon, 2.5, Blue and Red, and 2.6, Green, are done. The results of the first two are in
+the abandoned Pokémon, 2.5, Blue and Red, 2.6, Green, and 2.7,
+the investigation, are done. The results of the first two are in
 [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md), and the story in
 [STORY_BIBLE.md](STORY_BIBLE.md) (spoilers). Nothing else in this document is
 implemented.** It is the backlog of phases 2.0 to 2.13 of the
@@ -650,6 +651,27 @@ name yet (D8).
 
 ### Phase 2.7 — Team Rocket I: the investigation
 
+**Done.** After the battle with Green and the Machine Part, she waits on the roof of
+Celadon Mansion and asks for help. Three clues, in any order:
+
+| Clue | Where | What happens |
+|---|---|---|
+| Power | Power Plant | The generator loses power at night. The night engineer (battle) admits that a cable goes south, into the sea |
+| People | The house of a scientist's wife, Lavender Town | His letters are not his. The mail carrier (battle) brings the same to eleven families; the paper is full of volcanic ash |
+| Equipment | Silph Co. | The guard lets the player go up to the storeroom: a grunt and an executive (battles). Six glass tanks, big enough for a person, left by boat |
+
+- **Green repeats** what is known and what is missing, every time.
+- **The end:** she understands that it is Cinnabar Island, under the burned
+  laboratory, and says her name. If the player has met Blue there, he comes too.
+  She leaves to look for the door, so the story can rest here until 2.8.
+- **New map:** `SILPH_CO_2F`, number 16 of Saffron's group. That number is final once
+  released.
+- **Battles:** engineer 81, mail carrier 81, grunt 81, executive ace 85. Five teams
+  won 36 of 40 battles against the executive at levels 82 and 87, and all 30 against
+  the others.
+- Flags 411 to 423. The longer scripts are in `maps/rocket_investigation.asm`.
+  Suites: `t_rockets_*`, with the six orders played from start to end.
+
 - **Objective:** a reason to explore Kanto beyond its badges.
 - **Functional requirements:** missing scientists, stolen equipment,
   suspicious people in several towns, and clues that connect.
@@ -835,7 +857,7 @@ name yet (D8).
 | D5 | How is the gifted Pokémon recognized, and may it count as traded? | Trainer ID 02002 and the rival's name (option A), tried in 2.0. It counts as traded | 2.1 |
 | D6 | Which species? | **Decided: Teddiursa** | 2.4 |
 | D7 | When is it offered, and again for later saves? | **Decided:** between Azalea and Goldenrod, in Ilex Forest; again in Kanto, in Pewter City | 2.4 |
-| D8 | Green's name in the game, her look, and what she knows about Red and Blue | **Decided:** "GREEN"; the player learns it late, after 2.6. Her look was approved in 2.6 | 2.6 |
+| D8 | Green's name in the game, her look, and what she knows about Red and Blue | **Decided:** "GREEN"; she says it at the end of 2.7. Her look was approved in 2.6 | 2.6 |
 | D9 | Clones: new pictures or palettes? Can the player own one? | New picture for Armored Mewtwo, palettes for the clones, none to own. Both ways worked in 2.0 | 2.11 |
 | D10 | Where are the laboratory and headquarters, and do they need badges? | No badge needed beyond the Machine Part. Proposed: under Cinnabar, and under Celadon's Game Corner ([story bible](STORY_BIBLE.md#places)) | 2.7 |
 | D11 | What happens to Giovanni? | He leaves without a redemption; Silver does not forgive him yet | 2.9 |

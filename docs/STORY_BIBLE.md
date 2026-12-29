@@ -82,7 +82,13 @@ He is always `<RIVAL>` in the text: the player chose his name.
 - **So far (2.6):** she took nothing from Silph Co.; the drawer of the Cinnabar
   laboratory was open. She says that Team Rocket wants what was in it, that she
   is ahead of them, and that people go into the Game Corner at night and do not
-  come out. Her name is still unknown.
+  come out.
+- **2.7:** she says her name, and that she grew up next to Red and Blue. Blue says
+  that she owes him ¥500.
+- **What is known after 2.7:** a cable south into the sea, letters full of ash from
+  eleven families, and six tanks on a boat: the laboratory is under Cinnabar. The
+  executive says that they are a company now, and that "the boss" will see what
+  grows in the tanks. Nobody has said that Giovanni is back.
 
 ### Blue and Red
 

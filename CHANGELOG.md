@@ -30,6 +30,9 @@ version keeps battery saves (`.sav`) from the earlier ones working.
 - **A new trainer in Kanto.** A girl who will not tell her name is looking for
   something, first at Silph Co. and then on a roof in Celadon City, where she
   wants to battle you. New artwork, drawn for this project.
+- **Something is wrong in Kanto.** Power, people and crates disappear. Follow three
+  clues, in any order, in the Power Plant, Lavender Town and Silph Co. It starts on
+  the roof of Celadon Mansion, after the battle there and the Machine Part.
 
 ### Internal
 

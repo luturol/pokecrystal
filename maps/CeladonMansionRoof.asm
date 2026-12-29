@@ -1,6 +1,7 @@
 	object_const_def
 	const CELADONMANSIONROOF_FISHER
 	const CELADONMANSIONROOF_GREEN
+	const CELADONMANSIONROOF_BLUE
 
 CeladonMansionRoof_MapScripts:
 	def_scene_scripts
@@ -9,9 +10,19 @@ CeladonMansionRoof_MapScripts:
 	callback MAPCALLBACK_OBJECTS, CeladonMansionRoofGreenCallback
 
 CeladonMansionRoofGreenCallback:
-; Phase 2.6: after Silph Co., with five badges of Kanto
+; Phase 2.6: after Silph Co., with five badges of Kanto. Then, in Phase 2.7, while
+; the investigation lasts, once Kanto has its power back
+	setevent EVENT_BLUE_CELADON_MANSION
 	checkevent EVENT_BEAT_GREEN
+	iffalse .Battle
+	checkevent EVENT_SOLVED_ROCKET_INVESTIGATION
 	iftrue .Hide
+	checkevent EVENT_RETURNED_MACHINE_PART
+	iffalse .Hide
+	clearevent EVENT_GREEN_CELADON_MANSION
+	endcallback
+
+.Battle:
 	checkevent EVENT_MET_GREEN
 	iffalse .Hide
 	readvar VAR_BADGES
@@ -24,6 +35,11 @@ CeladonMansionRoofGreenCallback:
 	endcallback
 
 CeladonMansionRoofGreenScript:
+	checkevent EVENT_BEAT_GREEN
+	iffalse .NotBeaten
+	farsjump GreenInvestigationScript
+
+.NotBeaten:
 	faceplayer
 	opentext
 	checkevent EVENT_MET_GREEN_ON_THE_ROOF
@@ -191,6 +207,10 @@ CeladonMansionRoofGreenAfterText:
 
 	para "My name? Ask me"
 	line "when you catch up!"
+
+	para "I'm up here a lot,"
+	line "if you hear some-"
+	cont "thing."
 	done
 
 CeladonMansionRoof_MapEvents:
@@ -209,3 +229,4 @@ CeladonMansionRoof_MapEvents:
 	def_object_events
 	object_event  7,  5, SPRITE_FISHER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonMansionRoofFisherScript, -1
 	object_event  3,  8, SPRITE_GREEN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonMansionRoofGreenScript, EVENT_GREEN_CELADON_MANSION
+	object_event  6,  6, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BLUE_CELADON_MANSION
