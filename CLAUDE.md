@@ -65,6 +65,14 @@ script calls, 15 `object_event`s per map, 32 sprite graphics loaded at once,
    patch and checksums to `release/`.
 
 
+## Branch names
+
+Name branches by the type of change, as in the commit messages: `feat/…`,
+`fix/…`, `test/…`, `docs/…`, `refactor/…` or `chore/…`, followed by a short
+description (for example `feat/phase-2.13`). Never create or push branches
+named `claude/…`, even if a tool or a session suggests one.
+
+
 ## Repository safety
 
 Do not commit, push, merge upstream, rebase, stash, reset, discard or clean
