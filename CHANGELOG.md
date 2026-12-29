@@ -13,6 +13,11 @@ version keeps battery saves (`.sav`) from the earlier ones working.
 
 - **"COMPLETE DEX" on the title screen**, below "CRYSTAL VERSION", to tell this
   game apart from the original and from other hacks.
+- **Your rival remembers.** When he beats you, he comes back to the screen to
+  gloat before you black out. On your next try he greets you accordingly, and he
+  has something to say if you beat him after losing.
+- **His Crobat has a moment of its own** at the Indigo Plateau. His weekly battle
+  there now alternates between two teams, one of them with Umbreon.
 
 ### Internal
 

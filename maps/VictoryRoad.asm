@@ -52,9 +52,18 @@ VictoryRoadRivalNext:
 	turnobject PLAYER, DOWN
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	opentext
+	checkevent EVENT_MET_RIVAL_IN_VICTORY_ROAD
+	iftrue .LostHere
 	writetext VictoryRoadRivalBeforeText
+	sjump .Greeted
+
+.LostHere:
+	setevent EVENT_LOST_TO_RIVAL_IN_VICTORY_ROAD
+	writetext VictoryRoadRivalAgainText
+.Greeted:
 	waitbutton
 	closetext
+	setevent EVENT_MET_RIVAL_IN_VICTORY_ROAD
 	setevent EVENT_RIVAL_VICTORY_ROAD
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
 	iftrue .GotTotodile
@@ -89,6 +98,11 @@ VictoryRoadRivalNext:
 .AfterBattle:
 	playmusic MUSIC_RIVAL_AFTER
 	opentext
+	checkevent EVENT_LOST_TO_RIVAL_IN_VICTORY_ROAD
+	iffalse .NeverLostHere
+	writetext VictoryRoadRivalLostHereText
+	promptbutton
+.NeverLostHere:
 	writetext VictoryRoadRivalAfterText
 	waitbutton
 	closetext
@@ -232,8 +246,30 @@ VictoryRoadRivalVictoryText:
 	line "to it, nothing can"
 	cont "beat power."
 
-	para "I don't need any-"
-	line "thing else."
+	para "The LEAGUE? You"
+	line "can't even get"
+	cont "past me."
+	done
+
+VictoryRoadRivalAgainText:
+	text "Humph. Look who"
+	line "climbed all the"
+	cont "way back up."
+
+	para "I could stand here"
+	line "all day, and you'd"
+	cont "never get past."
+
+	para "Show me something"
+	line "new this time!"
+	done
+
+VictoryRoadRivalLostHereText:
+	text "You lost to me,"
+	line "and you came back"
+	cont "stronger…"
+
+	para "How do you do it?"
 	done
 
 VictoryRoad_MapEvents:

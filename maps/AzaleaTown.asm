@@ -56,9 +56,23 @@ AzaleaTownRivalBattleScene2:
 AzaleaTownRivalBattleScript:
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	opentext
+	checkevent EVENT_MET_RIVAL_IN_AZALEA
+	iftrue .LostHere
+	checkevent EVENT_LOST_TO_RIVAL_IN_CHERRYGROVE
+	iffalse .Greet
+	writetext AzaleaTownRivalRemembersText
+	promptbutton
+.Greet:
 	writetext AzaleaTownRivalBeforeText
+	sjump .Greeted
+
+.LostHere:
+	setevent EVENT_LOST_TO_RIVAL_IN_AZALEA
+	writetext AzaleaTownRivalAgainText
+.Greeted:
 	waitbutton
 	closetext
+	setevent EVENT_MET_RIVAL_IN_AZALEA
 	setevent EVENT_RIVAL_AZALEA_TOWN
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
 	iftrue .Totodile
@@ -93,6 +107,11 @@ AzaleaTownRivalBattleScript:
 .AfterBattle:
 	playmusic MUSIC_RIVAL_AFTER
 	opentext
+	checkevent EVENT_LOST_TO_RIVAL_IN_AZALEA
+	iffalse .NeverLostHere
+	writetext AzaleaTownRivalLostHereText
+	promptbutton
+.NeverLostHere:
 	writetext AzaleaTownRivalAfterText
 	waitbutton
 	closetext
@@ -304,6 +323,36 @@ AzaleaTownRivalAfterText:
 AzaleaTownRivalLossText:
 	text "…Humph! I knew"
 	line "you were lying."
+
+	para "You, beat TEAM"
+	line "ROCKET? Don't make"
+	cont "me laugh."
+	done
+
+AzaleaTownRivalRemembersText:
+	text "Oh, it's you. The"
+	line "wimp I flattened"
+	cont "in CHERRYGROVE."
+	done
+
+AzaleaTownRivalAgainText:
+	text "Back again? You"
+	line "just got out of a"
+	cont "#MON CENTER."
+
+	para "Some people never"
+	line "learn."
+
+	para "Fine. I'll teach"
+	line "you twice."
+	done
+
+AzaleaTownRivalLostHereText:
+	text "…So you needed"
+	line "more than one try."
+
+	para "Don't act like you"
+	line "won anything."
 	done
 
 AzaleaTownRocket1Text:

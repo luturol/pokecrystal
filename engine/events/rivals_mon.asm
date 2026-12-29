@@ -253,3 +253,26 @@ RecordRivalsMonKnockout:
 	ld de, EVENT_RIVALS_MON_BEAT_HIS_ACE
 	ld b, SET_FLAG
 	jp EventFlagAction
+
+RivalWonBattle:
+; Called when the player loses a trainer battle. Return carry if it was against
+; the rival and he has something to say, and remember that he won.
+	ld a, [wOtherTrainerClass]
+	cp RIVAL1
+	jr z, .rival
+	cp RIVAL2
+	jr z, .rival
+	and a
+	ret
+
+.rival
+	ld de, EVENT_LOST_TO_RIVAL
+	ld b, SET_FLAG
+	call EventFlagAction
+; without words for this battle, there is nothing to show
+	ld hl, wLossTextPointer
+	ld a, [hli]
+	or [hl]
+	ret z
+	scf
+	ret

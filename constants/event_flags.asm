@@ -268,7 +268,27 @@
 	const EVENT_DANA_GAVE_THUNDERSTONE
 	const EVENT_TULLY_GAVE_WATER_STONE
 	const EVENT_TIFFANY_GAVE_PINK_BOW
-; Unused: next 60 events
+
+	const_next 261
+; Silver's battles (Phase 2.2). MET is set just before a battle and stays set after
+; a loss, so finding it means that he won there. LOST_TO_RIVAL is set by the battle.
+	const EVENT_LOST_TO_RIVAL
+	const EVENT_LOST_TO_RIVAL_IN_CHERRYGROVE
+	const EVENT_MET_RIVAL_IN_AZALEA
+	const EVENT_LOST_TO_RIVAL_IN_AZALEA
+	const EVENT_MET_RIVAL_IN_BURNED_TOWER
+	const EVENT_LOST_TO_RIVAL_IN_BURNED_TOWER
+	const EVENT_MET_RIVAL_IN_UNDERGROUND
+	const EVENT_LOST_TO_RIVAL_IN_UNDERGROUND
+	const EVENT_MET_RIVAL_IN_VICTORY_ROAD
+	const EVENT_LOST_TO_RIVAL_IN_VICTORY_ROAD
+	const EVENT_MET_RIVAL_IN_MT_MOON
+	const EVENT_LOST_TO_RIVAL_IN_MT_MOON
+	const EVENT_MET_RIVAL_AT_INDIGO_PLATEAU ; cleared when he is beaten: he returns every week
+	const EVENT_LOST_TO_RIVAL_AT_INDIGO_PLATEAU
+	const EVENT_BEAT_RIVAL_AT_INDIGO_PLATEAU
+	const EVENT_RIVAL_BRINGS_UMBREON ; changes each time he is beaten there
+; Unused: next 44 events
 
 	const_next 321
 ; The Pokémon that the rival abandoned (events 261 to 599 are reserved for the

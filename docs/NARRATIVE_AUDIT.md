@@ -180,7 +180,7 @@ These are test saves. The project owner's own save was not read.
 
 | Numbers | Phase |
 |---|---|
-| 261–290 | 2.2 Silver, existing battles |
+| 261–290 | 2.2 Silver, existing battles (261–276 used) |
 | 291–320 | 2.3 Silver, new encounters |
 | 321–350 | 2.4 The abandoned Pokémon |
 | 351–380 | 2.5 Blue and Red |

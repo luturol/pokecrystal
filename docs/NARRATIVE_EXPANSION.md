@@ -1,9 +1,10 @@
 # ROM 2.0 — Narrative expansion plan
 
-**Status: phases 2.0, the audit, and 2.1, the infrastructure, are done. The results are in
+**Status: phases 2.0, the audit, 2.1, the infrastructure, and 2.2, Silver's existing
+battles, are done. The results of the first two are in
 [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md), and the story in
 [STORY_BIBLE.md](STORY_BIBLE.md) (spoilers). Nothing else in this document is
-implemented, and the player sees no difference yet.** It is the backlog of phases 2.0 to 2.13 of the
+implemented.** It is the backlog of phases 2.0 to 2.13 of the
 [roadmap](single_player_changes.md#planned-rom-20--narrative-expansion). Each
 phase starts only when the project owner approves it.
 
@@ -399,6 +400,26 @@ These apply to every phase below and are not repeated there.
 
 ### Phase 2.2 — Silver: existing battles
 
+**Done.** What was built, and what differs from the plan below:
+
+- **He gloats when he wins.** The original game has words for it, but shows them
+  only in Cherrygrove City: everywhere else the player blacks out at once. Now he
+  comes back to the screen and says them (`RivalWonBattle`). Other trainers do not.
+- Each battle has another greeting after a loss there, and a remark if he is
+  beaten after winning. In Azalea Town he remembers Cherrygrove City, and in the
+  Burned Tower any earlier win. His tone goes from contempt in Johto to teasing in
+  Kanto.
+- An older save has no history: it gets the normal greeting.
+- **Crobat is said aloud** the first time at the Indigo Plateau.
+- **Teams (D4).** Only the weekly battle at the Indigo Plateau changes: each time
+  he is beaten, the next team swaps Magneton for Umbreon or back, at the same
+  levels. A lost battle is retried against the same team. Mt. Moon keeps its
+  team, so that a retry can be prepared.
+- D3: a loss blacks out as before; only Cherrygrove City goes on.
+- Both teams were fought 40 times by five teams at level 86, with TMs and no
+  items: 30 won against each of them.
+- Flags 261 to 276. Suites: `t_rival_*`.
+
 - **Objective:** make Silver a rival worth remembering, and start his change
   in the battles that already exist. Their teams are rebalanced before, in
   phases 1.11.3 to 1.11.13.
@@ -728,8 +749,8 @@ These apply to every phase below and are not repeated there.
 |---|---|---|---|
 | D1 | Does New Island belong in Crystal or in a possible Pokémon Emerald project? The other movie concepts are not planned for Crystal | No technical reason against it ([2.0](NARRATIVE_AUDIT.md#input-for-the-open-decisions)). Decide after the Rocket story is played | 2.10 |
 | D2 | One 2.0.0 release at the end, or a release for each storyline? | Several, one per finished story: 2.1–2.4, 2.5–2.6, 2.7–2.9 with 2.12, and New Island if approved. Version numbers decided then | 2.2 release |
-| D3 | After losing to Silver: blackout and retry, or go on? | Keep today's behavior: go on only at Cherrygrove | 2.2 |
-| D4 | How far do Silver's teams adapt? | Items, moves or one member, in Kanto and the endgame only. Never weaker as a punishment or much stronger after player wins | 2.2 |
+| D3 | After losing to Silver: blackout and retry, or go on? | **Decided: today's behavior**, go on only at Cherrygrove. He gloats when he wins | 2.2 |
+| D4 | How far do Silver's teams adapt? | **Decided:** items, moves or one member, in Kanto and the endgame only. Never weaker as a punishment or much stronger after player wins | 2.2 |
 | D5 | How is the gifted Pokémon recognized, and may it count as traded? | Trainer ID 02002 and the rival's name (option A), tried in 2.0. It counts as traded | 2.1 |
 | D6 | Which species? | Teddiursa | 2.4 |
 | D7 | When is it offered, and again for later saves? | Between Azalea and Goldenrod; again in Kanto | 2.4 |

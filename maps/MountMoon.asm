@@ -23,9 +23,18 @@ MountMoonRivalBattleScript:
 	applymovement MOUNTMOON_RIVAL, MountMoonRivalMovementBefore
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	opentext
+	checkevent EVENT_MET_RIVAL_IN_MT_MOON
+	iftrue .LostHere
 	writetext MountMoonRivalTextBefore
+	sjump .Greeted
+
+.LostHere:
+	setevent EVENT_LOST_TO_RIVAL_IN_MT_MOON
+	writetext MountMoonRivalTextAgain
+.Greeted:
 	waitbutton
 	closetext
+	setevent EVENT_MET_RIVAL_IN_MT_MOON
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
 	iftrue .Totodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
@@ -59,6 +68,11 @@ MountMoonRivalBattleScript:
 .FinishBattle:
 	playmusic MUSIC_RIVAL_AFTER
 	opentext
+	checkevent EVENT_LOST_TO_RIVAL_IN_MT_MOON
+	iffalse .NeverLostHere
+	writetext MountMoonRivalTextLostHere
+	promptbutton
+.NeverLostHere:
 	writetext MountMoonRivalTextAfter
 	waitbutton
 	closetext
@@ -150,12 +164,33 @@ MountMoonRivalTextLoss:
 	para "I've repaid my"
 	line "debt to you."
 
-	para "With my #MON,"
-	line "I'm going to beat"
+	para "The CHAMPION, flat"
+	line "on the floor of a"
+	cont "cave…"
 
-	para "the CHAMPION and"
-	line "become the world's"
-	cont "greatest trainer."
+	para "I could get used"
+	line "to this view."
+	done
+
+MountMoonRivalTextAgain:
+	text "<……> <……> <……>"
+
+	para "You came back."
+
+	para "I knew you would."
+	line "I always did, too."
+
+	para "But don't expect"
+	line "us to go easy on"
+	cont "the CHAMPION."
+	done
+
+MountMoonRivalTextLostHere:
+	text "You lost, and you"
+	line "came back anyway…"
+
+	para "…Yeah. I know that"
+	line "feeling."
 	done
 
 MountMoon_MapEvents:

@@ -84,9 +84,33 @@ PlateauRivalBattle2:
 	turnobject PLAYER, LEFT
 PlateauRivalBattleCommon:
 	opentext
+	checkevent EVENT_MET_RIVAL_AT_INDIGO_PLATEAU
+	iftrue .LostHere
+	checkevent EVENT_BEAT_RIVAL_AT_INDIGO_PLATEAU
+	iftrue .EveryWeek
 	writetext PlateauRivalText1
+	promptbutton
+	cry CROBAT
+	writetext PlateauRivalCrobatText
+	sjump .Greeted
+
+.EveryWeek:
+	checkevent EVENT_RIVAL_BRINGS_UMBREON
+	iftrue .Umbreon
+	writetext PlateauRivalWeeklyText
+	sjump .Greeted
+
+.Umbreon:
+	writetext PlateauRivalUmbreonText
+	sjump .Greeted
+
+.LostHere:
+	setevent EVENT_LOST_TO_RIVAL_AT_INDIGO_PLATEAU
+	writetext PlateauRivalAgainText
+.Greeted:
 	waitbutton
 	closetext
+	setevent EVENT_MET_RIVAL_AT_INDIGO_PLATEAU
 	setevent EVENT_INDIGO_PLATEAU_POKECENTER_RIVAL
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
 	iftrue .Totodile
@@ -96,32 +120,40 @@ PlateauRivalBattleCommon:
 	winlosstext PlateauRivalWinText, PlateauRivalLoseText
 	setlasttalked INDIGOPLATEAUPOKECENTER1F_RIVAL
 	loadtrainer RIVAL2, RIVAL2_2_TOTODILE
-	startbattle
-	dontrestartmapmusic
-	reloadmapafterbattle
-	sjump PlateauRivalPostBattle
+	checkevent EVENT_RIVAL_BRINGS_UMBREON
+	iffalse PlateauRivalStartBattle
+	loadtrainer RIVAL2, RIVAL2_3_TOTODILE
+	sjump PlateauRivalStartBattle
 
 .Totodile:
 	winlosstext PlateauRivalWinText, PlateauRivalLoseText
 	setlasttalked INDIGOPLATEAUPOKECENTER1F_RIVAL
 	loadtrainer RIVAL2, RIVAL2_2_CHIKORITA
-	startbattle
-	dontrestartmapmusic
-	reloadmapafterbattle
-	sjump PlateauRivalPostBattle
+	checkevent EVENT_RIVAL_BRINGS_UMBREON
+	iffalse PlateauRivalStartBattle
+	loadtrainer RIVAL2, RIVAL2_3_CHIKORITA
+	sjump PlateauRivalStartBattle
 
 .Chikorita:
 	winlosstext PlateauRivalWinText, PlateauRivalLoseText
 	setlasttalked INDIGOPLATEAUPOKECENTER1F_RIVAL
 	loadtrainer RIVAL2, RIVAL2_2_CYNDAQUIL
+	checkevent EVENT_RIVAL_BRINGS_UMBREON
+	iffalse PlateauRivalStartBattle
+	loadtrainer RIVAL2, RIVAL2_3_CYNDAQUIL
+	sjump PlateauRivalStartBattle
+
+PlateauRivalStartBattle:
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
-	sjump PlateauRivalPostBattle
-
-PlateauRivalPostBattle:
 	playmusic MUSIC_RIVAL_AFTER
 	opentext
+	checkevent EVENT_LOST_TO_RIVAL_AT_INDIGO_PLATEAU
+	iffalse .NeverLostHere
+	writetext PlateauRivalLostHereText
+	promptbutton
+.NeverLostHere:
 	writetext PlateauRivalText2
 	waitbutton
 	closetext
@@ -131,6 +163,17 @@ PlateauRivalPostBattle:
 	setscene SCENE_INDIGOPLATEAUPOKECENTER1F_RIVAL_BATTLE
 	playmapmusic
 	setflag ENGINE_INDIGO_PLATEAU_RIVAL_FIGHT
+	; next week starts clean, with the other team
+	setevent EVENT_BEAT_RIVAL_AT_INDIGO_PLATEAU
+	clearevent EVENT_MET_RIVAL_AT_INDIGO_PLATEAU
+	clearevent EVENT_LOST_TO_RIVAL_AT_INDIGO_PLATEAU
+	checkevent EVENT_RIVAL_BRINGS_UMBREON
+	iftrue .Usual
+	setevent EVENT_RIVAL_BRINGS_UMBREON
+	end
+
+.Usual:
+	clearevent EVENT_RIVAL_BRINGS_UMBREON
 PlateauRivalScriptDone:
 	end
 
@@ -254,14 +297,65 @@ PlateauRivalText1:
 	para "That's not going"
 	line "to happen."
 
-	para "My super-well-"
-	line "trained #MON"
+	para "…But first, look"
+	line "at my GOLBAT."
+	done
 
-	para "are going to pound"
-	line "you."
+PlateauRivalCrobatText:
+	text "It's a CROBAT now."
+
+	para "They say GOLBAT"
+	line "only evolves if it"
+	cont "trusts somebody."
+
+	para "I didn't order it"
+	line "to. It just did."
+
+	para "…Not one word."
+	line "<PLAYER>!"
+	cont "I challenge you!"
+	done
+
+PlateauRivalWeeklyText:
+	text "Hold it."
+
+	para "It's our day of"
+	line "the week again."
+
+	para "We've all trained"
+	line "for this."
 
 	para "<PLAYER>!"
 	line "I challenge you!"
+	done
+
+PlateauRivalUmbreonText:
+	text "Hold it."
+
+	para "UMBREON is with us"
+	line "today."
+
+	para "It was a quiet"
+	line "little EEVEE. I"
+
+	para "almost left it"
+	line "behind once."
+
+	para "…Almost."
+
+	para "<PLAYER>!"
+	line "I challenge you!"
+	done
+
+PlateauRivalAgainText:
+	text "Back already,"
+	line "CHAMPION?"
+
+	para "I kept your spot"
+	line "on the floor."
+
+	para "Come on. My team"
+	line "isn't even tired!"
 	done
 
 PlateauRivalWinText:
@@ -287,9 +381,18 @@ PlateauRivalLoseText:
 
 	para "Whew…"
 	line "With my partners,"
+	cont "I did it!"
 
-	para "I'm going to be"
-	line "the CHAMPION!"
+	para "Some CHAMPION you"
+	line "are. Go lie down."
+	done
+
+PlateauRivalLostHereText:
+	text "You had to lose"
+	line "first, though."
+
+	para "I'm going to enjoy"
+	line "that all week."
 	done
 
 TeleportGuyText1:

@@ -127,9 +127,18 @@ UndergroundRivalBattleScript:
 .Continue:
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	opentext
+	checkevent EVENT_MET_RIVAL_IN_UNDERGROUND
+	iftrue .LostHere
 	writetext UndergroundRivalBeforeText
+	sjump .Greeted
+
+.LostHere:
+	setevent EVENT_LOST_TO_RIVAL_IN_UNDERGROUND
+	writetext UndergroundRivalAgainText
+.Greeted:
 	waitbutton
 	closetext
+	setevent EVENT_MET_RIVAL_IN_UNDERGROUND
 	setevent EVENT_RIVAL_GOLDENROD_UNDERGROUND
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
 	iftrue .Totodile
@@ -164,6 +173,11 @@ UndergroundRivalBattleScript:
 .FinishRivalBattle:
 	playmusic MUSIC_RIVAL_AFTER
 	opentext
+	checkevent EVENT_LOST_TO_RIVAL_IN_UNDERGROUND
+	iffalse .NeverLostHere
+	writetext UndergroundRivalLostHereText
+	promptbutton
+.NeverLostHere:
 	writetext UndergroundRivalAfterText
 	waitbutton
 	closetext
@@ -605,6 +619,29 @@ UndergroundRivalLossText:
 	para "And I'm going to"
 	line "grind that LANCE"
 	cont "under my heels."
+
+	para "You? You're not"
+	line "worth a grudge."
+	done
+
+UndergroundRivalAgainText:
+	text "Still here? I told"
+	line "you I don't need"
+	cont "you underfoot."
+
+	para "TEAM ROCKET can"
+	line "wait a minute."
+
+	para "That's all it'll"
+	line "take to beat you"
+	cont "again."
+	done
+
+UndergroundRivalLostHereText:
+	text "…I beat you. I had"
+	line "you beaten!"
+
+	para "So what changed?"
 	done
 
 GoldenrodUndergroundSwitchRoomEntrances_SuperNerdText:

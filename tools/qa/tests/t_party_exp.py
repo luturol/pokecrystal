@@ -57,15 +57,15 @@ def setup(p,mons):
   w(p,'wPartyExpShareOption',CUR.get('raw',OPT[CUR['pct']]))
   w(p,'wOptions',r(p,'wOptions')|(1<<6)|(1<<7))
 SEEN=['']
-def finish_battle(p):
+def finish_battle(p):   # RAM bank 1 by number: animations map another bank
   SEEN[0]=''
   for _ in range(400):
     t=screen_text(p); SEEN[0]+=' '.join(t.split())+' '
     if 'FIGHT' in t and 'RUN' in t: w(p,'wCurMoveNum',0); press(p,'up',wait=4); press(p,'left',wait=4); press(p,'a',wait=20); press(p,'a',wait=60)
     else: press(p,'a',wait=30)
-    if r(p,'wBattleMode')==0 and 'FIGHT' not in screen_text(p) and r(p,'wMapStatus')==2:
+    if p.memory[1,SYM['wBattleMode']]==0 and 'FIGHT' not in screen_text(p) and r(p,'wMapStatus')==2:
       for _ in range(10): press(p,'a',wait=30)
-      if r(p,'wBattleMode')==0: return True
+      if p.memory[1,SYM['wBattleMode']]==0: return True
   return False
 def wild(mons,participants=None,label='',enemy=None):
   p=base(hour=12); setup(p,mons); w(p,'wRepelEffect',0); warp(p,'ROUTE_32',18,16)

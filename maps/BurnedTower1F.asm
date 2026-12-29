@@ -57,9 +57,22 @@ BurnedTowerRivalBattleScript:
 	applymovement BURNEDTOWER1F_RIVAL, BurnedTowerMovement_RivalWalksToPlayer
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	opentext
+	checkevent EVENT_MET_RIVAL_IN_BURNED_TOWER
+	iftrue .LostHere
 	writetext BurnedTowerRival_BeforeText
+	checkevent EVENT_LOST_TO_RIVAL
+	iffalse .Greeted
+	promptbutton
+	writetext BurnedTowerRival_RemembersText
+	sjump .Greeted
+
+.LostHere:
+	setevent EVENT_LOST_TO_RIVAL_IN_BURNED_TOWER
+	writetext BurnedTowerRival_AgainText
+.Greeted:
 	waitbutton
 	closetext
+	setevent EVENT_MET_RIVAL_IN_BURNED_TOWER
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
 	iftrue .totodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
@@ -93,6 +106,11 @@ BurnedTowerRivalBattleScript:
 .returnfrombattle
 	playmusic MUSIC_RIVAL_AFTER
 	opentext
+	checkevent EVENT_LOST_TO_RIVAL_IN_BURNED_TOWER
+	iffalse .NeverLostHere
+	writetext BurnedTowerRival_LostHereText
+	promptbutton
+.NeverLostHere:
 	writetext BurnedTowerRival_AfterText1
 	waitbutton
 	closetext
@@ -207,8 +225,31 @@ BurnedTowerRival_LossText:
 	para "This is why I hate"
 	line "battling wimps."
 
-	para "It's just a waste"
-	line "of my time."
+	para "Crawl back to your"
+	line "#MON CENTER."
+	done
+
+BurnedTowerRival_RemembersText:
+	text "I've beaten you"
+	line "before. I could do"
+	cont "it half asleep."
+	done
+
+BurnedTowerRival_AgainText:
+	text "You again? Haven't"
+	line "you had enough?"
+
+	para "There's nothing"
+	line "legendary here."
+
+	para "Just you, about to"
+	line "lose again."
+	done
+
+BurnedTowerRival_LostHereText:
+	text "…I won the first"
+	line "time. That's the"
+	cont "one that counts."
 	done
 
 BurnedTowerRival_AfterText2:

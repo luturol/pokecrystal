@@ -149,7 +149,9 @@ CherrygroveRivalSceneNorth:
 	iftrue .AfterVictorious
 	sjump .AfterYourDefeat
 
-.AfterVictorious:
+.AfterVictorious: ; the rival won
+	setevent EVENT_LOST_TO_RIVAL
+	setevent EVENT_LOST_TO_RIVAL_IN_CHERRYGROVE
 	playmusic MUSIC_RIVAL_AFTER
 	opentext
 	writetext CherrygroveRivalText_YouWon
@@ -470,6 +472,9 @@ CherrygroveRivalText_YouLost:
 RivalCherrygroveLossText:
 	text "Humph. That was a"
 	line "waste of time."
+
+	para "Take that #MON"
+	line "back to the LAB."
 	done
 
 CherrygroveRivalText_YouWon:

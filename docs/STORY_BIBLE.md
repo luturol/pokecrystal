@@ -54,7 +54,11 @@ He is always `<RIVAL>` in the text: the player chose his name.
 | 11 | Last battle, 16 badges | — | The player is his equal and his friend |
 
 - **Crobat is the proof.** Golbat evolves only when it is happy. He has a Golbat
-  at Mt. Moon and a Crobat at the Indigo Plateau, and nobody says it today.
+  at Mt. Moon and a Crobat at the Indigo Plateau, where he says so (2.2).
+- **He gloats when he wins**: with cruelty in Johto, as a tease between equals in
+  Kanto.
+- **Umbreon** comes every other week to the Indigo Plateau since 2.2: "I almost
+  left it behind once. …Almost." It prepares the abandoned Pokémon.
 
 ### The abandoned Pokémon (proposal: Teddiursa)
 
@@ -123,7 +127,7 @@ are proposals.
 
 ### Silver's battles (2.2)
 
-For each of his seven battles: **met** (set just before it) and **lost here**
+Built in 2.2. For each of his seven battles: **met** (set just before it) and **lost here**
 (set on the next try, if he was met and not beaten). What says "beaten":
 
 - Mt. Moon: `EVENT_BEAT_RIVAL_IN_MT_MOON`.

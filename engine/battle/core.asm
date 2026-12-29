@@ -2934,6 +2934,7 @@ LostBattle:
 	cp BATTLETYPE_CANLOSE
 	jr nz, .not_canlose
 
+.enemy_gloats
 ; Remove the enemy from the screen.
 	farcall HideEnemyTypeTag
 	hlcoord 0, 0
@@ -2975,7 +2976,13 @@ LostBattle:
 	and a
 	jr nz, .LostLinkBattle
 
-; Grayscale
+; Phase 2.2: the rival has something to say when he wins
+	farcall RivalWonBattle
+	jr nc, .grayscale
+	call .enemy_gloats
+	jr .end
+
+.grayscale
 	ld b, SCGB_BATTLE_GRAYSCALE
 	call GetSGBLayout
 	call SetDefaultBGPAndOBP

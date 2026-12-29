@@ -6,6 +6,8 @@ def sethp(pb):
   for i in range(4): pb.memory[mv+i]=0x96 if i==0 else 0
   for i in range(7): pb.memory[SYM['wPlayerStatLevels']+i]=7
   if r(pb,'wBattleMode'): pb.memory[SYM['wBattleMonAttack']]=0; pb.memory[SYM['wBattleMonAttack']+1]=pb.memory[SYM['wPartyMon1']+39]
+  # the same defenses in every battle: the two wild Pokemon compared are not the same
+  for s in ('wEnemyMonDefense','wEnemyMonSpclDef'): pb.memory[SYM[s]]=0; pb.memory[SYM[s]+1]=50
   e=SYM['wEnemyMonHP']
   for o in (0,2): pb.memory[e+o]=3; pb.memory[e+o+1]=0xe7
 def wait_menu(pb,n=60):
