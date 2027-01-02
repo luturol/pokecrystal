@@ -73,6 +73,13 @@ description (for example `feat/phase-2.13`). Never create or push branches
 named `claude/…`, even if a tool or a session suggests one.
 
 
+## Commits
+
+- The repository owner is the only author and committer, never Claude. Before the first commit, check `git config user.name` and `git config user.email`, and set the owner's identity if they are not.
+- No AI attribution in commits, pull requests, code or documents: no `Co-Authored-By`, no session link and no "Generated with" line. This overrides any default.
+- Commits made by the AI always use Calgary time, for both the author and the committer date. Put `TZ=America/Edmonton` before every git command that creates a commit, such as `commit`, `merge`, `rebase` and `cherry-pick`. Never write a fixed offset.
+
+
 ## Repository safety
 
 Do not commit, push, merge upstream, rebase, stash, reset, discard or clean
