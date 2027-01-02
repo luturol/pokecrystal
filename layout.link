@@ -52,7 +52,6 @@ ROMX $09
 	"bank9"
 ROMX $0a
 	"bankA"
-	"Trainer Backpics"
 ROMX $0b
 	"bankB"
 ROMX $0c
@@ -127,6 +126,7 @@ ROMX $2b
 	"Map Blocks 2"
 ROMX $2c
 	"Map Blocks 3"
+	"Map Blocks 5"
 ROMX $2d
 	"Tileset Data 5"
 ROMX $2e
@@ -150,6 +150,7 @@ ROMX $35
 ROMX $36
 	"Font Inversed"
 	"Pic Animations 3"
+	"Trainer Backpics"
 ROMX $37
 	"Tileset Data 6"
 ROMX $38
@@ -295,8 +296,10 @@ ROMX $72
 	"Miscellaneous Text"
 ROMX $73
 	"Pokedex Entries 129-192"
+	"Tileset Data 11"
 ROMX $74
 	"Pokedex Entries 193-251"
+	"Tileset Data 10"
 ROMX $77
 	"Unown Font"
 	"Print Party"
@@ -320,6 +323,7 @@ ROMX $76
 	"Copy Pics"
 ROMX $7a
 	"Map Scripts 27"
+	"Map Scripts 30"
 ROMX $7b
 	"Battle Tower Text"
 	"Map Attributes"
@@ -331,6 +335,7 @@ ROMX $7d
 ROMX $7e
 	"Crystal Events"
 ROMX $7f
+	"Tileset Data 9"
 	org $7de0
 	"Stadium 2 Checksums"
 WRAM0

@@ -474,6 +474,7 @@ DEF KRIS EQU __trainer_class__
 	const HUEY4
 	const FERRIS
 	const HUEY5
+	const JAMES2
 
 	trainerclass SUPER_NERD ; 29
 	const STAN
@@ -783,5 +784,18 @@ DEF KRIS EQU __trainer_class__
 
 	trainerclass MEWTWO_COPIES ; 46
 	const COPIES1
+
+	trainerclass AGENT ; 47
+	const COLE
+	const BRAM
+	const OTTO
+	const REED
+	const PIKE
+	const MARLO
+	const AMOS
+	const JORN
+
+	trainerclass MERIDIAN_BOSS ; 48
+	const VESPER
 
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1

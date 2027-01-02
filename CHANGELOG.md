@@ -53,6 +53,20 @@ version keeps battery saves (`.sav`) from the earlier ones working.
   97), in two versions that take turns, once a day. What he says depends on what you
   have lived together. He no longer stops you there on Mondays and Wednesdays, and
   after the battle he goes back to Dragon's Den on Tuesdays and Thursdays.
+- **The Trine Isles**, a new storyline for the middle of the game. With Jasmine's badge, a
+  sailor in Olivine City, James, wants to see if you are ready for the storm: beat him and
+  his Donphan, and he takes you to four isles in the open sea. It also works in older saves.
+- **Three isles to explore, one for each legendary bird.** Ember Isle turns from grass into
+  lava rock, Rime Isle into ice with a lake to surf on, and Spark Isle into a plain struck
+  by lightning. Each has its own Pokémon, and its puzzle is on the open ground: slopes that
+  only go down, slippery ice, and levers that open shutters.
+- **Meridian**, a new organization that drains the power of the three birds. On each isle
+  two agents have a team of one type that is strong against its bird, and no type comes twice.
+  Calm the birds, get into the station, and turn off the Tide Engine.
+  The agents and their director have pictures and walking sprites of their own, based on
+  the game's.
+- **A song of four notes** in the Tide Shrine calls the guardian of the sea. The birds and
+  the Lugia of this story cannot be caught; the ones of the original quests are still there.
 
 ### Internal
 

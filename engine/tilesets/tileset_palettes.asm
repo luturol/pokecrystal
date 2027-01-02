@@ -12,6 +12,8 @@ LoadSpecialMapPalette:
 	jr z, .radio_tower
 	cp TILESET_MANSION
 	jr z, .mansion_mobile
+	cp TILESET_TRINE_ISLES ; the last four are all of the Trine Isles
+	jr nc, .trine_isles
 	jr .do_nothing
 
 .pokecom_2f
@@ -48,9 +50,36 @@ LoadSpecialMapPalette:
 	scf
 	ret
 
+.trine_isles
+	call LoadTrineIslesPalette
+	scf
+	ret
+
 .do_nothing
 	and a
 	ret
+
+LoadTrineIslesPalette:
+; every isle has its own colors, and they follow the time of day
+	sub TILESET_TRINE_ISLES
+	ld hl, TrineIslesPalettes
+	ld bc, NUM_DAYTIMES * 8 palettes
+	call AddNTimes
+	ld a, [wTimeOfDayPal]
+	maskbits NUM_DAYTIMES
+	ld bc, 8 palettes
+	call AddNTimes
+	ld a, BANK(wBGPals1)
+	ld de, wBGPals1
+	ld bc, 8 palettes
+	call FarCopyWRAM
+	ret
+
+TrineIslesPalettes:
+INCLUDE "gfx/tilesets/trine_isles.pal"
+INCLUDE "gfx/tilesets/ember_isle.pal"
+INCLUDE "gfx/tilesets/rime_isle.pal"
+INCLUDE "gfx/tilesets/spark_isle.pal"
 
 LoadPokeComPalette:
 	ld a, BANK(wBGPals1)

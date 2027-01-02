@@ -108,6 +108,11 @@
 	const SPRITE_GIOVANNI ; 68
 	const SPRITE_ARMORED_MEWTWO ; 69
 	const SPRITE_MEWTWO ; 6a
+	const SPRITE_TIDE_BELL ; 6b
+	const SPRITE_ICE_BIRD ; 6c
+	const SPRITE_THUNDER_BIRD ; 6d
+	const SPRITE_AGENT ; 6e
+	const SPRITE_VESPER ; 6f
 DEF NUM_OVERWORLD_SPRITES EQU const_value - 1
 
 ; SpriteMons indexes (see data/sprites/sprite_mons.asm)

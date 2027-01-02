@@ -118,3 +118,8 @@ SECTION "Giovanni Sprite", ROMX
 GiovanniSpriteGFX::          INCBIN "gfx/sprites/giovanni.2bpp"
 ArmoredMewtwoSpriteGFX::     INCBIN "gfx/sprites/armored_mewtwo.2bpp"
 MewtwoSpriteGFX::            INCBIN "gfx/sprites/mewtwo.2bpp"
+TideBellSpriteGFX::          INCBIN "gfx/sprites/tide_bell.2bpp"
+IceBirdSpriteGFX::           INCBIN "gfx/sprites/ice_bird.2bpp"
+ThunderBirdSpriteGFX::       INCBIN "gfx/sprites/thunder_bird.2bpp"
+AgentSpriteGFX::             INCBIN "gfx/sprites/agent.2bpp"
+VesperSpriteGFX::            INCBIN "gfx/sprites/vesper.2bpp"

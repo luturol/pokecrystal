@@ -335,3 +335,48 @@ INCBIN "data/tilesets/omanyte_word_room_metatiles.bin"
 
 TilesetAerodactylWordRoomMeta::
 INCBIN "data/tilesets/aerodactyl_word_room_metatiles.bin"
+
+
+; The Trine Isles (Phase 2.14)
+
+SECTION "Tileset Data 9", ROMX
+
+TilesetTrineIslesGFX::
+INCBIN "gfx/tilesets/trine_isles.2bpp.lz"
+
+TilesetTrineIslesMeta::
+INCBIN "data/tilesets/trine_isles_metatiles.bin"
+
+TilesetTrineIslesColl::
+INCLUDE "data/tilesets/trine_isles_collision.asm"
+
+TilesetEmberIsleGFX::
+INCBIN "gfx/tilesets/ember_isle.2bpp.lz"
+
+TilesetEmberIsleMeta::
+INCBIN "data/tilesets/ember_isle_metatiles.bin"
+
+TilesetEmberIsleColl::
+INCLUDE "data/tilesets/ember_isle_collision.asm"
+
+SECTION "Tileset Data 10", ROMX
+
+TilesetRimeIsleGFX::
+INCBIN "gfx/tilesets/rime_isle.2bpp.lz"
+
+TilesetRimeIsleMeta::
+INCBIN "data/tilesets/rime_isle_metatiles.bin"
+
+TilesetRimeIsleColl::
+INCLUDE "data/tilesets/rime_isle_collision.asm"
+
+SECTION "Tileset Data 11", ROMX
+
+TilesetSparkIsleGFX::
+INCBIN "gfx/tilesets/spark_isle.2bpp.lz"
+
+TilesetSparkIsleMeta::
+INCBIN "data/tilesets/spark_isle_metatiles.bin"
+
+TilesetSparkIsleColl::
+INCLUDE "data/tilesets/spark_isle_collision.asm"

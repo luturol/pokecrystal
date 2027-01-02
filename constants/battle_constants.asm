@@ -103,6 +103,7 @@ DEF SPDSPCDV_SHINY EQU $AA
 	const BATTLETYPE_SUICUNE
 	const BATTLETYPE_ARMORED ; Armored Mewtwo: its own look, base stats and moves
 	const BATTLETYPE_COPY ; one of the freed copies of New Island
+	const BATTLETYPE_GUARDIAN ; a bird of the Trine Isles: no ball holds it and nobody can run
 
 ; BattleVarPairs indexes (see home/battle_vars.asm)
 	const_def

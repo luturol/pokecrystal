@@ -9,6 +9,8 @@ IsInJohto::
 
 	cp LANDMARK_FAST_SHIP
 	jr z, .Johto
+	cp LANDMARK_TRINE_ISLES ; also after the list of Kanto
+	jr z, .Johto
 
 	cp LANDMARK_SPECIAL
 	jr nz, .CheckRegion

@@ -71,4 +71,6 @@ TrainerClassNames::
 	li "TRAINER" ; GREEN: nobody knows her name yet
 	li "BOSS" ; GIOVANNI
 	li "COPY" ; MEWTWO_COPIES
+	li "AGENT" ; of Meridian
+	li "DIRECTOR"
 	assert_list_length NUM_TRAINER_CLASSES

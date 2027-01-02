@@ -782,6 +782,8 @@ SECTION "Pics 20", ROMX
 ; moved from "Pics 3" in Phase 2.6: the pointer of a new trainer picture shares its bank
 OmastarBackpic:      INCBIN "gfx/pokemon/omastar/back.2bpp.lz"
 GreenPic:            INCBIN "gfx/trainers/green.2bpp.lz"
+AgentPic:            INCBIN "gfx/trainers/agent.2bpp.lz"
+VesperPic:           INCBIN "gfx/trainers/vesper.2bpp.lz"
 GiovanniPic:         INCBIN "gfx/trainers/giovanni.2bpp.lz"
 ArmoredMewtwoPic::   INCBIN "gfx/trainers/armored_mewtwo.2bpp.lz" ; also Armored Mewtwo's own picture
 

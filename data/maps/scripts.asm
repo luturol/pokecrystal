@@ -528,3 +528,18 @@ INCLUDE "maps/NewIslandB1F.asm"
 INCLUDE "maps/NewIslandB2F.asm"
 INCLUDE "maps/NewIslandArena.asm"
 INCLUDE "maps/new_island.asm"
+
+
+SECTION "Map Scripts 30", ROMX
+
+INCLUDE "maps/TrineIsles.asm"
+INCLUDE "maps/TrineHouse.asm"
+INCLUDE "maps/EmberIsle.asm"
+INCLUDE "maps/EmberCrater.asm"
+INCLUDE "maps/RimeIsle.asm"
+INCLUDE "maps/RimeLake.asm"
+INCLUDE "maps/SparkIsle.asm"
+INCLUDE "maps/SparkHeights.asm"
+INCLUDE "maps/MeridianStation.asm"
+INCLUDE "maps/TideShrine.asm"
+INCLUDE "maps/trine_isles_story.asm"

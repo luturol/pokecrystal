@@ -1382,6 +1382,12 @@ _BallHitTheArmorText::
 	line "off the armor!"
 	prompt
 
+_BallBlownAwayText::
+	text "The wind of its"
+	line "wings blew the"
+	cont "BALL away!"
+	prompt
+
 _BallDontBeAThiefText::
 	text "Don't be a thief!"
 	prompt

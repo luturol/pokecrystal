@@ -10,6 +10,10 @@ ENDM
 Tileset0Anim:
 TilesetJohtoModernAnim:
 TilesetKantoAnim:
+TilesetTrineIslesAnim:
+TilesetEmberIsleAnim:
+TilesetRimeIsleAnim:
+TilesetSparkIsleAnim:
 	tileframe AnimateWaterTile,        vTiles2 tile $14
 	tileframe WaitTileAnimation
 	tileframe WaitTileAnimation

@@ -1277,6 +1277,9 @@ LoadMapPals:
 	ld a, BANK(wOBPals1)
 	call FarCopyWRAM
 
+	ld a, [wMapTileset]
+	cp TILESET_TRINE_ISLES ; their roofs are in their own palettes
+	ret nc
 	ld a, [wEnvironment]
 	cp TOWN
 	jr z, .outside

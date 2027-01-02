@@ -36,6 +36,10 @@
 	const TILESET_KABUTO_WORD_ROOM     ; 22
 	const TILESET_OMANYTE_WORD_ROOM    ; 23
 	const TILESET_AERODACTYL_WORD_ROOM ; 24
+	const TILESET_TRINE_ISLES          ; 25
+	const TILESET_EMBER_ISLE           ; 26
+	const TILESET_RIME_ISLE            ; 27
+	const TILESET_SPARK_ISLE           ; 28
 DEF NUM_TILESETS EQU const_value - 1
 
 ; wTileset struct size

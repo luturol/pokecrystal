@@ -343,6 +343,16 @@ ENDM
 	map_const NEW_ISLAND_B1F,                        12,  9 ; 16
 	map_const NEW_ISLAND_B2F,                        10, 10 ; 17
 	map_const NEW_ISLAND_ARENA,                         9,  9 ; 18
+	map_const TRINE_ISLES,                                28, 24 ; 19
+	map_const TRINE_HOUSE,                                 4,  4 ; 20
+	map_const EMBER_ISLE,                                 28, 24 ; 21
+	map_const EMBER_CRATER,                               28, 24 ; 22
+	map_const RIME_ISLE,                                  28, 24 ; 23
+	map_const RIME_LAKE,                                  28, 24 ; 24
+	map_const SPARK_ISLE,                                 28, 24 ; 25
+	map_const SPARK_HEIGHTS,                              28, 24 ; 26
+	map_const MERIDIAN_STATION,                           10, 10 ; 27
+	map_const TIDE_SHRINE,                                10, 10 ; 28
 	endgroup
 
 	newgroup INDIGO                                               ; 16

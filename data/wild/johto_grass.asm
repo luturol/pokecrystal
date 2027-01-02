@@ -1710,4 +1710,200 @@ JohtoGrassWildMons:
 	db 44, GOLBAT
 	end_grass_wildmons
 
+	def_grass_wildmons TRINE_ISLES
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	db 32, FURRET
+	db 33, PIDGEOTTO
+	db 33, SKIPLOOM
+	db 34, RATICATE
+	db 34, TANGELA
+	db 35, PIDGEOTTO
+	db 35, TANGELA
+	; day
+	db 32, FURRET
+	db 33, PIDGEOTTO
+	db 33, SKIPLOOM
+	db 34, RATICATE
+	db 34, TANGELA
+	db 35, PIDGEOTTO
+	db 35, TANGELA
+	; nite
+	db 32, NOCTOWL
+	db 33, RATICATE
+	db 33, GLOOM
+	db 34, NOCTOWL
+	db 34, TANGELA
+	db 35, GLOOM
+	db 35, TANGELA
+	end_grass_wildmons
+
+	def_grass_wildmons EMBER_ISLE
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	db 32, VULPIX
+	db 33, PONYTA
+	db 33, GROWLITHE
+	db 34, SANDSHREW
+	db 35, PONYTA
+	db 35, FEAROW
+	db 35, FEAROW
+	; day
+	db 32, VULPIX
+	db 33, PONYTA
+	db 33, GROWLITHE
+	db 34, SANDSHREW
+	db 35, PONYTA
+	db 35, FEAROW
+	db 35, FEAROW
+	; nite
+	db 32, HOUNDOUR
+	db 33, VULPIX
+	db 34, HOUNDOUR
+	db 34, SANDSHREW
+	db 35, HOUNDOOM
+	db 35, CUBONE
+	db 35, CUBONE
+	end_grass_wildmons
+
+	def_grass_wildmons EMBER_CRATER
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	; morn
+	db 34, SLUGMA
+	db 34, GRAVELER
+	db 35, SLUGMA
+	db 36, MAGMAR
+	db 36, RHYHORN
+	db 38, MAGCARGO
+	db 38, MAGCARGO
+	; day
+	db 34, SLUGMA
+	db 34, GRAVELER
+	db 35, SLUGMA
+	db 36, MAGMAR
+	db 36, RHYHORN
+	db 38, MAGCARGO
+	db 38, MAGCARGO
+	; nite
+	db 34, SLUGMA
+	db 34, GRAVELER
+	db 35, SLUGMA
+	db 36, MAGMAR
+	db 36, RHYHORN
+	db 38, MAGCARGO
+	db 38, MAGCARGO
+	end_grass_wildmons
+
+	def_grass_wildmons RIME_ISLE
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	db 32, SWINUB
+	db 33, STANTLER
+	db 33, SNUBBULL
+	db 34, SWINUB
+	db 34, DELIBIRD
+	db 35, STANTLER
+	db 35, DELIBIRD
+	; day
+	db 32, SWINUB
+	db 33, STANTLER
+	db 33, SNUBBULL
+	db 34, SWINUB
+	db 34, DELIBIRD
+	db 35, STANTLER
+	db 35, DELIBIRD
+	; nite
+	db 32, SWINUB
+	db 33, SNEASEL
+	db 33, NOCTOWL
+	db 34, STANTLER
+	db 35, SNEASEL
+	db 35, NOCTOWL
+	db 35, DELIBIRD
+	end_grass_wildmons
+
+	def_grass_wildmons RIME_LAKE
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	; morn
+	db 34, SWINUB
+	db 35, PILOSWINE
+	db 34, DELIBIRD
+	db 35, JYNX
+	db 36, PILOSWINE
+	db 37, JYNX
+	db 37, JYNX
+	; day
+	db 34, SWINUB
+	db 35, PILOSWINE
+	db 34, DELIBIRD
+	db 35, JYNX
+	db 36, PILOSWINE
+	db 37, JYNX
+	db 37, JYNX
+	; nite
+	db 34, SNEASEL
+	db 35, PILOSWINE
+	db 35, SNEASEL
+	db 35, JYNX
+	db 36, PILOSWINE
+	db 37, SNEASEL
+	db 37, JYNX
+	end_grass_wildmons
+
+	def_grass_wildmons SPARK_ISLE
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	db 32, FLAAFFY
+	db 33, PIKACHU
+	db 33, MAGNEMITE
+	db 34, FLAAFFY
+	db 35, PIKACHU
+	db 35, DODRIO
+	db 35, DODRIO
+	; day
+	db 32, FLAAFFY
+	db 33, PIKACHU
+	db 33, MAGNEMITE
+	db 34, FLAAFFY
+	db 35, PIKACHU
+	db 35, DODRIO
+	db 35, DODRIO
+	; nite
+	db 32, MAGNEMITE
+	db 33, FLAAFFY
+	db 33, NOCTOWL
+	db 34, MAGNEMITE
+	db 35, PIKACHU
+	db 35, NOCTOWL
+	db 35, NOCTOWL
+	end_grass_wildmons
+
+	def_grass_wildmons SPARK_HEIGHTS
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	; morn
+	db 34, MAGNETON
+	db 34, VOLTORB
+	db 35, ELECTRODE
+	db 35, ELECTABUZZ
+	db 36, MAGNETON
+	db 37, ELECTABUZZ
+	db 37, ELECTABUZZ
+	; day
+	db 34, MAGNETON
+	db 34, VOLTORB
+	db 35, ELECTRODE
+	db 35, ELECTABUZZ
+	db 36, MAGNETON
+	db 37, ELECTABUZZ
+	db 37, ELECTABUZZ
+	; nite
+	db 34, MAGNETON
+	db 34, VOLTORB
+	db 35, ELECTRODE
+	db 35, ELECTABUZZ
+	db 36, MAGNETON
+	db 37, ELECTABUZZ
+	db 37, ELECTABUZZ
+	end_grass_wildmons
+
 	db -1 ; end

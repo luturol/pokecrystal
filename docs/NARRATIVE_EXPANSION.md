@@ -3,10 +3,10 @@
 **Status: phases 2.0, the audit, 2.1, the infrastructure, 2.2, Silver's existing
 battles, 2.3, his new encounters, 2.4,
 the abandoned Pokémon, 2.5, Blue and Red, 2.6, Green, 2.7,
-the investigation, 2.8, the laboratory and the headquarters, 2.9, Giovanni, 2.10, New Island, 2.11, its arena, and 2.12, Silver's last battle, are done. The results of the first two are in
+the investigation, 2.8, the laboratory and the headquarters, 2.9, Giovanni, 2.10, New Island, 2.11, its arena, and 2.12, Silver's last battle, and 2.14, the Trine Isles, are done. The results of the first two are in
 [NARRATIVE_AUDIT.md](NARRATIVE_AUDIT.md), and the story in
 [STORY_BIBLE.md](STORY_BIBLE.md) (spoilers). Nothing else in this document is
-implemented.** It is the backlog of phases 2.0 to 2.13 of the
+implemented.** It is the backlog of phases 2.0 to 2.14 of the
 [roadmap](single_player_changes.md#planned-rom-20--narrative-expansion). Each
 phase starts only when the project owner approves it.
 
@@ -129,7 +129,8 @@ number changes. Numbers from 2.1 on are provisional.
 | 11 | [2.10](#phase-210--new-island-i-the-island) | New Island I: the island and its story (needs product approval) | 2.9 |
 | 12 | [2.11](#phase-211--new-island-ii-clones-and-mewtwo) | New Island II: clones and Mewtwo (needs product approval) | 2.1, 2.10 |
 | 13 | [2.12](#phase-212--silver-endgame-rematch) | Silver: endgame rematch and epilogue | 2.4, 2.9 |
-| 14 | [2.13](#phase-213--integration-and-release) | Integration, balance and release | all |
+| 14 | [2.14](#phase-214--the-trine-isles) | The Trine Isles: Meridian, the three birds and the song of the sea | 2.1 |
+| 15 | [2.13](#phase-213--integration-and-release) | Integration, balance and release | all |
 
 ```
 2.0 ─► 2.1 ─► 2.2 ─► 2.3 ─► 2.4 ───────────────────────┐
@@ -996,6 +997,39 @@ The original scope follows.
 - **QA:** 15 and 16 badges; the three starters; the matrix of storylines.
 - **Saves:** available at once in saves with 16 badges.
 - **Open:** D4.
+
+### Phase 2.14 — The Trine Isles
+
+**Done.** Asked for by the project owner, for the middle of the game. It takes its theme from
+the second film (three birds out of balance, a guardian of the sea), with an original story,
+places, characters, dialogue and artwork.
+
+1. **The hook:** after Jasmine, James, a sailor in Olivine City, battles the player (ace:
+   Donphan 46) and offers the boat. The flag of her badge is all he needs, so he is also there
+   in older saves.
+2. **The isles:** seven outdoor maps of 28×24 blocks joined by the sea, with four tilesets of
+   their own. Each isle has an outer map with grass and an inner one with different ground:
+
+   | Isle | Ground inside | Puzzle | Wild Pokémon inside | Agents |
+   |---|---|---|---|---|
+   | Ember (west) | Lava rock | Ledges that only go down | Fire, Ground and Rock | Marlo (Water), Amos (Electric) |
+   | Rime (north) | Ice, and a lake | Sliding on ice, then Surf | Ice; Water in the lake | Cole (Fire), Bram (Steel) |
+   | Spark (east) | A plain struck by lightning | Three levers, three shutters | Electric | Otto (Rock), Jorn (Ice) |
+
+3. **The birds** (48) are calmed in battle, not caught: balls do not reach them, and the
+   player cannot run. A Poké Doll or a loss leaves them there for another try.
+4. **Meridian:** with the three birds calm, the guard leaves the station. Two agents and the
+   director, Vesper, are inside; then the player turns off the Tide Engine.
+5. **The song:** the stones on the isles give the order of the notes, thunder, fire, ice and
+   thunder. Lugia ends the storm and leaves. The keeper of the isles gives a Mystic Water and
+   points to Cianwood City and the Whirl Islands, where the Lugia to catch still is.
+
+- **Surf** is needed for Rime Lake and to go from isle to isle, and Jasmine's badge does not
+  prove that the player has it.
+- **Saves:** new flags 961–991 only. No RAM or SRAM symbol moved.
+- **Art:** the agents' and Vesper's pictures and sprites are new, made from Crystal's own
+  trainers; Articuno, Zapdos and the bells have new map sprites.
+- **Tests:** `t_trine_isles`, nine parts.
 
 ### Phase 2.13 — Integration and release
 

@@ -113,3 +113,15 @@ MapGroupPalettes: ; unreferenced
 rept NUM_MAP_GROUPS
 	db PAL_BG_ROOF
 endr
+
+TilesetTrineIslesPalMap:
+INCLUDE "gfx/tilesets/trine_isles_palette_map.asm"
+
+TilesetEmberIslePalMap:
+INCLUDE "gfx/tilesets/ember_isle_palette_map.asm"
+
+TilesetRimeIslePalMap:
+INCLUDE "gfx/tilesets/rime_isle_palette_map.asm"
+
+TilesetSparkIslePalMap:
+INCLUDE "gfx/tilesets/spark_isle_palette_map.asm"

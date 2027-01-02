@@ -725,6 +725,38 @@ ENDM
 	map_attributes NewIslandB2F, NEW_ISLAND_B2F, $00
 
 	map_attributes NewIslandArena, NEW_ISLAND_ARENA, $00
+
+	map_attributes TrineIsles, TRINE_ISLES, $02, NORTH | WEST | EAST
+	connection north, RimeIsle, RIME_ISLE, 0
+	connection west, EmberIsle, EMBER_ISLE, 0
+	connection east, SparkIsle, SPARK_ISLE, 0
+
+	map_attributes TrineHouse, TRINE_HOUSE, $00
+
+	map_attributes EmberIsle, EMBER_ISLE, $02, NORTH | EAST
+	connection north, EmberCrater, EMBER_CRATER, 0
+	connection east, TrineIsles, TRINE_ISLES, 0
+
+	map_attributes EmberCrater, EMBER_CRATER, $02, SOUTH
+	connection south, EmberIsle, EMBER_ISLE, 0
+
+	map_attributes RimeIsle, RIME_ISLE, $02, NORTH | SOUTH
+	connection north, RimeLake, RIME_LAKE, 0
+	connection south, TrineIsles, TRINE_ISLES, 0
+
+	map_attributes RimeLake, RIME_LAKE, $02, SOUTH
+	connection south, RimeIsle, RIME_ISLE, 0
+
+	map_attributes SparkIsle, SPARK_ISLE, $02, WEST | EAST
+	connection west, TrineIsles, TRINE_ISLES, 0
+	connection east, SparkHeights, SPARK_HEIGHTS, 0
+
+	map_attributes SparkHeights, SPARK_HEIGHTS, $02, WEST
+	connection west, SparkIsle, SPARK_ISLE, 0
+
+	map_attributes MeridianStation, MERIDIAN_STATION, $00
+
+	map_attributes TideShrine, TIDE_SHRINE, $2d
 	map_attributes CopycatsHouse1F, COPYCATS_HOUSE_1F, $00
 	map_attributes CopycatsHouse2F, COPYCATS_HOUSE_2F, $00
 	map_attributes Route5UndergroundPathEntrance, ROUTE_5_UNDERGROUND_PATH_ENTRANCE, $00

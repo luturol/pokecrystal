@@ -98,6 +98,8 @@ for i in ('FORM', 'NORMAL', 'PICS', 'STORY', 'LOSE', 'GATES'):
     SUITES[f't_arena_{i.lower()}'] = ('t_arena.py', [i], 'Phase 2.11 the arena: Armored Mewtwo, the copies, and the normal Mewtwo')
 for i in ('DATA', 'PLACES1', 'PLACES2', 'WAY', 'STARTERS', 'DAYS', 'STORIES1', 'STORIES2', 'TEDDIURSA', 'SAVE'):
     SUITES[f't_last_battle_{i.lower()}'] = ('t_last_battle.py', [i], 'Phase 2.12 the last battle with the rival, with 16 badges')
+for i in ('MAPS', 'PUZZLES', 'STORY1', 'STORY2', 'TEAMS', 'WILD', 'RULES', 'GATES', 'SAVE'):
+    SUITES[f't_trine_isles_{i.lower()}'] = ('t_trine_isles.py', [i], 'Phase 2.14 the Trine Isles: the maps, the puzzles, the story, Meridian, the wild Pokemon and the saves')
 SUITES['t_map_space'] = ('t_map_space.py', [], 'Phase 2.1 map headers and attributes, room for new maps')
 for i in (1, 2):
     SUITES[f't_rivals_mon{i}'] = ('t_rivals_mon.py', [str(i)], 'Phase 2.1 the abandoned Pokemon: gift, party, PC, Day-Care, save (1), battles with the rival (2)')

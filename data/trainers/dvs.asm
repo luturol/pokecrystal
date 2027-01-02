@@ -72,4 +72,6 @@ TrainerClassDVs:
 	dn  9, 13, 13, 13 ; GREEN
 	dn 15, 15, 15, 15 ; GIOVANNI
 	dn 15, 15, 15, 15 ; MEWTWO_COPIES
+	dn  9,  8,  8,  8 ; AGENT
+	dn  9, 13, 13, 13 ; MERIDIAN_BOSS
 	assert_table_length NUM_TRAINER_CLASSES

@@ -326,6 +326,8 @@ InitPokegearTilemap:
 	ld a, [wPokegearMapPlayerIconLandmark]
 	cp LANDMARK_FAST_SHIP
 	jr z, .johto
+	cp LANDMARK_TRINE_ISLES ; also after the list of Kanto
+	jr z, .johto
 	cp KANTO_LANDMARK
 	jr nc, .kanto
 .johto
@@ -531,6 +533,8 @@ Pokegear_UpdateClock:
 PokegearMap_CheckRegion:
 	ld a, [wPokegearMapPlayerIconLandmark]
 	cp LANDMARK_FAST_SHIP
+	jr z, .johto
+	cp LANDMARK_TRINE_ISLES ; also after the list of Kanto
 	jr z, .johto
 	cp KANTO_LANDMARK
 	jr nc, .kanto
@@ -1547,6 +1551,8 @@ RadioChannels:
 	ld a, [wPokegearMapPlayerIconLandmark]
 	cp LANDMARK_FAST_SHIP
 	jr z, .johto
+	cp LANDMARK_TRINE_ISLES ; also after the list of Kanto
+	jr z, .johto
 	cp KANTO_LANDMARK
 	jr c, .johto
 ; kanto
@@ -1811,8 +1817,11 @@ _TownMap:
 
 .dmg
 	ld a, [wTownMapPlayerIconLandmark]
+	cp LANDMARK_TRINE_ISLES ; after the list of Kanto, but in Johto
+	jr z, .johto
 	cp KANTO_LANDMARK
 	jr nc, .kanto
+.johto
 	ld d, KANTO_LANDMARK - 1
 	ld e, 1
 	call .loop
@@ -1898,8 +1907,11 @@ _TownMap:
 
 .InitTilemap:
 	ld a, [wTownMapPlayerIconLandmark]
+	cp LANDMARK_TRINE_ISLES
+	jr z, .johto2
 	cp KANTO_LANDMARK
 	jr nc, .kanto2
+.johto2
 	ld e, JOHTO_REGION
 	jr .okay_tilemap
 
@@ -2273,8 +2285,11 @@ FlyMap:
 	call GetWorldMapLocation
 .CheckRegion:
 ; The first 46 locations are part of Johto. The rest are in Kanto.
+	cp LANDMARK_TRINE_ISLES
+	jr z, .JohtoFlyMap
 	cp KANTO_LANDMARK
 	jr nc, .KantoFlyMap
+.JohtoFlyMap
 ; Johto fly map
 ; Note that .NoKanto should be modified in tandem with this branch
 	push af
@@ -2577,6 +2592,8 @@ Pokedex_GetArea:
 ; on the screen.
 	ld a, [wTownMapPlayerIconLandmark]
 	cp LANDMARK_FAST_SHIP
+	jr z, .johto
+	cp LANDMARK_TRINE_ISLES ; also after the list of Kanto
 	jr z, .johto
 	cp KANTO_LANDMARK
 	jr c, .johto

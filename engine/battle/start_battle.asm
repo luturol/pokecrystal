@@ -47,6 +47,8 @@ PlayBattleMusic:
 	jp z, .done
 	cp BATTLETYPE_ARMORED
 	jp z, .done
+	cp BATTLETYPE_GUARDIAN
+	jp z, .done
 	cp BATTLETYPE_ROAMING
 	jp z, .done
 
@@ -65,7 +67,7 @@ PlayBattleMusic:
 	cp NITE_F
 	jp nz, .done
 	ld de, MUSIC_JOHTO_WILD_BATTLE_NIGHT
-	jr .done
+	jp .done
 
 .kantowild
 	ld de, MUSIC_KANTO_WILD_BATTLE
@@ -91,6 +93,10 @@ PlayBattleMusic:
 	cp EXECUTIVEF
 	jr z, .done
 	cp SCIENTIST
+	jr z, .done
+	cp AGENT
+	jr z, .done
+	cp MERIDIAN_BOSS
 	jr z, .done
 
 	ld de, MUSIC_KANTO_GYM_LEADER_BATTLE

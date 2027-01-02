@@ -1110,3 +1110,36 @@ NewIslandB2F_Blocks:
 
 NewIslandArena_Blocks:
 	INCBIN "maps/NewIslandArena.blk"
+
+
+SECTION "Map Blocks 5", ROMX
+
+TrineIsles_Blocks:
+	INCBIN "maps/TrineIsles.blk"
+
+TrineHouse_Blocks:
+	INCBIN "maps/House1.blk"
+
+EmberIsle_Blocks:
+	INCBIN "maps/EmberIsle.blk"
+
+EmberCrater_Blocks:
+	INCBIN "maps/EmberCrater.blk"
+
+RimeIsle_Blocks:
+	INCBIN "maps/RimeIsle.blk"
+
+RimeLake_Blocks:
+	INCBIN "maps/RimeLake.blk"
+
+SparkIsle_Blocks:
+	INCBIN "maps/SparkIsle.blk"
+
+SparkHeights_Blocks:
+	INCBIN "maps/SparkHeights.blk"
+
+MeridianStation_Blocks:
+	INCBIN "maps/MeridianStation.blk"
+
+TideShrine_Blocks:
+	INCBIN "maps/TideShrine.blk"

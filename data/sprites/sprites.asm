@@ -113,4 +113,9 @@ OverworldSprites:
 	overworld_sprite GiovanniSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite ArmoredMewtwoSpriteGFX, 4, STILL_SPRITE, PAL_OW_EMOTE
 	overworld_sprite MewtwoSpriteGFX, 4, STILL_SPRITE, PAL_OW_EMOTE
+	overworld_sprite TideBellSpriteGFX, 4, STILL_SPRITE, PAL_OW_RED
+	overworld_sprite IceBirdSpriteGFX, 4, STILL_SPRITE, PAL_OW_BLUE
+	overworld_sprite ThunderBirdSpriteGFX, 4, STILL_SPRITE, PAL_OW_BROWN
+	overworld_sprite AgentSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BLUE
+	overworld_sprite VesperSpriteGFX, 12, WALKING_SPRITE, PAL_OW_PINK
 	assert_table_length NUM_OVERWORLD_SPRITES

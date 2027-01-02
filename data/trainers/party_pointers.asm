@@ -73,6 +73,8 @@ TrainerGroups:
 	dw GreenGroup
 	dw GiovanniGroup
 	dw MewtwoCopiesGroup
+	dw AgentGroup
+	dw MeridianBossGroup
 	assert_table_length NUM_TRAINER_CLASSES
 
 ; Phase 1.11.2: the bank of each group. In a table of its own, so that
@@ -150,4 +152,6 @@ TrainerGroupBanks:
 	db BANK(GreenGroup)
 	db BANK(GiovanniGroup)
 	db BANK(MewtwoCopiesGroup)
+	db BANK(AgentGroup)
+	db BANK(MeridianBossGroup)
 	assert_table_length NUM_TRAINER_CLASSES

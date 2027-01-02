@@ -38,6 +38,10 @@ TreeMonMaps:
 	treemon_map BLACKTHORN_CITY,           TREEMON_SET_NONE
 	treemon_map SILVER_CAVE_OUTSIDE,       TREEMON_SET_NONE
 	treemon_map ILEX_FOREST,               TREEMON_SET_FOREST
+	treemon_map TRINE_ISLES,               TREEMON_SET_ROUTE
+	treemon_map EMBER_ISLE,                TREEMON_SET_CANYON
+	treemon_map RIME_ISLE,                 TREEMON_SET_LAKE
+	treemon_map SPARK_ISLE,                TREEMON_SET_TOWN
 	db -1
 
 RockMonMaps:

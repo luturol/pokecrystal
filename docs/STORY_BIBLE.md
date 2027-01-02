@@ -227,6 +227,19 @@ Giovanni beaten ─► letter ─► island ─► laboratory records ─► voi
   until it is caught. Mew's quest does not change (D12).
 
 
+### The Trine Isles (2.14)
+
+```
+Jasmine ─► James ─► the keeper ─► three birds, in any order ─► Meridian's station
+   ─► the Tide Engine stops ─► thunder, fire, ice, thunder ─► Lugia ─► the sea is calm
+```
+
+- **Meridian** wants power and has no link with Team Rocket. It drains the birds with
+  siphons. Its director, Vesper, believes that she controls the storm she causes.
+- **There are two Lugia.** The one of the isles comes and leaves; the one of the Whirl
+  Islands is the one that Ho-Oh's and Lugia's quest is about. The same is true of the birds.
+
+
 ## Places
 
 Proposals for D10.

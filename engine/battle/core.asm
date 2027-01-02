@@ -3714,6 +3714,8 @@ TryToRunAwayFromBattle:
 	jp z, .cant_escape
 	cp BATTLETYPE_ARMORED
 	jp z, .cant_escape
+	cp BATTLETYPE_GUARDIAN
+	jp z, .cant_escape
 
 	ld a, [wLinkMode]
 	and a

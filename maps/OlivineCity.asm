@@ -3,6 +3,7 @@
 	const OLIVINECITY_STANDING_YOUNGSTER
 	const OLIVINECITY_SAILOR2
 	const OLIVINECITY_OLIVINE_RIVAL
+	const OLIVINECITY_JAMES
 
 OlivineCity_MapScripts:
 	def_scene_scripts
@@ -20,7 +21,18 @@ OlivineCityNoop2Scene:
 
 OlivineCityFlypointCallback:
 	setflag ENGINE_FLYPOINT_OLIVINE
+; Phase 2.14: the way to the Trine Isles
+	checkevent EVENT_BEAT_JASMINE
+	iffalse .NoJames
+	clearevent EVENT_OLIVINE_CITY_JAMES
 	endcallback
+
+.NoJames:
+	setevent EVENT_OLIVINE_CITY_JAMES
+	endcallback
+
+OlivineCityJamesScript:
+	farsjump OlivineJamesScript
 
 OlivineCityRivalSceneTop:
 	turnobject PLAYER, LEFT
@@ -314,6 +326,16 @@ OlivineCityBattleTowerSignText_NotYetOpen: ; unreferenced
 	text "BATTLE TOWER AHEAD"
 	done
 
+OlivineCityJamesWinText:
+	text "He's smiling!"
+	line "He likes you!"
+	done
+
+OlivineCityJamesLossText:
+	text "Rest up. The sea"
+	line "isn't this kind."
+	done
+
 OlivineCity_MapEvents:
 	db 0, 0 ; filler
 
@@ -348,3 +370,4 @@ OlivineCity_MapEvents:
 	object_event 20, 13, SPRITE_STANDING_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OlivineCityStandingYoungsterScript, -1
 	object_event 17, 21, SPRITE_SAILOR, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCitySailor2Script, -1
 	object_event 10, 11, SPRITE_OLIVINE_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_OLIVINE_CITY
+	object_event 21, 23, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OlivineCityJamesScript, EVENT_OLIVINE_CITY_JAMES

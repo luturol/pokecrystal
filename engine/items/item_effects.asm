@@ -218,6 +218,8 @@ PokeBallEffect:
 	ld a, [wBattleType]
 	cp BATTLETYPE_ARMORED
 	jp z, UseBallInTrainerBattle
+	cp BATTLETYPE_GUARDIAN
+	jp z, UseBallInTrainerBattle
 	cp BATTLETYPE_TUTORIAL
 	jr z, .room_in_party
 
@@ -2615,6 +2617,9 @@ UseBallInTrainerBattle:
 	cp BATTLETYPE_ARMORED
 	ld hl, BallHitTheArmorText
 	jr z, .print
+	cp BATTLETYPE_GUARDIAN
+	ld hl, BallBlownAwayText
+	jr z, .print
 	ld hl, BallBlockedText
 	call PrintText
 	ld hl, BallDontBeAThiefText
@@ -2700,6 +2705,10 @@ BallBlockedText:
 
 BallHitTheArmorText:
 	text_far _BallHitTheArmorText
+	text_end
+
+BallBlownAwayText:
+	text_far _BallBlownAwayText
 	text_end
 
 BallDontBeAThiefText:

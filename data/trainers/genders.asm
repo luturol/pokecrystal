@@ -73,4 +73,6 @@ BTTrainerClassGenders:
 	db FEMALE ; GREEN
 	db MALE   ; GIOVANNI
 	db MALE   ; MEWTWO_COPIES
+	db MALE   ; AGENT
+	db FEMALE ; MERIDIAN_BOSS
 	assert_table_length NUM_TRAINER_CLASSES

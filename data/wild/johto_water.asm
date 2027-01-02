@@ -268,4 +268,53 @@ JohtoWaterWildMons:
 	db 35, POLIWAG
 	end_water_wildmons
 
+	def_water_wildmons TRINE_ISLES
+	db 4 percent ; encounter rate
+	db 35, CHINCHOU
+	db 38, LANTURN
+	db 38, MANTINE
+	end_water_wildmons
+
+	def_water_wildmons EMBER_ISLE
+	db 4 percent ; encounter rate
+	db 34, TENTACOOL
+	db 36, TENTACRUEL
+	db 36, QWILFISH
+	end_water_wildmons
+
+	def_water_wildmons EMBER_CRATER
+	db 4 percent ; encounter rate
+	db 34, TENTACOOL
+	db 36, TENTACRUEL
+	db 36, QWILFISH
+	end_water_wildmons
+
+	def_water_wildmons RIME_ISLE
+	db 4 percent ; encounter rate
+	db 34, SEEL
+	db 35, SHELLDER
+	db 37, DEWGONG
+	end_water_wildmons
+
+	def_water_wildmons RIME_LAKE
+	db 8 percent ; encounter rate
+	db 35, SEEL
+	db 37, DEWGONG
+	db 35, LAPRAS
+	end_water_wildmons
+
+	def_water_wildmons SPARK_ISLE
+	db 4 percent ; encounter rate
+	db 35, CHINCHOU
+	db 35, REMORAID
+	db 38, LANTURN
+	end_water_wildmons
+
+	def_water_wildmons SPARK_HEIGHTS
+	db 4 percent ; encounter rate
+	db 35, CHINCHOU
+	db 35, REMORAID
+	db 38, LANTURN
+	end_water_wildmons
+
 	db -1 ; end
